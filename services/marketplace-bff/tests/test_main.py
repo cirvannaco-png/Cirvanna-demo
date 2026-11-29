@@ -376,7 +376,7 @@ def test_description_search_forwards_to_legacy_xari_alias_but_suppresses_all_can
         "decision_status": "SHOW",
         "scores_are_probabilities": False,
     })])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post("/api/vision/marketplace-search", json={"query": " green   linen dress ", "limit": 5})
     assert response.status_code == 200, response.text
     data = response.json()
@@ -541,7 +541,7 @@ def test_description_search_keeps_xari_credentials_as_legacy_fallback(client, mo
         "decision_status": "PENDING_CAL",
         "scores_are_probabilities": False,
     })])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post("/api/vision/marketplace-search", json={"query": "linen shirt"})
     assert response.status_code == 200, response.text
     assert fake.calls[0][1] == "https://xari.example.test/v1/marketplace/search"
@@ -564,7 +564,7 @@ def test_description_search_prefers_pnelly_credentials_over_xari_and_tari(client
         "decision_status": "PENDING_CAL",
         "scores_are_probabilities": False,
     })])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post("/api/vision/marketplace-search", json={"query": "linen shirt"})
     assert response.status_code == 200, response.text
     assert fake.calls[0][1] == "https://pnelly.example.test/v1/marketplace/search"
@@ -598,7 +598,7 @@ def test_description_search_uses_tari_only_as_the_final_legacy_fallback(client, 
         "decision_status": "PENDING_CAL",
         "scores_are_probabilities": False,
     })])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post("/api/vision/marketplace-search", json={"query": "linen shirt"})
     assert response.status_code == 200, response.text
     assert fake.calls[0][1] == "https://legacy-tari.example.test/v1/marketplace/search"
@@ -616,7 +616,7 @@ def test_wardrobe_items_are_bound_to_verified_commerce_subject(client, monkeypat
             "items": [{"owner_user_id": "signed-user-42", "item_id": "closet-1", "status": "active"}],
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.get("/api/wardrobe/items", headers={"Authorization": "Bearer signed-session"})
     assert response.status_code == 200, response.text
     assert response.headers["cache-control"] == "no-store, private"
@@ -638,7 +638,7 @@ def test_wardrobe_bff_rejects_cross_subject_upstream_data(client, monkeypatch):
             "items": [{"owner_user_id": "another-user", "item_id": "foreign-item", "status": "active"}],
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.get("/api/wardrobe/items", headers={"Authorization": "Bearer signed-session"})
     assert response.status_code == 502
     assert response.json()["detail"]["code"] == "WARDROBE_SCOPE_OR_SCHEMA_MISMATCH"
@@ -4840,3 +4840,22 @@ def test_bff_readiness_fails_closed_until_auth_dependencies_are_ready(client, mo
     ready = client.get("/ready")
     assert ready.status_code == 200
     assert ready.json()["auth"]["ready"] is True
+
+
+def test_wardrobe_items_use_lifespan_pool_with_original_timeout(client, monkeypatch):
+    monkeypatch.setenv("COMMERCE_API_URL", "https://commerce.example.test")
+    monkeypatch.setenv("WARDROBE_SERVICE_URL", "https://wardrobe.example.test")
+    monkeypatch.setenv("WARDROBE_SERVICE_TOKEN", "wardrobe-internal-token-more-than-thirty-two-bytes")
+    fake = FakeAsyncClient([
+        FakeResponse({"user_id": "signed-user-42", "role": "customer"}),
+        FakeResponse({"owner_user_id": "signed-user-42", "items": []}),
+    ])
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
+
+    response = client.get("/api/wardrobe/items", headers={"Authorization": "Bearer signed-session"})
+
+    assert response.status_code == 200, response.text
+    assert fake.calls[0][2]["timeout"].connect == 2.0
+    assert fake.calls[0][2]["timeout"].read == 8.0
+    assert fake.calls[1][2]["timeout"].connect == 2.0
+    assert fake.calls[1][2]["timeout"].read == 8.0

@@ -7,6 +7,7 @@ on:
       - "services/commerce-service/**"
       - "services/decision-service/**"
       - "services/marketplace-bff/**"
+      - "packages/http_observability/**"
       - "services/asset-service/**"
       - "services/appearance-intelligence-service/**"
       - "packages/appearance_intelligence/**"
@@ -28,6 +29,7 @@ on:
       - "services/wardrobe-service/**"
       - "services/xari/**"
       - "render.yaml"
+      - "packages/http_observability/**"
       - ".github/workflows/container-image-builds.yml"
   push:
     branches: [main]
@@ -36,6 +38,7 @@ on:
       - "services/commerce-service/**"
       - "services/decision-service/**"
       - "services/marketplace-bff/**"
+      - "packages/http_observability/**"
       - "services/asset-service/**"
       - "services/appearance-intelligence-service/**"
       - "services/vision-intelligence/**"

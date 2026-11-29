@@ -4,8 +4,10 @@ on:
   pull_request:
     paths:
       - "services/marketplace-bff/**"
+      - "packages/http_observability/**"
       - "apps/demo-web/marketplace.html"
       - "apps/demo-web/wardrobe.html"
+      - "apps/demo-web/test_wardrobe_style_profile.py"
       - "apps/demo-web/marketplace.html"
       - "apps/demo-web/merchant-portal.html"
       - "apps/demo-web/assets/appearance-workspace.js"
@@ -23,6 +25,7 @@ on:
       - "feature/**"
     paths:
       - "services/marketplace-bff/**"
+      - "packages/http_observability/**"
       - "apps/demo-web/marketplace.html"
       - "apps/demo-web/wardrobe.html"
       - "apps/demo-web/assets/appearance-workspace.js"
@@ -69,6 +72,8 @@ jobs:
           docker exec cirvanna-bff-auth-pg psql -v ON_ERROR_STOP=1 -U cirvanna -d cirvanna_auth -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='auth_private' AND c.relname='sessions' AND c.relrowsecurity) THEN RAISE EXCEPTION 'auth migration re-upgrade failed'; END IF; END \$\$;"
       - name: Compile BFF Python
         run: python -m compileall -q services/marketplace-bff/app
+      - name: Validate Wardrobe style-profile controls and inline JavaScript
+        run: python -m pytest apps/demo-web/test_wardrobe_style_profile.py -q
       - name: Validate shared appearance browser bundle
         run: node --check apps/demo-web/assets/appearance-workspace.js
       - name: Test shared Appearance portal integration

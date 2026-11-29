@@ -6,9 +6,11 @@ fabricates decision, fit, Click It, Virtual Twin, or try-on outputs.
 """
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import json
 import os
 import re
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,6 +28,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from app.auth_sessions import COOKIE_NAME, auth_readiness, router as auth_router, close_auth_pool, session_access_token
 
 from app.observability import install_observability
+from app.cultural_declarations import (
+    CulturalDeclarationCreateInput,
+    CulturalDeclarationRetractionInput,
+    create_cultural_declaration,
+    list_cultural_declarations,
+    retract_cultural_declaration,
+)
 from app.pnelly_preferences import (
     PnellyPreferenceMutationIn,
     PnellyStylePreferenceIn,
@@ -71,19 +80,40 @@ SERVICE_PATHS = {
     ("POST", "checkout"),
 }
 
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    """Reuse bounded upstream connections for the lifetime of this BFF process."""
+    application.state.pnelly_http_client = httpx.AsyncClient(
+        timeout=httpx.Timeout(15.0, connect=2.0),
+        limits=httpx.Limits(
+            max_connections=100,
+            max_keepalive_connections=20,
+            keepalive_expiry=30.0,
+        ),
+        trust_env=False,
+        follow_redirects=False,
+    )
+    try:
+        yield
+    finally:
+        await application.state.pnelly_http_client.aclose()
+        await close_auth_pool()
+
+
 app = FastAPI(
     title="Cirvanna Marketplace BFF",
     version="0.1.0",
     description="Same-origin marketplace, Wardrobe and governed merchant portals with verified account identity and private service proxies.",
+    lifespan=lifespan,
 )
 
-install_observability(app, SERVICE)
+
+
+
+install_observability(app, SERVICE, dependency_names=("pnelly",))
 app.include_router(auth_router)
 
 
-@app.on_event("shutdown")
-async def close_auth_session_pool() -> None:
-    await close_auth_pool()
 
 app.mount("/assets", StaticFiles(directory=str(PORTAL_ASSETS_DIR), check_dir=True), name="portal-assets")
 
@@ -401,6 +431,14 @@ class OfferComparisonIn(BaseModel):
         return value
 
 
+def _get_pnelly_http_client() -> httpx.AsyncClient:
+    """Return the process-scoped PNELLY transport created by the app lifespan."""
+    client = getattr(app.state, "pnelly_http_client", None)
+    if client is None:
+        raise RuntimeError("PNELLY HTTP client lifespan has not started")
+    return client
+
+
 async def _safe_json_post(
     base: str,
     path: str,
@@ -408,16 +446,26 @@ async def _safe_json_post(
     payload: dict,
 ) -> dict:
     try:
-        async with httpx.AsyncClient(
-            timeout=httpx.Timeout(15.0, connect=2.0),
-            trust_env=False,
-            follow_redirects=False,
-        ) as client:
+        client = _get_pnelly_http_client()
+        started = time.perf_counter()
+        upstream_status = 0
+        try:
             response = await client.post(
                 base + path,
                 headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
                 json=payload,
+                timeout=httpx.Timeout(15.0, connect=2.0),
             )
+            upstream_status = response.status_code
+        finally:
+            metrics = getattr(app.state, "request_metrics", None)
+            if metrics is not None:
+                metrics.record_dependency(
+                    "pnelly",
+                    "POST",
+                    upstream_status,
+                    max(0.0, time.perf_counter() - started),
+                )
     except httpx.TimeoutException as exc:
         raise HTTPException(504, detail={"code": "VISION_SEARCH_TIMEOUT"}) from exc
     except httpx.HTTPError as exc:
@@ -847,7 +895,14 @@ class WardrobeTryOnIn(BaseModel):
             raise ValueError("look versions require look_id")
         return self
 
-async def _verified_commerce_subject(client: httpx.AsyncClient, request: Request) -> tuple[str, str]:
+
+
+async def _verified_commerce_subject(
+    client: httpx.AsyncClient,
+    request: Request,
+    *,
+    timeout: httpx.Timeout | None = None,
+) -> tuple[str, str]:
     authorization = request.headers.get("authorization", "")
     scheme, _, user_token = authorization.partition(" ")
     if scheme.lower() == "bearer" and user_token.strip() and user_token.strip() != "server-cookie-session":
@@ -863,9 +918,11 @@ async def _verified_commerce_subject(client: httpx.AsyncClient, request: Request
         user_token = await session_access_token(request)
     commerce_base = _upstream_base("COMMERCE_API_URL")
     try:
+        request_options = {"timeout": timeout} if timeout is not None else {}
         identity = await client.get(
             commerce_base + "/me",
             headers={"Authorization": "Bearer " + user_token.strip(), "Accept": "application/json"},
+            **request_options,
         )
     except httpx.TimeoutException as exc:
         raise HTTPException(504, detail={"code": "USER_IDENTITY_TIMEOUT"}) from exc
@@ -1093,6 +1150,57 @@ def twin_onboarding_page() -> HTMLResponse:
     return HTMLResponse(html, headers={"Cache-Control": "no-store"})
 
 
+@app.post("/api/wardrobe/pnelly/cultural-declarations")
+async def create_pnelly_cultural_declaration_route(
+    request: Request, payload: CulturalDeclarationCreateInput,
+) -> Response:
+    """Create explicitly confirmed hard requirements through the canonical CIL owner."""
+    async with httpx.AsyncClient(
+        timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False
+    ) as client:
+        subject, _user_token = await _verified_commerce_subject(client, request)
+        base, token = _internal_service(
+            "CULTURAL_IDENTITY_SERVICE_URL", "CULTURAL_IDENTITY_SERVICE_TOKEN"
+        )
+        result = await create_cultural_declaration(
+            client, base=base, token=token, subject=subject, payload=payload,
+        )
+    return _private_json_response(result)
+
+
+@app.get("/api/wardrobe/pnelly/cultural-declarations")
+async def list_pnelly_cultural_declarations_route(request: Request) -> Response:
+    async with httpx.AsyncClient(
+        timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False
+    ) as client:
+        subject, _user_token = await _verified_commerce_subject(client, request)
+        base, token = _internal_service(
+            "CULTURAL_IDENTITY_SERVICE_URL", "CULTURAL_IDENTITY_SERVICE_TOKEN"
+        )
+        result = await list_cultural_declarations(
+            client, base=base, token=token, subject=subject,
+        )
+    return _private_json_response(result)
+
+
+@app.post("/api/wardrobe/pnelly/cultural-declarations/{declaration_id}/retract")
+async def retract_pnelly_cultural_declaration_route(
+    request: Request, declaration_id: str, payload: CulturalDeclarationRetractionInput,
+) -> Response:
+    async with httpx.AsyncClient(
+        timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False
+    ) as client:
+        subject, _user_token = await _verified_commerce_subject(client, request)
+        base, token = _internal_service(
+            "CULTURAL_IDENTITY_SERVICE_URL", "CULTURAL_IDENTITY_SERVICE_TOKEN"
+        )
+        result = await retract_cultural_declaration(
+            client, base=base, token=token, subject=subject,
+            declaration_id=declaration_id, payload=payload,
+        )
+    return _private_json_response(result)
+
+
 @app.post("/api/wardrobe/pnelly/preferences")
 async def save_pnelly_style_preference_route(request: Request, payload: PnellyStylePreferenceIn) -> Response:
     """Save a user-selected PNELLY preference to the canonical USI profile."""
@@ -1217,17 +1325,20 @@ async def put_style_color_profile(request: Request, payload: ColorProfileIn) -> 
 
 @app.get("/api/wardrobe/items")
 async def wardrobe_items(request: Request) -> Response:
-    async with httpx.AsyncClient(timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False) as client:
-        subject, _ = await _verified_commerce_subject(client, request)
-        base, token = _wardrobe_service()
-        try:
-            response = await client.get(
-                base + "/v1/items",
-                params={"owner_user_id": subject, "include_archived": "false"},
-                headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
-            )
-        except httpx.HTTPError as exc:
-            raise HTTPException(503, detail={"code": "WARDROBE_SERVICE_UNAVAILABLE"}) from exc
+    """Read the verified subject's active closet through the shared BFF connection pool."""
+    client = _get_pnelly_http_client()
+    request_timeout = httpx.Timeout(8.0, connect=2.0)
+    subject, _ = await _verified_commerce_subject(client, request, timeout=request_timeout)
+    base, token = _wardrobe_service()
+    try:
+        response = await client.get(
+            base + "/v1/items",
+            params={"owner_user_id": subject, "include_archived": "false"},
+            headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+            timeout=request_timeout,
+        )
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, detail={"code": "WARDROBE_SERVICE_UNAVAILABLE"}) from exc
     if response.status_code != 200:
         raise HTTPException(503, detail={"code": "WARDROBE_SERVICE_UNAVAILABLE"})
     try:
