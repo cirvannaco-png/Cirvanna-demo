@@ -77,7 +77,7 @@ def run(args)->dict[str,Any]:
     trained_dataset=training.get("dataset",{})
     if trained_dataset.get("dataset_manifest_sha256")!=manifest_sha:
         raise ValueError("training report dataset manifest digest mismatch")
-    for key in ("annotations_sha256","split_manifest_sha256","person_rights_manifest_sha256","garment_rights_manifest_sha256"):
+    for key in ("annotations_sha256","split_manifest_sha256","person_rights_manifest_sha256","garment_rights_manifest_sha256","preprocessing_attestation_key_id","preprocessing_attestation_count","preprocessing_attestations_sha256"):
         if trained_dataset.get(key)!=rights.get(key):
             raise ValueError(f"training report dataset provenance mismatch: {key}")
     if training.get("training",{}).get("device")!="cuda" and not args.allow_cpu_diagnostic:
