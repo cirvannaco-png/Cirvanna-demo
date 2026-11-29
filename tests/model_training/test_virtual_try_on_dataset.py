@@ -197,6 +197,29 @@ class VirtualTryOnDatasetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"receipt IDs must be unique"):
                 self._fixture(Path(temp),duplicate_receipt=True)
 
+    def test_dataset_manifest_binds_preprocessing_receipt_digest_and_count(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            _,_,manifest,annotations,media,person_rights,garment_rights=self._fixture(root)
+            value=json.loads(manifest.read_text())
+            value["preprocessing_attestations_sha256"]="f"*64
+            manifest.write_text(json.dumps(value))
+            with self.assertRaisesRegex(ValueError,"dataset manifest preprocessing attestation digest mismatch"):
+                self._validate_again(manifest,annotations,media,person_rights,garment_rights)
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            _,_,manifest,annotations,media,person_rights,garment_rights=self._fixture(root)
+            value=json.loads(manifest.read_text())
+            value["preprocessing_attestation_count"]=False
+            manifest.write_text(json.dumps(value))
+            with self.assertRaisesRegex(ValueError,"dataset manifest preprocessing attestation count mismatch"):
+                self._validate_again(manifest,annotations,media,person_rights,garment_rights)
+
+    def test_rejects_revoked_preprocessing_consent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError,"consent is inactive or revoked"):
+                self._fixture(Path(temp),attestation_overrides={"revocation_status":"revoked"})
+
     def test_rejects_tampered_attestation_and_untrusted_public_key(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
