@@ -16,7 +16,7 @@ build_artifact_manifest.py only assembles an unsigned, digest-bound bundle. It d
 
 ## Build the immutable GPU image
 
-The build script requires a CUDA base image pinned by digest and creates a minimal temporary context containing only the worker code and the exact shared model definition:
+The build script requires a CUDA base image pinned by digest and creates a minimal temporary context containing the worker code, the exact shared model definition and the shared Cirvanna visual-intelligence attestation verifier:
 
     CUDA_BASE_IMAGE='nvidia/cuda@sha256:REPLACE_WITH_VERIFIED_DIGEST' \
     IMAGE_TAG='registry.example/cirvanna/cvi-tryon-worker:research' \
@@ -58,7 +58,7 @@ POST /v1/render is internal-only and requires:
 - preprocessing manifest digest;
 - one-time Ed25519 privacy attestation signed by consent/CAL governance.
 
-The privacy receipt binds the exact SHA-256 of all submitted assets, a user-binding digest, consent scope/policy version, active consent state, revocation epoch, face-masking declarations and a short expiry (maximum 30 seconds). Receipt IDs are one-time and replay is rejected using atomic Redis SET-NX with expiry, shared across worker restarts and replicas. Readiness fails closed when the private replay store is missing or unreachable. The orchestrator must recheck current CAL consent/revocation immediately before issuing the receipt; the worker validates the signed snapshot and its short lifetime.
+The privacy receipt binds the exact SHA-256 of all submitted assets, a user-binding digest, consent scope/policy version, active consent state, revocation epoch, face-masking declarations and a short expiry (maximum 30 seconds). The worker and offline training/evaluation validators use the same canonical Ed25519 verification package, but training uses a separate `CVI_VTON_TRAINING_PRIVACY_PUBLIC_KEY_B64` / `CVI_VTON_TRAINING_PRIVACY_KEY_ID` trust configuration and the distinct `virtual_try_on_training` scope; the inference key and scope cannot be substituted. Receipt IDs are one-time and replay is rejected using atomic Redis SET-NX with expiry, shared across worker restarts and replicas. Readiness fails closed when the private replay store is missing or unreachable. The orchestrator must recheck current CAL consent/revocation immediately before issuing the receipt; the worker validates the signed snapshot and its short lifetime.
 
 The worker accepts no remote image URLs and performs no face recognition. It does not decide consent itself.
 
