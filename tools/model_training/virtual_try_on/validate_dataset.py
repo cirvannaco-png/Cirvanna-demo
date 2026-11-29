@@ -226,6 +226,14 @@ def validate_dataset(
     if any(len(splits)!=1 for splits in image_splits.values()): raise ValueError("image bytes leak across dataset splits")
     split_digest=split_manifest_digest(rows)
     if manifest.get("split_manifest_sha256")!=split_digest: raise ValueError("split manifest digest mismatch")
+    attestation_digest=hashlib.sha256(json.dumps(sorted(attestation_digests),separators=(",",":")).encode()).hexdigest()
+    if manifest.get("preprocessing_attestation_key_id")!=privacy_key_id:
+        raise ValueError("dataset manifest preprocessing attestation key ID mismatch")
+    attestation_count=manifest.get("preprocessing_attestation_count")
+    if isinstance(attestation_count,bool) or not isinstance(attestation_count,int) or attestation_count!=len(attestation_digests):
+        raise ValueError("dataset manifest preprocessing attestation count mismatch")
+    if manifest.get("preprocessing_attestations_sha256")!=attestation_digest:
+        raise ValueError("dataset manifest preprocessing attestation digest mismatch")
     return {
         "dataset_id":manifest.get("dataset_id"),"sample_count":len(rows),
         "split_counts":{s:sum(r["split"]==s for r in rows) for s in sorted(REQUIRED_SPLITS)},
@@ -235,7 +243,7 @@ def validate_dataset(
         "person_rights_evidence_sha256":person_rights["evidence_sha256"],
         "preprocessing_attestation_key_id":privacy_key_id,
         "preprocessing_attestation_count":len(attestation_digests),
-        "preprocessing_attestations_sha256":hashlib.sha256(json.dumps(sorted(attestation_digests),separators=(",",":")).encode()).hexdigest(),
+        "preprocessing_attestations_sha256":attestation_digest,
         "garment_rights_manifest_sha256":garment_rights["manifest_sha256"],
         "garment_rights_evidence_sha256":garment_rights["evidence_sha256"],
         "status":"validated_for_try_on_training_input_only"
