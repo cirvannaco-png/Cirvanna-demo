@@ -35,6 +35,9 @@ def validate_evaluation_provenance(
         raise ValueError("training report dataset manifest digest mismatch")
     if training.get("dataset",{}).get("person_rights_manifest_sha256")!=person_rights["manifest_sha256"] or training.get("dataset",{}).get("garment_rights_manifest_sha256")!=garment_rights["manifest_sha256"]:
         raise ValueError("training report rights digests differ from supplied rights manifests")
+    for field in ("preprocessing_attestation_key_id","preprocessing_attestation_count","preprocessing_attestations_sha256"):
+        if training.get("dataset",{}).get(field)!=dataset.get(field):
+            raise ValueError(f"training report preprocessing provenance mismatch: {field}")
     expected={
         "model_id":"cirvanna-tryon-warp-refine-v0",
         "architecture":"custom-unet-flow-warp-alpha-residual",
@@ -46,6 +49,9 @@ def validate_evaluation_provenance(
         "split_manifest_sha256":dataset.get("split_manifest_sha256"),
         "person_rights_manifest_sha256":person_rights["manifest_sha256"],
         "garment_rights_manifest_sha256":garment_rights["manifest_sha256"],
+        "preprocessing_attestation_key_id":dataset.get("preprocessing_attestation_key_id"),
+        "preprocessing_attestation_count":dataset.get("preprocessing_attestation_count"),
+        "preprocessing_attestations_sha256":dataset.get("preprocessing_attestations_sha256"),
     }
     for field,value in expected.items():
         if evaluation.get(field)!=value:
