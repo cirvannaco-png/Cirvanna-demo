@@ -7,5 +7,8 @@
   "sample_count": 0,
   "pose_protocol_id": "REQUIRES_PINNED_17_KEYPOINT_PROTOCOL",
   "mask_protocol_id": "REQUIRES_PINNED_MASK_PROTOCOL",
-  "split_manifest_sha256": "REPLACE_WITH_64_CHAR_SHA256"
+  "split_manifest_sha256": "REPLACE_WITH_64_CHAR_SHA256",
+  "preprocessing_attestation_key_id": "REQUIRES_TRUSTED_PRIVACY_GOVERNANCE_KEY_ID",
+  "preprocessing_attestation_count": 0,
+  "preprocessing_attestations_sha256": "REPLACE_WITH_64_CHAR_SHA256"
 }

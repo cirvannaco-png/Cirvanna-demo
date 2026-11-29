@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tools.model_training.twin_geometry.train_shape_model import (
+from tools.model_training.twin_geometry.metrics import (
     MEASUREMENTS,
     measurement_accuracy_gate,
 )

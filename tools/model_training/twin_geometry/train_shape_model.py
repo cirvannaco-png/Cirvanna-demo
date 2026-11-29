@@ -9,9 +9,10 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from tools.model_training.twin_geometry.validate_dataset import validate_dataset,safe_mesh_path
 from tools.model_training.twin_geometry.parametric_body import reconstruct_mesh
-from tools.model_evaluation.fashion_retrieval.private_artifacts import write_private_text
 from tools.model_training.provenance import require_clean_source_revision
-from tools.model_training.twin_geometry.metrics import MEASUREMENTS, MAX_HELD_OUT_MEASUREMENT_MAPE_PERCENT, measurement_accuracy_gate
+from tools.model_evaluation.fashion_retrieval.private_artifacts import write_private_text
+
+MEASUREMENTS=("height_mm","chest_circumference_mm","waist_circumference_mm","hip_circumference_mm","inseam_mm")
 
 def load_mesh(path:Path):
     with np.load(path,allow_pickle=False) as archive:
@@ -71,7 +72,7 @@ def main()->int:
     rows=[json.loads(line) for line in args.annotations.read_text(encoding="utf-8").splitlines() if line.strip()]
     train=[row for row in rows if row["split"]=="train"]
     validation=[row for row in rows if row["split"]=="validation"]
-    test_rows=[row for row in rows if row["split"]=="test"]
+    held_out_rows=[row for row in rows if row["split"]=="test"]
     train_vertices=[]; train_faces=[]
     for row in train:
         vertices,faces=load_mesh(safe_mesh_path(args.mesh_root,row["mesh_path"]))
@@ -106,7 +107,6 @@ def main()->int:
             "measurements":{name:metric_summary(actual[:,i],predicted[:,i]) for i,name in enumerate(MEASUREMENTS)}
         }
     validation_report=evaluate_split(validation)
-    # The held-out test split is sealed for the independent evaluator.
     args.output_dir.mkdir(parents=True,exist_ok=True,mode=0o700)
     if os.name=="posix" and args.output_dir.stat().st_mode&0o077: raise PermissionError("training output directory must be owner-only (0700)")
     artifact=args.output_dir/"cvi-parametric-body-model.npz"
@@ -129,7 +129,7 @@ def main()->int:
         "source_revision":source_revision,"artifact_sha256":digest,"dataset":dataset,
         "configuration":{"components":len(basis),"requested_components":args.components,"ridge_alpha":args.ridge_alpha,"measurement_names":MEASUREMENTS},
         "explained_variance_ratio":explained.tolist(),
-        "validation":validation_report,"held_out_test":{"status":"reserved_for_independent_evaluation","sample_count":len(test_rows)},
+        "validation":validation_report,"held_out_test":{"status":"reserved_for_independent_evaluation","sample_count":len(held_out_rows)},
         "status":"research_geometry_basis_not_a_photo_reconstruction_model",
         "limitations":["Requires registered scans with identical topology and calibrated millimetre scale.","Does not infer shape coefficients from photographs.","Surface reconstruction errors are on registered scans, not independent anatomical validation.","Tape-measure regression is cohort-specific and must be independently calibrated and subgroup-validated.","No persistent Twin rendering, identity consistency or privacy release gate is qualified."]
     }

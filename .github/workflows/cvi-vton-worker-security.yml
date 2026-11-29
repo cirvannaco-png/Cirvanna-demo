@@ -5,12 +5,14 @@ on:
     paths:
       - "services/virtual-try-on/cvi-worker/**"
       - "tools/model_training/virtual_try_on/model.py"
+      - "packages/cirvanna_visual_intelligence/**"
       - ".github/workflows/cvi-vton-worker-security.yml"
   push:
     branches: [main, "feat/vton-warp-refine-training-2026-11-27"]
     paths:
       - "services/virtual-try-on/cvi-worker/**"
       - "tools/model_training/virtual_try_on/model.py"
+      - "packages/cirvanna_visual_intelligence/**"
       - ".github/workflows/cvi-vton-worker-security.yml"
 
 permissions:

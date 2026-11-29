@@ -16,6 +16,7 @@ cp -R "$ROOT/services/virtual-try-on/cvi-worker/app" "$CONTEXT/app"
 cp "$ROOT/services/virtual-try-on/cvi-worker/requirements.txt" "$CONTEXT/requirements.txt"
 cp "$ROOT/services/virtual-try-on/cvi-worker/Dockerfile" "$CONTEXT/Dockerfile"
 cp "$ROOT/tools/model_training/virtual_try_on/model.py" "$CONTEXT/model.py"
+cp -R "$ROOT/packages/cirvanna_visual_intelligence" "$CONTEXT/cirvanna_visual_intelligence"
 
 docker build \
   --build-arg "CUDA_BASE_IMAGE=$CUDA_BASE_IMAGE" \

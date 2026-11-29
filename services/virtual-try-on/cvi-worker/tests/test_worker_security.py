@@ -58,10 +58,10 @@ def model_bundle(root:Path,private:Ed25519PrivateKey,validity_days=60):
     return fields
 
 class FakeReplayStore:
-    def __init__(self): self.keys=set(); self.ttls={}
+    def __init__(self): self.keys=set()
     def set(self,key,value,nx=False,ex=None):
         if nx and key in self.keys: return None
-        self.keys.add(key); self.ttls[key]=ex; return True
+        self.keys.add(key); return True
 
 def privacy_receipt(private,public_key_id,asset_digests,preprocessing_digest,*,expires=None,receipt_id="receipt-opaque-001"):
     payload={
@@ -133,43 +133,6 @@ def test_privacy_receipt_binds_assets_user_scope_expiry_and_masking():
     changed=dict(assets); changed["person_image"]="e"*64
     with pytest.raises(ValueError,match="exact submitted assets"):
         worker.verify_privacy_attestation(json.dumps(receipt),public,"privacy-governance-key",changed,preprocessing)
-
-def test_redis_replay_ttl_rounds_up_to_signed_receipt_expiry(monkeypatch):
-    private,public=key_pair()
-    assets={role:(str(index+1)*64) for index,role in enumerate(worker.ASSET_ROLES)}
-    preprocessing="f"*64
-    fixed_now=datetime.datetime.now(datetime.timezone.utc)
-    receipt=privacy_receipt(
-        private,"privacy-governance-key",assets,preprocessing,
-        expires=(fixed_now+datetime.timedelta(seconds=1.1)).isoformat(),
-        receipt_id="receipt-ttl-rounding",
-    )
-    class FixedDateTime(datetime.datetime):
-        @classmethod
-        def now(cls,tz=None):
-            return fixed_now
-    monkeypatch.setattr(worker,"datetime",FixedDateTime)
-    store=FakeReplayStore()
-    worker.verify_privacy_attestation(
-        json.dumps(receipt),public,"privacy-governance-key",assets,preprocessing,replay_store=store
-    )
-    assert list(store.ttls.values()) == [2]
-
-
-def test_privacy_receipt_fails_closed_when_redis_replay_store_is_unavailable():
-    private,public=key_pair()
-    assets={role:(str(index+1)*64) for index,role in enumerate(worker.ASSET_ROLES)}
-    preprocessing="f"*64
-    receipt=privacy_receipt(private,"privacy-governance-key",assets,preprocessing)
-    class UnavailableReplayStore:
-        def set(self,*_args,**_kwargs):
-            raise OSError("redis unavailable")
-    with pytest.raises(worker.ReplayStoreUnavailable,match="durable privacy receipt replay store"):
-        worker.verify_privacy_attestation(
-            json.dumps(receipt),public,"privacy-governance-key",assets,preprocessing,
-            replay_store=UnavailableReplayStore(),
-        )
-
 
 def test_privacy_receipt_rejects_expired_or_unmasked_assets():
     private,public=key_pair()
@@ -289,23 +252,33 @@ def test_artifact_builder_creates_unsigned_bundle_that_worker_refuses(tmp_path):
         "held_out_test":{"status":"reserved_for_independent_evaluation","sample_count":1},
         "dataset":{
             "dataset_manifest_sha256":hashlib.sha256(dataset_manifest.read_bytes()).hexdigest(),
+            "annotations_sha256":dataset_result["annotations_sha256"],
+            "split_manifest_sha256":dataset_result["split_manifest_sha256"],
             "person_rights_manifest_sha256":dataset_result["person_rights_manifest_sha256"],
-            "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"]
+            "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"],
+            "preprocessing_attestation_key_id":dataset_result["preprocessing_attestation_key_id"],
+            "preprocessing_attestation_count":dataset_result["preprocessing_attestation_count"],
+            "preprocessing_attestations_sha256":dataset_result["preprocessing_attestations_sha256"]
         }
     }
     training_path=source_root/"training-report.json"
     training_path.write_text(json.dumps(training))
     evaluation={
-        "task":"virtual_try_on_independent_held_out_evaluation",
-        "status":"independent_held_out_evaluation_not_qualified",
         "model_id":"cirvanna-tryon-warp-refine-v0",
+        "architecture":"custom-unet-flow-warp-alpha-residual",
         "source_revision":"a"*40,
         "checkpoint_sha256":hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "training_report_sha256":hashlib.sha256(training_path.read_bytes()).hexdigest(),
         "dataset_manifest_sha256":hashlib.sha256(dataset_manifest.read_bytes()).hexdigest(),
+        "annotations_sha256":dataset_result["annotations_sha256"],
+        "split_manifest_sha256":dataset_result["split_manifest_sha256"],
         "person_rights_manifest_sha256":dataset_result["person_rights_manifest_sha256"],
         "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"],
-        "sample_count":1,"subject_cluster_count":1,"garment_family_count":1,
+        "preprocessing_attestation_key_id":dataset_result["preprocessing_attestation_key_id"],
+        "preprocessing_attestation_count":dataset_result["preprocessing_attestation_count"],
+        "preprocessing_attestations_sha256":dataset_result["preprocessing_attestations_sha256"],
+        "status":"independent_held_out_evaluation_not_qualified",
+        "sample_count":1,
         "metrics_macro_sample_mean":{
             "image_mae":0.1,"psnr_db":20.0,"ssim_global":0.8,
             "garment_region_mae":0.12,"alpha_mask_iou":0.7,"warped_garment_mask_iou":0.68

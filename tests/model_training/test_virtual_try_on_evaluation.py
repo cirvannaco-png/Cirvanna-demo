@@ -52,7 +52,7 @@ class VirtualTryOnEvaluationTests(unittest.TestCase):
     def test_trainer_does_not_construct_or_evaluate_a_test_loader(self):
         from pathlib import Path
         source = (Path(__file__).resolve().parents[2] / "tools/model_training/virtual_try_on/train_warp_net.py").read_text()
-        self.assertIn('test_rows=[row for row in rows if row["split"]=="test"]', source)
+        self.assertIn('train_data=TryOnDataset("train"); validation_data=TryOnDataset("validation")', source)
         self.assertIn('"status":"reserved_for_independent_evaluation"', source)
         self.assertNotIn('TryOnDataset("test")', source)
         self.assertNotIn("test_loader", source)

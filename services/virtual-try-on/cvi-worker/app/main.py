@@ -1,13 +1,11 @@
 """Private, GPU-only inference worker for Cirvanna's own Try-On model."""
 from __future__ import annotations
-import asyncio, base64, hashlib, hmac, io, json, math, os, re, threading
+import asyncio, hashlib, hmac, io, json, os, re, sys, threading
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.responses import Response
 from PIL import Image
@@ -21,6 +19,15 @@ def _find_runtime_root()->Path:
     return Path("/app")
 
 ROOT=_find_runtime_root()
+for _candidate in (ROOT / "packages", ROOT):
+    if _candidate.is_dir() and str(_candidate) not in sys.path:
+        sys.path.insert(0, str(_candidate))
+from cirvanna_visual_intelligence.attestations import (
+    canonical_json as _canonical_json,
+    signed_payload as _signed_payload,
+    verify_ed25519_signature as _verify_ed25519_signature,
+)
+
 MODEL_ID="cirvanna-tryon-warp-refine-v0"
 ARCHITECTURE="cvi-garment-conditioned-warp-refine-unet-v0"
 MODEL_FIELDS=(
@@ -100,7 +107,7 @@ def sha256_bytes(data:bytes|bytearray)->str:
     return hashlib.sha256(data).hexdigest()
 
 def canonical_json(value:dict[str,Any])->bytes:
-    return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+    return _canonical_json(value)
 
 def model_attestation_payload(manifest:dict[str,Any])->bytes:
     attestation=manifest.get("qualification_attestation")
@@ -109,14 +116,7 @@ def model_attestation_payload(manifest:dict[str,Any])->bytes:
     return canonical_json({"model":{key:manifest[key] for key in MODEL_FIELDS},"attestation":signed_metadata})
 
 def verify_ed25519(payload:bytes,signature_b64:str,public_key_b64:str)->None:
-    try:
-        public_key=base64.b64decode(public_key_b64,validate=True)
-        signature=base64.b64decode(signature_b64,validate=True)
-        if len(public_key)!=32 or len(signature)!=64:
-            raise ValueError("invalid Ed25519 key or signature length")
-        Ed25519PublicKey.from_public_bytes(public_key).verify(signature,payload)
-    except (ValueError,InvalidSignature) as exc:
-        raise ValueError("independent Ed25519 signature verification failed") from exc
+    _verify_ed25519_signature(payload,signature_b64,public_key_b64)
 
 def verify_model_bundle(bundle_dir:Path,public_key_b64:str,key_id:str)->dict[str,Any]:
     if bundle_dir.is_symlink() or not bundle_dir.is_dir(): raise ValueError("model bundle directory is missing or unsafe")
@@ -176,7 +176,7 @@ def verify_model_bundle(bundle_dir:Path,public_key_b64:str,key_id:str)->dict[str
     return manifest
 
 def privacy_attestation_payload(attestation:dict[str,Any])->bytes:
-    return canonical_json({key:value for key,value in attestation.items() if key!="signature_base64"})
+    return _signed_payload(attestation)
 
 def verify_privacy_attestation(
     attestation_json:str,public_key_b64:str,key_id:str,asset_digests:dict[str,str],preprocessing_digest:str,
@@ -222,7 +222,7 @@ def verify_privacy_attestation(
     if not isinstance(signature,str): raise ValueError("privacy receipt signature is missing")
     verify_ed25519(privacy_attestation_payload(attestation),signature,public_key_b64)
     if replay_store is not None:
-        ttl=max(1,math.ceil((expires-now).total_seconds()))
+        ttl=max(1,int((expires-now).total_seconds()))
         replay_key="cvi:vton:privacy-receipt:"+sha256_bytes(receipt_id.encode("utf-8"))
         try:
             consumed=replay_store.set(replay_key,"1",nx=True,ex=ttl)

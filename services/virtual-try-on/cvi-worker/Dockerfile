@@ -24,6 +24,7 @@ RUN python3.10 -m pip install --no-cache-dir -r /app/requirements.txt
 
 COPY app /app/app
 COPY model.py /app/model.py
+COPY cirvanna_visual_intelligence /app/cirvanna_visual_intelligence
 RUN mkdir -p /models/cvi-tryon /tmp \
     && chown -R 10001:10001 /app /models /tmp
 
