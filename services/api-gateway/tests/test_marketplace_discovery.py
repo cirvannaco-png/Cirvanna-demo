@@ -161,7 +161,8 @@ def test_eepl_wardrobe_context_requires_explicit_timestamp_and_source():
     assert normalized.location is None
     assert normalized.occasion is None
     assert normalized.climate is None
-    assert all(item["status"] == "missing_value_or_provenance" for item in evidence.values())
+    assert all(evidence[field]["status"] == "missing_value_or_provenance" for field in ("location", "occasion", "climate"))
+    assert evidence["age"]["status"] == "missing"
 
 
 def test_discovery_uses_verified_wardrobe_and_suppresses_owned_catalog_product(client, monkeypatch):
@@ -233,13 +234,7 @@ def test_wardrobe_discovery_fails_closed_without_npl_configuration(client, monke
     monkeypatch.delenv("NPL_SERVICE_TOKEN", raising=False)
     monkeypatch.delenv("NPL_EVIDENCE_HMAC_SECRET", raising=False)
     monkeypatch.setattr(main, "_resolve_verified_subject", lambda _token: "subject-verified-1")
-    from usi import USIProfile
-    monkeypatch.setattr(
-        main, "_load_verified_usi_profile",
-        lambda _subject, **_kwargs: USIProfile(
-            profile_id="profile-empty", user_id="subject-verified-1", version="1", preferences=(),
-        ),
-    )
+    monkeypatch.setattr(main, "_load_verified_usi_profile", lambda _subject, **_kwargs: object())
     response = client.post("/v1/discover", headers=auth(), json={**payload(), "use_wardrobe_context": True})
     assert response.status_code == 503
     assert response.json()["detail"]["code"] == "NPL_PROVIDER_REQUIRED_FOR_WARDROBE_DISCOVERY"
@@ -540,6 +535,25 @@ def test_cal_discovery_response_requires_a_nonempty_request_id():
         )
     assert invalid.value.detail["code"] == "CAL_DISCOVERY_RESPONSE_INVALID"
 
+
+def test_eepl_does_not_treat_client_supplied_age_as_verified_evidence():
+    context = main.ContextInput(
+        age_years=17,
+        location="Nairobi",
+        occasion="everyday",
+        climate="warm",
+        location_source="user_declared",
+        location_observed_at=datetime.now(timezone.utc).isoformat(),
+        occasion_source="user_declared",
+        occasion_observed_at=datetime.now(timezone.utc).isoformat(),
+        climate_source="user_declared",
+        climate_observed_at=datetime.now(timezone.utc).isoformat(),
+    )
+    normalized, evidence = main._fresh_context_for_eepl(context, strict=True)
+    assert normalized.age_years is None
+    assert evidence["age"]["status"] == "unverified_client_value"
+    assert evidence["age"]["source"] is None
+    assert evidence["age"]["observed_at"] is None
 
 
 def test_saved_market_preference_is_used_only_when_one_active_market_is_selected():
