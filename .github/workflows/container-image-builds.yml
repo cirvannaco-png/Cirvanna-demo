@@ -30,6 +30,7 @@ on:
       - "services/asset-service/**"
       - "services/virtual-try-on/cvi-worker/**"
       - "tools/model_training/virtual_try_on/model.py"
+      - "packages/cirvanna_visual_intelligence/**"
       - "services/appearance-intelligence-service/**"
       - "packages/appearance_intelligence/**"
       - "services/vision-intelligence/**"
