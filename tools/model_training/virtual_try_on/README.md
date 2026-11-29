@@ -13,7 +13,11 @@ Each JSONL sample binds:
 - 17-channel 64x64 pose heatmap;
 - subject cluster, garment product/family, split, subgroup labels and preprocessing digest.
 
-The dataset requires separate person/target rights and garment catalogue rights manifests, both under virtual_try_on_training. Person imagery requires verified subject consent. Catalogue images depicting people also require verified model consent. Every sample must declare face masking before training for both person and garment images. Subject clusters and garment-family clusters must be disjoint across train/validation/test.
+The dataset requires separate person/target rights and garment catalogue rights manifests, both under virtual_try_on_training. Person imagery requires verified subject consent. Catalogue images depicting people also require verified model consent. Every sample must reference a signed, time-bounded preprocessing attestation. Unsigned face-masking booleans are not accepted. The Ed25519 attestation binds the exact seven image/mask/pose digests, pseudonymous subject-cluster digest, active consent and revocation snapshot, mask protocol, preprocessing commit, masking model revision, and masking report. The training and evaluation tools require the trusted public key and key ID from the approved privacy-governance configuration; they never accept a public key supplied by the dataset itself. Subject clusters and garment-family clusters must be disjoint across train/validation/test.
+
+## Trusted preprocessing attestation
+
+Before validation, configure `CVI_VTON_TRAINING_PRIVACY_PUBLIC_KEY_B64` and `CVI_VTON_TRAINING_PRIVACY_KEY_ID` from the approved privacy-governance key registry. The private signing key must remain inside the trusted attestation issuer and must never be stored in this repository or in the dataset. Each sample's `preprocessing_manifest_path` points to a JSON attestation under the restricted media root, and `preprocessing_manifest_sha256` must match its exact bytes. The signed attestation is scoped to `virtual_try_on_training`, binds all media-role digests and the pseudonymous subject cluster, requires active/non-revoked consent, and expires within 24 hours. Missing keys, unsigned manifests, changed assets, stale receipts, reused receipt IDs, or mismatched scope fail closed. This is a signed authorization snapshot, not independent proof that the masking model has zero false negatives; independent pixel-level masking and privacy evaluation remain mandatory.
 
 ## Validate the corpus
 
@@ -54,7 +58,7 @@ After training, evaluate the frozen checkpoint in the exact same clean source re
       --output /restricted/try-on/run-001/evaluation-report.json \\
       --device cuda
 
-The evaluator loads only the frozen state dictionary with weights_only=True and evaluates only the test split. Its report binds checkpoint, training report, dataset, split and rights digests, and reports sample-macro and subgroup image MAE, PSNR, global SSIM, garment-region MAE, alpha-mask IoU, warped-mask IoU, latency and GPU memory. The metrics are research diagnostics, not an independent visual-quality or release certificate.
+The evaluator requires the same trusted training-attestation public key configuration and revalidates the signed preprocessing manifests before opening the held-out test split. It loads only the frozen state dictionary with weights_only=True and evaluates only the test split. Its report binds checkpoint, training report, dataset, split and rights digests, and reports sample-macro and subgroup image MAE, PSNR, global SSIM, garment-region MAE, alpha-mask IoU, warped-mask IoU, latency and GPU memory. The metrics are research diagnostics, not an independent visual-quality or release certificate.
 
 ## Important limitations
 
@@ -69,6 +73,7 @@ The evaluator loads only the frozen state dictionary with weights_only=True and 
 - dataset-manifest.example.json: digest-bound corpus manifest.
 - annotation-sample.example.jsonl: one paired person/garment/target record.
 - person-rights.template.json: pending subject-consent evidence.
+- preprocessing-attestation.example.json: unsigned schema template only; it cannot pass validation until a trusted privacy-governance service signs a complete, current manifest.
 - garment-rights.template.json: pending catalogue-image commercial rights and any depicted-model consent.
 
 The templates are intentionally unapproved and cannot pass the dataset validator until the real source rights and consent have been reviewed.
