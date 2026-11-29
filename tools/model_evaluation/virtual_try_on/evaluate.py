@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independently evaluate a frozen Cirvanna Try-On checkpoint on held-out test data."""
 from __future__ import annotations
-import argparse, hashlib, io, json, sys, time
+import argparse, hashlib, io, json, os, sys, time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -65,7 +65,7 @@ def mean_metrics(rows:list[dict[str,float]])->dict[str,float]:
 
 def run(args)->dict[str,Any]:
     source_revision=require_clean_source_revision(ROOT)
-    rights=validate_dataset(args.manifest,args.annotations,args.media_root,args.person_rights_manifest,args.garment_rights_manifest)
+    rights=validate_dataset(args.manifest,args.annotations,args.media_root,args.person_rights_manifest,args.garment_rights_manifest,os.getenv("CVI_VTON_TRAINING_PRIVACY_PUBLIC_KEY_B64",""),os.getenv("CVI_VTON_TRAINING_PRIVACY_KEY_ID",""))
     manifest_sha=digest(args.manifest)
     training=json.loads(args.training_report.read_text(encoding="utf-8"))
     if training.get("model_id")!=MODEL_ID or training.get("architecture")!=ARCHITECTURE:
