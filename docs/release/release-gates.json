@@ -11,7 +11,9 @@
       "status": "blocked",
       "owner_role": "Release engineer",
       "acceptance": "All required GitHub Actions workflows pass on the exact proposed release commit; scripts/audit_source_lineage.py is run in strict mode without --allow-unreconciled, and source archive, snapshot and candidate-lineage integrity checks pass; skips and warnings are reviewed and justified.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+      ],
       "verified_commit": null
     },
     {
@@ -21,7 +23,10 @@
       "status": "blocked",
       "owner_role": "Platform owner / budget approver",
       "acceptance": "Approved workspace, region, paid plan/budget, service/database IDs, recovery owner, RPO/RTO, and alert recipient are recorded. No unrelated project's resources are reused.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+      ],
       "verified_commit": null
     },
     {
@@ -31,7 +36,10 @@
       "status": "blocked",
       "owner_role": "Database/reliability owner",
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+      ],
       "verified_commit": null
     },
     {
@@ -71,7 +79,11 @@
       "status": "blocked",
       "owner_role": "Decision-platform owner",
       "acceptance": "Every surfaced candidate passes through the sole CAL authority; only SHOW is released; BLOCK and REVIEW details stay withheld; durable decision receipts are committed before response release and include policy, contract, candidate, and evidence source versions. In production, the Gateway and Decision Service require the latest context-scoped CIL CAL feedback review; BLOCK is an additional veto, SHOW cannot override ordinary gates, and missing/malformed/unavailable review evidence fails closed. Every cart_view, cart_add, cart_update and checkout action receives a fresh subject/action/candidate/offer-snapshot-bound signed purchase receipt, verified by Commerce and recorded in commerce_cal_purchase_audits. Database triggers reject audit UPDATE/DELETE and PostgreSQL TRUNCATE; the runtime role cannot disable the guards or mutate audit rows. Missing, stale, mismatched, expired or non-SHOW evidence fails closed.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/audits/cal-cross-surface-acceptance-matrix-2026-11-22.md",
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+      ],
       "verified_commit": null
     },
     {
@@ -91,7 +103,9 @@
       "status": "blocked",
       "owner_role": "Security/privacy owner",
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md"
+      ],
       "verified_commit": null
     },
     {
@@ -101,7 +115,9 @@
       "status": "blocked",
       "owner_role": "Service operations owner",
       "acceptance": "Dashboards, logs, latency/error alerts, on-call/contact ownership, support/refund/returns, fulfilment/shipping/tax procedures, incident response, backup schedule, rollback plan, timeout/dependency failure exercises, and incident/rollback drill are approved. Central metrics, structured logs and traces are collected privately for every production service; named alert routes are tested; service owners/on-call and incident commander are assigned; payment, provider, privacy and database recovery runbooks are exercised; RPO/RTO and restore evidence are recorded. The exercised rollback must be recorded in a rollback evidence record tied to exact candidate/rollback commit SHAs and per-service immutable image digests; it includes traffic-switch, schema compatibility, database strategy/backup/recovery, post-rollback critical-path, measured RTO/RPO, data-loss/reconciliation, named operator and independent-approver evidence. A runbook or unexecuted template is not evidence.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+      ],
       "verified_commit": null
     },
     {
@@ -111,7 +127,9 @@
       "status": "blocked",
       "owner_role": "QA/release owner",
       "acceptance": "A real deployed staging journey covers identity, consented profile, discovery, hard constraints, CAL arbitration, checkout, webhook reconciliation, persistence, failure paths and audit. Evidence uses redacted request IDs and identifies the exact candidate commit.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+      ],
       "verified_commit": null
     },
     {
@@ -141,7 +159,9 @@
       "status": "blocked",
       "owner_role": "Security / privacy owner",
       "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md"
+      ],
       "verified_commit": null
     },
     {
@@ -161,7 +181,11 @@
       "status": "blocked",
       "owner_role": "Platform / SRE owner",
       "acceptance": "One approved canonical deployment is running the exact release commit with immutable image digests, the full private/public service graph, versioned schemas, approved providers, secret-manager bindings, managed databases, encrypted backups and successful isolated restores, RPO/RTO, central logs/metrics/traces, actionable alerts, on-call/contact ownership, runbooks, dependency failure drills, rollback and staging-to-production promotion evidence. Rollback evidence must prove restoration of the last-known-good per-service immutable image digests (not a rebuild), safe database compatibility or isolated restore/reconciliation, successful traffic reversal, and post-rollback identity, discovery/CAL, commerce/payment, privacy, queue and observability checks with measured RTO/RPO and zero unresolved reconciliation gaps.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+      ],
       "verified_commit": null
     },
     {
@@ -182,9 +206,10 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Marketplace / Identity / Privacy / Decision owner",
-      "acceptance": "The same-origin BFF derives the subject from a verified Commerce session, records a short-lived resource-bound image_processing + look_it bundle in the canonical Identity Consent authority, verifies exact subject/bundle/resource/scopes/version/expiry, invokes PNELLY which independently re-verifies, and revokes the bundle after processing. The Vision processor requires a digest-pinned face detector before downstream processing; any detected face rejects the Look It request before image-quality analysis, embedding, retrieval or optional external outfit decomposition. A zero-face result is not proof that no people are present; unmasked image buffers are closed before downstream processing. Look It requires a no_people user attestation bound to a third resource-specific consent receipt and re-verified by PNELLY; all other or missing declarations are rejected. This is not automated person detection or age verification. Face masking is a separate safeguard and does not prove that an image contains no people. Independent detector false-negative evaluation, deployed detector readiness and privacy review are required; Look It remains distinct from Click It. If revocation fails, no search result is returned. Image bytes are not persisted in BFF/Xari/Vision. Look It returns only aggregate candidate counts and validated outfit-component descriptions; no product, merchant, price, stock or image details leave the retrieval path until CAL SHOW. Optional external outfit decomposition requires separately reviewed provider privacy/retention approval, pinned model/revision/report, and real staging verification. Click It remains independently disabled.",
+      "acceptance": "The same-origin BFF derives the subject from a verified Commerce session, records a short-lived resource-bound image_processing + look_it bundle in the canonical Identity Consent authority, verifies exact subject/bundle/resource/scopes/version/expiry, invokes PNELLY which independently re-verifies, and revokes every receipt after processing. The Vision processor requires a digest-pinned face detector and masks every detected face before quality analysis, embedding, retrieval or optional external outfit decomposition; unmasked buffers are destroyed before downstream processing. A photographed minor may be present only when an independent, resource-bound guardian-authority provider verifies the guardian, the applicable child product-discovery policy explicitly allows the purpose, and the photographed-person consent attestation is present. Missing, mismatched, expired or unavailable guardian/policy evidence rejects before image decoding. Every detected face, including a minor face, must be masked; detector uncertainty or mask failure fails closed. No face recognition, identity search, face embeddings, age estimation, identity matching, child Twin, or child behavioural personalization is permitted. Minor images are never publicly published or shared, even with guardian authorization. Look It remains distinct from Click It. If revocation fails, no search result is returned. Image bytes are not persisted in BFF/Xari/Vision. Look It returns only aggregate candidate counts and validated outfit-component descriptions; no product, merchant, price, stock or image details leave the retrieval path until CAL SHOW. Optional external outfit decomposition requires separately reviewed provider privacy/retention approval, pinned model/revision/report, and real staging verification. Click It remains independently disabled.",
       "evidence_refs": [
-        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md",
+        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md"
       ],
       "verified_commit": null
     },
@@ -215,7 +240,9 @@
       "status": "blocked",
       "owner_role": "Product / recommendation / identity owner",
       "acceptance": "Authenticated conversational discovery uses the active subject's wardrobe and only consented style-learning/profile signals, with current user-provided or trusted context, bounded conversation state, explicit reset/export/deletion and no cross-user memory. PNELLY's three daily looks are sourced from active wardrobe items and persistent rotation state; Complementer remains a separately authenticated advisory and cannot grant product authority. Catalog/Commerce candidates are surfaced only after CAL SHOW and CIL rights/evidence approval. Explicit look/item feedback reaches the appropriate consented Identity Learning/NPL path, and only explicit, receipt-bound suitability reports enter the CIL cohort pipeline.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-11-26-pnelly-wardrobe-code-integration.md"
+      ],
       "verified_commit": null
     },
     {
@@ -244,7 +271,7 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Virtual Try-On / model / quality owner",
-      "acceptance": "The exact FASHN VTON 1.5 source, model revision, weight-file digests, runtime/dependency lock and complete transitive licence/provenance are recorded and approved for commercial use. The upstream FASHN Human Parser dependency inherits NVIDIA SegFormer Source Code License §3.3 (non-commercial research/evaluation only); the upstream pipeline imports and initializes it unconditionally and calls it on person and garment images even in flat-lay + segmentation_free mode. Flat-lay scope alone is therefore not commercially cleared. Obtain an explicit commercial grant or remove/replace the parser with a commercially cleared implementation and prove no parser package, weights or inference is loaded in the supported production path before enabling VTON. The intended initial scope is flat-lay garments only; no model-worn mode is enabled, and no VTON inference path is enabled until parser licensing is cleared or the parser is removed from the production runtime. A pinned GPU worker passes real inference, resource/load/latency/timeout and recovery tests on the production target. A rights-cleared, consented, participant-disjoint and blinded human evaluation measures garment identity/texture preservation, body/pose preservation, occlusion and artefact rates, category/device/skin-tone/body-shape subgroup failures, repeatability and abstention; synthetic/mock output and vendor claims do not count. Consent, Twin ownership, private source-asset authorization, output asset ownership, no-store behavior, short retention, deletion/revocation and CDN/cache non-publication are exercised end-to-end. Try-On remains a visual preview only: no fit, size or purchase recommendation is inferred without separately calibrated FCI evidence. The product contract must explicitly distinguish this 2D source-photo image-to-image preview from a true 3D Twin/mesh-based try-on; it must not be advertised as mesh-based or physically accurate. If the intended launch claim is Twin-mesh try-on, the renderer must consume an authorized, versioned Twin mesh plus a compatible garment representation and independently validate drape, occlusion and geometry. The current flat-lay FASHN pipeline alone cannot satisfy that 3D requirement.",
+      "acceptance": "The exact FASHN VTON 1.5 source, model revision, weight-file digests, runtime/dependency lock and complete transitive licence/provenance are recorded and approved for commercial use. The upstream FASHN Human Parser dependency inherits NVIDIA SegFormer Source Code License \u00a73.3 (non-commercial research/evaluation only); the upstream pipeline imports and initializes it unconditionally and calls it on person and garment images even in flat-lay + segmentation_free mode. Flat-lay scope alone is therefore not commercially cleared. Obtain an explicit commercial grant or remove/replace the parser with a commercially cleared implementation and prove no parser package, weights or inference is loaded in the supported production path before enabling VTON. The intended initial scope is flat-lay garments only; no model-worn mode is enabled, and no VTON inference path is enabled until parser licensing is cleared or the parser is removed from the production runtime. A pinned GPU worker passes real inference, resource/load/latency/timeout and recovery tests on the production target. A rights-cleared, consented, participant-disjoint and blinded human evaluation measures garment identity/texture preservation, body/pose preservation, occlusion and artefact rates, category/device/skin-tone/body-shape subgroup failures, repeatability and abstention; synthetic/mock output and vendor claims do not count. Consent, Twin ownership, private source-asset authorization, output asset ownership, no-store behavior, short retention, deletion/revocation and CDN/cache non-publication are exercised end-to-end. Try-On remains a visual preview only: no fit, size or purchase recommendation is inferred without separately calibrated FCI evidence. The product contract must explicitly distinguish this 2D source-photo image-to-image preview from a true 3D Twin/mesh-based try-on; it must not be advertised as mesh-based or physically accurate. If the intended launch claim is Twin-mesh try-on, the renderer must consume an authorized, versioned Twin mesh plus a compatible garment representation and independently validate drape, occlusion and geometry. The current flat-lay FASHN pipeline alone cannot satisfy that 3D requirement.",
       "evidence_refs": [
         "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
       ],

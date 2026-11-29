@@ -698,6 +698,7 @@ async def look_it_image_search(
     consent_look_it: Annotated[bool, Form()],
     image: Annotated[UploadFile, File()],
     photographed_people_status: Annotated[str, Form()] = "unknown",
+    guardian_authority_verified: Annotated[bool, Form()] = False,
     category: Annotated[str | None, Form()] = None,
     limit: Annotated[int, Form(ge=1, le=25)] = 10,
 ) -> dict[str, Any]:
@@ -708,9 +709,9 @@ async def look_it_image_search(
     if photographed_people_status not in {"no_people", "adults_only", "contains_minor"}:
         await image.close()
         raise HTTPException(403, detail={"code": "CHILD_SAFETY_STATUS_UNCONFIRMED"})
-    if photographed_people_status == "contains_minor":
+    if photographed_people_status == "contains_minor" and not guardian_authority_verified:
         await image.close()
-        raise HTTPException(403, detail={"code": "MINOR_IMAGE_PROCESSING_NOT_ALLOWED"})
+        raise HTTPException(403, detail={"code": "GUARDIAN_AUTHORITY_NOT_VERIFIED"})
     content_type = image.content_type or ""
     try:
         data = await image.read(MAX_IMAGE_BYTES + 1)
@@ -740,7 +741,7 @@ async def look_it_image_search(
         raise HTTPException(503, detail={"code": "LOOK_IT_PRIVACY_MASKING_FAILED"}) from exc
     decoded.close()  # The unmasked reference must not reach quality, embedding or decomposition.
     if (
-        (photographed_people_status == "adults_only" and faces_masked < 1)
+        (photographed_people_status in {"adults_only", "contains_minor"} and faces_masked < 1)
         or (photographed_people_status == "no_people" and faces_masked > 0)
     ):
         privacy_safe_image.close()
@@ -782,6 +783,7 @@ async def look_it_image_search(
             "privacy": {
                 "face_detection": "completed",
                 "faces_masked": faces_masked,
+                "guardian_authority_verified": guardian_authority_verified,
                 "face_recognition": False,
                 "original_image_persisted": False,
             },
@@ -806,6 +808,7 @@ async def click_it_scan(
     consent_click_it: Annotated[bool, Form()],
     image: Annotated[UploadFile, File()],
     photographed_people_status: Annotated[str, Form()] = "unknown",
+    guardian_authority_verified: Annotated[bool, Form()] = False,
     category: Annotated[str | None, Form()] = None,
     limit: Annotated[int, Form(ge=1, le=25)] = 10,
 ) -> dict[str, Any]:
@@ -815,9 +818,9 @@ async def click_it_scan(
     if photographed_people_status not in {"no_people", "adults_only", "contains_minor"}:
         await image.close()
         raise HTTPException(403, detail={"code": "CHILD_SAFETY_STATUS_UNCONFIRMED"})
-    if photographed_people_status == "contains_minor":
+    if photographed_people_status == "contains_minor" and not guardian_authority_verified:
         await image.close()
-        raise HTTPException(403, detail={"code": "MINOR_IMAGE_PROCESSING_NOT_ALLOWED"})
+        raise HTTPException(403, detail={"code": "GUARDIAN_AUTHORITY_NOT_VERIFIED"})
     content_type = image.content_type or ""
     try:
         data = await image.read(MAX_IMAGE_BYTES + 1)
@@ -841,7 +844,7 @@ async def click_it_scan(
     # A caller who declares people in frame must receive a positive face detection
     # and masking result. Zero detections are not treated as proof of a safe image.
     if (
-        (photographed_people_status == "adults_only" and faces_masked < 1)
+        (photographed_people_status in {"adults_only", "contains_minor"} and faces_masked < 1)
         or (photographed_people_status == "no_people" and faces_masked > 0)
     ):
         privacy_safe_image.close()
@@ -875,6 +878,7 @@ async def click_it_scan(
             "privacy": {
                 "face_detection": "completed",
                 "faces_masked": faces_masked,
+                "guardian_authority_verified": guardian_authority_verified,
                 "face_recognition": False,
                 "original_image_persisted": False,
             },

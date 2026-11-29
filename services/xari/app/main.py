@@ -131,7 +131,10 @@ def _look_it_consent_config() -> tuple[str, str] | None:
     return raw, token
 
 
-async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id: str, declaration_scope: str) -> None:
+async def _verify_look_it_consent(
+    subject_id: str, consent_id: str, resource_id: str, declaration_scope: str,
+    *, require_guardian_authority: bool = False,
+) -> None:
     config = _look_it_consent_config()
     if config is None:
         raise HTTPException(503, detail={"code": "LOOK_IT_CONSENT_PROVIDER_NOT_CONFIGURED"})
@@ -149,7 +152,10 @@ async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id:
                     "subject_id": subject_id,
                     "consent_id": consent_id,
                     "resource_id": resource_id,
-                    "required_scopes": ["image_processing", "look_it", declaration_scope],
+                    "required_scopes": [
+                        "image_processing", "look_it", declaration_scope,
+                        *( ["guardian_authorized"] if require_guardian_authority else [] ),
+                    ],
                 },
             )
     except httpx.TimeoutException as exc:
@@ -173,7 +179,10 @@ async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id:
         and receipt.get("consent_id") == consent_id
         and receipt.get("resource_id") == resource_id
         and isinstance(scopes, list)
-        and {"image_processing", "look_it", declaration_scope}.issubset(set(scopes))
+        and {
+            "image_processing", "look_it", declaration_scope,
+            *( ["guardian_authorized"] if require_guardian_authority else [] ),
+        }.issubset(set(scopes))
         and isinstance(receipt.get("consent_version"), str)
         and bool(receipt.get("consent_version"))
     ):
@@ -183,12 +192,18 @@ async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id:
 async def _execute_marketplace_image_search(
     *, data: bytes, filename: str, content_type: str, category: str | None, limit: int,
     photographed_people_status: str,
+    guardian_authority_verified: bool = False,
 ) -> dict[str, object]:
     config = _marketplace_search_config()
     if config is None:
         raise HTTPException(503, detail={"code": "MARKETPLACE_SEARCH_NOT_CONFIGURED"})
     base, token = config
-    fields = {"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": photographed_people_status, "limit": str(limit)}
+    fields = {
+        "consent_image_processing": "true", "consent_look_it": "true",
+        "photographed_people_status": photographed_people_status,
+        "guardian_authority_verified": str(guardian_authority_verified).lower(),
+        "limit": str(limit),
+    }
     if category and category.strip():
         fields["category"] = category.strip()
     try:
@@ -256,6 +271,7 @@ async def look_it_image_search(
     consent_look_it: Annotated[bool, Form()],
     image: Annotated[UploadFile, File()],
     photographed_people_status: Annotated[str, Form()] = "unknown",
+    guardian_authority_verified: Annotated[bool, Form()] = False,
     category: Annotated[str | None, Form()] = None,
     limit: Annotated[int, Form(ge=1, le=25)] = 10,
 ) -> JSONResponse:
@@ -268,15 +284,22 @@ async def look_it_image_search(
             raise HTTPException(403, detail={"code": "EXPLICIT_LOOK_IT_CONSENT_REQUIRED"})
         if photographed_people_status not in {"no_people", "adults_only", "contains_minor"}:
             raise HTTPException(403, detail={"code": "CHILD_SAFETY_STATUS_UNCONFIRMED"})
-        if photographed_people_status == "contains_minor":
-            raise HTTPException(403, detail={"code": "MINOR_IMAGE_PROCESSING_NOT_ALLOWED"})
-        declaration_scope = ("photographed_no_people_attestation" if photographed_people_status == "no_people" else "photographed_people_adult_attestation")
+        if photographed_people_status == "contains_minor" and not guardian_authority_verified:
+            raise HTTPException(403, detail={"code": "GUARDIAN_AUTHORITY_NOT_VERIFIED"})
+        declaration_scope = {
+            "no_people": "photographed_no_people_attestation",
+            "adults_only": "photographed_people_adult_attestation",
+            "contains_minor": "photographed_people_minor_attestation",
+        }[photographed_people_status]
         content_type = (image.content_type or "").lower()
         if content_type not in {"image/jpeg", "image/png", "image/webp"}:
             raise HTTPException(415, detail={"code": "UNSUPPORTED_LOOK_IT_IMAGE_TYPE"})
         if image.size is not None and image.size > 10 * 1024 * 1024:
             raise HTTPException(413, detail={"code": "LOOK_IT_IMAGE_SIZE_LIMIT_EXCEEDED"})
-        await _verify_look_it_consent(subject, consent_id.strip(), resource_id.strip(), declaration_scope)
+        await _verify_look_it_consent(
+            subject, consent_id.strip(), resource_id.strip(), declaration_scope,
+            require_guardian_authority=guardian_authority_verified,
+        )
         data = await image.read(10 * 1024 * 1024 + 1)
         if not data:
             raise HTTPException(400, detail={"code": "EMPTY_LOOK_IT_IMAGE"})
@@ -289,6 +312,7 @@ async def look_it_image_search(
             category=category,
             limit=limit,
             photographed_people_status=photographed_people_status,
+            guardian_authority_verified=guardian_authority_verified,
         )
         decomposition = result["outfit_decomposition"]
         safe_components = []

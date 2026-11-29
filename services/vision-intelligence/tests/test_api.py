@@ -463,21 +463,49 @@ def test_click_it_detector_failure_blocks_embedding_and_catalog(client, monkeypa
     assert response.json()["detail"]["code"] == "CLICK_IT_PRIVACY_DETECTION_UNCERTAIN"
 
 
-def test_click_it_rejects_minor_images_before_decoding_or_masking(client, monkeypatch):
-    monkeypatch.setattr(main, "_decode_image", lambda *_: pytest.fail("minor images must not be decoded"))
-    monkeypatch.setattr(main, "anonymize_click_it_image", lambda *_: pytest.fail("minor images must not be processed"))
+def test_click_it_rejects_minor_images_without_guardian_authority_before_decoding(client, monkeypatch):
+    monkeypatch.setattr(main, "_decode_image", lambda *_: pytest.fail("unverified minor images must not be decoded"))
+    monkeypatch.setattr(main, "anonymize_click_it_image", lambda *_: pytest.fail("unverified minor images must not be processed"))
     response = client.post(
         "/v1/click-it/scan",
         headers=auth(),
         data={
-            "consent_image_processing": "true",
-            "consent_click_it": "true",
+            "consent_image_processing": "true", "consent_click_it": "true",
             "photographed_people_status": "contains_minor",
         },
         files={"image": ("product.png", image_bytes(), "image/png")},
     )
     assert response.status_code == 403
-    assert response.json()["detail"]["code"] == "MINOR_IMAGE_PROCESSING_NOT_ALLOWED"
+    assert response.json()["detail"]["code"] == "GUARDIAN_AUTHORITY_NOT_VERIFIED"
+
+
+def test_click_it_masks_minor_faces_only_after_guardian_authority_is_verified(client, monkeypatch):
+    from PIL import Image
+    events = []
+    monkeypatch.setattr(main, "detector_configuration", lambda: (True, "configured"))
+    monkeypatch.setattr(main, "_decode_image", lambda *_: Image.new("RGB", (240, 320), (80, 90, 100)))
+    monkeypatch.setattr(main, "anonymize_click_it_image", lambda image: (events.append("mask") or image.copy(), 1))
+    monkeypatch.setattr(main, "evaluate_image_quality", lambda image: (events.append("quality") or {"passed": True, "width": image.width, "height": image.height}))
+    monkeypatch.setattr(main, "_image_embedding", lambda _image: (events.append("embedding") or [0.5, 0.5]))
+    async def offers():
+        events.append("catalog")
+        return ([{"variant_id": "variant-1", "product_name": "shirt", "search_text": "shirt"}], False)
+    monkeypatch.setattr(main, "_live_offers", offers)
+    monkeypatch.setattr(main, "_rank_offers", lambda *_args: [{"variant_id": "variant-1", "image_url": "https://cdn.example.test/product.jpg"}])
+    response = client.post(
+        "/v1/click-it/scan", headers=auth(),
+        data={
+            "consent_image_processing": "true", "consent_click_it": "true",
+            "photographed_people_status": "contains_minor", "guardian_authority_verified": "true",
+        },
+        files={"image": ("product.png", image_bytes(), "image/png")},
+    )
+    assert response.status_code == 200, response.text
+    assert events == ["mask", "quality", "embedding", "catalog"]
+    assert response.json()["privacy"]["faces_masked"] == 1
+    assert response.json()["privacy"]["guardian_authority_verified"] is True
+    assert response.json()["privacy"]["face_recognition"] is False
+    assert response.json()["image_persisted"] is False
 
 
 def test_look_it_requires_both_explicit_consents_before_decoding(client, monkeypatch):
@@ -679,22 +707,57 @@ def test_capabilities_advertise_look_it_only_when_masking_and_dependencies_are_r
     assert capabilities["look_it_image_search"] is True
 
 
-def test_look_it_rejects_unknown_or_minor_photographed_people_status(client, monkeypatch):
-    monkeypatch.setattr(main, "_decode_image", lambda *_: pytest.fail("safety status must be checked before decoding"))
-    for status in ("unknown", "contains_minor"):
-        response = client.post(
-            "/v1/search/image",
-            headers=auth(),
-            data={
-                "consent_image_processing": "true",
-                "consent_look_it": "true",
-                "photographed_people_status": status,
-            },
-            files={"image": ("outfit.png", image_bytes(), "image/png")},
-        )
-        assert response.status_code == 403
-        expected = "MINOR_IMAGE_PROCESSING_NOT_ALLOWED" if status == "contains_minor" else "CHILD_SAFETY_STATUS_UNCONFIRMED"
-        assert response.json()["detail"]["code"] == expected
+def test_look_it_rejects_unknown_people_status_before_decoding(client, monkeypatch):
+    monkeypatch.setattr(main, "_decode_image", lambda *_: pytest.fail("unknown safety status must be checked before decoding"))
+    response = client.post(
+        "/v1/search/image", headers=auth(),
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "unknown"},
+        files={"image": ("outfit.png", image_bytes(), "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "CHILD_SAFETY_STATUS_UNCONFIRMED"
+
+
+def test_look_it_rejects_minor_images_without_guardian_authority_before_decoding(client, monkeypatch):
+    monkeypatch.setattr(main, "_decode_image", lambda *_: pytest.fail("unverified minor images must not be decoded"))
+    response = client.post(
+        "/v1/search/image", headers=auth(),
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "contains_minor"},
+        files={"image": ("outfit.png", image_bytes(), "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "GUARDIAN_AUTHORITY_NOT_VERIFIED"
+
+
+def test_look_it_masks_minor_faces_only_after_guardian_authority_is_verified(client, monkeypatch):
+    events = []
+    monkeypatch.setattr(main, "detector_configuration", lambda: (True, "configured"))
+    monkeypatch.setattr(main, "anonymize_click_it_image", lambda image: (events.append("mask") or image.copy(), 1))
+    monkeypatch.setattr(main, "evaluate_image_quality", lambda image: (events.append("quality") or {"passed": True, "width": image.width, "height": image.height}))
+    monkeypatch.setattr(main, "_image_embedding", lambda _image: (events.append("embedding") or [0.5, 0.5]))
+    async def offers():
+        events.append("catalog")
+        return ([{"variant_id": "variant-1", "product_name": "shirt", "search_text": "shirt"}], False)
+    async def decomposition(_image):
+        events.append("decomposition")
+        return {"status": "unavailable", "components": []}
+    monkeypatch.setattr(main, "_live_offers", offers)
+    monkeypatch.setattr(main, "_decompose_outfit", decomposition)
+    monkeypatch.setattr(main, "_rank_offers", lambda *_args: [])
+    response = client.post(
+        "/v1/search/image", headers=auth(),
+        data={
+            "consent_image_processing": "true", "consent_look_it": "true",
+            "photographed_people_status": "contains_minor", "guardian_authority_verified": "true",
+        },
+        files={"image": ("outfit.png", image_bytes(), "image/png")},
+    )
+    assert response.status_code == 200, response.text
+    assert events == ["mask", "quality", "catalog", "embedding", "decomposition"]
+    assert response.json()["privacy"]["faces_masked"] == 1
+    assert response.json()["privacy"]["guardian_authority_verified"] is True
+    assert response.json()["privacy"]["face_recognition"] is False
+    assert response.json()["image_persisted"] is False
 
 
 def test_look_it_requires_face_detection_for_declared_adult_images(client, monkeypatch):

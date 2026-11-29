@@ -10,7 +10,7 @@ The current code establishes useful fail-closed boundaries:
 
 - Marketplace BFF returns `503 CLICK_IT_PRIVACY_PIPELINE_NOT_RELEASED` without reading or parsing the uploaded body.
 - Vision's internal `/v1/click-it/scan` checks explicit processing/purpose consent and photographed-person declaration, requires detector readiness, masks before quality scoring/embedding, closes the unmasked decoded image, and closes the masked working image on success and failure.
-- The internal Vision worker rejects `contains_minor` before decoding because no guardian-verification receipt is currently bound to this worker request. It also rejects contradictory `no_people` declarations when the detector finds a face, and rejects `adults_only` declarations when no face is detected. These are fail-closed consistency checks, not age verification; the public Click It route remains disabled.
+- A photographed minor may be present only for ephemeral product discovery when an independent, resource-bound guardian-authority provider verifies the guardian and the applicable child product-discovery policy explicitly permits the purpose. The BFF forwards only the verified boolean attestation to the private worker; the raw guardian reference is not forwarded. Without that verification, the worker rejects before image decoding. Every detected face, including a minor face, must be masked before quality analysis, embedding or retrieval. No age estimation, face recognition, identity search, face embeddings, child Twin or child behavioural personalization is permitted. The public Click It route remains disabled, and minor images are never publicly published or shared even with guardian authorization.
 - Privacy Governance owns purpose-bound consent receipts, signed jurisdiction policy bundles, photographed-person rights cases, urgent quarantine requests, requester-authority checks and required deletion-surface assertions.
 - The privacy route-guard test scans service media routes and static mounts in both service and app source roots; the media-delivery inventory also records the known private binary read paths, the one repository-owned public static root, and currently unverified external origins. These are code-level inventory guards, not proof that external object storage, CDN, caches, backups or provider systems behave correctly.
 
@@ -24,8 +24,8 @@ The following privacy providers are still declared unconfigured/unverified in th
 | Photographed-person declaration | `no_people`, `adults_only` or `contains_minor`; declaration is user attestation, not model inference | Unknown/missing declaration blocks |
 | Consent | Short-lived consent bound to verified subject, one request/resource, purpose, version and exact scope; revocation checked before processing | No scan and no candidate response |
 | Jurisdiction | Signed current policy with complete applicability and cross-border transfer resolution | BLOCK/REVIEW; no processing |
-| Child safeguards | Independent, purpose-bound guardian authority for minor-containing images; no child Twin/wardrobe/behavioral personalization | BLOCK |
-| Masking | Immutable licensed detector asset and runtime pin; all detected faces masked; uncertainty or detector error fails closed | No embedding or catalog retrieval |
+| Child safeguards | Independent, resource-bound guardian authority plus explicit child product-discovery policy permission; no child Twin or behavioural personalization; no public publication | Conditional ephemeral processing only; public publishing remains BLOCK |
+| Masking | Immutable licensed detector asset and runtime pin; all detected faces, including minor faces, masked before any downstream inference; uncertainty or detector error fails closed | No downstream inference until masking succeeds |
 | Product search | Only masked in-memory image reaches image embedding/retrieval; no identity features; product data remains candidate-only until CAL | No candidates returned |
 | Response | Aggregate counts and approved non-identifying metadata only; `Cache-Control: no-store`; no image bytes, source URLs or unmasked face output | Suppress response |
 | Cleanup | Close original and masked image buffers on every path; no upload spool, temp file, cache, body logging or telemetry payload | Incident and disable pipeline |
@@ -81,7 +81,7 @@ The assessor must state tested limitations, residual risk, false-negative confid
 - **Any suspected unmasked media exposure:** disable Click It and all media publication/restore paths; quarantine implicated assets; preserve security/audit evidence without copying image bytes into tickets; notify the privacy incident owner; start legal/jurisdiction assessment; verify deletion propagation before restoring service.
 - **Detector/provider/attestation outage:** fail closed. Do not fall back to an unmasked scan, a different unreviewed model, a face-free assumption, Look It or a direct Vision route.
 - **Deletion propagation incomplete:** maintain quarantine and unpublish state, keep the request open, retry through an idempotent workflow, escalate any storage/CDN/backup exception and do not report completion.
-- **Minor/guardian uncertainty:** do not process or personalize; escalate under the child-safety runbook.
+- **Minor/guardian uncertainty:** do not process or personalize. With verified guardian authority and explicit child product-discovery permission, only ephemeral, fully face-masked product matching may proceed; no child Twin, behavioural personalization or public media is allowed. Escalate any uncertainty under the child-safety runbook.
 
 ## 6. Evidence record template
 
@@ -92,3 +92,10 @@ Do not populate the template with synthetic hashes, mock results, or an internal
 ## 7. Enablement rule
 
 Click It stays disabled until detector, consent, jurisdiction, guardian, rights-authority, content-lifecycle, private-storage and masking-attestation providers are actually deployed; the full independent evaluation and route/storage audit passes; operational on-call and incident processes are live; and REL-14 is passed with evidence tied to the exact commit. This proposal does not authorize activation.
+
+
+## Independent metric scorer
+
+The repository now includes `tools/click_it_privacy_eval/score.py`, a standard-library scorer for an independent evaluator's annotation export. It reports per-stratum face false-negative rates and 95% Wilson upper bounds, sample counts, residual unmasked faces, and prohibited identity/age feature calls. It fails closed on insufficient per-stratum sample counts, threshold misses, residual unmasked faces, uncertain outputs, child-media processing/publication, or any identity/age-analysis call. The acceptance thresholds must be preregistered by the independent evaluator before the dataset is examined; the script intentionally supplies no default pass threshold.
+
+The scorer does not detect faces, inspect images, create a dataset, or certify a model. It cannot replace independent review of the exact detector artifact, masked bytes, memory/temp/log behavior, or production ingress and egress. No evaluation dataset or independent report is included in this repository yet, so no false-negative performance claim is made.
