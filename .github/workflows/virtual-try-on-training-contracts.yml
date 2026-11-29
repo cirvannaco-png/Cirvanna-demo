@@ -10,6 +10,7 @@ on:
       - "tests/model_training/test_virtual_try_on_dataset.py"
       - "tests/model_training/test_training_provenance.py"
       - "tools/model_training/provenance.py"
+      - "packages/cirvanna_visual_intelligence/**"
       - ".github/workflows/virtual-try-on-training-contracts.yml"
   push:
     branches: [main, "feat/cvi-foundation-2026-11-27"]
@@ -36,7 +37,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install data-contract dependencies
-        run: python -m pip install --upgrade pip pytest numpy pillow
+        run: python -m pip install --upgrade pip pytest numpy pillow cryptography==44.0.2
       - name: Compile Try-On training and evaluation code
         run: |
           python -m compileall -q tools/model_training/virtual_try_on
