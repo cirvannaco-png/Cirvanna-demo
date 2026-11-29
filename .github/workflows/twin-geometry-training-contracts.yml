@@ -7,7 +7,7 @@ on:
       - "tools/model_evaluation/twin_geometry/**"
       - "tools/model_evaluation/fashion_retrieval/data_rights.py"
       - "tests/model_training/test_twin_geometry_dataset.py"
-      - "tests/model_evaluation/test_twin_geometry_evaluation.py"
+      - "tests/model_training/test_twin_geometry_evaluation.py"
       - ".github/workflows/twin-geometry-training-contracts.yml"
   push:
     branches: [main, "feat/cvi-foundation-2026-11-27"]
@@ -16,7 +16,7 @@ on:
       - "tools/model_evaluation/twin_geometry/**"
       - "tools/model_evaluation/fashion_retrieval/data_rights.py"
       - "tests/model_training/test_twin_geometry_dataset.py"
-      - "tests/model_evaluation/test_twin_geometry_evaluation.py"
+      - "tests/model_training/test_twin_geometry_evaluation.py"
       - ".github/workflows/twin-geometry-training-contracts.yml"
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           python -m compileall -q tools/model_training/twin_geometry
           python -m compileall -q tools/model_evaluation/twin_geometry
       - name: Run consent, topology, shape-basis and held-out evaluator tests
-        run: python -m pytest -q tests/model_training/test_twin_geometry_dataset.py tests/model_training/test_twin_multiview_fit.py tests/model_evaluation/test_twin_geometry_evaluation.py
+        run: python -m pytest -q tests/model_training/test_twin_geometry_dataset.py tests/model_training/test_twin_multiview_fit.py tests/model_training/test_twin_geometry_evaluation.py
       - name: Verify training and evaluation CLI help
         run: |
           python tools/model_training/twin_geometry/validate_dataset.py --help
