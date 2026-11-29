@@ -11,6 +11,8 @@ on:
     branches: [main, "feat/cvi-foundation-2026-11-27"]
     paths:
       - "tools/model_training/twin_geometry/**"
+      - "tools/model_evaluation/twin_geometry/**"
+      - "tests/model_evaluation/test_twin_geometry_evaluation.py"
       - "tools/model_evaluation/fashion_retrieval/data_rights.py"
       - "tests/model_training/test_twin_geometry_dataset.py"
       - ".github/workflows/twin-geometry-training-contracts.yml"
