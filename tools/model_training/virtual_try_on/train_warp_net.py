@@ -50,7 +50,7 @@ def main()->int:
     if not 0<args.learning_rate<1 or not 0.1<=args.max_gpu_memory_fraction<=0.95:
         raise ValueError("invalid optimizer or GPU resource configuration")
     source_revision=require_clean_source_revision(ROOT)
-    dataset=validate_dataset(args.manifest,args.annotations,args.media_root,args.person_rights_manifest,args.garment_rights_manifest)
+    dataset=validate_dataset(args.manifest,args.annotations,args.media_root,args.person_rights_manifest,args.garment_rights_manifest,os.getenv("CVI_VTON_TRAINING_PRIVACY_PUBLIC_KEY_B64",""),os.getenv("CVI_VTON_TRAINING_PRIVACY_KEY_ID",""))
     dataset["dataset_manifest_sha256"]=hashlib.sha256(args.manifest.read_bytes()).hexdigest()
     try:
         import torch
