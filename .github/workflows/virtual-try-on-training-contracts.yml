@@ -22,6 +22,7 @@ on:
       - "tests/model_training/test_virtual_try_on_dataset.py"
       - "tests/model_training/test_training_provenance.py"
       - "tools/model_training/provenance.py"
+      - "packages/cirvanna_visual_intelligence/**"
       - ".github/workflows/virtual-try-on-training-contracts.yml"
 
 permissions:
