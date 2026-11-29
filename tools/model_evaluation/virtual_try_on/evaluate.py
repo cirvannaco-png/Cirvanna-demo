@@ -11,7 +11,6 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from tools.model_training.provenance import require_clean_source_revision
-from tools.model_training.virtual_try_on.validate_dataset import validate_dataset,safe_path
 from tools.model_training.virtual_try_on.model import build_model
 from tools.model_evaluation.fashion_retrieval.private_artifacts import write_private_text
 
@@ -64,6 +63,7 @@ def mean_metrics(rows:list[dict[str,float]])->dict[str,float]:
     return {key:sum(row[key] for row in rows)/len(rows) for key in keys}
 
 def run(args)->dict[str,Any]:
+    from tools.model_training.virtual_try_on.validate_dataset import validate_dataset,safe_path
     source_revision=require_clean_source_revision(ROOT)
     rights=validate_dataset(args.manifest,args.annotations,args.media_root,args.person_rights_manifest,args.garment_rights_manifest,os.getenv("CVI_VTON_TRAINING_PRIVACY_PUBLIC_KEY_B64",""),os.getenv("CVI_VTON_TRAINING_PRIVACY_KEY_ID",""))
     manifest_sha=digest(args.manifest)
