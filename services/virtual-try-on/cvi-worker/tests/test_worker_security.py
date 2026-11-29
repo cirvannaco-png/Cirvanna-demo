@@ -255,7 +255,10 @@ def test_artifact_builder_creates_unsigned_bundle_that_worker_refuses(tmp_path):
             "annotations_sha256":dataset_result["annotations_sha256"],
             "split_manifest_sha256":dataset_result["split_manifest_sha256"],
             "person_rights_manifest_sha256":dataset_result["person_rights_manifest_sha256"],
-            "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"]
+            "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"],
+            "preprocessing_attestation_key_id":dataset_result["preprocessing_attestation_key_id"],
+            "preprocessing_attestation_count":dataset_result["preprocessing_attestation_count"],
+            "preprocessing_attestations_sha256":dataset_result["preprocessing_attestations_sha256"]
         }
     }
     training_path=source_root/"training-report.json"
@@ -271,6 +274,9 @@ def test_artifact_builder_creates_unsigned_bundle_that_worker_refuses(tmp_path):
         "split_manifest_sha256":dataset_result["split_manifest_sha256"],
         "person_rights_manifest_sha256":dataset_result["person_rights_manifest_sha256"],
         "garment_rights_manifest_sha256":dataset_result["garment_rights_manifest_sha256"],
+        "preprocessing_attestation_key_id":dataset_result["preprocessing_attestation_key_id"],
+        "preprocessing_attestation_count":dataset_result["preprocessing_attestation_count"],
+        "preprocessing_attestations_sha256":dataset_result["preprocessing_attestations_sha256"],
         "status":"independent_held_out_evaluation_not_qualified",
         "sample_count":1,
         "metrics_macro_sample_mean":{
