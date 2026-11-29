@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse, hashlib, json, re, sys
 from pathlib import Path
 from typing import Any
-import numpy as np
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -68,6 +67,7 @@ def _validate_media(path:Path,role:str,expected_digest:str)->tuple[int,int]:
     if sha256_file(path)!=expected_digest: raise ValueError(f"{role} media digest mismatch")
     if role=="pose_heatmap":
         try:
+            import numpy as np
             with np.load(path,allow_pickle=False) as archive: heatmaps=np.asarray(archive["heatmaps"],dtype=np.float32)
         except Exception as exc: raise ValueError("pose heatmap archive is invalid") from exc
         if heatmaps.ndim!=3 or heatmaps.shape[0]!=POSE_CHANNELS or not np.isfinite(heatmaps).all() or np.any(heatmaps<0) or np.any(heatmaps>1):
