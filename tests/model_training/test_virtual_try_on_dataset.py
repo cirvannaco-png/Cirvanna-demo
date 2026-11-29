@@ -104,13 +104,17 @@ class VirtualTryOnDatasetTests(unittest.TestCase):
         def write_rows():
             annotations.write_text("".join(json.dumps(row,sort_keys=True)+"\n" for row in rows),encoding="utf-8")
         write_rows()
+        attestation_digests=sorted(row["preprocessing_manifest_sha256"] for row in rows)
         manifest={
             "schema_version":"1.0","dataset_id":"cvi-vton-synthetic",
             "person_rights_manifest_sha256":hashlib.sha256(person_rights.read_bytes()).hexdigest(),
             "garment_rights_manifest_sha256":hashlib.sha256(garment_rights.read_bytes()).hexdigest(),
             "annotations_sha256":hashlib.sha256(annotations.read_bytes()).hexdigest(),
             "sample_count":len(rows),"pose_protocol_id":"pose-17-v1","mask_protocol_id":"garment-mask-v1",
-            "split_manifest_sha256":split_manifest_digest(rows)
+            "split_manifest_sha256":split_manifest_digest(rows),
+            "preprocessing_attestation_key_id":"training-privacy-key",
+            "preprocessing_attestation_count":len(attestation_digests),
+            "preprocessing_attestations_sha256":hashlib.sha256(json.dumps(attestation_digests,separators=(",",":")).encode()).hexdigest()
         }
         manifest_path=root/"dataset.json"; manifest_path.write_text(json.dumps(manifest))
         result=validate_dataset(
