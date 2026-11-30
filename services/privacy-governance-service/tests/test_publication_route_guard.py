@@ -544,4 +544,3 @@ def test_marketplace_browser_does_not_render_api_supplied_media_urls():
     assert 'const image=\'<div class="placeholder" aria-hidden="true">C.</div>\';' in source
     assert "p.image_urls[0]" not in source
     assert 'src="\'+escapeHtml(p.image_urls[0])' not in source
-
