@@ -23,13 +23,15 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 136,
+    "pending_disposition": 135,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 17,
-      "comparison_unresolved": 2
-    }
+      "unique_commits_require_review": 16,
+      "comparison_unresolved": 2,
+      "reviewed_superseded_by_mainline": 1
+    },
+    "incorporated_into_main": 1
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -44,7 +46,8 @@
     "Refresh after opening PR #369: 356 unique branch refs and 332 pull requests (3 open, 206 merged, 123 closed-unmerged). Added 1 newly observed branch ref(s) with exact SHA and associated PR. New unreviewed work remains pending; no branch was deleted or archived.",
     "PR #369 is now represented with latest branch head ad574ea74abf75fb3d9c7e9e7fe1d3403aab97a6; the performance PR has exact-head CI running. Branch and PR totals remain 356 and 332 respectively.",
     "Post-snapshot refresh 2026-11-30 12:20 UTC: PR #369 merged as 12f457838266b37a115775de2af679b4466e2c83; its branch is now marked merged_into_main. Paginated API recount: 356 branches; 332 PRs (2 open, 207 merged, 123 closed-unmerged); 18 non-PR issues (17 open, 1 closed).",
-    "Post-snapshot refresh 2026-11-30 12:20 UTC: PR #369 merged as 12f457838266b37a115775de2af679b4466e2c83; its branch is now marked merged_into_main. Paginated API recount: 356 branches; 332 PRs (2 open, 207 merged, 123 closed-unmerged); 18 non-PR issues (17 open, 1 closed)."
+    "Post-snapshot refresh 2026-11-30 12:20 UTC: PR #369 merged as 12f457838266b37a115775de2af679b4466e2c83; its branch is now marked merged_into_main. Paginated API recount: 356 branches; 332 PRs (2 open, 207 merged, 123 closed-unmerged); 18 non-PR issues (17 open, 1 closed).",
+    "Branch disposition review 2026-11-30: feat/multi-market-commerce-current-main (head d9892c998bc4bef1d8975503b19e3b150dc89163; 10 unique commits; 8 changed paths) was reviewed against current main. Its commerce and sync symbols are a strict subset of mainline; the refund-capture behavior is superseded by main's order_total_minor-as-captured-total contract with separately validated merchandise_subtotal_minor and current regression coverage. The branch-only captured_total_minor column/migration is not replayed. Marked incorporated_into_main by functional equivalence, not ancestry; branch remains preserved. Pending branch dispositions decrease from 136 to 135."
   ],
   "orphan_batch": [
     {
@@ -94,7 +97,7 @@
       "head_sha": "d9892c998bc4bef1d8975503b19e3b150dc89163",
       "ahead_by": 10,
       "changed_files_count": 8,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_superseded_by_mainline"
     },
     {
       "branch": "feat/pnelly-canonical-identity-current-main",
@@ -2244,11 +2247,18 @@
       "associated_prs": [],
       "unique_commits_vs_main": 10,
       "changed_files_count": 8,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Reviewed all 8 changed paths and 10 unique commits against current main. Commerce and Sync implementation symbols are a strict subset of the current mainline implementations. Refund behavior is represented by the current order_total_minor-as-captured-total contract plus merchandise_subtotal_minor validation, with mainline tests for full refunds including separate fulfilment/tax, refund-above-capture rejection, merchandise-line mismatch, monotonic snapshots and idempotent replay. The branch-only captured_total_minor column/migration was superseded by this evolved contract; it is not safe to replay as a migration. The source branch remains preserved; its commits were not ancestry-merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/commerce-service/app/main.py on main: all branch function/class symbols are present; current main additionally contains CAL purchase authorization, age evidence, immutable purchase audit, provider evidence and refund compensation logic.",
+        "services/sync-service/app/worker.py on main: all branch function symbols are present; current main validates order_total_minor as the captured total and merchandise_subtotal_minor separately.",
+        "services/wardrobe-service/app/main.py and app/store.py on main: current refund contract stores captured order total as order_total_minor and validates merchandise_subtotal_minor against verified purchase lines; it does not use branch-only captured_total_minor column.",
+        "services/wardrobe-service/tests/test_api.py on main: test_refund_object_event_accepts_refund_id_and_separate_merchandise_subtotal, test_refund_rejects_merchandise_subtotal_that_disagrees_with_purchase_lines, and existing partial/full/stale/idempotent refund tests cover the branch's functional cases.",
+        "services/sync-service/tests/test_worker.py on main: current tests cover refund object events, refund payload validation, and captured-total bounds."
+      ]
     },
     {
       "branch": "feat/pnelly-canonical-identity-current-main",
