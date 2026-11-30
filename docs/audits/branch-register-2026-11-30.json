@@ -41,7 +41,8 @@
     "A second audit batch compared ten recent closed-unmerged visual PR branches (#349–#364) with active PR #365. All ten have diverged commit histories (each branch is ahead of #365 by 3–26 commits); file-path overlap exists for nine, but this is not proof of implementation preservation. PR #361 additionally has seven changed paths absent from #365. These branches remain pending review and were not closed/deleted or labelled incorporated.",
     "Post-snapshot refresh at main f49ab945369e40359502b7feb49be62e0e2a5976: paginated GitHub API returned 355 unique branches across four pages and 331 pull requests across four pages (2 open, 206 merged, 123 closed-unmerged). 2 branch refs were added to this register with their exact heads and PR associations; their unique commits/file diffs remain explicitly pending. Existing disposition totals are provisional and must not be treated as fully reconciled for the new refs.",
     "Issue inventory independently refreshed through all four paginated issue pages: 37 issues total, 34 open and 3 closed (pull requests excluded).",
-    "Refresh after opening PR #369: 356 unique branch refs and 332 pull requests (3 open, 206 merged, 123 closed-unmerged). Added 1 newly observed branch ref(s) with exact SHA and associated PR. New unreviewed work remains pending; no branch was deleted or archived."
+    "Refresh after opening PR #369: 356 unique branch refs and 332 pull requests (3 open, 206 merged, 123 closed-unmerged). Added 1 newly observed branch ref(s) with exact SHA and associated PR. New unreviewed work remains pending; no branch was deleted or archived.",
+    "PR #369 is now represented with latest branch head ad574ea74abf75fb3d9c7e9e7fe1d3403aab97a6; the performance PR has exact-head CI running. Branch and PR totals remain 356 and 332 respectively."
   ],
   "orphan_batch": [
     {
@@ -8872,8 +8873,8 @@
     },
     {
       "branch": "perf/bff-pooled-shopper-read-paths-2026-11-30",
-      "head_sha": "743cc8e90a7cb3c9c4ee2f647b65819e042f1b1b",
-      "last_activity_at": "2026-11-30T06:58:58Z",
+      "head_sha": "ad574ea74abf75fb3d9c7e9e7fe1d3403aab97a6",
+      "last_activity_at": "2026-11-30T06:59:52Z",
       "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
       "associated_prs": [
         {
@@ -8882,9 +8883,9 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "743cc8e90a7cb3c9c4ee2f647b65819e042f1b1b",
+          "head_sha": "ad574ea74abf75fb3d9c7e9e7fe1d3403aab97a6",
           "merged_at": null,
-          "updated_at": "2026-11-30T06:58:58Z",
+          "updated_at": "2026-11-30T06:59:52Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/369"
         }
       ],
@@ -8892,7 +8893,7 @@
       "changed_files_count": null,
       "disposition": null,
       "active_pr": 369,
-      "disposition_reason": "New since previous snapshot; unique-commit and file-diff review pending.",
+      "disposition_reason": "New performance integration PR; exact-head CI and review pending.",
       "review_required": true
     }
   ],
