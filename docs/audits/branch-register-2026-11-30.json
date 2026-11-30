@@ -23,16 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 133,
+    "pending_disposition": 132,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 14,
+      "unique_commits_require_review": 13,
       "comparison_unresolved": 2,
-      "reviewed_superseded_by_mainline": 3
+      "reviewed_superseded_by_mainline": 4
     },
     "incorporated_into_main": 1,
-    "superseded_by_mainline": 2
+    "superseded_by_mainline": 3
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -50,7 +50,8 @@
     "Post-snapshot refresh 2026-11-30 12:20 UTC: PR #369 merged as 12f457838266b37a115775de2af679b4466e2c83; its branch is now marked merged_into_main. Paginated API recount: 356 branches; 332 PRs (2 open, 207 merged, 123 closed-unmerged); 18 non-PR issues (17 open, 1 closed).",
     "Branch disposition review 2026-11-30: feat/multi-market-commerce-current-main (head d9892c998bc4bef1d8975503b19e3b150dc89163; 10 unique commits; 8 changed paths) was reviewed against current main. Its commerce and sync symbols are a strict subset of mainline; the refund-capture behavior is superseded by main's order_total_minor-as-captured-total contract with separately validated merchandise_subtotal_minor and current regression coverage. The branch-only captured_total_minor column/migration is not replayed. Marked incorporated_into_main by functional equivalence, not ancestry; branch remains preserved. Pending branch dispositions decrease from 136 to 135.",
     "Branch disposition review 2026-11-30: feat/pnelly-runtime-persistent-twin-tryon (head 15522131a143f731b1155d5950e872f8910e4f16; 128 unique commits; 36 changed paths; 519 commits behind current main) was reviewed against current ownership boundaries. Its local persistent Twin store and create/get/delete API duplicate the canonical Twin Registry and conflict with the mainline architecture. Mainline Asset Service, API Gateway, Wardrobe and VTON contracts are newer and separately owned. Marked superseded_by_mainline; no cherry-pick, second registry, branch deletion or force-push. Pending branch dispositions decrease from 135 to 134.",
-    "Branch disposition review 2026-11-30: feat/pnelly-canonical-identity-current-main (head 053584d227c333b6c09a513c43e155f311f85b04; 36 unique commits; 28 changed paths; 481 commits behind current main) was compared against the canonical PNELLY and Marketplace BFF implementations. Reviewed Xari/PNELLY and BFF symbols are strict subsets of current main; main includes resource-bound Look It consent, canonical identity compatibility, age-evidence, Complementer, Twin Registry, Try-On, appearance and expanded BFF routes. Marked superseded_by_mainline; no unique code was transplanted. Pending dispositions decrease from 134 to 133."
+    "Branch disposition review 2026-11-30: feat/pnelly-canonical-identity-current-main (head 053584d227c333b6c09a513c43e155f311f85b04; 36 unique commits; 28 changed paths; 481 commits behind current main) was compared against the canonical PNELLY and Marketplace BFF implementations. Reviewed Xari/PNELLY and BFF symbols are strict subsets of current main; main includes resource-bound Look It consent, canonical identity compatibility, age-evidence, Complementer, Twin Registry, Try-On, appearance and expanded BFF routes. Marked superseded_by_mainline; no unique code was transplanted. Pending dispositions decrease from 134 to 133.",
+    "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132."
   ],
   "orphan_batch": [
     {
@@ -120,8 +121,8 @@
       "branch": "feat/pnelly-twin-vton-integration",
       "head_sha": "38acc17373312abcf4f1372cda0f169a352294b4",
       "ahead_by": 25,
-      "changed_files_count": 45,
-      "comparison_status": "unique_commits_require_review"
+      "changed_files_count": 56,
+      "comparison_status": "reviewed_superseded_by_mainline"
     },
     {
       "branch": "feat/resource-bound-media-consent-v2",
@@ -2389,11 +2390,18 @@
       "associated_prs": [],
       "unique_commits_vs_main": 25,
       "changed_files_count": 45,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Reviewed all 56 changed paths (25 unique commits) against current main. This branch predates canonical PNELLY, the separate Twin Registry, the current Asset Service lifecycle and the current VTON orchestration. Its Virtual Twin service adds a second local persistent-Twin store and create/list/get/delete endpoints, which conflict with main's explicit single-owner Twin Registry architecture. Its Asset Service lacks current private-bucket verification, GLB validation, Privacy Governance publication checks, revocation and complete deletion lifecycle. Its API Gateway, Wardrobe, VTON and Xari implementations are older subsets of current main. Do not merge or transplant the duplicate registry/storage path; preserve the branch.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/virtual-twin/README.md on main: persistent metadata belongs only to Twin Registry; Virtual Twin must not create a local registry, migration or deletion outbox.",
+        "services/twin-registry/README.md on main: only independently validated full_body_mesh assets with active resource-bound consent and Asset Service authorization can be registered; every authorization rechecks owner, consent/version and source assets.",
+        "services/asset-service/app/main.py on main: includes private bucket verification, GLB validation, lifecycle metadata, Privacy Governance publication approval/revocation and full deletion functions absent from the branch.",
+        "services/api-gateway/app/main.py, services/wardrobe-service/app/main.py and services/xari/app/main.py on main: branch-defined symbols are subsets of current main; main includes current CAL/age evidence, wardrobe, PNELLY Look It and consent contracts.",
+        "services/virtual-try-on/README.md on main: VTON uses canonical Twin Registry authorization and private Asset Service references; rendering remains disabled pending commercial model qualification and real GPU evidence."
+      ]
     },
     {
       "branch": "feat/pnelly-wardrobe-rotation-integration",
