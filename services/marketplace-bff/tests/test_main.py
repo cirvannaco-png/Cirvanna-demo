@@ -2679,11 +2679,12 @@ def test_offer_comparison_never_contacts_commerce_without_cal_authorization(clie
     assert calls == []
 
 class LookItLifecycleClient:
-    def __init__(self, *, fail_scope=None, fail_revoke=False):
+    def __init__(self, *, fail_scope=None, fail_revoke=False, omit_guardian_scope=False):
         self.calls = []
         self.receipts = []
         self.fail_scope = fail_scope
         self.fail_revoke = fail_revoke
+        self.omit_guardian_scope = omit_guardian_scope
 
     async def __aenter__(self):
         return self
@@ -2725,7 +2726,7 @@ class LookItLifecycleClient:
                 "resource_id": body["resource_id"],
                 "consent_version": body["consent_version"],
                 "expires_at": self.receipts[0]["expires_at"],
-                "granted_scopes": sorted(scopes),
+                "granted_scopes": sorted(scopes - {"guardian_authorized"} if self.omit_guardian_scope else scopes),
             })
         if url == "https://pnelly.example.test/v1/marketplace/search/image":
             fields = kwargs["data"]
@@ -4912,6 +4913,27 @@ def test_look_it_rejects_minor_without_guardian_verification_before_consent_crea
     assert response.status_code == 403
     assert response.json()["detail"]["code"] == "GUARDIAN_AUTHORITY_NOT_VERIFIED"
     assert fake.receipts == []
+    assert not any(url == "https://pnelly.example.test/v1/marketplace/search/image" for _m, url, _k in fake.calls)
+
+
+def test_look_it_rejects_minor_when_verified_bundle_omits_guardian_scope(client, monkeypatch):
+    fake = LookItLifecycleClient(omit_guardian_scope=True)
+    _configure_look_it_bff(monkeypatch, fake)
+    response = client.post(
+        "/api/vision/look-it",
+        headers={"Authorization": "Bearer signed-user-session-token"},
+        data={
+            "consent_image_processing": "true", "consent_look_it": "true",
+            "photographed_people_status": "contains_minor",
+            "photographed_people_consent_confirmed": "true",
+            "guardian_verification_reference": "verified-guardian-case-123",
+        },
+        files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "LOOK_IT_CONSENT_NOT_VERIFIED"
+    assert len(fake.receipts) == 4
+    assert len([url for _m, url, _k in fake.calls if url.endswith("/revoke")]) == 4
     assert not any(url == "https://pnelly.example.test/v1/marketplace/search/image" for _m, url, _k in fake.calls)
 
 
