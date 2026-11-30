@@ -1374,7 +1374,7 @@ def test_style_color_profile_bff_binds_verified_subject_and_reads_profile(client
             "analysis": {"status": "unavailable", "reason_code": "NO_VALIDATED_COLOR_ANALYSIS_MODEL"},
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
     response = client.get("/api/style/color-profile", headers={"Authorization": "Bearer signed-session"})
     assert response.status_code == 200, response.text
     assert response.headers["cache-control"] == "no-store, private"
@@ -2357,7 +2357,7 @@ def test_virtual_twin_capabilities_are_authenticated_minimal_and_no_store(client
         FakeResponse({"user_id": "signed-user-42"}),
         FakeResponse(source),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
     response = client.get(
         "/api/virtual-twin/capabilities",
         headers={"Authorization": "Bearer signed-session"},
@@ -2476,7 +2476,7 @@ def test_virtual_twin_capabilities_reject_invalid_boolean_contract(client, monke
         "click_it_twin_personalization": False,
     }
     fake = FakeAsyncClient([FakeResponse({"user_id": "signed-user-42"}), FakeResponse(source)])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
     response = client.get(
         "/api/virtual-twin/capabilities",
         headers={"Authorization": "Bearer signed-session"},
@@ -4859,3 +4859,21 @@ def test_wardrobe_items_use_lifespan_pool_with_original_timeout(client, monkeypa
     assert fake.calls[0][2]["timeout"].read == 8.0
     assert fake.calls[1][2]["timeout"].connect == 2.0
     assert fake.calls[1][2]["timeout"].read == 8.0
+
+
+def test_wardrobe_categories_use_lifespan_pool_with_original_timeout(client, monkeypatch):
+    monkeypatch.setenv("COMMERCE_API_URL", "https://commerce.example.test")
+    monkeypatch.setenv("WARDROBE_SERVICE_URL", "https://wardrobe.example.test")
+    monkeypatch.setenv("WARDROBE_SERVICE_TOKEN", "wardrobe-internal-token-more-than-thirty-two-bytes")
+    fake = FakeAsyncClient([
+        FakeResponse({"user_id": "signed-user-42", "role": "customer"}),
+        FakeResponse({"taxonomy_version": "v1", "categories": [{"id": "tops", "label": "Tops", "group": "clothing"}]}),
+    ])
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
+    response = client.get("/api/wardrobe/categories", headers={"Authorization": "Bearer signed-session"})
+    assert response.status_code == 200, response.text
+    assert response.headers["cache-control"] == "no-store, private"
+    assert fake.calls[0][1] == "https://commerce.example.test/me"
+    assert fake.calls[0][2]["timeout"].connect == 2.0
+    assert fake.calls[1][1] == "https://wardrobe.example.test/v1/categories"
+    assert fake.calls[1][2]["timeout"].connect == 2.0
