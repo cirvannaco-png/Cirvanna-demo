@@ -797,7 +797,7 @@ async def look_it_image_search(
                 "landed_cost_included": False,
             },
         }
-    
+
     finally:
         privacy_safe_image.close()  # Release the masked working image on success and every failure path.
 
