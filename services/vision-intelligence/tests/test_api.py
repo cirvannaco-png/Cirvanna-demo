@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+from fastapi import HTTPException
 import io
 import asyncio
 import sys
