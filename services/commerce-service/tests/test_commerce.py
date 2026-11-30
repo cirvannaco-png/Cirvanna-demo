@@ -1429,6 +1429,49 @@ def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack
     assert replay.json()["action"] == "acknowledged"
 
 
+def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _, _, case = _seed_shopify_compensation_case(db, seeded)
+    order.fulfillment_state = "manual_review"
+    case.state = "manual_review"
+    event_id = str(uuid.uuid4())
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=case.id,
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "order_id": order.id,
+            "case_id": case.id,
+            "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    order_id, case_id = order.id, case.id
+    db.close()
+
+    response = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "escalated", "operator_note": "Escalated to provider operations"},
+    )
+    assert response.status_code == 200, response.text
+
+    db = TEST_SESSION()
+    order = db.get(main.CommerceOrder, order_id)
+    case = db.get(main.ShopifyCompensationCase, case_id)
+    assert order.fulfillment_state == "manual_review"
+    assert case.state == "manual_review"
+    db.close()
+
+
 def test_admin_operations_alert_ack_rejects_non_manual_review_events(client):
     event_id = str(uuid.uuid4())
     db = TEST_SESSION()
