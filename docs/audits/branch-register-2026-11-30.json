@@ -4,26 +4,26 @@
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
-    "head_sha": "da1f08ae1ff2624c85103867e1bd2f2375416d74"
+    "head_sha": "f49ab945369e40359502b7feb49be62e0e2a5976"
   },
   "inventory": {
-    "branch_count": 353,
-    "pull_request_count": 329,
-    "open_pull_requests": 1,
-    "closed_pull_requests": 328,
-    "merged_pull_requests": 205,
+    "branch_count": 355,
+    "pull_request_count": 331,
+    "open_pull_requests": 2,
+    "closed_pull_requests": 329,
+    "merged_pull_requests": 206,
     "closed_unmerged_pull_requests": 123,
-    "issue_count": 37,
-    "open_issues": 34,
-    "closed_issues": 3
+    "issue_count": 8,
+    "open_issues": 17,
+    "closed_issues": 1
   },
   "disposition_counts": {
-    "total_branches": 353,
+    "total_branches": 355,
     "main_branches": 1,
     "merged_into_main": 203,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 135,
+    "pending_disposition": 137,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -38,7 +38,8 @@
     "A branch disposition is assigned only where the available graph/compare evidence supports it. Pending rows are intentionally not given a false final disposition.",
     "PR #366 was closed as superseded by PR #365 only after verifying that #366's head is an ancestor of #365 and all 79 changed files appear in #365's 130-file diff. The #366 branch remains preserved.",
     "PR #365 is still a large draft integration (130 files, 51 commits, 8,979 additions); it is not approved for merge and must be decomposed/reviewed before integration.",
-    "A second audit batch compared ten recent closed-unmerged visual PR branches (#349–#364) with active PR #365. All ten have diverged commit histories (each branch is ahead of #365 by 3–26 commits); file-path overlap exists for nine, but this is not proof of implementation preservation. PR #361 additionally has seven changed paths absent from #365. These branches remain pending review and were not closed/deleted or labelled incorporated."
+    "A second audit batch compared ten recent closed-unmerged visual PR branches (#349–#364) with active PR #365. All ten have diverged commit histories (each branch is ahead of #365 by 3–26 commits); file-path overlap exists for nine, but this is not proof of implementation preservation. PR #361 additionally has seven changed paths absent from #365. These branches remain pending review and were not closed/deleted or labelled incorporated.",
+    "Post-snapshot refresh at main f49ab945369e40359502b7feb49be62e0e2a5976: paginated GitHub API returned 355 unique branches across four pages and 331 pull requests across four pages (2 open, 206 merged, 123 closed-unmerged). 2 branch refs were added to this register with their exact heads and PR associations; their unique commits/file diffs remain explicitly pending. Existing disposition totals are provisional and must not be treated as fully reconciled for the new refs."
   ],
   "orphan_batch": [
     {
@@ -8815,6 +8816,56 @@
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/appearance-deletion-reconciliation-fail-closed-2026-11-30",
+      "head_sha": "3eaa2d21604a3289a59f3f5bcff7000f9bf31191",
+      "last_activity_at": "2026-11-30T06:27:20Z",
+      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "associated_prs": [
+        {
+          "number": 368,
+          "title": "fix(privacy): fail closed when appearance deletion provider is unconfigured",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "3eaa2d21604a3289a59f3f5bcff7000f9bf31191",
+          "merged_at": "2026-11-30T06:27:19Z",
+          "updated_at": "2026-11-30T06:27:20Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/368"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": null,
+      "active_pr": null,
+      "disposition_reason": "New since prior snapshot; full unique-commit and file-diff review pending.",
+      "review_required": true
+    },
+    {
+      "branch": "reconcile/branch-register-2026-11-30",
+      "head_sha": "1b56c4154768ad4d45b0dbec7e283e70a4861b5f",
+      "last_activity_at": "2026-11-30T06:50:02Z",
+      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "associated_prs": [
+        {
+          "number": 367,
+          "title": "docs(audit): establish complete 2026-11-30 branch register",
+          "state": "open",
+          "draft": true,
+          "base": "main",
+          "head_sha": "1b56c4154768ad4d45b0dbec7e283e70a4861b5f",
+          "merged_at": null,
+          "updated_at": "2026-11-30T06:50:02Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/367"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": null,
+      "active_pr": 367,
+      "disposition_reason": "New since prior snapshot; full unique-commit and file-diff review pending.",
       "review_required": true
     }
   ],
