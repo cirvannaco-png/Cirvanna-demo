@@ -43,11 +43,11 @@ The mesh archive is an NPZ with arrays named vertices (N x 3 float) and faces (M
       --output-dir /restricted/twin-geometry/run-001 \
       --components 20 --ridge-alpha 1.0
 
-PCA and measurement regression fit on the train split only. The trainer evaluates the validation split but deliberately does not open the held-out test split; it records only the reserved test sample count. The model artifact and report are written owner-only with digests. Freeze the shape dimension and ridge alpha before independent test evaluation.
+PCA and measurement regression fit on the train split only. The trainer evaluates validation data but deliberately does not open the held-out test split; it records only the reserved test sample count. The shape artifact and report are written owner-only with digests. The test split must remain sealed until the shape dimension and ridge alpha are preregistered.
 
-## Independent held-out evaluation
+## Independent held-out geometry and measurement evaluation
 
-After training, run the separate evaluator in the exact same clean source revision:
+After training, evaluate the frozen shape basis and calibration in the exact same clean source revision:
 
     python tools/model_evaluation/twin_geometry/evaluate.py \\
       --model /restricted/twin-geometry/run-001/cvi-parametric-body-model.npz \\
@@ -58,7 +58,7 @@ After training, run the separate evaluator in the exact same clean source revisi
       --rights-manifest /restricted/twin-geometry/data-rights.manifest.json \\
       --output /restricted/twin-geometry/run-001/independent-evaluation.json
 
-The evaluator verifies the model, training report, dataset, split and rights digests, then opens only the frozen test split. It reports registered-surface vertex error, measurement MAE/median/P95/bias/MAPE and subgroup slices. These are held-out registered-scan metrics, not photo-to-3D accuracy or anatomical certification.
+The evaluator opens only the frozen test split and binds the model artifact, training report, dataset manifest, annotation split and rights evidence. It reports registered-surface vertex error, measurement MAE/median/P95/bias/MAPE, structural mesh validity and subgroup slices. These are independent held-out research metrics, not anatomical certification or photo-to-3D accuracy.
 
 ## Interpretation
 

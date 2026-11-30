@@ -1,106 +1,162 @@
 #!/usr/bin/env python3
-"""Independent held-out evaluation for Cirvanna's registered-scan Twin shape model."""
+"""Independently evaluate a frozen Cirvanna parametric Twin model on held-out scans."""
+from __future__ import annotations
 import argparse, hashlib, json, sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 import numpy as np
+
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from tools.model_training.provenance import require_clean_source_revision
 from tools.model_training.twin_geometry.validate_dataset import validate_dataset,safe_mesh_path
 from tools.model_training.twin_geometry.parametric_body import reconstruct_mesh
 from tools.model_evaluation.fashion_retrieval.private_artifacts import write_private_text
+
 MODEL_ID="cirvanna-parametric-body-shape-v0"
 ARCHITECTURE="registered-mesh-pca-plus-ridge-anthropometry-calibration"
-def digest(path):
+
+def digest(path:Path)->str:
     h=hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    with path.open("rb") as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b""): h.update(chunk)
     return h.hexdigest()
-def measurement_metrics(actual,predicted):
-    a=np.asarray(actual,dtype=np.float64); p=np.asarray(predicted,dtype=np.float64)
-    if a.shape!=p.shape or a.ndim!=1 or not len(a) or not np.isfinite(a).all() or not np.isfinite(p).all():
+
+def measurement_metrics(actual:np.ndarray,predicted:np.ndarray)->dict[str,float]:
+    actual=np.asarray(actual,dtype=np.float64); predicted=np.asarray(predicted,dtype=np.float64)
+    if actual.shape!=predicted.shape or actual.ndim!=1 or len(actual)==0 or not np.isfinite(actual).all() or not np.isfinite(predicted).all():
         raise ValueError("measurement vectors must be non-empty, finite and shape-matched")
-    e=p-a; ae=np.abs(e)
-    return {"sample_count":int(len(a)),"mae_mm":float(ae.mean()),"median_absolute_error_mm":float(np.median(ae)),
-      "p95_absolute_error_mm":float(np.percentile(ae,95)),"bias_mm":float(e.mean()),
-      "mape_percent":float((ae/np.maximum(np.abs(a),1e-6)).mean()*100)}
-def surface_metrics(actual,predicted):
-    a=np.asarray(actual,dtype=np.float64); p=np.asarray(predicted,dtype=np.float64)
-    if a.shape!=p.shape or a.ndim!=2 or a.shape[1]!=3 or not np.isfinite(a).all() or not np.isfinite(p).all():
+    error=predicted-actual; absolute=np.abs(error)
+    return {
+        "sample_count":int(len(actual)),
+        "mae_mm":float(absolute.mean()),
+        "median_absolute_error_mm":float(np.median(absolute)),
+        "p95_absolute_error_mm":float(np.percentile(absolute,95)),
+        "bias_mm":float(error.mean()),
+        "mape_percent":float((absolute/np.maximum(np.abs(actual),1e-6)).mean()*100),
+    }
+
+def surface_metrics(actual:np.ndarray,predicted:np.ndarray)->dict[str,float]:
+    actual=np.asarray(actual,dtype=np.float64); predicted=np.asarray(predicted,dtype=np.float64)
+    if actual.shape!=predicted.shape or actual.ndim!=2 or actual.shape[1]!=3 or not np.isfinite(actual).all() or not np.isfinite(predicted).all():
         raise ValueError("registered mesh vertices must be finite and have identical Nx3 topology")
-    e=np.linalg.norm(p-a,axis=1)
-    return {"mean_vertex_error_mm":float(e.mean()),"median_vertex_error_mm":float(np.median(e)),
-      "p95_vertex_error_mm":float(np.percentile(e,95)),"max_vertex_error_mm":float(e.max())}
-def mean_dict(rows):
+    errors=np.linalg.norm(predicted-actual,axis=1)
+    return {"mean_vertex_error_mm":float(errors.mean()),"median_vertex_error_mm":float(np.median(errors)),"p95_vertex_error_mm":float(np.percentile(errors,95)),"max_vertex_error_mm":float(errors.max())}
+
+def mean_dict(rows:list[dict[str,float]])->dict[str,float]:
     if not rows: raise ValueError("held-out evaluation split is empty")
-    return {k:float(np.mean([r[k] for r in rows])) for k in rows[0]}
-def run(args):
-    revision=require_clean_source_revision(ROOT)
-    data=validate_dataset(args.manifest,args.annotations,args.mesh_root,args.rights_manifest)
-    training=json.loads(args.training_report.read_text())
+    return {key:sum(float(row[key]) for row in rows)/len(rows) for key in rows[0]}
+
+def run(args)->dict[str,Any]:
+    source_revision=require_clean_source_revision(ROOT)
+    dataset=validate_dataset(args.manifest,args.annotations,args.mesh_root,args.rights_manifest)
+    manifest_sha=digest(args.manifest)
+    training=json.loads(args.training_report.read_text(encoding="utf-8"))
     if training.get("model_id")!=MODEL_ID or training.get("architecture")!=ARCHITECTURE:
-        raise ValueError("training report does not describe the Cirvanna Twin shape model")
-    if training.get("source_revision")!=revision: raise ValueError("evaluation must use the exact clean training source revision")
-    if training.get("artifact_sha256")!=digest(args.model): raise ValueError("shape model artifact digest mismatch")
-    ds=training.get("dataset",{})
-    if ds.get("dataset_manifest_sha256")!=digest(args.manifest): raise ValueError("dataset manifest digest mismatch")
-    for k in ("annotations_sha256","split_manifest_sha256","rights_manifest_sha256"):
-        if ds.get(k)!=data.get(k): raise ValueError("training dataset provenance mismatch: "+k)
-    held=training.get("held_out_test",{})
-    if held.get("status")!="reserved_for_independent_evaluation": raise ValueError("test split was not reserved by trainer")
-    rows=[json.loads(x) for x in args.annotations.read_text().splitlines() if x.strip()]
-    tests=[r for r in rows if r["split"]=="test"]
-    if not tests or len(tests)!=held.get("sample_count"): raise ValueError("held-out test sample count mismatch")
-    with np.load(args.model,allow_pickle=False) as z: m={k:np.asarray(z[k]) for k in z.files}
+        raise ValueError("training report does not describe the Cirvanna parametric Twin model")
+    if training.get("source_revision")!=source_revision:
+        raise ValueError("evaluation source revision must exactly match the training source revision")
+    if training.get("artifact_sha256")!=digest(args.model):
+        raise ValueError("shape model artifact digest does not match training report")
+    trained_dataset=training.get("dataset",{})
+    if trained_dataset.get("dataset_manifest_sha256")!=manifest_sha:
+        raise ValueError("training report dataset manifest digest mismatch")
+    for key in ("annotations_sha256","split_manifest_sha256","rights_manifest_sha256"):
+        if trained_dataset.get(key)!=dataset.get(key):
+            raise ValueError(f"training report dataset provenance mismatch: {key}")
+    held_out=training.get("held_out_test",{})
+    if held_out.get("status")!="reserved_for_independent_evaluation":
+        raise ValueError("training report must leave the held-out test split for independent evaluation")
+    rows=[json.loads(line) for line in args.annotations.read_text(encoding="utf-8").splitlines() if line.strip()]
+    test_rows=[row for row in rows if row["split"]=="test"]
+    if len(test_rows)!=held_out.get("sample_count") or not test_rows:
+        raise ValueError("training report held-out sample count differs from the frozen test split")
+    with np.load(args.model,allow_pickle=False) as archive:
+        model={key:np.asarray(archive[key]) for key in archive.files}
     required={"mean_vertices","shape_basis","coefficient_std","faces","measurement_calibration","measurement_names"}
-    if not required.issubset(m): raise ValueError("shape model artifact missing required arrays")
-    mean=m["mean_vertices"].astype(float); basis=m["shape_basis"].astype(float); std=m["coefficient_std"].astype(float)
-    faces=m["faces"].astype(np.int64); calibration=m["measurement_calibration"].astype(float)
-    names=[str(x) for x in m["measurement_names"].tolist()]
+    if not required.issubset(model): raise ValueError("shape model artifact is missing required arrays")
+    mean=model["mean_vertices"].astype(np.float64)
+    basis=model["shape_basis"].astype(np.float64)
+    std=model["coefficient_std"].astype(np.float64)
+    faces=model["faces"].astype(np.int64)
+    calibration=model["measurement_calibration"].astype(np.float64)
+    names=[str(value) for value in model["measurement_names"].tolist()]
     if basis.ndim!=3 or basis.shape[1:]!=mean.shape or std.shape!=(len(basis),) or calibration.shape!=(len(basis)+1,len(names)):
         raise ValueError("shape model array dimensions are inconsistent")
-    if not all(np.isfinite(x).all() for x in (mean,basis,std,calibration)) or np.any(std<=0):
-        raise ValueError("shape model arrays must be finite and coefficient scales positive")
-    surfaces=[]; actual=defaultdict(list); predicted=defaultdict(list); subgroup=defaultdict(list)
-    for row in tests:
-        path=safe_mesh_path(args.mesh_root,row["mesh_path"])
-        if digest(path)!=row["mesh_sha256"]: raise ValueError("test mesh digest changed")
-        with np.load(path,allow_pickle=False) as z:
-            vertices=np.asarray(z["vertices"],dtype=float); test_faces=np.asarray(z["faces"],dtype=np.int64)
-        if vertices.shape!=mean.shape or not np.array_equal(test_faces,faces): raise ValueError("test mesh topology differs from model")
-        coeff=(vertices-mean).reshape(-1)@basis.reshape(len(basis),-1).T
-        coeff=np.clip(coeff,-3*std,3*std)
-        reconstructed,_=reconstruct_mesh(mean,basis,coeff,faces)
-        surface=surface_metrics(vertices,reconstructed); surfaces.append(surface)
-        pred=np.r_[1.0,coeff]@calibration
-        truth=np.asarray([row["measurements_mm"][n] for n in names],dtype=float)
-        for i,n in enumerate(names): actual[n].append(truth[i]); predicted[n].append(pred[i])
-        for k,v in row.get("subgroups",{}).items(): subgroup[k+"="+str(v)].append((surface,truth,pred))
-    measurements={n:measurement_metrics(actual[n],predicted[n]) for n in names}
-    slices={}
-    for key,values in sorted(subgroup.items()):
-        a=np.stack([x[1] for x in values]); p=np.stack([x[2] for x in values])
-        slices[key]={"sample_count":len(values),"surface":mean_dict([x[0] for x in values]),
-          "measurements":{n:measurement_metrics(a[:,i],p[:,i]) for i,n in enumerate(names)}}
-    return {"schema_version":"1.0","task":"independent_twin_geometry_held_out_evaluation","model_id":MODEL_ID,
-      "architecture":ARCHITECTURE,"source_revision":revision,"model_artifact_sha256":digest(args.model),
-      "training_report_sha256":digest(args.training_report),"dataset_manifest_sha256":digest(args.manifest),
-      "annotations_sha256":data["annotations_sha256"],"split_manifest_sha256":data["split_manifest_sha256"],
-      "rights_manifest_sha256":data["rights_manifest_sha256"],"sample_count":len(tests),
-      "subject_cluster_count":len({r["subject_cluster_id"] for r in tests}),
-      "surface":mean_dict(surfaces),"measurements":measurements,"subgroups":slices,
-      "status":"independent_held_out_geometry_evaluation_not_qualified",
-      "limitations":["Evaluates registered 3D scans projected into a PCA basis, not photo-to-3D reconstruction.",
-      "Measurement regression is cohort/protocol-specific; subgroup means are descriptive without cluster-bootstrap confidence intervals.",
-      "Structural mesh validity is not anatomical validation; independent anatomical review and repeat-capture calibration remain required.",
-      "No persistent Twin Registry write, renderer qualification or user-facing fit/sizing claim is authorized."]}
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    for key in ("model","training-report","manifest","annotations","mesh-root","rights-manifest","output"):
-        p.add_argument("--"+key,required=True,type=Path)
-    p.add_argument("--overwrite",action="store_true")
-    a=p.parse_args(); report=run(a)
-    write_private_text(a.output,json.dumps(report,indent=2,sort_keys=True)+"\n",overwrite=a.overwrite)
-    print(json.dumps({"status":report["status"],"sample_count":report["sample_count"],"surface":report["surface"]}))
-if __name__=="__main__": main()
+    if not np.isfinite(mean).all() or not np.isfinite(basis).all() or not np.isfinite(std).all() or np.any(std<=0) or not np.isfinite(calibration).all():
+        raise ValueError("shape model arrays must be finite with positive coefficient scales")
+    surface_rows=[]; measurement_rows=defaultdict(list); subgroup_rows=defaultdict(list); topology_valid=0
+    for row in test_rows:
+        mesh_path=safe_mesh_path(args.mesh_root,row["mesh_path"])
+        if digest(mesh_path)!=row["mesh_sha256"]: raise ValueError("test mesh changed after dataset validation")
+        with np.load(mesh_path,allow_pickle=False) as archive:
+            vertices=np.asarray(archive["vertices"],dtype=np.float64)
+            test_faces=np.asarray(archive["faces"],dtype=np.int64)
+        if vertices.shape!=mean.shape or not np.array_equal(test_faces,faces):
+            raise ValueError("test scan topology differs from frozen shape basis")
+        coefficients=(vertices-mean).reshape(-1)@basis.reshape(len(basis),-1).T
+        coefficients=np.clip(coefficients,-3*std,3*std)
+        reconstructed,_=reconstruct_mesh(mean,basis,coefficients,faces)
+        surface=surface_metrics(vertices,reconstructed); surface_rows.append(surface)
+        feature=np.concatenate(([1.0],coefficients))
+        predictions=feature@calibration
+        actual=np.asarray([float(row["measurements_mm"][name]) for name in names],dtype=np.float64)
+        for index,name in enumerate(names):
+            measurement_rows[name].append((actual[index],predictions[index]))
+        try:
+            import trimesh
+            mesh=trimesh.Trimesh(vertices=reconstructed,faces=faces,process=False)
+            topology_valid+=int(bool(mesh.is_watertight and mesh.is_winding_consistent))
+        except Exception:
+            pass
+        for key,value in row.get("subgroups",{}).items():
+            subgroup_rows[f"{key}={value}"].append((surface,actual,predictions))
+    measurement_summary={}
+    for name,values in measurement_rows.items():
+        actual=np.asarray([value[0] for value in values],dtype=np.float64)
+        predicted=np.asarray([value[1] for value in values],dtype=np.float64)
+        measurement_summary[name]=measurement_metrics(actual,predicted)
+    subgroups={}
+    for key,values in sorted(subgroup_rows.items()):
+        actual=np.stack([item[1] for item in values]); predicted=np.stack([item[2] for item in values])
+        subgroups[key]={
+            "sample_count":len(values),
+            "surface":mean_dict([item[0] for item in values]),
+            "measurements":{name:measurement_metrics(actual[:,i],predicted[:,i]) for i,name in enumerate(names)}
+        }
+    return {
+        "schema_version":"1.0","task":"independent_twin_geometry_held_out_evaluation",
+        "model_id":MODEL_ID,"architecture":ARCHITECTURE,"source_revision":source_revision,
+        "model_artifact_sha256":digest(args.model),"training_report_sha256":digest(args.training_report),
+        "dataset_manifest_sha256":manifest_sha,"annotations_sha256":dataset["annotations_sha256"],
+        "split_manifest_sha256":dataset["split_manifest_sha256"],"rights_manifest_sha256":dataset["rights_manifest_sha256"],
+        "sample_count":len(test_rows),"subject_cluster_count":len({row["subject_cluster_id"] for row in test_rows}),
+        "surface":mean_dict(surface_rows),"measurements":measurement_summary,
+        "structural_mesh_validity":{"watertight_and_winding_consistent":topology_valid,"sample_count":len(test_rows),"ratio":topology_valid/len(test_rows)},
+        "subgroups":subgroups,
+        "status":"independent_held_out_geometry_evaluation_not_qualified",
+        "limitations":[
+            "This evaluates registered 3D scans projected into a PCA basis; it does not measure photo-to-3D reconstruction accuracy.",
+            "The measurement regressor is cohort- and protocol-specific; subgroup means are descriptive and lack cluster-bootstrap confidence intervals.",
+            "Structural watertightness is not anatomical validation. Independent clinical/anatomical review and repeat-capture measurement calibration remain required.",
+            "No persistent Twin Registry write, renderer qualification or user-facing fit/sizing claim is authorized."
+        ]
+    }
+
+def main()->int:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model",required=True,type=Path)
+    parser.add_argument("--training-report",required=True,type=Path)
+    parser.add_argument("--manifest",required=True,type=Path)
+    parser.add_argument("--annotations",required=True,type=Path)
+    parser.add_argument("--mesh-root",required=True,type=Path)
+    parser.add_argument("--rights-manifest",required=True,type=Path)
+    parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--overwrite",action="store_true")
+    args=parser.parse_args()
+    report=run(args)
+    write_private_text(args.output,json.dumps(report,indent=2,sort_keys=True)+"\n",overwrite=args.overwrite)
+    print(json.dumps({"status":report["status"],"sample_count":report["sample_count"],"surface":report["surface"],"measurements":report["measurements"]}))
+    return 0
+if __name__=="__main__": raise SystemExit(main())
