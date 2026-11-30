@@ -1,6 +1,6 @@
 # Cirvanna Visual Intelligence (CVI)
 
-**Date:** 27 November 2026  
+**Date:** 27 November 2026
 **Status:** programme architecture and release-control foundation; no visual model is newly production-qualified by this document.
 
 ## Strategic decision
