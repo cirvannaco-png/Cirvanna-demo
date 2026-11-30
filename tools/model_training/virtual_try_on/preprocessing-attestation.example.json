@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "key_id": "REQUIRES_TRUSTED_PRIVACY_GOVERNANCE_KEY_ID",
+  "purpose": "virtual_try_on_training",
+  "consent_scope": "virtual_try_on_training",
+  "consent_policy_version": "REQUIRES_ACTIVE_CONSENT_POLICY_VERSION",
+  "consent_status": "active",
+  "revocation_status": "not_revoked",
+  "revocation_epoch": 0,
+  "receipt_id": "REQUIRES_UNIQUE_OPAQUE_RECEIPT_ID",
+  "subject_binding_sha256": "REPLACE_WITH_PSEUDONYMOUS_SUBJECT_SHA256",
+  "asset_sha256": {
+    "person_image": "REPLACE_WITH_64_CHAR_SHA256",
+    "garment_image": "REPLACE_WITH_64_CHAR_SHA256",
+    "target_image": "REPLACE_WITH_64_CHAR_SHA256",
+    "person_mask": "REPLACE_WITH_64_CHAR_SHA256",
+    "garment_mask": "REPLACE_WITH_64_CHAR_SHA256",
+    "target_garment_mask": "REPLACE_WITH_64_CHAR_SHA256",
+    "pose_heatmap": "REPLACE_WITH_64_CHAR_SHA256"
+  },
+  "face_masked_before_training": true,
+  "garment_face_masked_before_training": true,
+  "mask_protocol_id": "REQUIRES_PINNED_MASK_PROTOCOL",
+  "preprocessing_pipeline_revision": "REPLACE_WITH_FULL_40_CHAR_COMMIT",
+  "masking_model_id": "REQUIRES_APPROVED_MASKING_MODEL_ID",
+  "masking_model_revision": "REPLACE_WITH_FULL_40_CHAR_MODEL_REVISION",
+  "masking_model_sha256": "REPLACE_WITH_64_CHAR_SHA256",
+  "masking_report_sha256": "REPLACE_WITH_64_CHAR_SHA256",
+  "issued_at": "REQUIRES_CURRENT_ISO8601_TIMESTAMP",
+  "expires_at": "REQUIRES_EXPIRY_WITHIN_24_HOURS",
+  "signature_base64": "REQUIRES_ED25519_SIGNATURE_FROM_TRUSTED_ISSUER"
+}

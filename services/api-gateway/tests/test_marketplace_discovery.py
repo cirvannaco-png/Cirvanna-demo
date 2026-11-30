@@ -162,6 +162,8 @@ def test_eepl_wardrobe_context_requires_explicit_timestamp_and_source():
     assert normalized.occasion is None
     assert normalized.climate is None
     assert all(evidence[field]["status"] == "missing_value_or_provenance" for field in ("location", "occasion", "climate"))
+    # Age is not ordinary discovery context; verified age evidence is a separate signed attestation.
+    assert normalized.age_years is None
     assert evidence["age"]["status"] == "missing"
 
 

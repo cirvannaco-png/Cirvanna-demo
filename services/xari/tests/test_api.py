@@ -152,12 +152,13 @@ def test_look_it_verifies_exact_resource_bound_consent_and_returns_no_product_de
     monkeypatch.setenv("PNELLY_API_TOKEN", TOKEN)
     verified = {}
 
-    async def verify(subject_id, consent_id, resource_id):
-        verified.update({"subject_id": subject_id, "consent_id": consent_id, "resource_id": resource_id})
+    async def verify(subject_id, consent_id, resource_id, declaration_scope, *, require_guardian_authority=False):
+        verified.update({"subject_id": subject_id, "consent_id": consent_id, "resource_id": resource_id, "declaration_scope": declaration_scope, "require_guardian_authority": require_guardian_authority})
 
     async def search(**kwargs):
         assert kwargs["data"] == b"reference-image"
         assert kwargs["content_type"] == "image/png"
+        assert kwargs["photographed_people_status"] == "adults_only"
         return {
             "status": "complete",
             "candidate_count": 3,
@@ -185,6 +186,7 @@ def test_look_it_verifies_exact_resource_bound_consent_and_returns_no_product_de
             "resource_id": "look-it-request-0001",
             "consent_image_processing": "true",
             "consent_look_it": "true",
+            "photographed_people_status": "adults_only",
             "category": "dress",
             "limit": "5",
         },
@@ -196,6 +198,8 @@ def test_look_it_verifies_exact_resource_bound_consent_and_returns_no_product_de
         "subject_id": "customer-123",
         "consent_id": "consent-look-it-0001",
         "resource_id": "look-it-request-0001",
+        "declaration_scope": "photographed_people_adult_attestation",
+        "require_guardian_authority": False,
     }
     assert body["candidate_count"] == 3
     assert body["display_authorized"] is False
@@ -229,3 +233,71 @@ def test_look_it_rejects_request_when_consent_is_incomplete(monkeypatch):
     )
     assert response.status_code == 403
     assert response.json()["detail"]["code"] == "EXPLICIT_LOOK_IT_CONSENT_REQUIRED"
+
+
+def test_look_it_rejects_unknown_people_status_before_consent_verification(monkeypatch):
+    monkeypatch.setenv("PNELLY_API_TOKEN", TOKEN)
+
+    async def forbidden(*_args, **_kwargs):
+        pytest.fail("unknown photographed-person status must be rejected before consent verification")
+
+    monkeypatch.setattr(main, "_verify_look_it_consent", forbidden)
+    response = client.post(
+        "/v1/marketplace/search/image", headers=auth(),
+        data={
+            "subject_id": "customer-123", "consent_id": "consent-look-it-0001",
+            "resource_id": "look-it-request-0001", "consent_image_processing": "true",
+            "consent_look_it": "true", "photographed_people_status": "unknown",
+        },
+        files={"image": ("outfit.png", b"reference-image", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "CHILD_SAFETY_STATUS_UNCONFIRMED"
+
+
+def test_look_it_rejects_minor_without_guardian_authority_before_consent_verification(monkeypatch):
+    monkeypatch.setenv("PNELLY_API_TOKEN", TOKEN)
+    async def forbidden(*_args, **_kwargs):
+        pytest.fail("unverified minor image must not reach consent verification or Vision")
+    monkeypatch.setattr(main, "_verify_look_it_consent", forbidden)
+    response = client.post(
+        "/v1/marketplace/search/image", headers=auth(),
+        data={
+            "subject_id": "customer-123", "consent_id": "consent-look-it-0001",
+            "resource_id": "look-it-request-0001", "consent_image_processing": "true",
+            "consent_look_it": "true", "photographed_people_status": "contains_minor",
+        },
+        files={"image": ("outfit.png", b"reference-image", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "GUARDIAN_AUTHORITY_NOT_VERIFIED"
+
+
+def test_look_it_minor_requires_guardian_scope_and_forwards_only_verified_gate(monkeypatch):
+    monkeypatch.setenv("PNELLY_API_TOKEN", TOKEN)
+    verification = {}
+    async def verify(_subject, _consent, _resource, declaration_scope, *, require_guardian_authority=False):
+        verification.update(declaration_scope=declaration_scope, guardian=require_guardian_authority)
+    async def search(**kwargs):
+        assert kwargs["photographed_people_status"] == "contains_minor"
+        assert kwargs["guardian_authority_verified"] is True
+        return {
+            "status": "complete", "candidate_count": 1,
+            "outfit_decomposition": {"status": "unavailable", "components": []},
+            "merchant_comparison": {"status": "pending_cal"}, "image_persisted": False,
+        }
+    monkeypatch.setattr(main, "_verify_look_it_consent", verify)
+    monkeypatch.setattr(main, "_execute_marketplace_image_search", search)
+    response = client.post(
+        "/v1/marketplace/search/image", headers=auth(),
+        data={
+            "subject_id": "customer-123", "consent_id": "consent-look-it-0001",
+            "resource_id": "look-it-request-0001", "consent_image_processing": "true",
+            "consent_look_it": "true", "photographed_people_status": "contains_minor",
+            "guardian_authority_verified": "true",
+        },
+        files={"image": ("outfit.png", b"reference-image", "image/png")},
+    )
+    assert response.status_code == 200, response.text
+    assert verification == {"declaration_scope": "photographed_people_minor_attestation", "guardian": True}
+    assert response.json()["image_persisted"] is False
