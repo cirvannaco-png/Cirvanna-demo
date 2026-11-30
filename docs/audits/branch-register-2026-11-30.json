@@ -23,16 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 132,
+    "pending_disposition": 130,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 13,
+      "unique_commits_require_review": 12,
       "comparison_unresolved": 2,
-      "reviewed_superseded_by_mainline": 4
+      "reviewed_superseded_by_mainline": 5
     },
     "incorporated_into_main": 1,
-    "superseded_by_mainline": 3
+    "superseded_by_mainline": 5
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -52,7 +52,8 @@
     "Branch disposition review 2026-11-30: feat/pnelly-runtime-persistent-twin-tryon (head 15522131a143f731b1155d5950e872f8910e4f16; 128 unique commits; 36 changed paths; 519 commits behind current main) was reviewed against current ownership boundaries. Its local persistent Twin store and create/get/delete API duplicate the canonical Twin Registry and conflict with the mainline architecture. Mainline Asset Service, API Gateway, Wardrobe and VTON contracts are newer and separately owned. Marked superseded_by_mainline; no cherry-pick, second registry, branch deletion or force-push. Pending branch dispositions decrease from 135 to 134.",
     "Branch disposition review 2026-11-30: feat/pnelly-canonical-identity-current-main (head 053584d227c333b6c09a513c43e155f311f85b04; 36 unique commits; 28 changed paths; 481 commits behind current main) was compared against the canonical PNELLY and Marketplace BFF implementations. Reviewed Xari/PNELLY and BFF symbols are strict subsets of current main; main includes resource-bound Look It consent, canonical identity compatibility, age-evidence, Complementer, Twin Registry, Try-On, appearance and expanded BFF routes. Marked superseded_by_mainline; no unique code was transplanted. Pending dispositions decrease from 134 to 133.",
     "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132.",
-    "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion."
+    "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion.",
+    "CAL branch disposition review 2026-11-30: feature/end-to-end-cal-purchase-governance (119 unique commits, 32 paths; closed-unmerged PR #62) and feature/cal-bound-cart-checkout-authorization-2026-11-10 (31 unique commits, 11 paths) were compared against current main. Their older Governance Evidence Provider/USI Context Service and DECISION_GATEWAY/CALDecisionAudit contracts are superseded by the canonical Decision Service, Identity Learning Service and Commerce-owned signed CALPurchaseAudit/receipt revalidation path. Both marked superseded_by_mainline; source branches preserved; no old migrations or service implementations transplanted. Pending dispositions decrease by 2."
   ],
   "orphan_batch": [
     {
@@ -151,7 +152,7 @@
       "head_sha": "20d297b30a1a8b956e15f0eadbd193e982d14ac7",
       "ahead_by": 31,
       "changed_files_count": 11,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_superseded_by_mainline"
     },
     {
       "branch": "feature/cal-candidate-gating-current-main-2026-11-09",
@@ -3491,11 +3492,17 @@
       "associated_prs": [],
       "unique_commits_vs_main": 31,
       "changed_files_count": 11,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 31 unique commits and 11 changed paths against current main. This branch's older DECISION_GATEWAY_URL / CAL_PURCHASE_RECEIPT_SECRET and CALDecisionAudit-style contract is superseded by the current Commerce-owned CALPurchaseAudit receipt contract, which verifies signed receipts against exact buyer, candidate, product, variant, listing, merchant, action, quantity, market context and offer snapshot, then re-locks and revalidates cart/order state before returning or charging. Do not transplant the older contract or migration; preserve the branch.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/commerce-service/app/main.py on main: _request_cal_purchase_receipts validates response identity, candidate binding, receipt signature and exact offer facts; cart add/update/checkout revalidate current snapshots under row locks.",
+        "services/commerce-service/app/main.py on main: CALPurchaseAudit persists immutable decisions with action, subject, offer snapshot, market context, expiry and cart/order linkage.",
+        "services/commerce-service/tests/test_commerce.py on main: tests cover stale/forged/mismatched receipts, cart changes after CAL, offer changes and checkout authorization denial.",
+        "services/api-gateway/app/main.py on main: authorize_purchase_candidates is the current candidate-bound CAL gateway adapter."
+      ]
     },
     {
       "branch": "feature/cal-candidate-gating-current-main-2026-11-09",
@@ -4085,12 +4092,20 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/62"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
-      "disposition": null,
+      "unique_commits_vs_main": 119,
+      "changed_files_count": 32,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Closed-unmerged PR #62 and its 119 unique commits / 32 changed paths were compared against current main. The branch's separate Governance Evidence Provider and USI Context Service architecture is superseded by the canonical Decision Service (EEPL/NPL/USI/FCI/CaTaCaCi CAL arbitration, server-owned policy, signed fit evidence and CIL review bridge) plus Identity Learning Service (canonical USI/TAL, age evidence, consent and learning). Current Commerce owns signed candidate/offer/action-bound CALPurchaseAudit receipts and revalidates cart/checkout state and offer snapshots under lock. The branch's CALDecisionAudit and old service adapters are not to be transplanted; current main is the authoritative implementation.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/decision-service/README.md on main: canonical EEPL/NPL/USI/FCI/CaTaCaCi CAL pipeline; only CAL SHOW authorizes display; server-owned policy; trusted signed fit evidence; CIL review bridge.",
+        "services/identity-learning-service/README.md on main: canonical USI/TAL ownership and age-evidence, consent and learning integration; no separate USI Context Service needed.",
+        "services/commerce-service/app/main.py on main: CALPurchaseAudit, signed candidate/offer/action-bound receipts, cart add/update/checkout reauthorization, offer snapshot hashing and lock/revalidation are implemented.",
+        "services/api-gateway/app/main.py and services/marketplace-bff/app/main.py on main: current CAL candidate and shopper-surface enforcement routes are integrated with canonical Decision Service.",
+        "The old branch's governance-evidence-provider and usi-context-service paths are absent from current main; their responsibilities are assigned to Decision Service and Identity Learning."
+      ]
     },
     {
       "branch": "feature/fci-cal-pipeline-integration",
