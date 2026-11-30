@@ -4332,6 +4332,7 @@ def claim_outbox_events(payload: OutboxClaimIn) -> dict[str, object]:
                 CommerceOutboxEvent.delivered_at.is_(None),
                 CommerceOutboxEvent.dead_letter_at.is_(None),
                 CommerceOutboxEvent.next_attempt_at <= current,
+                CommerceOutboxEvent.event_type.in_(SYNC_OUTBOX_EVENT_TYPES),
                 (CommerceOutboxEvent.lease_until.is_(None) | (CommerceOutboxEvent.lease_until < current)),
             ).order_by(CommerceOutboxEvent.created_at, CommerceOutboxEvent.event_id)
               .with_for_update(skip_locked=True).limit(payload.limit)).all())
@@ -4399,6 +4400,13 @@ def fail_outbox_event(event_id: str, payload: OutboxFailureIn) -> dict[str, obje
 MANUAL_REVIEW_EVENT_TYPES = {
     "commerce.shopify.compensation.manual_review",
     "commerce.payment.refund.manual_review",
+}
+
+SYNC_OUTBOX_EVENT_TYPES = {
+    "commerce.checkout.started",
+    "commerce.order.paid",
+    "commerce.order.refund.updated",
+    *MANUAL_REVIEW_EVENT_TYPES,
 }
 
 
