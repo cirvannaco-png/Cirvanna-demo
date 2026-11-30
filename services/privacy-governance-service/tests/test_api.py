@@ -407,7 +407,70 @@ def test_consent_requires_both_explicit_click_it_acceptances(client):
     assert response.json()["detail"]["code"] == "EXPLICIT_CLICK_IT_CONSENT_REQUIRED"
 
 
+def test_look_it_guardian_authority_is_resource_and_child_discovery_bound(client, monkeypatch):
+    async def pass_policy(payload, _db):
+        assert payload.service == "cirvanna-look-it"
+        assert payload.purpose == "visual_product_discovery"
+        assert payload.photographed_people_status == "contains_minor"
+        assert payload.requested_retention_seconds == 0
+        assert payload.requested_public_display is False
+        return {"decision": "PASS", "current": True, "block_reasons": []}
+    monkeypatch.setattr(main, "evaluate_click_it_policy", pass_policy)
+    calls = []
+
+    async def verified_provider(name, path, payload):
+        calls.append((name, path, payload))
+        return {
+            "verified": True,
+            "active": True,
+            "guardian_authority_verified": True,
+            "subject_id": payload["subject_id"],
+            "purpose": payload["purpose"],
+            "resource_id": payload["resource_id"],
+        }
+
+    monkeypatch.setattr(main, "post_trusted", verified_provider)
+    response = client.post(
+        "/internal/v1/guardian-authorizations/verify",
+        headers=internal(),
+        json={
+            "subject_id": "customer-123",
+            "verification_reference": "guardian-case-reference-123",
+            "purpose": "cirvanna_look_it_photographed_minor",
+            "resource_id": "look-it-resource-123",
+        },
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["verified"] is True
+    assert result["guardian_authority_verified"] is True
+    assert result["child_product_discovery_allowed"] is True
+    assert result["resource_id"] == "look-it-resource-123"
+    assert "verification_reference" not in result
+    assert calls[0][0] == "GUARDIAN_VERIFICATION"
+    assert calls[0][2]["purpose"] == "cirvanna_look_it_photographed_minor"
+
+
+def test_look_it_guardian_authority_fails_closed_when_child_discovery_is_not_allowed(client, monkeypatch):
+    async def denied_policy(_payload, _db):
+        return {"decision": "BLOCK", "current": True, "block_reasons": ["CHILD_PRODUCT_DISCOVERY_NOT_AUTHORIZED"]}
+    async def forbidden_provider(*_args, **_kwargs):
+        raise AssertionError("Guardian provider must not run when child discovery policy blocks.")
+    monkeypatch.setattr(main, "evaluate_click_it_policy", denied_policy)
+    monkeypatch.setattr(main, "post_trusted", forbidden_provider)
+    response = client.post(
+        "/internal/v1/guardian-authorizations/verify", headers=internal(),
+        json={"subject_id": "customer-123", "verification_reference": "guardian-case-reference-123",
+              "purpose": "cirvanna_look_it_photographed_minor", "resource_id": "look-it-resource-123"},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "CHILD_PRODUCT_DISCOVERY_NOT_AUTHORIZED"
+
 def test_minor_consent_fails_closed_when_guardian_reference_is_missing(client, monkeypatch):
+    async def pass_policy(payload, _db):
+        assert payload.service == "cirvanna-click-it"
+        return {"decision": "PASS", "current": True, "block_reasons": []}
+    monkeypatch.setattr(main, "evaluate_click_it_policy", pass_policy)
     calls = []
 
     async def forbidden_provider(*args, **kwargs):
@@ -426,6 +489,10 @@ def test_minor_consent_fails_closed_when_guardian_reference_is_missing(client, m
 
 
 def test_minor_consent_never_grants_guardian_scope_from_a_checkbox_or_reference_alone(client, monkeypatch):
+    async def pass_policy(payload, _db):
+        assert payload.service == "cirvanna-click-it"
+        return {"decision": "PASS", "current": True, "block_reasons": []}
+    monkeypatch.setattr(main, "evaluate_click_it_policy", pass_policy)
     async def absent_provider(*_args, **_kwargs):
         raise HTTPException(503, detail={"code": "GUARDIAN_VERIFICATION_PROVIDER_NOT_CONFIGURED"})
 
@@ -440,6 +507,9 @@ def test_minor_consent_never_grants_guardian_scope_from_a_checkbox_or_reference_
 
 
 def test_minor_consent_adds_guardian_scope_only_after_verified_provider_receipt(client, monkeypatch):
+    async def pass_policy(_payload, _db):
+        return {"decision": "PASS", "current": True, "block_reasons": []}
+    monkeypatch.setattr(main, "evaluate_click_it_policy", pass_policy)
     calls = []
 
     async def verified_provider(name, path, payload):
