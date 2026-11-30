@@ -13,6 +13,11 @@ depends_on = None
 
 
 def upgrade() -> None:
+    op.create_index(
+        "ix_commerce_outbox_event_type_created",
+        "commerce_outbox_events",
+        ["event_type", "created_at"],
+    )
     op.create_table(
         "commerce_manual_review_acknowledgements",
         sa.Column(
@@ -43,6 +48,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    op.drop_index("ix_commerce_outbox_event_type_created", table_name="commerce_outbox_events")
     op.drop_index(
         "ix_commerce_manual_review_ack_created",
         table_name="commerce_manual_review_acknowledgements",
