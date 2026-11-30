@@ -142,7 +142,7 @@ Webhook delivery order is not guaranteed, and delivery itself is not a complete 
 
 ## Required staging acceptance before production
 
-1. Run alembic upgrade head against an isolated PostgreSQL database and prove a backup restore. Confirm `alembic_version=20261121_0016` and that the Shopify connector, reservation, compensation, catalogue-sync-lease and fulfilment-precision schema objects exist.
+1. Run alembic upgrade head against an isolated PostgreSQL database and prove a backup restore. Confirm `alembic_version=20261130_0017` and that the Shopify connector, reservation, compensation, catalogue-sync-lease and fulfilment-precision schema objects exist.
 2. Register the Shopify app scopes, callback and webhook URLs. Install against a development store and verify state mismatch/replay, HMAC mismatch, wrong shop domain, OAuth exchange failure, missing scopes, token refresh/rotation and expiry recovery.
 3. Confirm both access and refresh token ciphertext are encrypted at rest and absent from logs, HTTP responses, error bodies and frontend assets. Verify uninstall removes token material.
 4. Sync a product with multiple variants and multiple inventory locations. Test duplicate/empty SKUs, inactive locations, untracked inventory, incomplete pagination, zero stock, stock decrement/increment, and Cirvanna reservations concurrent with Shopify stock changes.
