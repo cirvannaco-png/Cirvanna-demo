@@ -2206,7 +2206,7 @@ def test_wardrobe_category_bff_uses_verified_session_and_validates_taxonomy(clie
             ],
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
     response = client.get("/api/wardrobe/categories", headers={"Authorization": "Bearer signed-session"})
     assert response.status_code == 200, response.text
     assert response.headers["cache-control"] == "no-store, private"
@@ -2223,7 +2223,7 @@ def test_wardrobe_category_bff_rejects_malformed_upstream_taxonomy(client, monke
         FakeResponse({"user_id": "signed-user-42"}),
         FakeResponse({"taxonomy_version": "1.0.0", "categories": [{"id": "shoes"}]}),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_shopper_read_http_client", lambda: fake)
     response = client.get("/api/wardrobe/categories", headers={"Authorization": "Bearer signed-session"})
     assert response.status_code == 502
     assert response.json()["detail"]["code"] == "WARDROBE_CATEGORY_RESPONSE_INVALID"
