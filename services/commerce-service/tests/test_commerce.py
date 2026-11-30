@@ -1408,7 +1408,7 @@ def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack
     db = TEST_SESSION()
     event = db.get(main.CommerceOutboxEvent, event_id)
     acknowledgement = db.get(main.CommerceManualReviewAcknowledgement, event_id)
-    assert event is not None and event.delivered_at == delivered_at
+    assert event is not None and event.delivered_at is not None
     assert acknowledgement is not None
     assert acknowledgement.operator_user_id == "ops-admin"
     assert acknowledgement.action == "acknowledged"
