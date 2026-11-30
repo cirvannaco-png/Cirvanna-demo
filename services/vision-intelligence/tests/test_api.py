@@ -79,6 +79,39 @@ def test_readiness_does_not_claim_models_or_marketplace_are_configured(client, m
     assert response.json()["detail"]["ready"] is False
 
 
+def test_pose_model_asset_loader_returns_exact_digest_pinned_bytes(tmp_path, monkeypatch):
+    model_asset = b"exact pinned pose model bytes"
+    model_path = tmp_path / "pose.task"
+    model_path.write_bytes(model_asset)
+    monkeypatch.setenv("POSE_LANDMARKER_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("POSE_LANDMARKER_MODEL_SHA256", hashlib.sha256(model_asset).hexdigest())
+
+    loaded, reason = main._read_pinned_pose_model_asset()
+
+    assert reason == "configured"
+    assert loaded == model_asset
+    assert main._pose_model_configured() == (True, "configured")
+
+
+def test_pose_loader_rejects_replaced_asset_after_readiness_check(tmp_path, monkeypatch):
+    originally_pinned = b"approved pose model bytes"
+    replacement = b"replacement bytes after readiness"
+    model_path = tmp_path / "pose.task"
+    model_path.write_bytes(replacement)
+    monkeypatch.setenv("POSE_LANDMARKER_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("POSE_LANDMARKER_MODEL_SHA256", hashlib.sha256(originally_pinned).hexdigest())
+    monkeypatch.setattr(main, "_POSE_LANDMARKER", None)
+
+    # Simulate a readiness check that succeeded before the file was replaced.
+    monkeypatch.setattr(main, "_pose_model_configured", lambda: (True, "configured"))
+    with pytest.raises(Exception) as exc:
+        main._pose()
+
+    assert getattr(exc.value, "status_code", None) == 503
+    assert exc.value.detail["code"] == "POSE_MODEL_NOT_CONFIGURED"
+    assert exc.value.detail["reason"] == "pose_model_sha256_mismatch"
+
+
 def test_internal_routes_require_auth(client):
     response = client.post(
         "/v1/search/text",
