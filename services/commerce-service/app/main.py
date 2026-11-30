@@ -482,6 +482,7 @@ class CommerceOutboxEvent(Base):
     __table_args__ = (
         UniqueConstraint("aggregate_type", "aggregate_id", "event_type", name="uq_commerce_outbox_aggregate_event"),
         Index("ix_commerce_outbox_pending", "delivered_at", "dead_letter_at", "next_attempt_at"),
+        Index("ix_commerce_outbox_event_type_created", "event_type", "created_at"),
     )
     event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
     aggregate_type: Mapped[str] = mapped_column(String(48), nullable=False)
