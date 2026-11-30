@@ -189,6 +189,26 @@ def test_mask_failure_closes_partial_output_image(monkeypatch):
     source.close()
 
 
+@pytest.mark.parametrize(
+    ("box", "expected_radius"),
+    [((10, 10, 40, 40), privacy.FACE_BLUR_RADIUS), ((100, 100, 400, 400), 126)],
+)
+def test_face_blur_radius_scales_with_face_region(box, expected_radius, monkeypatch):
+    observed = []
+
+    def capture_filter(self, image_filter):
+        observed.append(image_filter.radius)
+        return self.copy()
+
+    monkeypatch.setattr(Image.Image, "filter", capture_filter)
+    source = Image.new("RGB", (1000, 1000), "white")
+    masked, count = privacy.mask_face_regions(source, [box])
+    assert count == 1
+    assert observed == [expected_radius]
+    masked.close()
+    source.close()
+
+
 def test_mask_closes_output_if_detection_iterator_raises(monkeypatch):
     source = Image.new("RGB", (100, 100), "white")
     closed = []
