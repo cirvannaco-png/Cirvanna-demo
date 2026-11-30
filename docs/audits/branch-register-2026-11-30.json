@@ -23,16 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 126,
+    "pending_disposition": 125,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 9,
+      "unique_commits_require_review": 8,
       "comparison_unresolved": 2,
       "reviewed_superseded_by_mainline": 5,
-      "reviewed_incorporated_into_main": 3
+      "reviewed_incorporated_into_main": 4
     },
-    "incorporated_into_main": 4,
+    "incorporated_into_main": 5,
     "superseded_by_mainline": 6
   },
   "reconciliation_notes": [
@@ -58,7 +58,8 @@
     "Branch disposition review 2026-11-30: feature/commerce-multimarket-offers-rebased (85 unique commits, 18 paths; closed-unmerged PR #102) was compared against current Commerce, BFF, API Gateway and Wardrobe implementations. Main already contains market operating context, FX/fulfillment/tax/payment quote models, authoritative quote freshness, landed-cost comparison and market-aware checkout; it adds later CAL receipts, offer/cart revalidation, refunds, outbox and current schema. The branch's checkout_landed_cost_revalidation capability is false, matching main, so it does not close the remaining gate. Marked superseded_by_mainline; old migrations/BFF not transplanted. Pending dispositions decrease from 130 to 129. Also corrected current changed-file counts for the three previously reviewed PNELLY/Twin branches to match fresh compare results (36, 28, 56).",
     "Branch disposition review 2026-11-30: feat/resource-bound-media-consent-v2 (head 4a9c64faec6f805792ec5bdc806b5d022a503514; 8 unique commits; 6 changed paths; 511 commits behind current main) was compared against current Identity Learning, API Gateway and tests. The resource_id migration and exact resource/scoped consent contract are present in main; the old verify_consent API is superseded by verify_resource_bound_consent and current main adds bundle expiry/revocation, Twin/CIL cleanup outboxes, DSI capture receipts and provider-specific consent. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 129 to 128.",
     "Branch disposition review 2026-11-30: feat/wardrobe-verified-purchase-ingestion (head 8c63c18475763b4db5b9b1e0ca6cfd92a20e4777; 17 unique commits; 10 changed paths; 512 commits behind current main) was compared against Commerce, Sync and Wardrobe. Main already implements verified Stripe paid-order outbox, authenticated Sync lease/validate/deliver/ack, and idempotent owner/order-line Wardrobe materialization. The branch-specific outbox migration is superseded by the generic commerce_outbox_events schema. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 128 to 127.",
-    "Branch disposition review 2026-11-30: feature/cal-purchase-receipts-2026-11-10 (head 24945de144139e88bcfbf2331541a02293458934; 1 unique commit; 1 changed path; 425 commits behind current main) was compared against API Gateway, Commerce and tests. The candidate-bound CAL purchase authorization, signed short-lived receipt and exact offer snapshot contract are present in main and extended with immutable Commerce audits and cart/checkout revalidation. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 127 to 126."
+    "Branch disposition review 2026-11-30: feature/cal-purchase-receipts-2026-11-10 (head 24945de144139e88bcfbf2331541a02293458934; 1 unique commit; 1 changed path; 425 commits behind current main) was compared against API Gateway, Commerce and tests. The candidate-bound CAL purchase authorization, signed short-lived receipt and exact offer snapshot contract are present in main and extended with immutable Commerce audits and cart/checkout revalidation. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 127 to 126.",
+    "Branch disposition review 2026-11-30: governance/correct-crfp-scope-model (head 9ca6c8e2c89927df1903b6d7a4d55f945cbc0693; 4 unique commits; 4 changed paths; 535 commits behind current main) was reviewed. Canonical CRFP naming/two-scope distinction were already in main; the branch's more detailed scope matrix, legacy candidate quarantine and promotion checklist were ported into ADR-0003, preserving ADR-0002 as historical/superseded. Marked incorporated_into_main by documentation equivalence; source branch preserved. Pending dispositions decrease from 126 to 125."
   ],
   "orphan_batch": [
     {
@@ -220,7 +221,7 @@
       "head_sha": "9ca6c8e2c89927df1903b6d7a4d55f945cbc0693",
       "ahead_by": 4,
       "changed_files_count": 4,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_incorporated_into_main"
     },
     {
       "branch": "integration/cil-runtime-hardening-mainline",
@@ -6435,11 +6436,17 @@
       "associated_prs": [],
       "unique_commits_vs_main": 4,
       "changed_files_count": 4,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 4 unique commits and 4 changed paths against current main. The branch's canonical spelling and two-scope clarification are already represented by ADR-0002/ADR-0003, README and monorepo governance. Its additional scope-boundary matrix, legacy-candidate quarantine notes and promotion checklist have now been ported into ADR-0003 while preserving ADR-0002 as the historical superseded record. The source candidate remains unpromoted and no runtime implementation is claimed. Marked incorporated by documentation equivalence; source branch preserved.",
+      "review_required": false,
+      "comparison_status": "reviewed_incorporated_into_main",
+      "disposition_evidence": [
+        "docs/architecture/adr/ADR-0002-crfp-cfrp-contract-status.md on main: records the typo correction and is explicitly superseded by ADR-0003.",
+        "docs/architecture/adr/ADR-0003-crfp-marketplace-and-system-scopes.md: now contains separate responsibility/consumer/data/authorization/failure/release-gate boundaries, legacy candidate quarantine and a scope-specific promotion checklist.",
+        "README.md and docs/architecture/monorepo-governance.md on main already use canonical CRFP spelling and distinguish marketplace and system-wide scopes.",
+        "No code was promoted; FCI retains fit-confidence estimation and CAL remains the sole final display arbiter."
+      ]
     },
     {
       "branch": "governance/crfp-marketplace-and-system-scopes",
