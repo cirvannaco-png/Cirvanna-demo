@@ -23,16 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 128,
+    "pending_disposition": 127,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 11,
+      "unique_commits_require_review": 10,
       "comparison_unresolved": 2,
       "reviewed_superseded_by_mainline": 5,
-      "reviewed_incorporated_into_main": 1
+      "reviewed_incorporated_into_main": 2
     },
-    "incorporated_into_main": 2,
+    "incorporated_into_main": 3,
     "superseded_by_mainline": 6
   },
   "reconciliation_notes": [
@@ -56,7 +56,8 @@
     "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion.",
     "CAL branch disposition review 2026-11-30: feature/end-to-end-cal-purchase-governance (119 unique commits, 32 paths; closed-unmerged PR #62) and feature/cal-bound-cart-checkout-authorization-2026-11-10 (31 unique commits, 11 paths) were compared against current main. Their older Governance Evidence Provider/USI Context Service and DECISION_GATEWAY/CALDecisionAudit contracts are superseded by the canonical Decision Service, Identity Learning Service and Commerce-owned signed CALPurchaseAudit/receipt revalidation path. Both marked superseded_by_mainline; source branches preserved; no old migrations or service implementations transplanted. Pending dispositions decrease by 2.",
     "Branch disposition review 2026-11-30: feature/commerce-multimarket-offers-rebased (85 unique commits, 18 paths; closed-unmerged PR #102) was compared against current Commerce, BFF, API Gateway and Wardrobe implementations. Main already contains market operating context, FX/fulfillment/tax/payment quote models, authoritative quote freshness, landed-cost comparison and market-aware checkout; it adds later CAL receipts, offer/cart revalidation, refunds, outbox and current schema. The branch's checkout_landed_cost_revalidation capability is false, matching main, so it does not close the remaining gate. Marked superseded_by_mainline; old migrations/BFF not transplanted. Pending dispositions decrease from 130 to 129. Also corrected current changed-file counts for the three previously reviewed PNELLY/Twin branches to match fresh compare results (36, 28, 56).",
-    "Branch disposition review 2026-11-30: feat/resource-bound-media-consent-v2 (head 4a9c64faec6f805792ec5bdc806b5d022a503514; 8 unique commits; 6 changed paths; 511 commits behind current main) was compared against current Identity Learning, API Gateway and tests. The resource_id migration and exact resource/scoped consent contract are present in main; the old verify_consent API is superseded by verify_resource_bound_consent and current main adds bundle expiry/revocation, Twin/CIL cleanup outboxes, DSI capture receipts and provider-specific consent. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 129 to 128."
+    "Branch disposition review 2026-11-30: feat/resource-bound-media-consent-v2 (head 4a9c64faec6f805792ec5bdc806b5d022a503514; 8 unique commits; 6 changed paths; 511 commits behind current main) was compared against current Identity Learning, API Gateway and tests. The resource_id migration and exact resource/scoped consent contract are present in main; the old verify_consent API is superseded by verify_resource_bound_consent and current main adds bundle expiry/revocation, Twin/CIL cleanup outboxes, DSI capture receipts and provider-specific consent. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 129 to 128.",
+    "Branch disposition review 2026-11-30: feat/wardrobe-verified-purchase-ingestion (head 8c63c18475763b4db5b9b1e0ca6cfd92a20e4777; 17 unique commits; 10 changed paths; 512 commits behind current main) was compared against Commerce, Sync and Wardrobe. Main already implements verified Stripe paid-order outbox, authenticated Sync lease/validate/deliver/ack, and idempotent owner/order-line Wardrobe materialization. The branch-specific outbox migration is superseded by the generic commerce_outbox_events schema. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 128 to 127."
   ],
   "orphan_batch": [
     {
@@ -148,7 +149,7 @@
       "head_sha": "8c63c18475763b4db5b9b1e0ca6cfd92a20e4777",
       "ahead_by": 17,
       "changed_files_count": 10,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_incorporated_into_main"
     },
     {
       "branch": "feature/cal-bound-cart-checkout-authorization-2026-11-10",
@@ -3338,11 +3339,18 @@
       "associated_prs": [],
       "unique_commits_vs_main": 17,
       "changed_files_count": 10,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 17 unique commits and 10 changed paths against current main. The verified purchase ownership contract is present in current Commerce, Sync and Wardrobe: only a verified paid Stripe settlement emits the durable commerce.order.paid outbox event; the Sync worker leases and validates it, sends immutable order lines to Wardrobe's internal /v1/purchases/verified endpoint, and acknowledges only after acceptance; Wardrobe stores owner/order-line/event provenance and deduplicates replay. The branch-specific VerifiedPurchaseOutbox migration is superseded by the newer generic commerce_outbox_events schema and lease/ack/retry/dead-letter API. Main additionally contains refund financial snapshots, ownership invariants, CAL receipts, Shopify compensation and broader Wardrobe capabilities. Marked incorporated by functional equivalence; branch preserved, no old migration replayed.",
+      "review_required": false,
+      "comparison_status": "reviewed_incorporated_into_main",
+      "disposition_evidence": [
+        "services/commerce-service/README.md on main: verified Stripe settlement writes commerce.order.paid to commerce_outbox_events in the same transaction; only verified paid events emit ownership.",
+        "services/sync-service/README.md and app/worker.py on main: worker leases events, validates ownership_authority=verified_payment, maps immutable order lines to Wardrobe /v1/purchases/verified, and acknowledges only after every line is accepted; retry/dead-letter is durable.",
+        "services/wardrobe-service/README.md and app/main.py on main: internal verified-purchase endpoint accepts only trusted paid events and stores owner/order-line/event/quantity/currency/price/time provenance idempotently.",
+        "services/wardrobe-service/migrations/0005_verified_purchase_ownership.sql on main: current schema owns purchase provenance; no separate legacy VerifiedPurchaseOutbox table is needed.",
+        "docs/product/cirvanna-master-product-engineering-checklist.md on main: explicitly records verified purchase-to-Wardrobe ownership implementation while leaving live worker deployment, replay and monitoring as production evidence gates."
+      ]
     },
     {
       "branch": "feat/wardrobe-verified-purchase-ownership",
