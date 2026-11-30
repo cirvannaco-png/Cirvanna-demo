@@ -23,15 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 129,
+    "pending_disposition": 128,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 12,
+      "unique_commits_require_review": 11,
       "comparison_unresolved": 2,
-      "reviewed_superseded_by_mainline": 5
+      "reviewed_superseded_by_mainline": 5,
+      "reviewed_incorporated_into_main": 1
     },
-    "incorporated_into_main": 1,
+    "incorporated_into_main": 2,
     "superseded_by_mainline": 6
   },
   "reconciliation_notes": [
@@ -54,7 +55,8 @@
     "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132.",
     "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion.",
     "CAL branch disposition review 2026-11-30: feature/end-to-end-cal-purchase-governance (119 unique commits, 32 paths; closed-unmerged PR #62) and feature/cal-bound-cart-checkout-authorization-2026-11-10 (31 unique commits, 11 paths) were compared against current main. Their older Governance Evidence Provider/USI Context Service and DECISION_GATEWAY/CALDecisionAudit contracts are superseded by the canonical Decision Service, Identity Learning Service and Commerce-owned signed CALPurchaseAudit/receipt revalidation path. Both marked superseded_by_mainline; source branches preserved; no old migrations or service implementations transplanted. Pending dispositions decrease by 2.",
-    "Branch disposition review 2026-11-30: feature/commerce-multimarket-offers-rebased (85 unique commits, 18 paths; closed-unmerged PR #102) was compared against current Commerce, BFF, API Gateway and Wardrobe implementations. Main already contains market operating context, FX/fulfillment/tax/payment quote models, authoritative quote freshness, landed-cost comparison and market-aware checkout; it adds later CAL receipts, offer/cart revalidation, refunds, outbox and current schema. The branch's checkout_landed_cost_revalidation capability is false, matching main, so it does not close the remaining gate. Marked superseded_by_mainline; old migrations/BFF not transplanted. Pending dispositions decrease from 130 to 129. Also corrected current changed-file counts for the three previously reviewed PNELLY/Twin branches to match fresh compare results (36, 28, 56)."
+    "Branch disposition review 2026-11-30: feature/commerce-multimarket-offers-rebased (85 unique commits, 18 paths; closed-unmerged PR #102) was compared against current Commerce, BFF, API Gateway and Wardrobe implementations. Main already contains market operating context, FX/fulfillment/tax/payment quote models, authoritative quote freshness, landed-cost comparison and market-aware checkout; it adds later CAL receipts, offer/cart revalidation, refunds, outbox and current schema. The branch's checkout_landed_cost_revalidation capability is false, matching main, so it does not close the remaining gate. Marked superseded_by_mainline; old migrations/BFF not transplanted. Pending dispositions decrease from 130 to 129. Also corrected current changed-file counts for the three previously reviewed PNELLY/Twin branches to match fresh compare results (36, 28, 56).",
+    "Branch disposition review 2026-11-30: feat/resource-bound-media-consent-v2 (head 4a9c64faec6f805792ec5bdc806b5d022a503514; 8 unique commits; 6 changed paths; 511 commits behind current main) was compared against current Identity Learning, API Gateway and tests. The resource_id migration and exact resource/scoped consent contract are present in main; the old verify_consent API is superseded by verify_resource_bound_consent and current main adds bundle expiry/revocation, Twin/CIL cleanup outboxes, DSI capture receipts and provider-specific consent. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 129 to 128."
   ],
   "orphan_batch": [
     {
@@ -132,7 +134,7 @@
       "head_sha": "4a9c64faec6f805792ec5bdc806b5d022a503514",
       "ahead_by": 8,
       "changed_files_count": 6,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_incorporated_into_main"
     },
     {
       "branch": "feat/resource-bound-twin-consent",
@@ -2626,11 +2628,18 @@
       "associated_prs": [],
       "unique_commits_vs_main": 8,
       "changed_files_count": 6,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 8 unique commits and 6 changed paths against current main. The resource-bound consent migration and resource_id/scoped-consent semantics are present in main. The branch's ConsentVerifyIn/verify_consent API is superseded by main's verify_resource_bound_consent, which checks subject, consent bundle/version, exact resource, required scopes, active expiry and revocation; current main additionally handles exact-resource bundle revocation, consent-expiry revocation, Twin/CIL cleanup outboxes, DSI capture challenges/receipts and skin-analysis provider receipts. Current main tests explicitly cover resource-bound grants, cross-resource mismatch, scope, revocation, expiry and cleanup. Marked incorporated by functional equivalence; branch commits are not ancestry-merged and source branch remains preserved.",
+      "review_required": false,
+      "comparison_status": "reviewed_incorporated_into_main",
+      "disposition_evidence": [
+        "services/identity-learning-service/migrations/0003_resource_bound_media_consent.sql on main includes resource_id and the resource-bound lookup index.",
+        "services/identity-learning-service/app/main.py on main: verify_resource_bound_consent checks subject_id, consent_id, consent_version, exact resource_id, active grants, required scopes, expiry and revocation.",
+        "services/identity-learning-service/app/main.py on main: revocation/expiry revoke exact resource bundles and enqueue durable Twin Registry and CIL provider cleanup outboxes.",
+        "services/identity-learning-service/tests/test_main.py on main: tests cover exact resource-bound grants, required scopes, consent mismatch, revocation, expiry and downstream cleanup.",
+        "services/api-gateway/app/main.py on main: current consent verification/revocation proxies use the canonical Identity Learning service contract."
+      ]
     },
     {
       "branch": "feat/resource-bound-twin-consent",
