@@ -1430,6 +1430,8 @@ def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack
 
 
 def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
+    from app import shopify
+
     seeded = seed_offer(stock=4)
     db = TEST_SESSION()
     order, _, _, case = _seed_shopify_compensation_case(db, seeded)
