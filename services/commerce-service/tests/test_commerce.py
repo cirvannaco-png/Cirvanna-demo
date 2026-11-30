@@ -1492,7 +1492,9 @@ def test_admin_operations_alert_ack_rejects_non_manual_review_events(client):
         json={"action": "acknowledged"},
     )
     assert response.status_code == 404
-    assert TEST_SESSION().get(main.CommerceManualReviewAcknowledgement, event_id) is None
+    db = TEST_SESSION()
+    assert db.get(main.CommerceManualReviewAcknowledgement, event_id) is None
+    db.close()
 
 
 def test_commerce_outbox_claims_manual_review_events_for_operations_consumer(client, monkeypatch):
@@ -1549,8 +1551,10 @@ def test_commerce_outbox_does_not_claim_unsupported_operations_events(client, mo
     )
     assert claimed.status_code == 200, claimed.text
     assert all(item["event_id"] != event_id for item in claimed.json()["events"])
-    row = TEST_SESSION().get(main.CommerceOutboxEvent, event_id)
+    db = TEST_SESSION()
+    row = db.get(main.CommerceOutboxEvent, event_id)
     assert row is not None and row.delivered_at is None and row.attempts == 0 and row.lease_owner is None
+    db.close()
 
 
 def test_merchant_listing_directory_is_owner_scoped_and_includes_variant_inventory(client):
