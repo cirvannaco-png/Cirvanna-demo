@@ -51,7 +51,8 @@
     "Branch disposition review 2026-11-30: feat/multi-market-commerce-current-main (head d9892c998bc4bef1d8975503b19e3b150dc89163; 10 unique commits; 8 changed paths) was reviewed against current main. Its commerce and sync symbols are a strict subset of mainline; the refund-capture behavior is superseded by main's order_total_minor-as-captured-total contract with separately validated merchandise_subtotal_minor and current regression coverage. The branch-only captured_total_minor column/migration is not replayed. Marked incorporated_into_main by functional equivalence, not ancestry; branch remains preserved. Pending branch dispositions decrease from 136 to 135.",
     "Branch disposition review 2026-11-30: feat/pnelly-runtime-persistent-twin-tryon (head 15522131a143f731b1155d5950e872f8910e4f16; 128 unique commits; 36 changed paths; 519 commits behind current main) was reviewed against current ownership boundaries. Its local persistent Twin store and create/get/delete API duplicate the canonical Twin Registry and conflict with the mainline architecture. Mainline Asset Service, API Gateway, Wardrobe and VTON contracts are newer and separately owned. Marked superseded_by_mainline; no cherry-pick, second registry, branch deletion or force-push. Pending branch dispositions decrease from 135 to 134.",
     "Branch disposition review 2026-11-30: feat/pnelly-canonical-identity-current-main (head 053584d227c333b6c09a513c43e155f311f85b04; 36 unique commits; 28 changed paths; 481 commits behind current main) was compared against the canonical PNELLY and Marketplace BFF implementations. Reviewed Xari/PNELLY and BFF symbols are strict subsets of current main; main includes resource-bound Look It consent, canonical identity compatibility, age-evidence, Complementer, Twin Registry, Try-On, appearance and expanded BFF routes. Marked superseded_by_mainline; no unique code was transplanted. Pending dispositions decrease from 134 to 133.",
-    "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132."
+    "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132.",
+    "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion."
   ],
   "orphan_batch": [
     {
@@ -2050,9 +2051,15 @@
       "changed_files_count": 24,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass.",
       "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "apps/dsi-android-capture/README.md on branch: implementation scaffold; not a released or trusted capture provider; client-side evidence generation only.",
+        "apps/dsi-android-capture/docs/PHYSICAL_DEVICE_TEST_MATRIX.md on branch: execution state BLOCKED / NOT RUN; no physical Android device, Google Play installation context or live Play Integrity credentials were attached.",
+        "services/vision-intelligence/app/dsi_capture_verification.py on branch: server-side verification contract exists, but mocked/unit contract tests are not live Google Play Integrity or physical-device proof.",
+        "Current main has not adopted the Android SDK/verifier branch; preserve as a candidate pending device evidence and policy review."
+      ]
     },
     {
       "branch": "feat/dsi-calibrated-color-measurement",
@@ -2139,9 +2146,15 @@
       "changed_files_count": 25,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete.",
       "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "apps/dsi-android-capture/validation/physical-device-acceptance.md on branch: Status NOT RUN; no physical-device or production Google Play Integrity verdict is claimed.",
+        ".gitmodules on branch: adds https://github.com/android/keyattestation.git; exact submodule commit, license compatibility and reproducible vendoring need verification before integration.",
+        "services/vision-intelligence/dsi-capture-verifier.example.env on branch: requires production package/signing identity, private Identity Learning credentials, and server-side Google Play Integrity credentials not supplied by Android clients.",
+        "Physical-device acceptance protocol requires camera/result timestamp binding, Android Key Attestation, Play Integrity, replay/deletion and calibrated colour protocol; all matrix rows are NOT RUN."
+      ]
     },
     {
       "branch": "feat/dsi-perception-and-consent-integration",
