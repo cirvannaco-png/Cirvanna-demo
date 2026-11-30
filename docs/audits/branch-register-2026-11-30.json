@@ -23,16 +23,16 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 125,
+    "pending_disposition": 124,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 8,
+      "unique_commits_require_review": 7,
       "comparison_unresolved": 2,
       "reviewed_superseded_by_mainline": 5,
-      "reviewed_incorporated_into_main": 4
+      "reviewed_incorporated_into_main": 5
     },
-    "incorporated_into_main": 5,
+    "incorporated_into_main": 6,
     "superseded_by_mainline": 6
   },
   "reconciliation_notes": [
@@ -59,7 +59,8 @@
     "Branch disposition review 2026-11-30: feat/resource-bound-media-consent-v2 (head 4a9c64faec6f805792ec5bdc806b5d022a503514; 8 unique commits; 6 changed paths; 511 commits behind current main) was compared against current Identity Learning, API Gateway and tests. The resource_id migration and exact resource/scoped consent contract are present in main; the old verify_consent API is superseded by verify_resource_bound_consent and current main adds bundle expiry/revocation, Twin/CIL cleanup outboxes, DSI capture receipts and provider-specific consent. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 129 to 128.",
     "Branch disposition review 2026-11-30: feat/wardrobe-verified-purchase-ingestion (head 8c63c18475763b4db5b9b1e0ca6cfd92a20e4777; 17 unique commits; 10 changed paths; 512 commits behind current main) was compared against Commerce, Sync and Wardrobe. Main already implements verified Stripe paid-order outbox, authenticated Sync lease/validate/deliver/ack, and idempotent owner/order-line Wardrobe materialization. The branch-specific outbox migration is superseded by the generic commerce_outbox_events schema. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 128 to 127.",
     "Branch disposition review 2026-11-30: feature/cal-purchase-receipts-2026-11-10 (head 24945de144139e88bcfbf2331541a02293458934; 1 unique commit; 1 changed path; 425 commits behind current main) was compared against API Gateway, Commerce and tests. The candidate-bound CAL purchase authorization, signed short-lived receipt and exact offer snapshot contract are present in main and extended with immutable Commerce audits and cart/checkout revalidation. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 127 to 126.",
-    "Branch disposition review 2026-11-30: governance/correct-crfp-scope-model (head 9ca6c8e2c89927df1903b6d7a4d55f945cbc0693; 4 unique commits; 4 changed paths; 535 commits behind current main) was reviewed. Canonical CRFP naming/two-scope distinction were already in main; the branch's more detailed scope matrix, legacy candidate quarantine and promotion checklist were ported into ADR-0003, preserving ADR-0002 as historical/superseded. Marked incorporated_into_main by documentation equivalence; source branch preserved. Pending dispositions decrease from 126 to 125."
+    "Branch disposition review 2026-11-30: governance/correct-crfp-scope-model (head 9ca6c8e2c89927df1903b6d7a4d55f945cbc0693; 4 unique commits; 4 changed paths; 535 commits behind current main) was reviewed. Canonical CRFP naming/two-scope distinction were already in main; the branch's more detailed scope matrix, legacy candidate quarantine and promotion checklist were ported into ADR-0003, preserving ADR-0002 as historical/superseded. Marked incorporated_into_main by documentation equivalence; source branch preserved. Pending dispositions decrease from 126 to 125.",
+    "Branch disposition review 2026-11-30: integration/cil-runtime-hardening-mainline (6 unique commits, 6 changed paths) was compared against current Intelligence Service, Decision Service, tests and architecture docs. All branch-defined functions/tests are present in main; main adds canonical Identity Learning consent revocation, in-flight task cleanup, outcome replay idempotency, wrong-context CAL receipt checks, age attestation and more governance. Architecture document is identical. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 125 to 124."
   ],
   "orphan_batch": [
     {
@@ -228,7 +229,7 @@
       "head_sha": "f75342dc82dda9f38f55dfd35f838eccba3655a0",
       "ahead_by": 6,
       "changed_files_count": 6,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_incorporated_into_main"
     },
     {
       "branch": "integration/commerce-multimarket-mainline",
@@ -6842,11 +6843,18 @@
       "associated_prs": [],
       "unique_commits_vs_main": 6,
       "changed_files_count": 6,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 6 unique commits and 6 changed paths against current main. The CIL durable Intelligence Service, source-rights/evidence registry, provider consent/task lifecycle, outcomes and CAL review queue are present in main. Main's services/intelligence-service/app/main.py and tests are strict supersets of the branch, adding canonical Identity Learning consent revocation, in-flight task deletion/reaper safeguards, outcome replay idempotency and wrong-context CAL receipt rejection. Decision Service on main also adds CIL review enforcement, age attestation and additional governance. The branch's architecture document is identical to main. Marked incorporated by functional equivalence; source branch preserved.",
+      "review_required": false,
+      "comparison_status": "reviewed_incorporated_into_main",
+      "disposition_evidence": [
+        "services/intelligence-service/app/main.py on main: all branch-defined functions/classes are present; main adds canonical Identity Learning consent verifier, provider revocation race handling, task tombstones, terminal deletion and outcome replay controls.",
+        "services/intelligence-service/tests/test_service.py on main: branch tests are present and main adds consent revocation, in-flight task cleanup, ambiguous contributor rejection, replay idempotency and wrong-context CAL receipt tests.",
+        "services/intelligence-service/README.md on main: CIL service, provider consent, rights registry, cohort threshold and deployment gates are documented; main version is longer and more current.",
+        "services/decision-service/app/main.py on main: all branch-defined CIL review bridge functions are present; main adds CIL enforcement, age attestation and additional governance controls.",
+        "docs/architecture/cirvanna-intelligence-layer.md is identical between branch and main."
+      ]
     },
     {
       "branch": "integration/commerce-multimarket-mainline",
