@@ -37,7 +37,8 @@
     "Last activity uses the latest associated PR update timestamp where available. Branch-head commit timestamps for branches without PRs are still to be fetched; null means not yet verified, not no activity.",
     "A branch disposition is assigned only where the available graph/compare evidence supports it. Pending rows are intentionally not given a false final disposition.",
     "PR #366 was closed as superseded by PR #365 only after verifying that #366's head is an ancestor of #365 and all 79 changed files appear in #365's 130-file diff. The #366 branch remains preserved.",
-    "PR #365 is still a large draft integration (130 files, 51 commits, 8,979 additions); it is not approved for merge and must be decomposed/reviewed before integration."
+    "PR #365 is still a large draft integration (130 files, 51 commits, 8,979 additions); it is not approved for merge and must be decomposed/reviewed before integration.",
+    "A second audit batch compared ten recent closed-unmerged visual PR branches (#349–#364) with active PR #365. All ten have diverged commit histories (each branch is ahead of #365 by 3–26 commits); file-path overlap exists for nine, but this is not proof of implementation preservation. PR #361 additionally has seven changed paths absent from #365. These branches remain pending review and were not closed/deleted or labelled incorporated."
   ],
   "orphan_batch": [
     {
@@ -8815,6 +8816,127 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
+    }
+  ],
+  "recent_closed_unmerged_pr_audit": [
+    {
+      "pr": 364,
+      "branch": "perf/bff-pool-pnelly-discovery",
+      "active_pr": 365,
+      "active_ahead": 354,
+      "branch_ahead": 5,
+      "changed_files": 2,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; file-path overlap alone does not prove the branch's exact implementation is preserved."
+    },
+    {
+      "pr": 363,
+      "branch": "fix/clickit-minor-and-status-fail-closed-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 355,
+      "branch_ahead": 24,
+      "changed_files": 5,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; keep the branch until exact diff and safety behavior are reviewed."
+    },
+    {
+      "pr": 361,
+      "branch": "feat/proprietary-visual-models-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 352,
+      "branch_ahead": 3,
+      "changed_files": 82,
+      "files_in_active_pr": false,
+      "missing_files": [
+        ".github/workflows/cvi-model-training-runtime.yml",
+        "services/visual-model-training-runtime/Dockerfile",
+        "services/visual-model-training-runtime/README.md",
+        "services/visual-model-training-runtime/build_image.sh",
+        "services/visual-model-training-runtime/entrypoint.sh",
+        "services/visual-model-training-runtime/requirements.txt",
+        "tests/model_evaluation/test_twin_geometry_evaluation.py"
+      ],
+      "disposition": "pending_review",
+      "reason": "Seven changed paths are absent from the active PR diff; unique work must be preserved or explicitly rejected."
+    },
+    {
+      "pr": 359,
+      "branch": "fix/lookit-safety-status-forwarding-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 355,
+      "branch_ahead": 26,
+      "changed_files": 5,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; file-path overlap alone does not prove the branch's exact implementation is preserved."
+    },
+    {
+      "pr": 358,
+      "branch": "feat/cvi-proprietary-models-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 356,
+      "branch_ahead": 26,
+      "changed_files": 64,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; review exact implementation differences before any consolidation."
+    },
+    {
+      "pr": 357,
+      "branch": "feat/clickit-image-to-image-benchmark-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 355,
+      "branch_ahead": 19,
+      "changed_files": 9,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; file-path overlap alone does not prove the benchmark implementation is preserved."
+    },
+    {
+      "pr": 356,
+      "branch": "fix/lookit-face-mask-before-inference-2026-11-28",
+      "active_pr": 365,
+      "active_ahead": 355,
+      "branch_ahead": 14,
+      "changed_files": 6,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; verify detector ordering and mask fail-closed behavior before consolidation."
+    },
+    {
+      "pr": 349,
+      "branch": "feat/cvi-foundation-2026-11-27",
+      "active_pr": 365,
+      "active_ahead": 356,
+      "branch_ahead": 11,
+      "changed_files": 9,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; do not treat path overlap as proof of exact implementation preservation."
+    },
+    {
+      "pr": 350,
+      "branch": "feat/lookit-training-foundation-2026-11-27",
+      "active_pr": 365,
+      "active_ahead": 356,
+      "branch_ahead": 22,
+      "changed_files": 8,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; keep the branch until training/runtime differences are reviewed."
+    },
+    {
+      "pr": 351,
+      "branch": "feat/clickit-training-foundation-2026-11-27",
+      "active_pr": 365,
+      "active_ahead": 356,
+      "branch_ahead": 19,
+      "changed_files": 8,
+      "files_in_active_pr": true,
+      "disposition": "pending_review",
+      "reason": "Diverged commit history; keep the branch until training/evaluation differences are reviewed."
     }
   ]
 }
