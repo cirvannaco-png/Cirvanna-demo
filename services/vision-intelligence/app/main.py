@@ -34,6 +34,7 @@ from urllib.parse import urlsplit
 SERVICE = "cirvanna-vision-intelligence"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 25_000_000
+MAX_POSE_MODEL_BYTES = 64 * 1024 * 1024
 MAX_PAGE_SIZE = 100
 MAX_MARKETPLACE_CANDIDATES = 1000
 # Immutable reviewed model source. Changing this pin requires a code review and re-evaluation.
@@ -112,25 +113,31 @@ def _model_configured() -> tuple[bool, str]:
     return True, "configured"
 
 
-def _pose_model_configured() -> tuple[bool, str]:
+def _read_pinned_pose_model_asset() -> tuple[bytes | None, str]:
+    """Read once, bound the size, and verify the exact bytes passed to MediaPipe."""
     model_path = os.getenv("POSE_LANDMARKER_MODEL_PATH", "").strip()
     expected = os.getenv("POSE_LANDMARKER_MODEL_SHA256", "").strip().lower()
     if not model_path or not SHA256.fullmatch(expected):
-        return False, "pose_model_path_and_sha256_required"
-    path = Path(model_path)
-    if not path.is_file():
-        return False, "pose_model_asset_missing"
+        return None, "pose_model_path_and_sha256_required"
     try:
-        digest_builder = hashlib.sha256()
-        with path.open("rb") as model_file:
-            for chunk in iter(lambda: model_file.read(1024 * 1024), b""):
-                digest_builder.update(chunk)
-        digest = digest_builder.hexdigest()
-    except OSError:
-        return False, "pose_model_asset_unreadable"
-    if not hmac.compare_digest(digest, expected):
-        return False, "pose_model_sha256_mismatch"
-    return True, "configured"
+        resolved_path = Path(model_path).resolve(strict=True)
+        with resolved_path.open("rb") as model_file:
+            model_asset = model_file.read(MAX_POSE_MODEL_BYTES + 1)
+    except (OSError, RuntimeError):
+        return None, "pose_model_asset_unreadable"
+    if len(model_asset) > MAX_POSE_MODEL_BYTES:
+        return None, "pose_model_asset_too_large"
+    if not model_asset:
+        return None, "pose_model_asset_empty"
+    actual = hashlib.sha256(model_asset).hexdigest()
+    if not hmac.compare_digest(actual, expected):
+        return None, "pose_model_sha256_mismatch"
+    return model_asset, "configured"
+
+
+def _pose_model_configured() -> tuple[bool, str]:
+    model_asset, reason = _read_pinned_pose_model_asset()
+    return model_asset is not None, reason
 
 
 def _clip():
@@ -192,8 +199,10 @@ app.router.lifespan_context = _lifespan
 def _pose():
     global _POSE_LANDMARKER
     if _POSE_LANDMARKER is None:
-        configured, reason = _pose_model_configured()
-        if not configured:
+        # Do not validate a path and later ask MediaPipe to reopen it: that creates
+        # a replacement window between digest verification and model loading.
+        model_asset, reason = _read_pinned_pose_model_asset()
+        if model_asset is None:
             raise HTTPException(503, detail={"code": "POSE_MODEL_NOT_CONFIGURED", "reason": reason})
         try:
             import mediapipe as mp
@@ -201,7 +210,7 @@ def _pose():
             from mediapipe.tasks.python import vision
 
             options = vision.PoseLandmarkerOptions(
-                base_options=python.BaseOptions(model_asset_path=os.environ["POSE_LANDMARKER_MODEL_PATH"]),
+                base_options=python.BaseOptions(model_asset_buffer=model_asset),
                 running_mode=vision.RunningMode.IMAGE,
                 num_poses=1,
                 min_pose_detection_confidence=0.6,
@@ -210,6 +219,8 @@ def _pose():
                 output_segmentation_masks=False,
             )
             _POSE_LANDMARKER = vision.PoseLandmarker.create_from_options(options)
+        except HTTPException:
+            raise
         except Exception as exc:
             raise HTTPException(503, detail={"code": "POSE_MODEL_LOAD_FAILED"}) from exc
     return _POSE_LANDMARKER
