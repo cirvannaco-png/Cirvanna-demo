@@ -1452,6 +1452,64 @@ def test_admin_operations_alert_ack_rejects_non_manual_review_events(client):
     assert TEST_SESSION().get(main.CommerceManualReviewAcknowledgement, event_id) is None
 
 
+def test_commerce_outbox_claims_manual_review_events_for_operations_consumer(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert any(item["event_id"] == event_id for item in claimed.json()["events"])
+
+
+def test_commerce_outbox_does_not_claim_unsupported_operations_events(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="manual_review_ack",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.operations.manual_review.acknowledged",
+        schema_version=1,
+        payload={"event_id": event_id, "event_type": "commerce.operations.manual_review.acknowledged"},
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert all(item["event_id"] != event_id for item in claimed.json()["events"])
+    row = TEST_SESSION().get(main.CommerceOutboxEvent, event_id)
+    assert row is not None and row.delivered_at is None and row.attempts == 0 and row.lease_owner is None
+
+
 def test_merchant_listing_directory_is_owner_scoped_and_includes_variant_inventory(client):
     offer = seed_offer(stock=7, price_minor=129900)
     seller = auth("merchant-1", "merchant")
