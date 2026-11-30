@@ -45,6 +45,18 @@ class ReleaseGateValidationTests(unittest.TestCase):
         })
         self.assertEqual(validate_release_gates(document), [])
 
+    def test_appearance_deletion_reconciliation_fails_closed_without_provider_credentials(self):
+        workflow = (
+            ROOT / ".github" / "workflows" / "appearance-deletion-reconciliation.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("APPEARANCE_SERVICE_URL", workflow)
+        self.assertIn("APPEARANCE_SERVICE_TOKEN", workflow)
+        self.assertIn("::error::", workflow)
+        self.assertGreaterEqual(workflow.count("exit 1"), 2)
+        self.assertNotIn("exit 0", workflow)
+        self.assertIn('curl --fail-with-body', workflow)
+        self.assertIn('POST "${base}/internal/v1/deletions/process?limit=100"', workflow)
+
     def test_ready_release_with_open_required_gate_is_invalid(self):
         document = copy.deepcopy(self.document)
         document["release_status"] = "ready"

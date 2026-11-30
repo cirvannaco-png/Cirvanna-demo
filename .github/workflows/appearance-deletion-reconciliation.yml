@@ -23,8 +23,8 @@ jobs:
           APPEARANCE_SERVICE_TOKEN: ${{ secrets.APPEARANCE_SERVICE_TOKEN }}
         run: |
           if [ -z "$APPEARANCE_SERVICE_URL" ] || [ -z "$APPEARANCE_SERVICE_TOKEN" ]; then
-            echo "::warning::Configure APPEARANCE_SERVICE_URL and APPEARANCE_SERVICE_TOKEN repository secrets to enable deletion reconciliation."
-            exit 0
+            echo "::error::Configure APPEARANCE_SERVICE_URL and APPEARANCE_SERVICE_TOKEN repository secrets; deletion reconciliation cannot run without the provider."
+            exit 1
           fi
       - name: Process queued appearance deletions
         env:
@@ -33,8 +33,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$APPEARANCE_SERVICE_URL" ] || [ -z "$APPEARANCE_SERVICE_TOKEN" ]; then
-            echo "Deletion reconciliation is not configured; no request was sent."
-            exit 0
+            echo "::error::Deletion reconciliation is not configured; no request was sent."
+            exit 1
           fi
           base="${APPEARANCE_SERVICE_URL%/}"
           curl --fail-with-body --silent --show-error \
