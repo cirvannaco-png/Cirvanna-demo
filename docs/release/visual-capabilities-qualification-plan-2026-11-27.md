@@ -1,6 +1,6 @@
 # Cirvanna visual-capability production qualification plan
-**Date:** 2026-11-27  
-**Scope:** Persistent Virtual Twin, Virtual Try-On, Click It, and Look It  
+**Date:** 2026-11-27
+**Scope:** Persistent Virtual Twin, Virtual Try-On, Click It, and Look It
 **Status:** Qualification plan only. No capability is certified by this document.
 
 This plan separates implementation, operational readiness, model quality, privacy, and release approval. A green unit-test suite is necessary but insufficient. Each gate remains blocked until the required real-provider, independently reviewed evidence is attached to the exact release commit.
