@@ -23,17 +23,17 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 124,
+    "pending_disposition": 123,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
-      "unique_commits_require_review": 7,
+      "unique_commits_require_review": 6,
       "comparison_unresolved": 2,
-      "reviewed_superseded_by_mainline": 5,
+      "reviewed_superseded_by_mainline": 6,
       "reviewed_incorporated_into_main": 5
     },
     "incorporated_into_main": 6,
-    "superseded_by_mainline": 6
+    "superseded_by_mainline": 7
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -60,7 +60,8 @@
     "Branch disposition review 2026-11-30: feat/wardrobe-verified-purchase-ingestion (head 8c63c18475763b4db5b9b1e0ca6cfd92a20e4777; 17 unique commits; 10 changed paths; 512 commits behind current main) was compared against Commerce, Sync and Wardrobe. Main already implements verified Stripe paid-order outbox, authenticated Sync lease/validate/deliver/ack, and idempotent owner/order-line Wardrobe materialization. The branch-specific outbox migration is superseded by the generic commerce_outbox_events schema. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 128 to 127.",
     "Branch disposition review 2026-11-30: feature/cal-purchase-receipts-2026-11-10 (head 24945de144139e88bcfbf2331541a02293458934; 1 unique commit; 1 changed path; 425 commits behind current main) was compared against API Gateway, Commerce and tests. The candidate-bound CAL purchase authorization, signed short-lived receipt and exact offer snapshot contract are present in main and extended with immutable Commerce audits and cart/checkout revalidation. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 127 to 126.",
     "Branch disposition review 2026-11-30: governance/correct-crfp-scope-model (head 9ca6c8e2c89927df1903b6d7a4d55f945cbc0693; 4 unique commits; 4 changed paths; 535 commits behind current main) was reviewed. Canonical CRFP naming/two-scope distinction were already in main; the branch's more detailed scope matrix, legacy candidate quarantine and promotion checklist were ported into ADR-0003, preserving ADR-0002 as historical/superseded. Marked incorporated_into_main by documentation equivalence; source branch preserved. Pending dispositions decrease from 126 to 125.",
-    "Branch disposition review 2026-11-30: integration/cil-runtime-hardening-mainline (6 unique commits, 6 changed paths) was compared against current Intelligence Service, Decision Service, tests and architecture docs. All branch-defined functions/tests are present in main; main adds canonical Identity Learning consent revocation, in-flight task cleanup, outcome replay idempotency, wrong-context CAL receipt checks, age attestation and more governance. Architecture document is identical. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 125 to 124."
+    "Branch disposition review 2026-11-30: integration/cil-runtime-hardening-mainline (6 unique commits, 6 changed paths) was compared against current Intelligence Service, Decision Service, tests and architecture docs. All branch-defined functions/tests are present in main; main adds canonical Identity Learning consent revocation, in-flight task cleanup, outcome replay idempotency, wrong-context CAL receipt checks, age attestation and more governance. Architecture document is identical. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 125 to 124.",
+    "Branch review 2026-11-30: feature/cal-gateway-integration-v2 (23 unique commits, 8 paths) is superseded by current Decision Service, API Gateway and BFF candidate-envelope CAL ownership; its BFF-local governance helper must not reintroduce a second policy authority. feature/complementer-personal-aesthetic-intelligence remains pending because it contains unique unvalidated modules and current Complementer is still scaffold/unchecked for Twin/Try-On. fix/vision-pose-model-integrity remains pending because its source-pinned digest lacks artifact provenance and its path-based MediaPipe reopen retains TOCTOU; PR #365 fixes TOCTOU but still needs an approved artifact pin. fix/shopify-compensation-review remains pending until PR #381 lands the corrected operations inbox; its old delivery/ack semantics are not reused. Pending dispositions decrease from 124 to 123."
   ],
   "orphan_batch": [
     {
@@ -173,7 +174,7 @@
       "head_sha": "8278008b990f09d152e9039f579af6a95b2d6523",
       "ahead_by": 23,
       "changed_files_count": 8,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "reviewed_superseded_by_mainline"
     },
     {
       "branch": "feature/cal-offer-bound-boundary-2026-11-09",
@@ -3547,11 +3548,17 @@
       "associated_prs": [],
       "unique_commits_vs_main": 23,
       "changed_files_count": 8,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "disposition_reason": "Compared 23 unique commits and 8 changed paths against current main. This branch's BFF-local governance helper and CAL gateway integration are superseded by the canonical Decision Service, API Gateway and BFF candidate-envelope contract. Current BFF validates the returned CAL envelope and fails closed; API Gateway obtains candidate-bound CAL authorization and purchase receipts; Decision Service owns server policy, evidence and CIL feedback review. The branch's older governance.py/DECISION_GATEWAY_URL flow must not be reintroduced as a second policy owner or duplicate gateway. Source branch preserved.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/marketplace-bff/app/main.py on main: _validate_cal_discovery_envelope validates subject/candidate/product/variant/catalog-version/offer binding and CAL verdict before product response.",
+        "services/api-gateway/app/main.py on main: current candidate-bound CAL authorization and signed purchase receipt routes are authoritative.",
+        "services/decision-service/app/main.py and README on main: server-owned policy, evidence arbitration, CIL feedback review and final decision contracts are owned by Decision Service.",
+        "The branch-only services/marketplace-bff/app/governance.py implements an older BFF-local policy helper; it is not present in main and must not become a second CAL authority."
+      ]
     },
     {
       "branch": "feature/cal-offer-bound-boundary-2026-11-09",
@@ -3981,9 +3988,16 @@
       "changed_files_count": 20,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition_reason": "Unique candidate work remains pending review: the branch adds personal_aesthetic, preference_feedback, product_intelligence and skin_scenario modules that are not present in current main. Main's recommendation-service is still explicitly an implementation scaffold, and the master product checklist leaves Complementer suggestions and Upgrade my look mode in Twin/Try-On unchecked. Do not merge wholesale: review scoring provenance, user-consent and preference-learning boundaries, advisory-only authority, non-diagnostic skin language, product evidence rights, and per-item acceptance. Selectively port only tested modules into the current recommendation-service contract; retain this branch pending.",
       "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Branch adds unique modules services/recommendation-service/app/personal_aesthetic.py, preference_feedback.py, product_intelligence.py and skin_scenario.py; these are not in main.",
+        "docs/architecture/runtime-source-registry.json on main labels services/recommendation-service as Complementer implementation-scaffold.",
+        "docs/product/cirvanna-master-product-engineering-checklist.md on main leaves optional Complementer suggestions and Upgrade my look mode into Twin/Try-On unchecked.",
+        "README.md on main defines Complementer as optional/advisory and not an authority over Catalog/Commerce product truth, NPL, FCI or CAL.",
+        "No independent evaluation evidence establishes aesthetic-fit calibration, preference-feedback quality, product-claim rights or safe skin-scenario behavior."
+      ]
     },
     {
       "branch": "feature/complete-appearance-transformation",
@@ -6000,9 +6014,15 @@
       "changed_files_count": 6,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence.",
       "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Branch test test_sync_outbox_does_not_claim_manual_review_events conflicts with current services/sync-service/app/worker.py, which explicitly delivers signed manual-review events to the operator sink before acknowledging the outbox event.",
+        "Branch list_manual_review_queue filters on delivered_at IS NULL and acknowledge_manual_review_event mutates delivered_at, conflating webhook delivery with human acknowledgment.",
+        "Current main docs/commerce/shopify-commerce-connector.md documents admin operations alerts, but the Commerce endpoints were absent; PR #381 implements the documented routes with a separate acknowledgment table and keeps underlying refund/fulfillment cases blocked.",
+        "PR #381 remains open pending exact-head CI; no merge or production readiness is claimed."
+      ]
     },
     {
       "branch": "fix/shopify-prepayment-hold-revalidation",
@@ -6350,9 +6370,15 @@
       "changed_files_count": 2,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition_reason": "Unique source-pin candidate remains pending provenance review. This branch hard-codes PINNED_POSE_MODEL_SHA256 and tests configuration against that value, but its _pose() still passes model_asset_path after validation and retains a digest TOCTOU window. PR #365 now loads bounded bytes once, verifies the exact bytes and passes model_asset_buffer; it still uses deployment-provided expected SHA. Before adopting this branch's source pin, tie the digest to an approved, licensed, immutable model artifact manifest and then bind that reviewed pin to the exact-byte loader. Do not adopt the orphan hash without provenance.",
       "review_required": true,
-      "comparison_status": "unique_commits_require_review"
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Branch services/vision-intelligence/app/main.py defines PINNED_POSE_MODEL_SHA256=4eaa5e…cec4ad and verifies the configured digest against that source constant.",
+        "The same branch's _pose() still uses model_asset_path after validation, so replacement between hash and MediaPipe reopen remains possible.",
+        "PR #365 head e9be688d039ed8e98a43f0576ac65e5dc7cca37f fixes the path TOCTOU by loading a bounded buffer, hashing those exact bytes and using model_asset_buffer.",
+        "Current docs/research/model-candidate-register.md does not yet establish the orphan digest's artifact provenance, license or immutable source manifest."
+      ]
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
