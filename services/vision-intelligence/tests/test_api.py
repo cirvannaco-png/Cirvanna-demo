@@ -102,9 +102,8 @@ def test_pose_loader_rejects_replaced_asset_after_readiness_check(tmp_path, monk
     monkeypatch.setenv("POSE_LANDMARKER_MODEL_SHA256", hashlib.sha256(originally_pinned).hexdigest())
     monkeypatch.setattr(main, "_POSE_LANDMARKER", None)
 
-    # Simulate a readiness check that succeeded before the file was replaced.
-    monkeypatch.setattr(main, "_pose_model_configured", lambda: (True, "configured"))
-    with pytest.raises(Exception) as exc:
+    # The path now contains replacement bytes while the deployment pin is unchanged.
+    with pytest.raises(HTTPException) as exc:
         main._pose()
 
     assert getattr(exc.value, "status_code", None) == 503
