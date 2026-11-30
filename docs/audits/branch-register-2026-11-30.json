@@ -23,7 +23,7 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 3,
     "archived_after_preservation": 12,
-    "pending_disposition": 137,
+    "pending_disposition": 123,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -33,7 +33,7 @@
       "reviewed_incorporated_into_main": 5
     },
     "incorporated_into_main": 6,
-    "superseded_by_mainline": 7
+    "superseded_by_mainline": 21
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -61,7 +61,8 @@
     "Branch disposition review 2026-11-30: feature/cal-purchase-receipts-2026-11-10 (head 24945de144139e88bcfbf2331541a02293458934; 1 unique commit; 1 changed path; 425 commits behind current main) was compared against API Gateway, Commerce and tests. The candidate-bound CAL purchase authorization, signed short-lived receipt and exact offer snapshot contract are present in main and extended with immutable Commerce audits and cart/checkout revalidation. Marked incorporated_into_main by functional equivalence; branch preserved. Pending dispositions decrease from 127 to 126.",
     "Branch disposition review 2026-11-30: governance/correct-crfp-scope-model (head 9ca6c8e2c89927df1903b6d7a4d55f945cbc0693; 4 unique commits; 4 changed paths; 535 commits behind current main) was reviewed. Canonical CRFP naming/two-scope distinction were already in main; the branch's more detailed scope matrix, legacy candidate quarantine and promotion checklist were ported into ADR-0003, preserving ADR-0002 as historical/superseded. Marked incorporated_into_main by documentation equivalence; source branch preserved. Pending dispositions decrease from 126 to 125.",
     "Branch disposition review 2026-11-30: integration/cil-runtime-hardening-mainline (6 unique commits, 6 changed paths) was compared against current Intelligence Service, Decision Service, tests and architecture docs. All branch-defined functions/tests are present in main; main adds canonical Identity Learning consent revocation, in-flight task cleanup, outcome replay idempotency, wrong-context CAL receipt checks, age attestation and more governance. Architecture document is identical. Marked incorporated_into_main by functional equivalence; source branch preserved. Pending dispositions decrease from 125 to 124.",
-    "Branch review 2026-11-30: feature/cal-gateway-integration-v2 (23 unique commits, 8 paths) is superseded by current Decision Service, API Gateway and BFF candidate-envelope CAL ownership; its BFF-local governance helper must not reintroduce a second policy authority. feature/complementer-personal-aesthetic-intelligence remains pending because it contains unique unvalidated modules and current Complementer is still scaffold/unchecked for Twin/Try-On. fix/vision-pose-model-integrity remains pending because its source-pinned digest lacks artifact provenance and its path-based MediaPipe reopen retains TOCTOU; PR #365 fixes TOCTOU but still needs an approved artifact pin. fix/shopify-compensation-review remains pending until PR #381 lands the corrected operations inbox; its old delivery/ack semantics are not reused. Pending dispositions decrease from 124 to 123."
+    "Branch review 2026-11-30: feature/cal-gateway-integration-v2 (23 unique commits, 8 paths) is superseded by current Decision Service, API Gateway and BFF candidate-envelope CAL ownership; its BFF-local governance helper must not reintroduce a second policy authority. feature/complementer-personal-aesthetic-intelligence remains pending because it contains unique unvalidated modules and current Complementer is still scaffold/unchecked for Twin/Try-On. fix/vision-pose-model-integrity remains pending because its source-pinned digest lacks artifact provenance and its path-based MediaPipe reopen retains TOCTOU; PR #365 fixes TOCTOU but still needs an approved artifact pin. fix/shopify-compensation-review remains pending until PR #381 lands the corrected operations inbox; its old delivery/ack semantics are not reused. Pending dispositions decrease from 124 to 123.",
+    "Branch disposition review 2026-11-30: 14 newly observed audit/reconciliation branches were compared individually against canonical main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Each contains only a historical branch-register JSON update; the CRFP branch's ADR file has the same blob SHA as main. All 356 entries in those historical snapshots are present in the newer 371-branch register. Marked the 14 snapshot branches superseded_by_mainline, preserving all source refs; no runtime code was discarded and no source branch was deleted. Pending dispositions decrease from 137 to 123."
   ],
   "orphan_batch": [
     {
@@ -9045,10 +9046,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/cal-branch-dispositions-2026-11-30",
@@ -9058,10 +9065,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/cal-purchase-receipt-branch-disposition-2026-11-30",
@@ -9071,10 +9084,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/cil-runtime-branch-disposition-2026-11-30",
@@ -9084,10 +9103,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/commerce-refund-branch-disposition-2026-11-30",
@@ -9097,10 +9122,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 2,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/crfp-scope-adr-and-branch-disposition-2026-11-30",
@@ -9110,10 +9141,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/dsi-capture-branch-review-2026-11-30",
@@ -9123,10 +9160,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/multimarket-branch-disposition-2026-11-30",
@@ -9136,10 +9179,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/pnelly-identity-branch-disposition-2026-11-30",
@@ -9149,10 +9198,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/pnelly-twin-vton-branch-disposition-2026-11-30",
@@ -9162,10 +9217,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/remaining-critical-branch-review-2026-11-30",
@@ -9175,10 +9236,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/resource-consent-branch-disposition-2026-11-30",
@@ -9188,10 +9255,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "audit/wardrobe-purchase-branch-disposition-2026-11-30",
@@ -9201,10 +9274,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "reconcile/branch-register-mainline-2026-11-30",
@@ -9214,10 +9293,16 @@
       "associated_prs": [],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": "pending_disposition",
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Newly observed after the 356-branch mainline snapshot. Exact unique commit SHAs and full content-level integration have not yet been verified. Preserve branch and audit before any archival or rejection.",
-      "review_required": true
+      "disposition_reason": "Compared the exact branch head with canonical main. Each unique commit changes only docs/audits/branch-register-2026-11-30.json; the CRFP branch's additional ADR path has the same blob SHA as main (4ce28483f70294dc26ef07acb57044024b6b7a1d), so it contributes no unique ADR content. Every 356-entry historical register snapshot is represented by branch names/heads already in the newer 371-branch mainline register; no unique runtime/source implementation is present. The snapshot commits are superseded by the current register in PR #385. Source branches are preserved; no branch was deleted, force-pushed, or merged.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "Exact main...branch compare: only branch-register JSON differs for 13 branches; CRFP ADR blob SHA is identical to main.",
+        "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
+        "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
+      ]
     },
     {
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
