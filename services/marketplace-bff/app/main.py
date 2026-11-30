@@ -3574,7 +3574,10 @@ async def _verify_look_it_bundle(
         isinstance(data, dict) and data.get("verified") is True and data.get("active") is True
         and data.get("subject_id") == subject and data.get("consent_id") == consent_id
         and data.get("resource_id") == resource_id and data.get("consent_version") == consent_version
-        and isinstance(scopes, list) and {"image_processing", "look_it", declaration_scope}.issubset(set(scopes))
+        and isinstance(scopes, list) and {
+            "image_processing", "look_it", declaration_scope,
+            *(["guardian_authorized"] if require_guardian_authority else []),
+        }.issubset(set(scopes))
         and expiry is not None and expiry.astimezone(timezone.utc) > datetime.now(timezone.utc)
     ):
         raise HTTPException(403, detail={"code": "LOOK_IT_CONSENT_NOT_VERIFIED"})
