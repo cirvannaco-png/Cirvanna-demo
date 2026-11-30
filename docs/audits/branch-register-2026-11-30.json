@@ -23,17 +23,241 @@
     "merged_into_main": 203,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 135
+    "pending_disposition": 135,
+    "first_orphan_batch": {
+      "audited": 31,
+      "behind_only_no_unique_commits": 12,
+      "unique_commits_require_review": 17,
+      "comparison_unresolved": 2
+    }
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
-    "PR association and PR state are recorded for every branch. Branches with no PR were compared against main in the first orphan batch; 12 had zero unique commits, 17 had unique commits, and two comparisons returned 404 and remain unresolved.",
+    "First no-PR batch: 31 branches compared; 12 are behind-only with zero unique commits, 17 have unique commits across 17 branches requiring review, and 2 comparisons remain unresolved (404). The unique-file counts are recorded per branch.",
     "Last activity uses the latest associated PR update timestamp where available. Branch-head commit timestamps for branches without PRs are still to be fetched; null means not yet verified, not no activity.",
     "A branch disposition is assigned only where the available graph/compare evidence supports it. Pending rows are intentionally not given a false final disposition.",
     "PR #366 was closed as superseded by PR #365 only after verifying that #366's head is an ancestor of #365 and all 79 changed files appear in #365's 130-file diff. The #366 branch remains preserved.",
     "PR #365 is still a large draft integration (130 files, 51 commits, 8,979 additions); it is not approved for merge and must be decomposed/reviewed before integration."
   ],
-  "orphan_batch": [],
+  "orphan_batch": [
+    {
+      "branch": "auth/browser-pkce-server-sessions-2026-11-23",
+      "head_sha": "210e9e370782a13bc69b93286bf8d3cd8ab3cc69",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "docs/codespaces-and-vertical-slice-2026-10-22",
+      "head_sha": "4513967b3e2df6a24081fa48f887f2f885dcde78",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "engineering/vertical-slice-plan-2026-10-21",
+      "head_sha": "ace74942a92af8b461181c3b26c57bb20311bbac",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feat/body-calibration-canonical-profile",
+      "head_sha": "478fcd021e60c3246e0b6f2d08ab0379dcd2a9b7",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feat/dsi-android-server-verification",
+      "head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+      "ahead_by": 46,
+      "changed_files_count": 24,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/dsi-p0-verified-capture-pipeline",
+      "head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+      "ahead_by": 41,
+      "changed_files_count": 25,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/multi-market-commerce-current-main",
+      "head_sha": "d9892c998bc4bef1d8975503b19e3b150dc89163",
+      "ahead_by": 10,
+      "changed_files_count": 8,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/pnelly-canonical-identity-current-main",
+      "head_sha": "053584d227c333b6c09a513c43e155f311f85b04",
+      "ahead_by": 36,
+      "changed_files_count": 26,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/pnelly-runtime-persistent-twin-tryon",
+      "head_sha": "15522131a143f731b1155d5950e872f8910e4f16",
+      "ahead_by": 128,
+      "changed_files_count": 32,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/pnelly-twin-vton-integration",
+      "head_sha": "38acc17373312abcf4f1372cda0f169a352294b4",
+      "ahead_by": 25,
+      "changed_files_count": 45,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/resource-bound-media-consent-v2",
+      "head_sha": "4a9c64faec6f805792ec5bdc806b5d022a503514",
+      "ahead_by": 8,
+      "changed_files_count": 6,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feat/resource-bound-twin-consent",
+      "head_sha": "88253fa0efb940082990764d5b11696daddd8e94",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feat/wardrobe-verified-purchase-ingestion",
+      "head_sha": "8c63c18475763b4db5b9b1e0ca6cfd92a20e4777",
+      "ahead_by": 17,
+      "changed_files_count": 10,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feature/cal-bound-cart-checkout-authorization-2026-11-10",
+      "head_sha": "20d297b30a1a8b956e15f0eadbd193e982d14ac7",
+      "ahead_by": 31,
+      "changed_files_count": 11,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feature/cal-candidate-gating-current-main-2026-11-09",
+      "head_sha": "dfce1c7d4d4040acd83f7714e830ad7be3e64f5c",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feature/cal-gateway-integration-v2",
+      "head_sha": "8278008b990f09d152e9039f579af6a95b2d6523",
+      "ahead_by": 23,
+      "changed_files_count": 8,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feature/cal-offer-bound-boundary-2026-11-09",
+      "head_sha": "dfce1c7d4d4040acd83f7714e830ad7be3e64f5c",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feature/cal-purchase-receipts-2026-11-10",
+      "head_sha": "24945de144139e88bcfbf2331541a02293458934",
+      "ahead_by": 1,
+      "changed_files_count": 1,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "feature/commerce-like-for-like-comparison",
+      "head_sha": "c3fcce20fe64f3178984a9455317feafc145f1d8",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "feature/complementer-personal-aesthetic-intelligence",
+      "head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+      "ahead_by": 23,
+      "changed_files_count": 20,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "fix/shopify-compensation-review-2026-11-21",
+      "head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+      "ahead_by": 15,
+      "changed_files_count": 6,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "fix/vision-pose-model-integrity",
+      "head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
+      "ahead_by": 2,
+      "changed_files_count": 2,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "governance/correct-crfp-scope-model",
+      "head_sha": "9ca6c8e2c89927df1903b6d7a4d55f945cbc0693",
+      "ahead_by": 4,
+      "changed_files_count": 4,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "integration/cil-runtime-hardening-mainline",
+      "head_sha": "f75342dc82dda9f38f55dfd35f838eccba3655a0",
+      "ahead_by": 6,
+      "changed_files_count": 6,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "integration/commerce-multimarket-mainline",
+      "head_sha": "706fa2b3bed8ee14e35ae4fe703a11c3414bc804",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "integration/pnelly-evaluation-protocol-2026-11-18",
+      "head_sha": "e61a42036f14e168e613225355e1a4011e15d296",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "integration/visual-privacy-drafts-2026-11-28",
+      "head_sha": "266155dc11c20d510a60e3d59089b1366f456643",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "reconcile/merchant-portals-mainline-2026-11-08",
+      "head_sha": "793133e2b6a8732ef37733bae87e751cad27dd9c",
+      "ahead_by": 0,
+      "changed_files_count": 0,
+      "comparison_status": "behind_only_no_unique_commits"
+    },
+    {
+      "branch": "release/rollback-evidence-and-pr-branch-reconciliation-2026-11-19",
+      "head_sha": null,
+      "ahead_by": 8,
+      "changed_files_count": 8,
+      "comparison_status": "unique_commits_require_review"
+    },
+    {
+      "branch": "security/lookit-photographed-person-declaration-2026-11-27",
+      "head_sha": null,
+      "ahead_by": null,
+      "changed_files_count": null,
+      "comparison_status": "unresolved_404"
+    },
+    {
+      "branch": "security/twin-clickit-jurisdiction-policy-2026-11-21",
+      "head_sha": null,
+      "ahead_by": null,
+      "changed_files_count": null,
+      "comparison_status": "unresolved_404"
+    }
+  ],
   "branches": [
     {
       "branch": "Cirvannaco-updates",
@@ -353,11 +577,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
@@ -741,11 +966,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "docs/correct-shopify-retry-evidence",
@@ -1454,11 +1680,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feat/body-calibration-canonical-profile",
@@ -1467,11 +1694,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feat/brand-monthly-subscriptions-2026-11-27",
@@ -1805,11 +2033,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 46,
-      "changed_files_count": null,
+      "changed_files_count": 24,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/dsi-calibrated-color-measurement",
@@ -1893,11 +2122,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 41,
-      "changed_files_count": null,
+      "changed_files_count": 25,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/dsi-perception-and-consent-integration",
@@ -2006,11 +2236,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 10,
-      "changed_files_count": null,
+      "changed_files_count": 8,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/pnelly-canonical-identity-current-main",
@@ -2019,11 +2250,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 36,
-      "changed_files_count": null,
+      "changed_files_count": 26,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/pnelly-canonical-identity-current-main-clean",
@@ -2082,11 +2314,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 128,
-      "changed_files_count": null,
+      "changed_files_count": 32,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/pnelly-runtime-twin-vton-integration",
@@ -2120,11 +2353,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 25,
-      "changed_files_count": null,
+      "changed_files_count": 45,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/pnelly-wardrobe-rotation-integration",
@@ -2333,11 +2567,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 8,
-      "changed_files_count": null,
+      "changed_files_count": 6,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/resource-bound-twin-consent",
@@ -2346,11 +2581,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feat/sam3d-body-worker-spike-2026-11-21",
@@ -3034,11 +3270,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 17,
-      "changed_files_count": null,
+      "changed_files_count": 10,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feat/wardrobe-verified-purchase-ownership",
@@ -3197,11 +3434,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 31,
-      "changed_files_count": null,
+      "changed_files_count": 11,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feature/cal-candidate-gating-current-main-2026-11-09",
@@ -3210,11 +3448,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feature/cal-gateway-integration-v2",
@@ -3223,11 +3462,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 23,
-      "changed_files_count": null,
+      "changed_files_count": 8,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feature/cal-offer-bound-boundary-2026-11-09",
@@ -3236,11 +3476,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feature/cal-purchase-receipts-2026-11-10",
@@ -3249,11 +3490,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 1,
-      "changed_files_count": null,
+      "changed_files_count": 1,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feature/cal-purchase-receipts-current-main-2026-11-10",
@@ -3473,11 +3715,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "feature/commerce-like-for-like-comparison-stacked",
@@ -3636,11 +3879,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 23,
-      "changed_files_count": null,
+      "changed_files_count": 20,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "feature/complete-appearance-transformation",
@@ -5646,11 +5890,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 15,
-      "changed_files_count": null,
+      "changed_files_count": 6,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "fix/shopify-prepayment-hold-revalidation",
@@ -5995,11 +6240,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 2,
-      "changed_files_count": null,
+      "changed_files_count": 2,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
@@ -6083,11 +6329,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 4,
-      "changed_files_count": null,
+      "changed_files_count": 4,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "governance/crfp-marketplace-and-system-scopes",
@@ -6482,11 +6729,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 6,
-      "changed_files_count": null,
+      "changed_files_count": 6,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review"
     },
     {
       "branch": "integration/commerce-multimarket-mainline",
@@ -6495,11 +6743,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "integration/current-main-pnelly-cil-gates-2026-11-12-v2",
@@ -6658,11 +6907,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "integration/privacy-rights-ci-rerun-2026-11-21",
@@ -7121,11 +7371,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "main",
@@ -7558,11 +7809,12 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 0,
-      "changed_files_count": null,
+      "changed_files_count": 0,
       "disposition": "archived_after_preservation",
       "active_pr": null,
       "disposition_reason": "Compare against main returned ahead_by=0; no unique commits remain on this branch.",
-      "review_required": false
+      "review_required": false,
+      "comparison_status": "behind_only_no_unique_commits"
     },
     {
       "branch": "reconcile/multimarket-foundation-2026-11-09",
