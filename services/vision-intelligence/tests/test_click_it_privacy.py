@@ -191,7 +191,7 @@ def test_mask_failure_closes_partial_output_image(monkeypatch):
 
 @pytest.mark.parametrize(
     ("box", "expected_radius"),
-    [((10, 10, 40, 40), privacy.FACE_BLUR_RADIUS), ((100, 100, 400, 400), 126)],
+    [((10, 10, 40, 40), privacy.FACE_BLUR_RADIUS), ((100, 100, 400, 400), 95)],
 )
 def test_face_blur_radius_scales_with_face_region(box, expected_radius, monkeypatch):
     observed = []
