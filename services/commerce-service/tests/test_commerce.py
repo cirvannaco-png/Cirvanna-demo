@@ -1466,7 +1466,7 @@ def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(clie
 
     db = TEST_SESSION()
     order = db.get(main.CommerceOrder, order_id)
-    case = db.get(main.ShopifyCompensationCase, case_id)
+    case = db.get(shopify.ShopifyCompensationCase, case_id)
     assert order.fulfillment_state == "manual_review"
     assert case.state == "manual_review"
     db.close()
