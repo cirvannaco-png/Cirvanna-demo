@@ -99,12 +99,16 @@ def test_pose_loader_rejects_replaced_asset_after_readiness_check(tmp_path, monk
     originally_pinned = b"approved pose model bytes"
     replacement = b"replacement bytes after readiness"
     model_path = tmp_path / "pose.task"
-    model_path.write_bytes(replacement)
+    model_path.write_bytes(originally_pinned)
     monkeypatch.setenv("POSE_LANDMARKER_MODEL_PATH", str(model_path))
     monkeypatch.setenv("POSE_LANDMARKER_MODEL_SHA256", hashlib.sha256(originally_pinned).hexdigest())
     monkeypatch.setattr(main, "_POSE_LANDMARKER", None)
 
-    # The path now contains replacement bytes while the deployment pin is unchanged.
+    # Readiness verifies the original artifact. Replace the path afterwards to
+    # reproduce the TOCTOU window that a path-based model loader would expose.
+    assert main._pose_model_configured() == (True, "configured")
+    model_path.write_bytes(replacement)
+
     with pytest.raises(HTTPException) as exc:
         main._pose()
 
