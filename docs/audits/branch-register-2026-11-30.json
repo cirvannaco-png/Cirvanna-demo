@@ -23,7 +23,7 @@
     "merged_into_main": 205,
     "incorporated_into_active_pr": 2,
     "archived_after_preservation": 12,
-    "pending_disposition": 130,
+    "pending_disposition": 129,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -32,7 +32,7 @@
       "reviewed_superseded_by_mainline": 5
     },
     "incorporated_into_main": 1,
-    "superseded_by_mainline": 5
+    "superseded_by_mainline": 6
   },
   "reconciliation_notes": [
     "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
@@ -53,7 +53,8 @@
     "Branch disposition review 2026-11-30: feat/pnelly-canonical-identity-current-main (head 053584d227c333b6c09a513c43e155f311f85b04; 36 unique commits; 28 changed paths; 481 commits behind current main) was compared against the canonical PNELLY and Marketplace BFF implementations. Reviewed Xari/PNELLY and BFF symbols are strict subsets of current main; main includes resource-bound Look It consent, canonical identity compatibility, age-evidence, Complementer, Twin Registry, Try-On, appearance and expanded BFF routes. Marked superseded_by_mainline; no unique code was transplanted. Pending dispositions decrease from 134 to 133.",
     "Branch disposition review 2026-11-30: feat/pnelly-twin-vton-integration (head 38acc17373312abcf4f1372cda0f169a352294b4; 25 unique commits; 56 changed paths; 516 commits behind current main) was reviewed against current Twin Registry, Asset Service, VTON, PNELLY and Wardrobe ownership boundaries. The branch duplicates a persistent Twin registry in Virtual Twin and contains an older Asset Service without the current privacy-governed publication/deletion lifecycle. Marked superseded_by_mainline; source branch preserved and no code transplanted. Pending dispositions decrease from 133 to 132.",
     "DSI branch review 2026-11-30: feat/dsi-android-server-verification and feat/dsi-p0-verified-capture-pipeline retain unique Android capture/attestation work, but both are research candidates only. The first branch's own physical-device matrix is BLOCKED / NOT RUN; the second branch's physical-device acceptance protocol is NOT RUN and adds an external android/keyattestation submodule requiring provenance/license review. Neither has production Play Integrity, hardware-backed physical-device, or independent colour-calibration evidence. Both remain preserved and pending; no merge or release-gate promotion.",
-    "CAL branch disposition review 2026-11-30: feature/end-to-end-cal-purchase-governance (119 unique commits, 32 paths; closed-unmerged PR #62) and feature/cal-bound-cart-checkout-authorization-2026-11-10 (31 unique commits, 11 paths) were compared against current main. Their older Governance Evidence Provider/USI Context Service and DECISION_GATEWAY/CALDecisionAudit contracts are superseded by the canonical Decision Service, Identity Learning Service and Commerce-owned signed CALPurchaseAudit/receipt revalidation path. Both marked superseded_by_mainline; source branches preserved; no old migrations or service implementations transplanted. Pending dispositions decrease by 2."
+    "CAL branch disposition review 2026-11-30: feature/end-to-end-cal-purchase-governance (119 unique commits, 32 paths; closed-unmerged PR #62) and feature/cal-bound-cart-checkout-authorization-2026-11-10 (31 unique commits, 11 paths) were compared against current main. Their older Governance Evidence Provider/USI Context Service and DECISION_GATEWAY/CALDecisionAudit contracts are superseded by the canonical Decision Service, Identity Learning Service and Commerce-owned signed CALPurchaseAudit/receipt revalidation path. Both marked superseded_by_mainline; source branches preserved; no old migrations or service implementations transplanted. Pending dispositions decrease by 2.",
+    "Branch disposition review 2026-11-30: feature/commerce-multimarket-offers-rebased (85 unique commits, 18 paths; closed-unmerged PR #102) was compared against current Commerce, BFF, API Gateway and Wardrobe implementations. Main already contains market operating context, FX/fulfillment/tax/payment quote models, authoritative quote freshness, landed-cost comparison and market-aware checkout; it adds later CAL receipts, offer/cart revalidation, refunds, outbox and current schema. The branch's checkout_landed_cost_revalidation capability is false, matching main, so it does not close the remaining gate. Marked superseded_by_mainline; old migrations/BFF not transplanted. Pending dispositions decrease from 130 to 129. Also corrected current changed-file counts for the three previously reviewed PNELLY/Twin branches to match fresh compare results (36, 28, 56)."
   ],
   "orphan_batch": [
     {
@@ -2285,7 +2286,7 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 36,
-      "changed_files_count": 26,
+      "changed_files_count": 28,
       "disposition": "superseded_by_mainline",
       "active_pr": null,
       "disposition_reason": "Reviewed all 28 changed paths (36 unique commits) against current main. Xari/PNELLY and Marketplace BFF implementation symbols in this branch are strict subsets of current main. Current main has canonical PNELLY identity with Xari/Tari/Xyra compatibility, independently verified resource-bound Look It consent, richer BFF workflows for age evidence, Complementer, wardrobe, Twin Registry, Try-On and appearance, and current no-store/private response handling. No branch-only function or capability was identified that should be transplanted; the branch is 481 commits behind and predates the current contracts. Preserve the branch; do not merge its stale route/UI snapshots.",
@@ -2356,7 +2357,7 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 128,
-      "changed_files_count": 32,
+      "changed_files_count": 36,
       "disposition": "superseded_by_mainline",
       "active_pr": null,
       "disposition_reason": "Reviewed the 36 changed paths (128 unique commits) against current main. This branch predates the canonical PNELLY, Wardrobe, Twin Registry, Asset Service and VTON ownership boundaries. Its Virtual Twin service creates a second local persistent-Twin store and exposes create/get/delete routes; current main explicitly makes Twin Registry the sole persistent metadata owner and prohibits a second Virtual Twin registry, while Asset Service owns binary assets and deletion lifecycle. Current main's API Gateway, Asset Service and Wardrobe implementations are strict symbol supersets; its VTON path uses the canonical Twin Registry and private Asset Service authorization. Do not merge this branch or transplant its duplicate registry/storage implementation. Preserve the branch for historical reference.",
@@ -2403,7 +2404,7 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 25,
-      "changed_files_count": 45,
+      "changed_files_count": 56,
       "disposition": "superseded_by_mainline",
       "active_pr": null,
       "disposition_reason": "Reviewed all 56 changed paths (25 unique commits) against current main. This branch predates canonical PNELLY, the separate Twin Registry, the current Asset Service lifecycle and the current VTON orchestration. Its Virtual Twin service adds a second local persistent-Twin store and create/list/get/delete endpoints, which conflict with main's explicit single-owner Twin Registry architecture. Its Asset Service lacks current private-bucket verification, GLB validation, Privacy Governance publication checks, revocation and complete deletion lifecycle. Its API Gateway, Wardrobe, VTON and Xari implementations are older subsets of current main. Do not merge or transplant the duplicate registry/storage path; preserve the branch.",
@@ -3878,12 +3879,21 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/102"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
-      "disposition": null,
+      "unique_commits_vs_main": 85,
+      "changed_files_count": 18,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Closed-unmerged PR #102 and its 85 unique commits / 18 changed paths were compared against current main. The current Commerce service already contains the multi-market offer context, operating-market, FX, fulfillment, tax and payment-capability models; authoritative quote freshness checks; landed-cost comparison; market-aware checkout request and quote snapshot; and current checkout flow. The current main implementation adds later schema, security, CAL purchase authorization, immutable purchase audits, outbox, refunds and offer revalidation. The branch advertises checkout_landed_cost_revalidation=false just like current main, so it does not close that outstanding gate. Its BFF/API Gateway/Wardrobe functions are older subsets. Do not replay its older 20261105 migrations or transplant the stale BFF; preserve the branch.",
+      "review_required": false,
+      "comparison_status": "reviewed_superseded_by_mainline",
+      "disposition_evidence": [
+        "services/commerce-service/app/main.py on main: MerchantOperatingMarket, OfferFXQuote, OfferFulfillmentQuote, OfferTaxQuote, MarketPaymentCapability, OfferComparisonIn, CheckoutRequest, _resolve_market_checkout_line, quote freshness and market_quote_snapshot are implemented.",
+        "services/commerce-service/app/main.py on main: current checkout also includes signed CAL purchase receipts, cart/offer snapshot revalidation and later transaction safeguards absent from the branch.",
+        "services/commerce-service/app/main.py on main: capability checkout_landed_cost_revalidation is explicitly false; the branch also reports false and does not close that gate.",
+        "services/commerce-service/README.md on main: provider onboarding, authoritative tax/fulfillment quotes, live environment integration and production release evidence remain required.",
+        "services/marketplace-bff/app/main.py and services/api-gateway/app/main.py on main: branch-defined symbols are subsets of current main; main includes newer PNELLY, CAL, age-evidence, Twin, Try-On and appearance contracts.",
+        "The branch's migrations 20261105_0004_multimarket_offer_context.py and 20261105_0005_market_aware_checkout.py predate the current Commerce migration chain; do not replay them over current main."
+      ]
     },
     {
       "branch": "feature/commerce-variant-offer-freshness",
