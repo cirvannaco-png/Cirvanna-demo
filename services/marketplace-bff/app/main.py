@@ -439,6 +439,11 @@ def _get_pnelly_http_client() -> httpx.AsyncClient:
     return client
 
 
+def _get_shopper_read_http_client() -> httpx.AsyncClient:
+    """Reuse the bounded BFF transport for approved, non-caching shopper reads."""
+    return _get_pnelly_http_client()
+
+
 async def _safe_json_post(
     base: str,
     path: str,
@@ -1266,16 +1271,18 @@ async def replace_pnelly_style_preference_route(
 
 @app.get("/api/style/color-profile")
 async def get_style_color_profile(request: Request) -> Response:
-    async with httpx.AsyncClient(timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False) as client:
-        subject, _ = await _verified_commerce_subject(client, request)
-        base, token = _identity_learning_service()
-        try:
-            response = await client.get(
-                base + f"/v1/color-profiles/{subject}",
-                headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
-            )
-        except httpx.HTTPError as exc:
-            raise HTTPException(503, detail={"code": "COLOR_PROFILE_SERVICE_UNAVAILABLE"}) from exc
+    client = _get_shopper_read_http_client()
+    timeout = httpx.Timeout(8.0, connect=2.0)
+    subject, _ = await _verified_commerce_subject(client, request, timeout=timeout)
+    base, token = _identity_learning_service()
+    try:
+        response = await client.get(
+            base + f"/v1/color-profiles/{subject}",
+            headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+            timeout=timeout,
+        )
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, detail={"code": "COLOR_PROFILE_SERVICE_UNAVAILABLE"}) from exc
     if response.status_code in {401, 403, 404}:
         try:
             detail = response.json().get("detail", {})
@@ -1359,17 +1366,18 @@ async def wardrobe_items(request: Request) -> Response:
 @app.get("/api/virtual-twin/capabilities")
 async def virtual_twin_capabilities(request: Request) -> Response:
     """Expose a minimal authenticated capability snapshot; never imply a Twin exists."""
-    async with httpx.AsyncClient(
-        timeout=httpx.Timeout(5.0, connect=1.5), trust_env=False, follow_redirects=False
-    ) as client:
-        await _verified_commerce_subject(client, request)
-        twin_base = _upstream_base("VIRTUAL_TWIN_API_URL")
-        try:
-            response = await client.get(twin_base + "/capabilities", headers={"Accept": "application/json"})
-        except httpx.TimeoutException as exc:
-            raise HTTPException(504, detail={"code": "VIRTUAL_TWIN_CAPABILITIES_TIMEOUT"}) from exc
-        except httpx.HTTPError as exc:
-            raise HTTPException(503, detail={"code": "VIRTUAL_TWIN_CAPABILITIES_UNAVAILABLE"}) from exc
+    client = _get_shopper_read_http_client()
+    timeout = httpx.Timeout(5.0, connect=1.5)
+    await _verified_commerce_subject(client, request, timeout=timeout)
+    twin_base = _upstream_base("VIRTUAL_TWIN_API_URL")
+    try:
+        response = await client.get(
+            twin_base + "/capabilities", headers={"Accept": "application/json"}, timeout=timeout
+        )
+    except httpx.TimeoutException as exc:
+        raise HTTPException(504, detail={"code": "VIRTUAL_TWIN_CAPABILITIES_TIMEOUT"}) from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, detail={"code": "VIRTUAL_TWIN_CAPABILITIES_UNAVAILABLE"}) from exc
     if response.status_code != 200:
         raise HTTPException(503, detail={"code": "VIRTUAL_TWIN_CAPABILITIES_UNAVAILABLE"})
     try:
@@ -2338,16 +2346,18 @@ async def branch_appearance_look(request: Request, look_id: str, payload: dict =
 
 @app.get("/api/wardrobe/categories")
 async def get_wardrobe_categories(request: Request) -> Response:
-    async with httpx.AsyncClient(timeout=httpx.Timeout(8.0, connect=2.0), trust_env=False, follow_redirects=False) as client:
-        await _verified_commerce_subject(client, request)
-        base, token = _wardrobe_service()
-        try:
-            response = await client.get(
-                base + "/v1/categories",
-                headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
-            )
-        except httpx.HTTPError as exc:
-            raise HTTPException(503, detail={"code": "WARDROBE_CATEGORY_SERVICE_UNAVAILABLE"}) from exc
+    client = _get_shopper_read_http_client()
+    timeout = httpx.Timeout(8.0, connect=2.0)
+    await _verified_commerce_subject(client, request, timeout=timeout)
+    base, token = _wardrobe_service()
+    try:
+        response = await client.get(
+            base + "/v1/categories",
+            headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+            timeout=timeout,
+        )
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, detail={"code": "WARDROBE_CATEGORY_SERVICE_UNAVAILABLE"}) from exc
     if response.status_code != 200:
         raise HTTPException(503, detail={"code": "WARDROBE_CATEGORY_SERVICE_UNAVAILABLE"})
     try:
