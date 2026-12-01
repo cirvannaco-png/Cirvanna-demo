@@ -82,7 +82,9 @@
     "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded.",
     "2026-12-01 branch audit tranche: PR branches #332, #328, #334, #326, #364 and #333 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 101 unique commits across 6 preserved pending branches and 27 changed paths. All remain pending for auth, age-evidence, BFF pooling and CaTaCaCi semantic review; no source work was discarded.",
     "2026-12-01 large-branch audit: PR #331 feat/cal-cross-surface-release-harness compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e; enumerated all 351 unique commit SHAs and 62 changed paths. The branch remains preserved and pending because overlapping later mainline code does not prove complete functional equivalence across its age-evidence, CAL, governance and Click It privacy work.",
-    "2026-12-01 visual branch audit tranche: PR branches #335, #344, #345, #349, #350, #361, #351, #352, #353 and #354 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 273 unique commits across 10 preserved pending branches and 228 changed paths. Stacked PR base relationships were used to include parent-branch commits for #350/#351/#352/#353 and #354. Twin/Try-On/Click It/Look It and developer-environment changes remain pending for overlap, rights, provider and independent acceptance review; no source work was discarded."
+    "2026-12-01 visual branch audit tranche: PR branches #335, #344, #345, #349, #350, #361, #351, #352, #353 and #354 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 273 unique commits across 10 preserved pending branches and 228 changed paths. Stacked PR base relationships were used to include parent-branch commits for #350/#351/#352/#353 and #354. Twin/Try-On/Click It/Look It and developer-environment changes remain pending for overlap, rights, provider and independent acceptance review; no source work was discarded.",
+    "2026-12-01 evening execution: PR #386 advanced to a2a5e8944373e0c74e7f1efa1e6e694fe943a15c (9 ahead / 0 behind; 2 paths); exact-head CI 4/4 passed, Commerce API 184 passed/3 warnings, and all 28 container build steps passed. The added response-lease race regression proves simulated-provider stale-worker fencing and no duplicate cancel in the test, not real Shopify provider behavior. PR #381 exact-head CI is 4/4 with Commerce API 182 passed/3 warnings. PR #365 remains 24/24 CI; Click It stays disabled. The 23-gate denominator remains 0/23 passed.",
+    "2026-12-01 evening branch audit: exact commit SHA sets are now enumerated for 26/122 pending branches; 96 remain. The ledger covers 865 pending-branch ahead commits and 784 distinct SHAs, with 2 overlaps into open PRs. All 374 branch names are represented and all 122 pending branches remain preserved."
   ],
   "orphan_batch": [
     {
@@ -417,7 +419,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+      "head_sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
       "last_activity_at": "2026-12-01T10:05:03Z",
       "last_activity_source": "pre-update PR #385 head; the register commit advances this same branch, so live PR metadata is authoritative",
       "associated_prs": [
@@ -427,14 +429,14 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+          "head_sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
           "merged_at": null,
           "updated_at": "2026-12-01T10:05:03Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
         }
       ],
-      "unique_commits_vs_main": 11,
-      "changed_files_count": 1,
+      "unique_commits_vs_main": 17,
+      "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
       "disposition_reason": "The audit register is preserved in draft PR #385. This row records the pre-update self-head (11 ahead/0 behind, one path); the live PR head after the next register commit is authoritative. Independent review remains pending.",
@@ -6816,7 +6818,7 @@
     },
     {
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
       "last_activity_at": "2026-12-01T16:44:12Z",
       "last_activity_source": "latest PR #386 update timestamp; exact head verified against main",
       "associated_prs": [
@@ -6826,13 +6828,13 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+          "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
           "merged_at": null,
-          "updated_at": "2026-12-01T16:53:55Z",
+          "updated_at": "2026-12-01T17:08:36Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386"
         }
       ],
-      "unique_commits_vs_main": 8,
+      "unique_commits_vs_main": 9,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 386,
@@ -10112,45 +10114,45 @@
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
       "owner": "cirvannaco-png",
       "status": "open; not independently approved; exact-head CI 4/4 passed",
-      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
       "base_branch": "main",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 8,
+      "ahead_by": 9,
       "behind_by": 0,
       "net_changed_paths": 2,
-      "tests": "Commerce API 183 passed, 3 warnings; all service image build steps succeeded",
-      "provider_validation": "no live Shopify mutation or provider-state verification",
-      "next_action": "Obtain independent human review; then run the isolated Shopify two-worker lease-expiry/reclaim test before merge."
+      "tests": "Commerce API 184 passed, 3 warnings; PostgreSQL CAL immutability checks, offline migration SQL, schema compilation, portal contracts and JavaScript syntax passed; container image build 28/28 steps succeeded with local image-ID manifest",
+      "provider_validation": "simulated-provider race regression only; no live Shopify sandbox mutation or provider-state verification",
+      "next_action": "Obtain independent human review, then run the isolated Shopify two-worker lease-expiry/reclaim test and independently observe provider state before any merge."
     },
     {
       "number": 381,
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
       "owner": "cirvannaco-png",
-      "status": "open; not independently approved; 3/4 exact-head workflows passed, container build in progress at snapshot",
+      "status": "open; not independently approved; exact-head CI 4/4 passed",
       "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
       "base_branch": "main",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
       "ahead_by": 32,
       "behind_by": 0,
       "net_changed_paths": 9,
-      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL migration/restore audit UPDATE/DELETE/TRUNCATE probes passed before and after restore",
-      "provider_validation": "disposable PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
-      "next_action": "Complete container build, obtain independent human review, then validate named on-call alert delivery separately."
+      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
+      "provider_validation": "disposable CI PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
+      "next_action": "Obtain independent human review, then validate HTTPS alert delivery to a named operator and the on-call escalation procedure separately."
     },
     {
       "number": 385,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvannaco-png",
-      "status": "draft; documentation/audit PR; no independent approval",
-      "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+      "status": "draft; documentation/audit PR; no independent approval; current pre-refresh head validated",
+      "head_sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
       "base_branch": "main",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 11,
+      "ahead_by": 17,
       "behind_by": 0,
-      "net_changed_paths": 1,
-      "tests": "Architecture validation 1/1 passed on pre-update head",
-      "provider_validation": "no provider execution; ledger snapshot only",
-      "next_action": "Review the updated 374-branch register and 23-gate evidence snapshot; merge only after independent review."
+      "net_changed_paths": 2,
+      "tests": "Architecture validation 1/1 passed on pre-refresh head; this combined register/ledger refresh will trigger new exact-head validation",
+      "provider_validation": "no provider execution; branch and release evidence ledger only",
+      "next_action": "Review the refreshed 374-branch register and 23-gate evidence snapshot; obtain independent review before merge."
     },
     {
       "number": 365,
@@ -10163,13 +10165,13 @@
       "ahead_by": 77,
       "behind_by": 0,
       "net_changed_paths": 136,
-      "tests": "Exact-head CI 24/24 passed",
+      "tests": "Exact-head hosted CI 24/24 passed",
       "provider_validation": "no licensed detector, real GPU inference, held-out quality validation or deletion drill",
-      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before integration."
+      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before selective integration."
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T16:53:29Z",
+    "observed_at": "2026-12-01T17:17:14Z",
     "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "inventory": {
       "branches": 374,
@@ -10200,9 +10202,22 @@
         "merge_sha": "12f457838266b37a115775de2af679b4466e2c83"
       }
     ],
+    "branch_reconciliation": {
+      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_branches_remaining_for_sha_enumeration": 96,
+      "pending_ahead_commits_enumerated": 865,
+      "pending_distinct_shas_enumerated": 784,
+      "open_pr_unique_commits": 135,
+      "closed_pr_367_unique_commits": 9,
+      "known_distinct_shas": 926,
+      "pending_commits_overlapping_open_prs": 2,
+      "branches_deleted": 0,
+      "force_pushes": 0
+    },
     "main_protection": {
       "protected": false,
-      "rulesets": 0
+      "rulesets": 0,
+      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
     },
     "independent_approved_reviews": 0,
     "release_gates": {
@@ -10229,13 +10244,14 @@
           "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
           "main_ahead_of_deployed_commit": 25,
           "network_allowlist": "0.0.0.0/0",
+          "metrics_window_utc": "2026-11-30T17:10:00Z to 2026-12-01T17:10:00Z",
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
         }
       ],
-      "cirvanna_managed_postgres": "none present in this Render workspace; the visible PostgreSQL resources belong to Midas and were not reused"
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused"
     },
     "provider_execution": {
-      "shopify_mutation": "not run",
+      "shopify_mutation": "not run; no sandbox provider-state evidence",
       "stripe_transactions": "none; Stripe test mode policy unchanged",
       "gpu_inference": "not run",
       "managed_database_mutation": "not run",
@@ -10243,23 +10259,24 @@
       "paid_provisioning": "not authorized"
     },
     "limitations": [
-      "The only Render service is a free Catalog staging deployment on a branch whose deployed commit is 25 commits behind main; it is not current-main staging evidence.",
+      "The only Render service is a free Catalog staging deployment on an old branch, 25 commits behind main; auto-deploy is off and this is not current-main staging evidence.",
       "No Cirvanna-owned managed PostgreSQL instance is present in the inspected Render workspace.",
-      "The Catalog staging network allowlist is open to 0.0.0.0/0; endpoint-level authorization and intended exposure require a separate review.",
+      "The Catalog staging network allowlist is open to 0.0.0.0/0; intended exposure and endpoint authorization require a separate review.",
+      "The 24-hour Render metrics query returned no request, latency, CPU, memory or instance datapoints.",
       "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
-      "PR #381 container build remained in progress at the snapshot; earlier-head results are not substituted."
+      "The remaining 96 pending branch dispositions retain exact branch heads and reasons but still need unique-commit SHA enumeration; no branch was discarded."
     ]
   },
   "open_pr_commit_ledger": [
     {
       "pr_number": 386,
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 8,
+      "ahead_by": 9,
       "behind_by": 0,
       "changed_paths": 2,
-      "disposition": "preserved_in_active_pr_pending_review",
+      "disposition": "active_reviewable_code_pr; independent review and sandbox provider acceptance pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
       "unique_commits": [
         {
@@ -10301,6 +10318,11 @@
           "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
           "message": "fix(shopify): fence compensation error cleanup by lease owner",
           "authored_at": "2026-12-01T16:43:52Z"
+        },
+        {
+          "sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+          "message": "test(shopify): cover compensation response lease loss",
+          "authored_at": "2026-12-01T17:08:36Z"
         }
       ]
     },
@@ -10312,7 +10334,7 @@
       "ahead_by": 32,
       "behind_by": 0,
       "changed_paths": 9,
-      "disposition": "preserved_in_active_pr_pending_review",
+      "disposition": "active_reviewable_code_pr; independent review and real alert delivery pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
       "unique_commits": [
         {
@@ -10480,12 +10502,12 @@
     {
       "pr_number": 385,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+      "head_sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 12,
+      "ahead_by": 17,
       "behind_by": 0,
       "changed_paths": 2,
-      "disposition": "preserved_in_active_pr_pending_review",
+      "disposition": "active_documentation_audit_pr; self-ledger records pre-update head",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
       "unique_commits": [
         {
@@ -10547,6 +10569,31 @@
           "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
           "message": "docs(audit): reconcile evening branch and acceptance evidence",
           "authored_at": "2026-12-01T16:56:34Z"
+        },
+        {
+          "sha": "757d2bd7a4992043b2eeb6fd9999dfc72d811eca",
+          "message": "docs(audit): enumerate active and high-impact pending commit SHAs",
+          "authored_at": "2026-12-01T16:59:49Z"
+        },
+        {
+          "sha": "f482696343b47fb5c5d0902f32e386e6710e02d4",
+          "message": "docs(audit): enumerate three pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:03Z"
+        },
+        {
+          "sha": "f69eac4700824c95150247d74f82efebf6116e65",
+          "message": "docs(audit): enumerate six pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:33Z"
+        },
+        {
+          "sha": "d8d956378ccaaa662553d5a703fefd87afcca9d3",
+          "message": "docs(audit): enumerate CAL harness branch commit history",
+          "authored_at": "2026-12-01T17:13:54Z"
+        },
+        {
+          "sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
+          "message": "docs(audit): enumerate ten visual and readiness branches",
+          "authored_at": "2026-12-01T17:16:19Z"
         }
       ]
     },
@@ -10558,7 +10605,7 @@
       "ahead_by": 77,
       "behind_by": 0,
       "changed_paths": 136,
-      "disposition": "preserved_in_active_pr_pending_review",
+      "disposition": "active_draft_visual-privacy integration; independent privacy/security review and provider acceptance pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
       "unique_commits": [
         {
@@ -15654,8 +15701,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "open_prs": 4,
-    "open_pr_ahead_commits": 129,
-    "open_pr_unique_commits": 129,
+    "open_pr_ahead_commits": 135,
+    "open_pr_unique_commits": 135,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -15663,9 +15710,9 @@
     "pending_branch_ahead_commits": 865,
     "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 920,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 926,
     "pending_branch_dispositions_total": 122,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 26 of 122 pending branches are enumerated. The remaining 96 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
+    "note": "Exact SHA ledger covers all 4 open PRs, closed PR #367, and 26 of 122 pending branches. 96 pending branches still require unique-commit SHA enumeration; their exact heads and next-action reasons remain preserved. No pending branch is presumed empty or redundant."
   }
 }
