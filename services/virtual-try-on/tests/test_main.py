@@ -169,6 +169,14 @@ def test_readiness_fails_closed_without_live_dependencies(client, monkeypatch):
     assert "consent_provider" in response.json()["detail"]["missing_dependencies"]
 
 
+
+def _readiness_configs():
+    return {
+        "CONSENT_API_URL": ("https://identity.example.test", "identity-service-token-with-more-than-32-bytes"),
+        "ASSET_SERVICE_URL": ("https://asset.example.test", "asset-service-token-with-more-than-32-bytes"),
+        "TWIN_REGISTRY_API_URL": ("https://twin.example.test", "twin-registry-token-with-more-than-32-bytes"),
+    }
+
 def test_readiness_probes_authenticated_live_upstreams(client, monkeypatch):
     configs = _readiness_configs()
     requests = []
