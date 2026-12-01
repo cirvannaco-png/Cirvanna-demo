@@ -70,7 +70,8 @@
     "Disposition totals now reconcile to 373 refs: 1 main delivery destination, 205 merged into main, 6 incorporated into active PR work, 12 archived after preservation, 6 incorporated into main by verified functional equivalence, 21 superseded by mainline, and 122 pending individual disposition. Pending branches remain preserved; no deletion or blanket archive is authorized.",
     "Main branch metadata reports protected=false. Issue #271 remains open for administrator-applied branch protection and authorized read-back.",
     "Main's scheduled appearance-deletion and CIL-retention workflows currently fail closed because APPEARANCE_SERVICE_URL/APPEARANCE_SERVICE_TOKEN and CATACACI_CIL_RETENTION_URL/CATACACI_CIL_RETENTION_TOKEN are not configured. The workflows were not weakened; provider execution remains blocked.",
-    "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection."
+    "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection.",
+    "2026-12-01 follow-up: PR #381 head advanced to 466ff7ff12013d9dbd778d442be41f5d0992ed6c (26 commits ahead / 0 behind; eight changed paths). Added oldest-first limit/offset pagination, total outstanding count and has_more to the admin manual-review inbox, with regression coverage for multi-page and empty-page behavior. Exact-head architecture, Commerce tests and privacy-governance checks passed; container image build was still running at 05:41 UTC. PR remains active pending independent review and main protection."
   ],
   "orphan_batch": [
     {
@@ -5776,8 +5777,8 @@
     },
     {
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "head_sha": "289ff5fa28958252979e72d30f817a9683ba5532",
-      "last_activity_at": "2026-12-01T04:27:38Z",
+      "head_sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+      "last_activity_at": "2026-12-01T05:42:08Z",
       "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
       "associated_prs": [
         {
@@ -5786,17 +5787,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "289ff5fa28958252979e72d30f817a9683ba5532",
+          "head_sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
           "merged_at": null,
-          "updated_at": "2026-12-01T04:27:38Z",
+          "updated_at": "2026-12-01T05:42:08Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381"
         }
       ],
-      "unique_commits_vs_main": 23,
+      "unique_commits_vs_main": 26,
       "changed_files_count": 8,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 381,
-      "disposition_reason": "All 20 unique commits are preserved in open PR #381. Do not merge until independent review is completed and all required checks remain green.",
+      "disposition_reason": "All 26 unique commits and eight changed paths are preserved in open PR #381, now including bounded inbox pagination and regression coverage. Exact-head architecture, Commerce and privacy-governance checks passed; container image build is still running. Independent review and main branch protection remain required before merge.",
       "review_required": true
     },
     {
