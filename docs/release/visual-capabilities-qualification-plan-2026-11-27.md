@@ -30,7 +30,7 @@ Do not place private user images, secrets, raw consent tokens or biometric data 
 
 **Release stop conditions:** gated/unlicensed model; mock or pose-only output; validator unable to attest; uncalibrated scale; missing subgroup evidence; any cross-owner access or source-photo leak; incomplete deletion.
 
-## REL-24 — Virtual Try-On
+## Virtual Try-On — qualification evidence (existing release gates REL-09, REL-11 and REL-12)
 
 **Initial intended scope:** person image + flat-lay garment image only. However, the unmodified upstream FASHN VTON 1.5 pipeline imports and initializes `FashnHumanParser` unconditionally and calls `predict()` for both person and garment images even when `garment_photo_type="flat-lay"` and `segmentation_free=True`. The parser package explicitly inherits the NVIDIA SegFormer Source Code License, whose §3.3 limits the Work and derivatives to non-commercial research/evaluation. Therefore flat-lay mode alone does **not** clear the current upstream pipeline for commercial use. Virtual Try-On remains blocked until Cirvanna obtains an explicit commercial grant covering this parser or removes/replaces it with an independently licensed commercial-safe implementation and proves by import/runtime/artifact tests that no parser package, weights or inference are present in the production path. Model-worn garment photos remain disabled until separately qualified.
 
@@ -44,7 +44,7 @@ Do not place private user images, secrets, raw consent tokens or biometric data 
 
 **Release stop conditions:** mock output; no GPU/model weights; model/weights provenance mismatch; uncleared parser dependency; failed deletion; unsupported garment mode; unqualified quality or latency.
 
-## REL-25 — Click It
+## Click It — qualification evidence (existing release gate REL-14)
 
 **Required proof**
 1. Evaluate true image-to-catalog-image product/variant matching using immutable, rights-cleared catalog product images. Keep the current image-to-catalog-text FashionCLIP path as a separately labelled baseline; it is not exact visual matching.
@@ -56,7 +56,7 @@ Do not place private user images, secrets, raw consent tokens or biometric data 
 
 **Release stop conditions:** BFF remains 503; no real image-to-image benchmark; no image rights; detector uncertainty; any unmasked source exposure; missing deletion or independent assessment.
 
-## REL-18 / REL-26 — Look It
+## REL-18 — PNELLY Look It
 
 **Required proof**
 1. Keep Look It distinct from Click It in consent, route, retrieval task, datasets, qrels and release decision.
