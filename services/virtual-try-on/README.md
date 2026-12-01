@@ -56,3 +56,8 @@ The orchestration API now accepts and forwards only `garment_photo_type="flat-la
 ### Supported inference mode
 
 The orchestration API and worker advertise `supported_garment_photo_types=["flat-lay"]`. The API rejects `model` garment photos. The worker forces `segmentation_free=True` and `garment_photo_type="flat-lay"` server-side, so client input cannot switch the pipeline into parser-dependent masking. CI uses mock inference and does not establish visual quality or a live GPU deployment.
+
+
+## Live dependency readiness
+
+The orchestration service's `GET /ready` and `GET /capabilities` require authenticated, bounded HTTPS probes to the Consent, Asset Service and Twin Registry `/ready` endpoints. A configured URL/token pair is not sufficient: each upstream must return HTTP 200 with JSON `ready: true`; redirects, authorization failures, malformed responses, timeouts and unavailable providers remain not-ready. The pinned GPU worker is probed separately. These checks establish service dependency readiness only; they do not certify model licensing, GPU inference quality, fit accuracy or production acceptance.
