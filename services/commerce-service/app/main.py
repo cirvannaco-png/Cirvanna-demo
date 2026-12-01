@@ -49,14 +49,14 @@ from app.market_provider_adapters import (
 
 from sqlalchemy import (
     JSON, Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint,
-    create_engine, func, inspect, select, text, update,
+    and_, create_engine, func, inspect, or_, select, text, update,
 )
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 
 SERVICE = "cirvanna-commerce-service"
-EXPECTED_SCHEMA_REVISION = "20261121_0016"
+EXPECTED_SCHEMA_REVISION = "20261130_0017"
 READINESS_PROBE_CAPACITY = 6
 _READINESS_PROBE_EXECUTOR = ThreadPoolExecutor(max_workers=READINESS_PROBE_CAPACITY, thread_name_prefix="commerce-readiness")
 _READINESS_PROBE_SLOTS = BoundedSemaphore(READINESS_PROBE_CAPACITY)
@@ -482,6 +482,7 @@ class CommerceOutboxEvent(Base):
     __table_args__ = (
         UniqueConstraint("aggregate_type", "aggregate_id", "event_type", name="uq_commerce_outbox_aggregate_event"),
         Index("ix_commerce_outbox_pending", "delivered_at", "dead_letter_at", "next_attempt_at"),
+        Index("ix_commerce_outbox_event_type_created", "event_type", "created_at"),
     )
     event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
     aggregate_type: Mapped[str] = mapped_column(String(48), nullable=False)
@@ -499,6 +500,26 @@ class CommerceOutboxEvent(Base):
     last_error: Mapped[str | None] = mapped_column(String(500))
 
 
+class CommerceManualReviewAcknowledgement(Base):
+    """Append-only human acknowledgment, separate from webhook delivery state."""
+    __tablename__ = "commerce_manual_review_acknowledgements"
+    __table_args__ = (
+        CheckConstraint(
+            "action IN ('acknowledged','escalated')",
+            name="ck_commerce_manual_review_ack_action",
+        ),
+        Index("ix_commerce_manual_review_ack_created", "acknowledged_at"),
+    )
+    event_id: Mapped[str] = mapped_column(
+        ForeignKey("commerce_outbox_events.event_id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    operator_user_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    action: Mapped[str] = mapped_column(String(16), nullable=False)
+    operator_note: Mapped[str | None] = mapped_column(String(500))
+    acknowledged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+
+
 class OutboxClaimIn(BaseModel):
     worker_id: str = Field(min_length=3, max_length=128)
     limit: int = Field(default=20, ge=1, le=100)
@@ -511,6 +532,19 @@ class OutboxLeaseIn(BaseModel):
 class OutboxFailureIn(BaseModel):
     worker_id: str = Field(min_length=3, max_length=128)
     error_code: str = Field(min_length=1, max_length=120)
+
+
+class ManualReviewAckIn(BaseModel):
+    action: Literal["acknowledged", "escalated"]
+    operator_note: str | None = Field(default=None, max_length=500)
+
+    @field_validator("operator_note")
+    @classmethod
+    def normalize_operator_note(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip()
+        return normalized or None
 
 
 def require_sync_token(token: Annotated[str | None, Header(alias="X-Commerce-Sync-Token")] = None) -> None:
@@ -4299,6 +4333,7 @@ def claim_outbox_events(payload: OutboxClaimIn) -> dict[str, object]:
                 CommerceOutboxEvent.delivered_at.is_(None),
                 CommerceOutboxEvent.dead_letter_at.is_(None),
                 CommerceOutboxEvent.next_attempt_at <= current,
+                CommerceOutboxEvent.event_type.in_(SYNC_OUTBOX_EVENT_TYPES),
                 (CommerceOutboxEvent.lease_until.is_(None) | (CommerceOutboxEvent.lease_until < current)),
             ).order_by(CommerceOutboxEvent.created_at, CommerceOutboxEvent.event_id)
               .with_for_update(skip_locked=True).limit(payload.limit)).all())
@@ -4362,6 +4397,159 @@ def fail_outbox_event(event_id: str, payload: OutboxFailureIn) -> dict[str, obje
         delay = min(15 * (2 ** max(event.attempts - 1, 0)), 900)
         event.next_attempt_at = current + timedelta(seconds=delay)
         return {"status": "retry_scheduled", "event_id": event_id, "retry_after_seconds": delay}
+
+MANUAL_REVIEW_EVENT_TYPES = {
+    "commerce.shopify.compensation.manual_review",
+    "commerce.payment.refund.manual_review",
+}
+
+SYNC_OUTBOX_EVENT_TYPES = {
+    "commerce.checkout.started",
+    "commerce.order.paid",
+    "commerce.order.refund.updated",
+    *MANUAL_REVIEW_EVENT_TYPES,
+}
+
+
+@app.get("/admin/operations/alerts", tags=["operations"])
+def list_operations_alerts(
+    actor: Annotated[Actor, Depends(require_actor)],
+    limit: int = Query(50, ge=1, le=200),
+    after_created_at: datetime | None = Query(None),
+    after_event_id: str | None = Query(None, min_length=36, max_length=36),
+) -> dict[str, object]:
+    """Admin inbox with stable keyset pagination; webhook delivery is not human acknowledgment."""
+    if actor.role != "admin":
+        raise HTTPException(403, detail={"code": "ADMIN_REQUIRED"})
+    if (after_created_at is None) != (after_event_id is None):
+        raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_INCOMPLETE"})
+    if after_created_at is not None:
+        if after_created_at.tzinfo is None:
+            raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_TIMEZONE_REQUIRED"})
+        try:
+            after_event_id = str(uuid.UUID(after_event_id or ""))
+        except ValueError as exc:
+            raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_INVALID"}) from exc
+        after_created_at = after_created_at.astimezone(timezone.utc)
+    try:
+        with SessionLocal() as db:
+            pending_query = (
+                select(CommerceOutboxEvent)
+                .outerjoin(
+                    CommerceManualReviewAcknowledgement,
+                    CommerceManualReviewAcknowledgement.event_id == CommerceOutboxEvent.event_id,
+                )
+                .where(
+                    CommerceOutboxEvent.event_type.in_(MANUAL_REVIEW_EVENT_TYPES),
+                    CommerceManualReviewAcknowledgement.event_id.is_(None),
+                )
+            )
+            total = int(db.scalar(
+                select(func.count()).select_from(pending_query.subquery())
+            ) or 0)
+            page_query = pending_query
+            if after_created_at is not None and after_event_id is not None:
+                page_query = page_query.where(or_(
+                    CommerceOutboxEvent.created_at > after_created_at,
+                    and_(
+                        CommerceOutboxEvent.created_at == after_created_at,
+                        CommerceOutboxEvent.event_id > after_event_id,
+                    ),
+                ))
+            rows = list(db.scalars(
+                page_query
+                .order_by(CommerceOutboxEvent.created_at, CommerceOutboxEvent.event_id)
+                .limit(limit + 1)
+            ).all())
+            has_more = len(rows) > limit
+            page_rows = rows[:limit]
+            items = []
+            for row in page_rows:
+                payload = row.payload if isinstance(row.payload, dict) else {}
+                delivery_state = (
+                    "delivered" if row.delivered_at is not None
+                    else "dead_lettered" if row.dead_letter_at is not None
+                    else "pending"
+                )
+                items.append({
+                    "event_id": row.event_id,
+                    "event_type": row.event_type,
+                    "created_at": row.created_at.isoformat(),
+                    "delivery_state": delivery_state,
+                    "delivered_at": row.delivered_at.isoformat() if row.delivered_at else None,
+                    "attempts": row.attempts,
+                    "dead_lettered": row.dead_letter_at is not None,
+                    "order_id": payload.get("order_id"),
+                    "merchant_id": payload.get("merchant_id"),
+                    "case_id": payload.get("case_id"),
+                    "refund_attempt_id": payload.get("refund_attempt_id"),
+                    "reason_code": payload.get("reason_code"),
+                    "action_required": payload.get("action_required", "operator_review"),
+                    "fulfillment_blocked": payload.get("fulfillment_blocked", True),
+                })
+            last = page_rows[-1] if page_rows else None
+            next_cursor = (
+                {"created_at": _aware_utc(last.created_at).isoformat(), "event_id": last.event_id}
+                if has_more and last is not None else None
+            )
+            return {
+                "items": items,
+                "count": len(items),
+                "total": total,
+                "limit": limit,
+                "has_more": has_more,
+                "next_cursor": next_cursor,
+                "requires_operator_action": total > 0,
+            }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(503, detail={"code": "OPERATIONS_ALERTS_UNAVAILABLE"}) from exc
+
+@app.post("/admin/operations/alerts/{event_id}/acknowledge", tags=["operations"])
+def acknowledge_operations_alert(
+    event_id: str,
+    payload: ManualReviewAckIn,
+    actor: Annotated[Actor, Depends(require_actor)],
+) -> dict[str, object]:
+    """Record that an admin has seen/escalated an alert; never resolves the underlying case."""
+    if actor.role != "admin":
+        raise HTTPException(403, detail={"code": "ADMIN_REQUIRED"})
+    try:
+        with SessionLocal() as db, db.begin():
+            event = db.scalar(select(CommerceOutboxEvent).where(
+                CommerceOutboxEvent.event_id == event_id,
+                CommerceOutboxEvent.event_type.in_(MANUAL_REVIEW_EVENT_TYPES),
+            ).with_for_update())
+            if event is None:
+                raise HTTPException(404, detail={"code": "OPERATIONS_ALERT_NOT_FOUND"})
+            existing = db.get(CommerceManualReviewAcknowledgement, event_id)
+            if existing is not None:
+                return {
+                    "status": "already_acknowledged",
+                    "event_id": event_id,
+                    "action": existing.action,
+                    "acknowledged_at": existing.acknowledged_at.isoformat(),
+                }
+            acknowledgement = CommerceManualReviewAcknowledgement(
+                event_id=event_id,
+                operator_user_id=actor.user_id,
+                action=payload.action,
+                operator_note=payload.operator_note,
+            )
+            db.add(acknowledgement)
+            db.flush()
+            return {
+                "status": "acknowledged",
+                "event_id": event_id,
+                "action": acknowledgement.action,
+                "acknowledged_at": acknowledgement.acknowledged_at.isoformat(),
+            }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(503, detail={"code": "OPERATIONS_ALERT_ACK_UNAVAILABLE"}) from exc
+
 
 # Merchant governance audit and seller-scoped listing read models.
 class MerchantDecisionAudit(Base):

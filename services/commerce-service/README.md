@@ -27,6 +27,7 @@ This service implements persistent, authenticated commerce APIs. Canonical produ
 - GET /cart; POST /cart/items; PATCH/DELETE /cart/items/{variant_id}
 - POST /checkout with Idempotency-Key; GET /orders; GET /orders/{id}; GET /merchant/orders
 - POST /webhooks/stripe; POST /internal/expire-reservations; GET /admin/inventory/audit
+- GET /admin/operations/alerts?limit=50 returns a bounded, oldest-first keyset page; pass the returned `next_cursor.created_at` and `next_cursor.event_id` as `after_created_at` and `after_event_id` for the next page. The response includes total outstanding count and `has_more`. POST /admin/operations/alerts/{event_id}/acknowledge is admin-only and records a separate audit state without resolving a refund/compensation
 
 Customer and merchant routes require bearer JWT authentication. Inventory writes are merchant-owner scoped. The approval endpoint requires a verification reference, but this API cannot itself perform business/KYC verification; a human admin and a valid verification procedure remain required.
 
@@ -62,7 +63,7 @@ Local run from this directory:
     pip install -r requirements.txt
     uvicorn app.main:app --host 127.0.0.1 --port 8081
 
-Historical migration ordering: `20261107_0004` introduced the verified-purchase outbox and `20261107_0005` added refund snapshots. The current Commerce schema head is `20261121_0016`; always apply the full Alembic chain with `alembic upgrade head`:
+Historical migration ordering: `20261107_0004` introduced the verified-purchase outbox and `20261107_0005` added refund snapshots. The prior Commerce schema head was `20261121_0016`; migration `20261130_0017` adds a durable, separate admin acknowledgment record for manual-review alerts. The current Commerce schema head is `20261130_0017`; always apply the full Alembic chain with `alembic upgrade head`:
 
     export COMMERCE_DATABASE_URL='postgresql+psycopg://runtime-role:...'
     export COMMERCE_MIGRATION_DATABASE_URL='postgresql+psycopg://schema-owner:...'

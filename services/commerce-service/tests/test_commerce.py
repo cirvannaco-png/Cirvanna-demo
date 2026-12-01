@@ -331,7 +331,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
         ))
         connection.execute(
             text("INSERT INTO alembic_version (version_num) VALUES (:revision)"),
-            {"revision": "20261121_0016"},
+            {"revision": "20261130_0017"},
         )
 
     ready = client.get("/ready")
@@ -344,7 +344,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
     assert payload["payment_configured"] is True
     assert payload["migrations_required"] is True
     assert payload["migrations_applied"] is True
-    assert payload["schema_revision"] == "20261121_0016"
+    assert payload["schema_revision"] == "20261130_0017"
     assert payload["ready"] is True
 
 
@@ -1348,6 +1348,287 @@ def test_commerce_outbox_failure_schedules_retry_and_dead_letters_after_limit(cl
     assert failed.json()["status"] == "dead_lettered"
     row = TEST_SESSION().get(main.CommerceOutboxEvent, event_id)
     assert row.dead_letter_at is not None
+
+
+def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack(client):
+    event_id = str(uuid.uuid4())
+    order_id = str(uuid.uuid4())
+    delivered_at = main.now()
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "order_id": order_id,
+            "merchant_id": "merchant-ops-1",
+            "case_id": "case-ops-1",
+            "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+        delivered_at=delivered_at,
+        attempts=1,
+    ))
+    db.commit()
+    db.close()
+
+    customer = client.get("/admin/operations/alerts", headers=auth("customer-ops"))
+    assert customer.status_code == 403
+
+    response = client.get("/admin/operations/alerts", headers=auth("ops-admin", "admin"))
+    assert response.status_code == 200, response.text
+    assert response.json()["requires_operator_action"] is True
+    item = next(row for row in response.json()["items"] if row["event_id"] == event_id)
+    assert item["delivery_state"] == "delivered"
+    assert item["order_id"] == order_id
+    assert item["reason_code"] == "SHOPIFY_CANCEL_UNCERTAIN"
+    assert item["fulfillment_blocked"] is True
+
+    denied_ack = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("customer-ops"),
+        json={"action": "acknowledged"},
+    )
+    assert denied_ack.status_code == 403
+
+    ack = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "acknowledged", "operator_note": "Reviewed by operations"},
+    )
+    assert ack.status_code == 200, ack.text
+    assert ack.json()["status"] == "acknowledged"
+
+    db = TEST_SESSION()
+    event = db.get(main.CommerceOutboxEvent, event_id)
+    acknowledgement = db.get(main.CommerceManualReviewAcknowledgement, event_id)
+    assert event is not None and event.delivered_at is not None
+    assert acknowledgement is not None
+    assert acknowledgement.operator_user_id == "ops-admin"
+    assert acknowledgement.action == "acknowledged"
+    assert acknowledgement.operator_note == "Reviewed by operations"
+    db.close()
+
+    remaining = client.get("/admin/operations/alerts", headers=auth("ops-admin", "admin"))
+    assert remaining.status_code == 200
+    assert all(row["event_id"] != event_id for row in remaining.json()["items"])
+
+    replay = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "escalated"},
+    )
+    assert replay.status_code == 200
+    assert replay.json()["status"] == "already_acknowledged"
+    assert replay.json()["action"] == "acknowledged"
+
+
+def test_admin_operations_alerts_use_stable_cursor_when_acknowledgements_remove_rows(client):
+    from urllib.parse import urlencode
+
+    db = TEST_SESSION()
+    created_at = main.now()
+    event_ids = []
+    for index in range(3):
+        event_id = str(uuid.uuid4())
+        event_ids.append(event_id)
+        db.add(main.CommerceOutboxEvent(
+            event_id=event_id,
+            aggregate_type="shopify_compensation_case",
+            aggregate_id=str(uuid.uuid4()),
+            event_type="commerce.shopify.compensation.manual_review",
+            schema_version=1,
+            payload={
+                "event_id": event_id,
+                "event_type": "commerce.shopify.compensation.manual_review",
+                "schema_version": 1,
+                "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            },
+            created_at=created_at + main.timedelta(seconds=index),
+        ))
+    db.commit()
+    db.close()
+
+    headers = auth("ops-admin", "admin")
+    first = client.get("/admin/operations/alerts?limit=2", headers=headers)
+    assert first.status_code == 200, first.text
+    first_payload = first.json()
+    first_ids = [item["event_id"] for item in first_payload["items"]]
+    assert first_ids == event_ids[:2]
+    assert first_payload["count"] == 2
+    assert first_payload["total"] == 3
+    assert first_payload["limit"] == 2
+    assert first_payload["has_more"] is True
+    assert first_payload["requires_operator_action"] is True
+    assert first_payload["next_cursor"]["event_id"] == event_ids[1]
+
+    # Another operator acknowledges an earlier row between page requests.
+    ack = client.post(
+        f"/admin/operations/alerts/{event_ids[0]}/acknowledge",
+        headers=headers,
+        json={"action": "acknowledged"},
+    )
+    assert ack.status_code == 200, ack.text
+
+    cursor = first_payload["next_cursor"]
+    query = urlencode({
+        "limit": 2,
+        "after_created_at": cursor["created_at"],
+        "after_event_id": cursor["event_id"],
+    })
+    second = client.get(f"/admin/operations/alerts?{query}", headers=headers)
+    assert second.status_code == 200, second.text
+    second_payload = second.json()
+    second_ids = [item["event_id"] for item in second_payload["items"]]
+    assert second_ids == [event_ids[2]]
+    assert second_payload["count"] == 1
+    assert second_payload["total"] == 2
+    assert second_payload["has_more"] is False
+    assert second_payload["next_cursor"] is None
+    assert second_payload["requires_operator_action"] is True
+
+    incomplete_cursor = client.get(
+        f"/admin/operations/alerts?after_event_id={event_ids[1]}",
+        headers=headers,
+    )
+    assert incomplete_cursor.status_code == 422
+    assert incomplete_cursor.json()["detail"]["code"] == "OPERATIONS_ALERT_CURSOR_INCOMPLETE"
+
+
+def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _, _, case = _seed_shopify_compensation_case(db, seeded)
+    order.fulfillment_state = "manual_review"
+    case.state = "manual_review"
+    event_id = str(uuid.uuid4())
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=case.id,
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "order_id": order.id,
+            "case_id": case.id,
+            "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    order_id, case_id = order.id, case.id
+    db.close()
+
+    response = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "escalated", "operator_note": "Escalated to provider operations"},
+    )
+    assert response.status_code == 200, response.text
+
+    db = TEST_SESSION()
+    order = db.get(main.CommerceOrder, order_id)
+    case = db.get(shopify.ShopifyCompensationCase, case_id)
+    assert order.fulfillment_state == "manual_review"
+    assert case.state == "manual_review"
+    db.close()
+
+
+def test_admin_operations_alert_ack_rejects_non_manual_review_events(client):
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="commerce_order",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.order.paid",
+        schema_version=1,
+        payload={"event_id": event_id},
+    ))
+    db.commit()
+    db.close()
+
+    response = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "acknowledged"},
+    )
+    assert response.status_code == 404
+    db = TEST_SESSION()
+    assert db.get(main.CommerceManualReviewAcknowledgement, event_id) is None
+    db.close()
+
+
+def test_commerce_outbox_claims_manual_review_events_for_operations_consumer(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert any(item["event_id"] == event_id for item in claimed.json()["events"])
+
+
+def test_commerce_outbox_does_not_claim_unsupported_operations_events(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="manual_review_ack",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.operations.manual_review.acknowledged",
+        schema_version=1,
+        payload={"event_id": event_id, "event_type": "commerce.operations.manual_review.acknowledged"},
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert all(item["event_id"] != event_id for item in claimed.json()["events"])
+    db = TEST_SESSION()
+    row = db.get(main.CommerceOutboxEvent, event_id)
+    assert row is not None and row.delivered_at is None and row.attempts == 0 and row.lease_owner is None
+    db.close()
 
 
 def test_merchant_listing_directory_is_owner_scoped_and_includes_variant_inventory(client):
