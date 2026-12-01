@@ -79,7 +79,8 @@
     "2026-12-01 evening execution refresh: 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented. Main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. PR #386 head 7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98: 8 ahead/0 behind, 2 paths, 4/4 exact-head workflows passed, Commerce 183 passed. PR #381 head 5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1: 32 ahead/0 behind, 9 paths; Architecture, Commerce and Privacy Governance passed, container build still in progress at snapshot; Commerce 182 passed and PostgreSQL audit/restore probes passed. PR #385 pre-update head a7e1c808ce82e02923ffdfef74439b95004a79ba: 11 ahead/0 behind, 1 path, architecture 1/1 passed. PR #365 head 65cb30e3eaa05ff1a7df3096192e0e8f478c9470: 77 ahead/0 behind, 136 paths, exact-head CI 24/24 passed. No independent APPROVED review is recorded on any open PR. Main is unprotected and no rulesets exist. All 23 fixed release gates remain blocked; no production provider, managed DB, deployment or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded.",
     "2026-12-01 commit-SHA ledger: exact unique commit SHA/message sets are now recorded for all four open PRs (129 distinct commits, zero overlap), closed PR #367 (9 register-only commits; content-equivalent in PR #385; source branch preserved), and six pending high-impact branches (135 commits across DSI Android, DSI P0, Complementer, Shopify compensation review, Vision pose integrity and rollback evidence). The six pending branches remain pending for the recorded provenance, physical-device, integration or fixed-scope reasons; listing their SHAs is not acceptance.",
     "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied.",
-    "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded."
+    "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded.",
+    "2026-12-01 branch audit tranche: PR branches #332, #328, #334, #326, #364 and #333 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 101 unique commits across 6 preserved pending branches and 27 changed paths. All remain pending for auth, age-evidence, BFF pooling and CaTaCaCi semantic review; no source work was discarded."
   ],
   "orphan_batch": [
     {
@@ -867,12 +868,28 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/332"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 81,
+      "changed_files_count": 11,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 81 unique commits / 11 changed paths; 325 commits behind.",
+        "Unique changed path: apps/demo-web/marketplace.html",
+        "Unique changed path: apps/demo-web/test_marketplace_browser.py",
+        "Unique changed path: apps/demo-web/test_marketplace_contract.py",
+        "Unique changed path: docs/mobile/ios-authentication.md",
+        "Unique changed path: services/marketplace-bff/README.md",
+        "Unique changed path: services/marketplace-bff/app/auth_sessions.py",
+        "Unique changed path: services/marketplace-bff/app/main.py",
+        "Unique changed path: services/marketplace-bff/migrations/0001_auth_private_sessions.sql",
+        "Unique changed path: services/marketplace-bff/requirements.txt",
+        "Unique changed path: services/marketplace-bff/tests/test_auth_sessions.py",
+        "Unique changed path: services/marketplace-bff/tests/test_main.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #332 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "auth/browser-pkce-server-sessions-2026-11-23",
@@ -906,12 +923,20 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/328"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 3,
+      "changed_files_count": 3,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Three unique commits touch Commerce OIDC/JWKS compatibility. Current main contains ES256/RS256 JWKS verification and server-controlled app_role tests, but exact behavior equivalence has not been established line-by-line. Preserve until the small diff is reviewed against current issuer/audience/key-rotation contracts.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 3 unique commits / 3 changed paths; 325 commits behind.",
+        "Unique changed path: services/commerce-service/README.md",
+        "Unique changed path: services/commerce-service/app/main.py",
+        "Unique changed path: services/commerce-service/tests/test_commerce.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #328 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "chore/appearance-build-context-evidence",
@@ -5660,12 +5685,21 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/334"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 4,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Four unique commits change API Gateway age-evidence fail-closed behavior and tests. The current age-evidence chain was later consolidated through PR #338, but the exact branch-only predicates and negative tests still need content-equivalence verification. Preserve pending; do not reintroduce a parallel age authority.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 4 changed paths; 325 commits behind.",
+        "Unique changed path: services/api-gateway/README.md",
+        "Unique changed path: services/api-gateway/app/main.py",
+        "Unique changed path: services/api-gateway/tests/test_main.py",
+        "Unique changed path: services/api-gateway/tests/test_marketplace_discovery.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #334 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "fix/appearance-deletion-reconciliation-fail-closed-2026-11-30",
@@ -5860,12 +5894,21 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/333"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 4,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 4 changed paths; 325 commits behind.",
+        "Unique changed path: packages/identity-intelligence/catacaci/core.py",
+        "Unique changed path: packages/identity-intelligence/catacaci/tal.py",
+        "Unique changed path: tests/architecture/test_catacaci_core.py",
+        "Unique changed path: tests/architecture/test_catacaci_extensions.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #333 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "fix/cfrp-v6-runtime-safety",
@@ -6170,12 +6213,20 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/326"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 3,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Four unique commits change Decision Service age-evidence handling and tests. Current main has a server-owned decision and evidence contract, but the branch-only checks need exact semantic comparison with the merged #338 chain before disposition. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 3 changed paths; 325 commits behind.",
+        "Unique changed path: services/decision-service/README.md",
+        "Unique changed path: services/decision-service/app/main.py",
+        "Unique changed path: services/decision-service/tests/test_api.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #326 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "fix/eepl-unverified-age-evidence",
@@ -8409,12 +8460,19 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/364"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 5,
+      "changed_files_count": 2,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 5 unique commits / 2 changed paths; 318 commits behind.",
+        "Unique changed path: services/marketplace-bff/app/main.py",
+        "Unique changed path: services/marketplace-bff/tests/test_main.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #364 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "perf/bff-pool-wardrobe-read",
@@ -11573,6 +11631,583 @@
         }
       ],
       "review_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending."
+    },
+    {
+      "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
+      "head_sha": "884dc26854b5888dcff8435854866e8f4de1076c",
+      "ahead_by": 81,
+      "behind_by": 325,
+      "changed_paths": 11,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/332",
+      "unique_commits": [
+        {
+          "sha": "0af6c6518cc1ed0a28bbb70116a261c3f6374cb1",
+          "message": "Add server-side Supabase auth lifecycle",
+          "authored_at": "2026-11-23T05:13:45Z"
+        },
+        {
+          "sha": "444617d756ba50390f0d937b5dc8d1a3a86eae76",
+          "message": "Add private browser auth session storage",
+          "authored_at": "2026-11-23T05:13:47Z"
+        },
+        {
+          "sha": "5dc6bb0ad74314737ca9b2474a7b6e30bc7f4f1a",
+          "message": "Improve persistent session lifetime and provider validation",
+          "authored_at": "2026-11-23T05:14:08Z"
+        },
+        {
+          "sha": "88491d8b115f6c1fc72884e4da77a9a0c3384b9d",
+          "message": "Add PKCE email OTP and native iOS Apple token exchange",
+          "authored_at": "2026-11-23T05:14:15Z"
+        },
+        {
+          "sha": "9261d21bac7e68925dc7ec7c1de328ddfb9139c3",
+          "message": "Mount secure Supabase authentication routes",
+          "authored_at": "2026-11-23T05:14:20Z"
+        },
+        {
+          "sha": "8c77ebb9a84f5dcc493db58c8a822003b54bc47d",
+          "message": "Add dependencies for encrypted server sessions and JWT verification",
+          "authored_at": "2026-11-23T05:14:22Z"
+        },
+        {
+          "sha": "1b5554e39b683e4952044a9dea6871fff6c6876a",
+          "message": "Allow email PKCE transactions in auth schema",
+          "authored_at": "2026-11-23T05:14:24Z"
+        },
+        {
+          "sha": "e338495813d17070cc5c6e9f87216dc850e1d103",
+          "message": "Serialize refresh rotation and expose cookie-backed BFF identity",
+          "authored_at": "2026-11-23T05:14:35Z"
+        },
+        {
+          "sha": "709dfd4cb40b521c84b53127f23d7b23d5ee3e2b",
+          "message": "Use server-side browser sessions for authenticated commerce requests",
+          "authored_at": "2026-11-23T05:14:41Z"
+        },
+        {
+          "sha": "62396b03a9cfce6fd6c6d7d9eaf31462fd3e8d50",
+          "message": "Resolve browser session sentinel through HttpOnly cookie",
+          "authored_at": "2026-11-23T05:14:58Z"
+        },
+        {
+          "sha": "3196325fe250ec0b1a18005bee9bb63f40527719",
+          "message": "Add Google Apple Microsoft and email OTP sign-in UI",
+          "authored_at": "2026-11-23T05:15:01Z"
+        },
+        {
+          "sha": "1191ef798d8f4340b9bb72129528393f0838b8e8",
+          "message": "Enforce no-store on all auth session responses",
+          "authored_at": "2026-11-23T05:15:08Z"
+        },
+        {
+          "sha": "ecd41d9a66bce9ffe2e92b44c358f51401c9be20",
+          "message": "Complete one-time email confirmation callback handling",
+          "authored_at": "2026-11-23T05:15:27Z"
+        },
+        {
+          "sha": "4ea447b2e8af2fed74efea5a2e7eb355e737df92",
+          "message": "Add browser and native auth lifecycle regression tests",
+          "authored_at": "2026-11-23T05:15:37Z"
+        },
+        {
+          "sha": "b1ff1923fa9e0426aec5c8f270c4963bb2c17997",
+          "message": "Correct isolated auth router test harness",
+          "authored_at": "2026-11-23T05:15:42Z"
+        },
+        {
+          "sha": "39d586d5f2ea67ef15a67b9e36f61e4ad5bee5f5",
+          "message": "Normalize UUID subject values before JWT session binding",
+          "authored_at": "2026-11-23T05:15:53Z"
+        },
+        {
+          "sha": "4370441c3693375292742137acf0e4c47b1fac0d",
+          "message": "Add isolated BFF auth runtime privilege group",
+          "authored_at": "2026-11-23T05:16:02Z"
+        },
+        {
+          "sha": "6193d89b3b7fc6918f5d1783a590147d3fb689c7",
+          "message": "Document multi-provider auth, iOS native flow and deployment prerequisites",
+          "authored_at": "2026-11-23T05:16:04Z"
+        },
+        {
+          "sha": "9c5708f7a75f24b55f3055666ae8a5cb63ee3a54",
+          "message": "Harden session claim checks and response cache policy",
+          "authored_at": "2026-11-23T05:16:29Z"
+        },
+        {
+          "sha": "cf7009c58956ea5adb379f2b80747420293d5d5c",
+          "message": "Add sign-out control to Cirvanna account panel",
+          "authored_at": "2026-11-23T05:16:34Z"
+        },
+        {
+          "sha": "c27aebac10a0f70fd24e69d9b324a1a541fb7794",
+          "message": "Make local session logout idempotent and fail-safe",
+          "authored_at": "2026-11-23T05:16:42Z"
+        },
+        {
+          "sha": "974ac34f7a43a60bf1c4f4dc81acb1a9c1b0c1ec",
+          "message": "Apply private no-store headers to authentication endpoints",
+          "authored_at": "2026-11-23T05:16:45Z"
+        },
+        {
+          "sha": "68da63b3287dd5bfde0d90ad4f3fa85d5dea22ad",
+          "message": "Correct email callback state handling and token-hash flow",
+          "authored_at": "2026-11-23T05:17:13Z"
+        },
+        {
+          "sha": "44b84314e2d12f9dc3a0f0ce109eedc0acfaf63a",
+          "message": "Fix PostgreSQL role creation DO block",
+          "authored_at": "2026-11-23T05:17:15Z"
+        },
+        {
+          "sha": "ad9224b8c8575973ae437b18bc59ef14826355d2",
+          "message": "Correct private auth session migration role block",
+          "authored_at": "2026-11-23T05:17:22Z"
+        },
+        {
+          "sha": "3b14d5bc65a111bcafaa92337a233b23dd882bc3",
+          "message": "Fix auth router tests and assert JWT rejection status",
+          "authored_at": "2026-11-23T05:17:32Z"
+        },
+        {
+          "sha": "79a175911eddd4052091aefadebd38da3e7b912e",
+          "message": "Validate email magic-link callback state and type",
+          "authored_at": "2026-11-23T05:18:23Z"
+        },
+        {
+          "sha": "58d78f33ba0b68d8841fb9589e6280bd0a15a267",
+          "message": "Document exact secure Supabase magic-link template",
+          "authored_at": "2026-11-23T05:18:27Z"
+        },
+        {
+          "sha": "ca274040b3fd216d0c85e6e624aaef02a557b892",
+          "message": "Require TLS for auth storage and validate sliding session TTL",
+          "authored_at": "2026-11-23T05:18:58Z"
+        },
+        {
+          "sha": "29fa4373a989acc889dbc3cadb12c00298d8752c",
+          "message": "Specify exact Supabase provider callback and redirect allowlist",
+          "authored_at": "2026-11-23T05:20:04Z"
+        },
+        {
+          "sha": "e3867c394331857a3acb357490a70b1dc1e84379",
+          "message": "Document native iOS Apple and Microsoft authentication",
+          "authored_at": "2026-11-23T05:20:41Z"
+        },
+        {
+          "sha": "1af64b2746a25d27d271739d2fb68fc256212aba",
+          "message": "Correct Swift OAuth session example",
+          "authored_at": "2026-11-23T05:20:47Z"
+        },
+        {
+          "sha": "8aa445c60ff5812e8e9c0857efa79248358cff8b",
+          "message": "Place BFF auth migration in service-owned migration directory",
+          "authored_at": "2026-11-23T05:21:14Z"
+        },
+        {
+          "sha": "1e75f6339e8a106c7bb329ccaeac6c1dcf2b3f54",
+          "message": "Remove misplaced root Supabase migration",
+          "authored_at": "2026-11-23T05:21:16Z"
+        },
+        {
+          "sha": "e0652bb12c40e639382416bca11d9bb891fb8b0a",
+          "message": "Document service-owned auth migration path",
+          "authored_at": "2026-11-23T05:21:19Z"
+        },
+        {
+          "sha": "390757f44c848f88161454519c461a1470e7959b",
+          "message": "Pin auth callback and JWT trust configuration to staging project",
+          "authored_at": "2026-11-23T05:21:54Z"
+        },
+        {
+          "sha": "89ad08db12f83f463a9d5a0a4d0423e663b96c1e",
+          "message": "Set pinned Supabase project trust env in JWT tests",
+          "authored_at": "2026-11-23T05:22:02Z"
+        },
+        {
+          "sha": "65c15d1d2c592a2dc32bfa5adb20fa8a08e19483",
+          "message": "Complete Supabase trust configuration in negative JWT test",
+          "authored_at": "2026-11-23T05:22:06Z"
+        },
+        {
+          "sha": "20a14d7d5691b6b7211556a799be680c441f34dc",
+          "message": "Remove unused authentication imports and callback values",
+          "authored_at": "2026-11-23T05:22:15Z"
+        },
+        {
+          "sha": "edada01e94b116dc90d2a93937586fb88441dd78",
+          "message": "Test email callback exchange and open-redirect rejection",
+          "authored_at": "2026-11-23T05:22:28Z"
+        },
+        {
+          "sha": "7fd4254d85656dd7301a1c3b59c0e80c115413d4",
+          "message": "Add same-origin CSRF origin checks for cookie-authenticated writes",
+          "authored_at": "2026-11-23T05:23:12Z"
+        },
+        {
+          "sha": "e714bd38048d2b7272d025cdb5865d227e535bdd",
+          "message": "Test CSRF origin checks on cookie-authenticated BFF writes",
+          "authored_at": "2026-11-23T05:23:23Z"
+        },
+        {
+          "sha": "109bc6f49fe1bf65a4c56c2a81058e25bbf2411d",
+          "message": "Add fail-closed auth readiness for DB JWKS and providers",
+          "authored_at": "2026-11-23T05:24:23Z"
+        },
+        {
+          "sha": "0c357f96386da15f2a13131f93dfda922a0fdc62",
+          "message": "Gate BFF readiness on verified authentication dependencies",
+          "authored_at": "2026-11-23T05:24:33Z"
+        },
+        {
+          "sha": "02c0b99f41f381423726c0baf0e7c4bc8d7e53db",
+          "message": "Test BFF readiness blocks until auth is operational",
+          "authored_at": "2026-11-23T05:24:40Z"
+        },
+        {
+          "sha": "fcbf682aefe6fa2a7654a6486341696f893b5130",
+          "message": "Document strict auth readiness and email delivery gate",
+          "authored_at": "2026-11-23T05:24:47Z"
+        },
+        {
+          "sha": "6ad4b78f967fb687e9dc7e94232fe15acd11f8b0",
+          "message": "Keep readiness fail-closed on any dependency probe failure",
+          "authored_at": "2026-11-23T05:24:53Z"
+        },
+        {
+          "sha": "6844b88c9cd35f0f21a677f82504a2e72facae84",
+          "message": "Test fail-closed auth readiness and redirect validation",
+          "authored_at": "2026-11-23T05:25:08Z"
+        },
+        {
+          "sha": "438b2ed68f892432e169d33ab651b4c8aef14f69",
+          "message": "Document same-origin CSRF protection for browser sessions",
+          "authored_at": "2026-11-23T05:25:14Z"
+        },
+        {
+          "sha": "e7102c11dc363cdf70d9ac600d6a8f8d142dc4c7",
+          "message": "Renew browser cookie expiry after API-triggered refresh rotation",
+          "authored_at": "2026-11-23T05:26:39Z"
+        },
+        {
+          "sha": "97cf6b41cba39732721b6e633c1c61538efe18b0",
+          "message": "Refresh opaque cookie max-age after rotating API sessions",
+          "authored_at": "2026-11-23T05:26:46Z"
+        },
+        {
+          "sha": "fe583e6a28f89571ad87c46b04e88ae4cdfc2f65",
+          "message": "Test sliding browser cookie expiry on API-triggered refresh",
+          "authored_at": "2026-11-23T05:26:53Z"
+        },
+        {
+          "sha": "a10ff9de80d1f151ec36229daf52e98e6f0317c8",
+          "message": "Import Request for session refresh test",
+          "authored_at": "2026-11-23T05:26:58Z"
+        },
+        {
+          "sha": "8e2c4514df8abf0d96696498c4f257877056dcd8",
+          "message": "Clarify native iOS Apple and Microsoft OAuth callback requirements",
+          "authored_at": "2026-11-23T05:28:04Z"
+        },
+        {
+          "sha": "421b86a1e7f8986ba29395c970b29e8de2fd08f0",
+          "message": "Enforce authenticated audience and reject unsupported JWKS signing keys",
+          "authored_at": "2026-11-23T05:28:24Z"
+        },
+        {
+          "sha": "8c3261e6cd5c7dbf9437dfaf19b924c8a995085a",
+          "message": "Link native iOS auth integration guide from BFF README",
+          "authored_at": "2026-11-23T05:28:44Z"
+        },
+        {
+          "sha": "a9aad8648267755d7a8d21d223cb793a6ea41cb9",
+          "message": "Fix auth lifecycle CI regressions and remove legacy token entry",
+          "authored_at": "2026-11-23T07:44:18Z"
+        },
+        {
+          "sha": "1d1a7373fdc563c16fac8428f5860e0de348f219",
+          "message": "Fix auth lifecycle CI regressions and remove legacy token entry",
+          "authored_at": "2026-11-23T07:44:20Z"
+        },
+        {
+          "sha": "4c66964bb6034e9331d2fe5296364a50d249d52d",
+          "message": "Fix auth lifecycle CI regressions and remove legacy token entry",
+          "authored_at": "2026-11-23T07:44:23Z"
+        },
+        {
+          "sha": "a590c9ec62891eb2b60ffd6abb778eb03ac48c45",
+          "message": "Fix auth lifecycle CI regressions and remove legacy token entry",
+          "authored_at": "2026-11-23T07:44:26Z"
+        },
+        {
+          "sha": "fe5a3f86e40a1c1993fffb23a37448dd8b10f1dd",
+          "message": "Fix auth lifecycle CI regressions and remove legacy token entry",
+          "authored_at": "2026-11-23T07:44:29Z"
+        },
+        {
+          "sha": "cb185fe2462bdce6eaa11b9c53cc2d3d1e1b170c",
+          "message": "Align marketplace bootstrap test with cookie-only auth UI",
+          "authored_at": "2026-11-23T07:45:58Z"
+        },
+        {
+          "sha": "637403dd24dda1fd87d899f908d5c81357c18084",
+          "message": "Update bootstrap test to require provider-based sign-in only",
+          "authored_at": "2026-11-23T07:47:53Z"
+        },
+        {
+          "sha": "fd9b3af2ce1a3dbc1cc755b7fca01d64a34efa98",
+          "message": "Update marketplace browser tests for HttpOnly cookie authentication",
+          "authored_at": "2026-11-23T07:57:22Z"
+        },
+        {
+          "sha": "562c1ad8bc845e308a95fd80587caabf64bb5708",
+          "message": "Bind OAuth callback state to initiating browser session",
+          "authored_at": "2026-11-23T07:58:29Z"
+        },
+        {
+          "sha": "9e3f7dff4a65059870a84c9b25b967127003f5b4",
+          "message": "Bind OAuth callback state to initiating browser session",
+          "authored_at": "2026-11-23T07:58:33Z"
+        },
+        {
+          "sha": "c6754ab4f4475020a870f957ddca56a382b53e1d",
+          "message": "Enforce OAuth browser binding from server-side transaction type",
+          "authored_at": "2026-11-23T07:58:45Z"
+        },
+        {
+          "sha": "4f2896812f88f356ba83bed61c0563976ecc47ae",
+          "message": "Add OAuth browser-state binding regression tests",
+          "authored_at": "2026-11-23T07:58:58Z"
+        },
+        {
+          "sha": "c7a1149de646ef668ad2c6ac674e6c298660501e",
+          "message": "Clarify cookie-only browser authentication boundary",
+          "authored_at": "2026-11-23T07:59:08Z"
+        },
+        {
+          "sha": "43e1f36e833555cfb13a5f9c636aa8232fcb15ec",
+          "message": "Document OAuth browser-state CSRF binding",
+          "authored_at": "2026-11-23T07:59:21Z"
+        },
+        {
+          "sha": "cc5929f3fdffea61bace390ef7fbcbd807a7de20",
+          "message": "Wait on cookie-restored commerce state rather than nonexistent test event",
+          "authored_at": "2026-11-23T07:59:57Z"
+        },
+        {
+          "sha": "275f8233f31ba87b55090b6864efd8a394621ef8",
+          "message": "Use a valid empty 204 response in logout browser mock",
+          "authored_at": "2026-11-23T08:00:14Z"
+        },
+        {
+          "sha": "888a73c18647b0e17aeb021d04bb38dab8f2496d",
+          "message": "fix(auth): clear browser OAuth state cookie after callback",
+          "authored_at": "2026-11-23T08:09:51Z"
+        },
+        {
+          "sha": "898a12de85fbd9f739314e1b2fea9bfaa0b9d3fb",
+          "message": "fix(auth): reject browser-originated native Apple sign-in",
+          "authored_at": "2026-11-23T08:14:10Z"
+        },
+        {
+          "sha": "dc64cf218a305fa62bc69e4cc2e3f69b9bf7d813",
+          "message": "test(auth): cover native Apple login CSRF rejection",
+          "authored_at": "2026-11-23T08:14:26Z"
+        },
+        {
+          "sha": "db1440eb7f4a91d40aa175aaaf1a47a9360aee96",
+          "message": "fix(auth): preserve OAuth state cookie until callback",
+          "authored_at": "2026-11-23T09:38:31Z"
+        },
+        {
+          "sha": "cd405df7c7ac2a37dec300e43f741a3490261fd2",
+          "message": "test(auth): ensure OAuth state cookie survives login redirect",
+          "authored_at": "2026-11-23T09:38:33Z"
+        },
+        {
+          "sha": "225e571978052521a9cb7d34d86c56e0d7036561",
+          "message": "Check OAuth browser binding before consuming one-time state",
+          "authored_at": "2026-11-23T09:43:52Z"
+        },
+        {
+          "sha": "7f46a3ce05af6d3ef504e841b0fa0bebae144be5",
+          "message": "Test OAuth state is preserved on browser mismatch",
+          "authored_at": "2026-11-23T09:43:58Z"
+        },
+        {
+          "sha": "d258367ccbc4b7b7743987042a6c475ab326554d",
+          "message": "Add staging JWKS verification workflow",
+          "authored_at": "2026-11-23T10:01:22Z"
+        },
+        {
+          "sha": "884dc26854b5888dcff8435854866e8f4de1076c",
+          "message": "Remove untriggered staging JWKS diagnostic workflow",
+          "authored_at": "2026-11-23T10:01:33Z"
+        }
+      ],
+      "review_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale."
+    },
+    {
+      "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
+      "head_sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
+      "ahead_by": 3,
+      "behind_by": 325,
+      "changed_paths": 3,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/328",
+      "unique_commits": [
+        {
+          "sha": "0cb8a1b2e1218fc143ee9293c72d963e8858fa9e",
+          "message": "Accept Supabase asymmetric ES256 JWTs",
+          "authored_at": "2026-11-23T04:05:33Z"
+        },
+        {
+          "sha": "26d5b5082b7f3a845793d4464386dfa984106f77",
+          "message": "Test Supabase ES256 JWT and app role validation",
+          "authored_at": "2026-11-23T04:05:39Z"
+        },
+        {
+          "sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
+          "message": "Document Supabase OIDC issuer and app-role contract",
+          "authored_at": "2026-11-23T04:05:53Z"
+        }
+      ],
+      "review_reason": "Three unique commits touch Commerce OIDC/JWKS compatibility. Current main contains ES256/RS256 JWKS verification and server-controlled app_role tests, but exact behavior equivalence has not been established line-by-line. Preserve until the small diff is reviewed against current issuer/audience/key-rotation contracts."
+    },
+    {
+      "branch": "fix/api-gateway-unverified-age-fail-closed",
+      "head_sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
+      "ahead_by": 4,
+      "behind_by": 325,
+      "changed_paths": 4,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/334",
+      "unique_commits": [
+        {
+          "sha": "65afaf1c65aab0183882de28169cc129960efd73",
+          "message": "Fail closed on unverified shopper age in API gateway",
+          "authored_at": "2026-11-23T16:17:38Z"
+        },
+        {
+          "sha": "de04af83e132b34f6894a1e8b7856f7d269a2667",
+          "message": "Test that self-declared age cannot pass eligibility gates",
+          "authored_at": "2026-11-23T16:17:53Z"
+        },
+        {
+          "sha": "c761def128f616c9eda8403fd153a5688af4ade2",
+          "message": "Document fail-closed age evidence behavior",
+          "authored_at": "2026-11-23T16:18:10Z"
+        },
+        {
+          "sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
+          "message": "Update EEPL context test for explicit unverified-age evidence",
+          "authored_at": "2026-11-23T16:19:17Z"
+        }
+      ],
+      "review_reason": "Four unique commits change API Gateway age-evidence fail-closed behavior and tests. The current age-evidence chain was later consolidated through PR #338, but the exact branch-only predicates and negative tests still need content-equivalence verification. Preserve pending; do not reintroduce a parallel age authority."
+    },
+    {
+      "branch": "fix/decision-service-unverified-age-evidence",
+      "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
+      "ahead_by": 4,
+      "behind_by": 325,
+      "changed_paths": 3,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/326",
+      "unique_commits": [
+        {
+          "sha": "6b6028ec20cc13adb485674c17fda67c2094c6ed",
+          "message": "fix(decision-service): suppress unverified age assertions",
+          "authored_at": "2026-11-23T03:55:06Z"
+        },
+        {
+          "sha": "bc2afacb90d97eea892960d062efa4f5620e1083",
+          "message": "test(decision-service): cover unverified age review behavior",
+          "authored_at": "2026-11-23T03:55:09Z"
+        },
+        {
+          "sha": "1ae4b8f430c3170daa1e25d14b41e0f5a54a0294",
+          "message": "docs(decision-service): document age evidence fail-closed boundary",
+          "authored_at": "2026-11-23T03:55:12Z"
+        },
+        {
+          "sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
+          "message": "docs(decision-service): expose unavailable age evidence capability",
+          "authored_at": "2026-11-23T03:55:26Z"
+        }
+      ],
+      "review_reason": "Four unique commits change Decision Service age-evidence handling and tests. Current main has a server-owned decision and evidence contract, but the branch-only checks need exact semantic comparison with the merged #338 chain before disposition. Preserve pending."
+    },
+    {
+      "branch": "perf/bff-pool-pnelly-discovery",
+      "head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
+      "ahead_by": 5,
+      "behind_by": 318,
+      "changed_paths": 2,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/364",
+      "unique_commits": [
+        {
+          "sha": "b66bc59ddd816c85ccd007f395d4fb51f5a068a1",
+          "message": "perf(bff): pool PNELLY discovery transport",
+          "authored_at": "2026-11-28T17:48:49Z"
+        },
+        {
+          "sha": "7a3fa8ab424e31dd488d73e89ce22f4d9beaa9b0",
+          "message": "test(bff): preserve PNELLY discovery timeouts on pool",
+          "authored_at": "2026-11-28T17:48:53Z"
+        },
+        {
+          "sha": "fc3999e8314bf50ff0e9e6c5c04fc6e41251c92d",
+          "message": "perf(bff): preserve PNELLY discovery request deadlines",
+          "authored_at": "2026-11-28T17:49:12Z"
+        },
+        {
+          "sha": "96a63e209ebe738be048f0d66885b1141ab58375",
+          "message": "test(bff): cover pooled PNELLY revoked conversation",
+          "authored_at": "2026-11-28T17:49:25Z"
+        },
+        {
+          "sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
+          "message": "test(bff): mock pooled transport in CAL mismatch case",
+          "authored_at": "2026-11-28T17:58:19Z"
+        }
+      ],
+      "review_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending."
+    },
+    {
+      "branch": "fix/catacaci-strict-evidence-contracts",
+      "head_sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
+      "ahead_by": 4,
+      "behind_by": 325,
+      "changed_paths": 4,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/333",
+      "unique_commits": [
+        {
+          "sha": "ce1859be3e5044dbca830f5510e0c5d61c3c7480",
+          "message": "Reject ambiguous boolean values in CAL evidence contracts",
+          "authored_at": "2026-11-23T16:13:13Z"
+        },
+        {
+          "sha": "536925f135f8f8416e850a61ce0d92195404a20a",
+          "message": "Require explicit boolean consent for temporal learning events",
+          "authored_at": "2026-11-23T16:13:16Z"
+        },
+        {
+          "sha": "43d915483e02d550e5d79413578e71d3638d145a",
+          "message": "Test strict CAL confidence and evidence types",
+          "authored_at": "2026-11-23T16:13:19Z"
+        },
+        {
+          "sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
+          "message": "Test strict explicit-consent validation for TAL",
+          "authored_at": "2026-11-23T16:13:21Z"
+        }
+      ],
+      "review_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending."
     }
   ],
   "commit_ledger_summary": {
@@ -11583,13 +12218,13 @@
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 9,
-    "pending_branch_ahead_commits": 140,
-    "pending_branch_unique_commits": 130,
+    "pending_branches_with_sha_enumeration": 15,
+    "pending_branch_ahead_commits": 241,
+    "pending_branch_unique_commits": 231,
     "pending_branch_commits_also_in_open_prs": 0,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 268,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 369,
     "pending_branch_dispositions_total": 122,
-    "pending_branches_with_no_compare_count": 113,
-    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 9 of 122 pending branches are enumerated. The remaining 113 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
+    "pending_branches_with_no_compare_count": 107,
+    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 15 of 122 pending branches are enumerated. The remaining 107 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
   }
 }
