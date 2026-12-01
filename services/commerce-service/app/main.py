@@ -4415,13 +4415,14 @@ SYNC_OUTBOX_EVENT_TYPES = {
 def list_operations_alerts(
     actor: Annotated[Actor, Depends(require_actor)],
     limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
 ) -> dict[str, object]:
     """Admin inbox for manual-review events; webhook delivery is not human acknowledgment."""
     if actor.role != "admin":
         raise HTTPException(403, detail={"code": "ADMIN_REQUIRED"})
     try:
         with SessionLocal() as db:
-            rows = list(db.scalars(
+            pending_query = (
                 select(CommerceOutboxEvent)
                 .outerjoin(
                     CommerceManualReviewAcknowledgement,
@@ -4431,7 +4432,14 @@ def list_operations_alerts(
                     CommerceOutboxEvent.event_type.in_(MANUAL_REVIEW_EVENT_TYPES),
                     CommerceManualReviewAcknowledgement.event_id.is_(None),
                 )
+            )
+            total = int(db.scalar(
+                select(func.count()).select_from(pending_query.subquery())
+            ) or 0)
+            rows = list(db.scalars(
+                pending_query
                 .order_by(CommerceOutboxEvent.created_at, CommerceOutboxEvent.event_id)
+                .offset(offset)
                 .limit(limit)
             ).all())
             items = []
@@ -4461,7 +4469,11 @@ def list_operations_alerts(
             return {
                 "items": items,
                 "count": len(items),
-                "requires_operator_action": bool(items),
+                "total": total,
+                "offset": offset,
+                "limit": limit,
+                "has_more": offset + len(items) < total,
+                "requires_operator_action": total > 0,
             }
     except HTTPException:
         raise
