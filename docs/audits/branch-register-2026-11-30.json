@@ -7,21 +7,21 @@
     "head_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e"
   },
   "inventory": {
-    "branch_count": 375,
-    "pull_request_count": 350,
+    "branch_count": 376,
+    "pull_request_count": 351,
     "open_pull_requests": 2,
-    "closed_pull_requests": 348,
+    "closed_pull_requests": 349,
     "merged_pull_requests": 223,
-    "closed_unmerged_pull_requests": 125,
+    "closed_unmerged_pull_requests": 126,
     "issue_count": 37,
     "open_issues": 34,
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 375,
+    "total_branches": 376,
     "main_branches": 1,
     "merged_into_main": 207,
-    "incorporated_into_active_pr": 4,
+    "incorporated_into_active_pr": 5,
     "archived_after_preservation": 13,
     "pending_disposition": 123,
     "first_orphan_batch": {
@@ -422,9 +422,9 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
-      "last_activity_at": "2026-12-01T17:49:27Z",
-      "last_activity_source": "last verified pre-sync branch commit; current branch ref is authoritative",
+      "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
+      "last_activity_at": "2026-12-01T17:54:43Z",
+      "last_activity_source": "verified branch synchronization merge; this register refresh advances the branch again, so live ref is authoritative",
       "associated_prs": [
         {
           "number": 385,
@@ -443,16 +443,16 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
-          "updated_at": "2026-12-01T17:51:42Z",
+          "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
+          "updated_at": "2026-12-01T17:54:43Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388"
         }
       ],
-      "unique_commits_vs_main": 2,
+      "unique_commits_vs_main": 4,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "PR #385 merged at main SHA 8bf550e4fbd9730cb54b654cb782e337800da3b5. Two post-merge commits (96002e5 and 2d3902a) preserve stricter visual acceptance criteria and refresh this register; follow-up PR #388 is active. The branch is one commit behind main and is being synchronized with a non-force merge commit.",
+      "disposition_reason": "PR #385 merged at main SHA 8bf550e4. Follow-up PR #388 preserves the two post-merge release-criteria commits and refreshed 376-branch inventory; branch is synced to main (3 ahead/0 behind before this register refresh). The current register-refresh commit is self-referential; live PR head is authoritative.",
       "review_required": true,
       "unique_commit_shas": [
         "14d856d0724de167963d293d910b752d9f3fb124",
@@ -468,9 +468,10 @@
         "a7e1c808ce82e02923ffdfef74439b95004a79ba",
         "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
-        "2d3902a38f028b7a0d512fbe0c9ea894e6109e70"
+        "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+        "105efd562abcd7388e32952d3c42d96c7c1cba17"
       ],
-      "commit_set_status": "historical_pr_385_set_merged; two_post_merge_commits_enumerated; pr_388_active"
+      "commit_set_status": "three_prior_commit_shas_enumerated; current_register_refresh_commit_is_live_head"
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -10027,6 +10028,36 @@
         "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3"
       ],
       "commit_set_status": "enumerated_vs_main_pending_equivalence_review"
+    },
+    {
+      "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
+      "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+      "last_activity_at": "2026-12-01T17:53:25Z",
+      "last_activity_source": "verified latest commit timestamp",
+      "associated_prs": [
+        {
+          "number": 387,
+          "title": "docs(release): preserve latest 23-gate evidence snapshot",
+          "state": "closed",
+          "draft": true,
+          "base": "main",
+          "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+          "closed_at": "2026-12-01T17:55:00Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387"
+        }
+      ],
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 1,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 388,
+      "preserved_by_pr": 388,
+      "disposition_reason": "PR #387 was closed as a duplicate only after confirming its sole changed release-gates blob (941366d193a43f31b3d54c76af1e6d27e6f4a801) is byte-identical in active PR #388. Both unique commit SHAs are preserved in closed_pr_commit_ledger; the source branch is retained and not deleted.",
+      "review_required": false,
+      "unique_commit_shas": [
+        "dea0c712b77481b179317599223f24de801da552",
+        "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc"
+      ],
+      "commit_set_status": "enumerated_content_equivalent_in_active_pr_388"
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -10173,32 +10204,32 @@
       "ahead_by": 84,
       "behind_by": 0,
       "net_changed_paths": 136,
-      "tests": "Fresh workflow run triggered; prior VTON suite had 10 NameErrors from missing _readiness_configs helper; helper added in f37a9ce; new exact-head run pending.",
+      "tests": "23/24 exact-head workflow jobs completed successfully; container image builds remain in progress. Private Asset and Virtual Try-On checks passed after helper fix.",
       "provider_validation": "no licensed model approval, real GPU inference, quality validation or independent deletion evidence",
-      "next_action": "Wait for exact-head CI; then independent privacy/security review and selective decomposition of the oversized 136-path PR."
+      "next_action": "Wait for final image build, then independent privacy/security review and decompose the oversized PR into focused integrations."
     },
     {
       "number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvannaco-png",
-      "status": "open draft; follow-up audit/acceptance reconciliation",
-      "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+      "status": "open draft; branch synced to current main; register refresh being validated",
+      "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
       "base_branch": "main",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 2,
-      "behind_by": 1,
-      "net_changed_paths": 1,
-      "tests": "Fresh architecture validation pending after the branch-register/release-ledger update.",
+      "ahead_by": 4,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "tests": "Architecture validation 1/1 successful on pre-register-refresh head; fresh CI triggered by this register commit.",
       "provider_validation": "documentation only; no provider execution",
-      "next_action": "Synchronize branch to main with a two-parent merge commit and validate the 375-branch register before review."
+      "next_action": "Obtain independent review of branch/commit accounting and fixed-gate acceptance wording."
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:54:34.180Z",
+    "observed_at": "2026-12-01T17:57:04.283Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
-      "branches": 375,
-      "pull_requests": 350,
+      "branches": 376,
+      "pull_requests": 351,
       "open_pull_requests": 2,
       "pending_branch_dispositions": 123
     },
@@ -10249,10 +10280,13 @@
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
-      "remote_branches": 375,
-      "total_pull_requests": 350,
+      "remote_branches": 376,
+      "total_pull_requests": 351,
       "open_pull_requests": 2,
-      "pending_branch_dispositions": 123
+      "pending_branch_dispositions": 123,
+      "closed_unmerged_prs_total": 126,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 23,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103
     },
     "main_protection": {
       "protected": false,
@@ -10418,10 +10452,15 @@
         "classification": "draft; CI/contract evidence only, no licensed provider execution, real GPU inference, privacy assessor or deletion drill"
       },
       {
+        "pr": 387,
+        "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+        "classification": "closed unmerged as duplicate; sole release-gates blob preserved byte-for-byte in PR #388; 2 commit SHAs preserved"
+      },
+      {
         "pr": 388,
-        "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
-        "compare": "2 ahead / 1 behind before non-force sync",
-        "exact_head_ci": "fresh checks pending",
+        "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
+        "compare": "3 ahead / 0 behind before register refresh; 2 paths",
+        "exact_head_ci": "Architecture validation 1/1 successful before register refresh; new run pending",
         "classification": "draft documentation/audit PR; no provider acceptance"
       }
     ],
@@ -10444,7 +10483,10 @@
     "notes": [
       "Live branch inventory refreshed to 375; one new VTON readiness branch is preserved with all 3 unique commit SHAs and remains pending review.",
       "PR #381, #386 and #385 are merged; #365 is updated onto current main and its readiness fixture regression fix is awaiting fresh exact-head CI.",
-      "Follow-up audit PR #388 carries the updated branch register and stricter acceptance text; no release gate was promoted."
+      "Follow-up audit PR #388 carries the updated branch register and stricter acceptance text; no release gate was promoted.",
+      "Final branch pagination returned 376 unique refs with no duplicate pages; the only branch absent from the 375-row register was audit/acceptance-ledger-23gate-2026-12-01-evening.",
+      "PR #387 was closed as a duplicate after its release-gates blob was verified byte-identical in PR #388; both original commits and the source branch are preserved.",
+      "PR #388 is synchronized to main and mergeable; current register refresh triggers a new architecture check."
     ]
   },
   "open_pr_commit_ledger": [
@@ -10980,6 +11022,29 @@
         }
       ],
       "review_reason": "One documentation-only commit updates a historical branch register. All 356 historical entries are present in the newer 374-branch register in PR #385; no runtime/source change is unique. Preserve the source branch and SHA; superseded by mainline audit evidence."
+    },
+    {
+      "pr_number": 387,
+      "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
+      "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths": 1,
+      "disposition": "content_equivalent_in_active_pr_388; source branch preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387",
+      "unique_commits": [
+        {
+          "sha": "dea0c712b77481b179317599223f24de801da552",
+          "message": "docs(release): carry visual qualification into the fixed 23-gate ledger",
+          "authored_at": "2026-12-01T17:50:30Z"
+        },
+        {
+          "sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+          "message": "docs(release): preserve latest 23-gate evidence snapshot",
+          "authored_at": "2026-12-01T17:53:25Z"
+        }
+      ],
+      "review_reason": "Closed as duplicate only after byte-identical release-gates blob verification against active PR #388. Both commits' content is preserved in #388; no branch deletion."
     }
   ],
   "pending_branch_commit_ledger": [
@@ -15666,15 +15731,17 @@
     "known_distinct_commits_across_open_closed_and_selected_pending": 942,
     "pending_branch_dispositions_total": 123,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current SHA ledgers cover both open PRs (#365 and #388), merged PRs #381/#385/#386, closed PRs #367/#371, and 27 of 123 pending branches. 96 pending branch commit sets still require enumeration. 103 of 125 closed-unmerged PR commit sets still require reconciliation. All source branches and original SHA sets are preserved; no branch was deleted or force-pushed.",
+    "note": "Current SHA ledgers cover open PRs #365/#388, merged PRs #381/#385/#386, closed PRs #367/#371/#387, and 27 of 123 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 126 closed-unmerged PRs remain for commit-set reconciliation. PR #387 is content-equivalent in #388; its branch and two commit SHAs are preserved.",
     "closed_pr_371_unique_commits": 1,
-    "closed_unmerged_prs_total": 125,
-    "closed_unmerged_prs_with_commit_sha_enumeration": 22,
+    "closed_unmerged_prs_total": 126,
+    "closed_unmerged_prs_with_commit_sha_enumeration": 23,
     "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
     "closed_unmerged_prs_missing_branch_association": 0,
     "merged_pr_381_unique_commits": 32,
     "merged_pr_386_unique_commits": 9,
-    "merged_pr_385_unique_commits": 20
+    "merged_pr_385_unique_commits": 20,
+    "closed_pr_387_unique_commits": 2,
+    "closed_pr_387_content_preserved_in_pr_388": true
   },
   "merged_pr_commit_ledger": [
     {
