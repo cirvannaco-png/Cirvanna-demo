@@ -80,7 +80,8 @@
     "2026-12-01 commit-SHA ledger: exact unique commit SHA/message sets are now recorded for all four open PRs (129 distinct commits, zero overlap), closed PR #367 (9 register-only commits; content-equivalent in PR #385; source branch preserved), and six pending high-impact branches (135 commits across DSI Android, DSI P0, Complementer, Shopify compensation review, Vision pose integrity and rollback evidence). The six pending branches remain pending for the recorded provenance, physical-device, integration or fixed-scope reasons; listing their SHAs is not acceptance.",
     "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied.",
     "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded.",
-    "2026-12-01 branch audit tranche: PR branches #332, #328, #334, #326, #364 and #333 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 101 unique commits across 6 preserved pending branches and 27 changed paths. All remain pending for auth, age-evidence, BFF pooling and CaTaCaCi semantic review; no source work was discarded."
+    "2026-12-01 branch audit tranche: PR branches #332, #328, #334, #326, #364 and #333 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 101 unique commits across 6 preserved pending branches and 27 changed paths. All remain pending for auth, age-evidence, BFF pooling and CaTaCaCi semantic review; no source work was discarded.",
+    "2026-12-01 large-branch audit: PR #331 feat/cal-cross-surface-release-harness compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e; enumerated all 351 unique commit SHAs and 62 changed paths. The branch remains preserved and pending because overlapping later mainline code does not prove complete functional equivalence across its age-evidence, CAL, governance and Click It privacy work."
   ],
   "orphan_batch": [
     {
@@ -2143,12 +2144,19 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/331"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 351,
+      "changed_files_count": 62,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared branch head against current main; exact 351 unique commit SHAs enumerated by branch/main commit-history set difference (main and branch histories fetched through all seven pages).",
+        "62 unique changed paths include age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation.",
+        "PR #331 is closed and its source branch remains preserved.",
+        "Later mainline work overlaps several contracts, but a file/function/test-level equivalence review remains required before porting or rejecting any portion."
+      ]
     },
     {
       "branch": "feat/catalog-evidence-backed-garment-fit-specs-2026-11-20",
@@ -12208,6 +12216,1773 @@
         }
       ],
       "review_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending."
+    },
+    {
+      "branch": "feat/cal-cross-surface-release-harness",
+      "head_sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+      "ahead_by": 351,
+      "behind_by": 325,
+      "changed_paths": 62,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/331",
+      "unique_commits": [
+        {
+          "sha": "f2bd9d1c73402bdee648a182ca6297bad8e7a93b",
+          "message": "Add environment-gated CAL staging matrix runner",
+          "authored_at": "2026-11-23T05:12:33Z"
+        },
+        {
+          "sha": "2507089270feac57bda83c2c6f8f5d77e9a3e754",
+          "message": "Add post-revocation cross-surface replay checks",
+          "authored_at": "2026-11-23T05:12:47Z"
+        },
+        {
+          "sha": "cc39557c6747e53c631ec70d702ea76212c85309",
+          "message": "Correct wildcard JSON assertions for nested product lists",
+          "authored_at": "2026-11-23T05:12:55Z"
+        },
+        {
+          "sha": "8666439d588ed2ba0bb47f570bcfd953be377dbc",
+          "message": "Document deployed CAL matrix runner and staging fixture contract",
+          "authored_at": "2026-11-23T05:13:13Z"
+        },
+        {
+          "sha": "b0f08557d70abac47a796521c8945949711e88a3",
+          "message": "Record privacy-first Yoti age assurance selection and release gates",
+          "authored_at": "2026-11-23T05:13:17Z"
+        },
+        {
+          "sha": "0ea379d0a83c40a5c211d9f7ff0b30d9531bc6d6",
+          "message": "Add threshold-only age evidence contract package",
+          "authored_at": "2026-11-23T05:13:53Z"
+        },
+        {
+          "sha": "49775f4bec85c9560d1eb045a82743ede87ce476",
+          "message": "Define signed purpose-bound age threshold attestation",
+          "authored_at": "2026-11-23T05:13:56Z"
+        },
+        {
+          "sha": "3459da5a743468746251de2b94b79f39045f30f1",
+          "message": "Add Yoti AVS Digital ID threshold client",
+          "authored_at": "2026-11-23T05:14:01Z"
+        },
+        {
+          "sha": "2981415cb76652e32a332abba75a48bef49095a2",
+          "message": "Reject expired Yoti age verification sessions",
+          "authored_at": "2026-11-23T05:14:12Z"
+        },
+        {
+          "sha": "288ae776d74b7ea2474b955a2c76f5ed706dd7fa",
+          "message": "Test Yoti threshold evidence and attestation contracts",
+          "authored_at": "2026-11-23T05:14:24Z"
+        },
+        {
+          "sha": "e15c654a6dab633033b1a82f32a5da92e72f719d",
+          "message": "Make age evidence tests independent of working directory and wall-clock date",
+          "authored_at": "2026-11-23T05:14:33Z"
+        },
+        {
+          "sha": "f669a80939041c8ed9c50523b35737355f600451",
+          "message": "Require complete HTTPS staging matrix and post-revocation checks",
+          "authored_at": "2026-11-23T05:14:44Z"
+        },
+        {
+          "sha": "bf6c6e67c13ac7fdb651ceddf39154f67f558ff6",
+          "message": "Add contract tests for unified CAL staging matrix runner",
+          "authored_at": "2026-11-23T05:14:52Z"
+        },
+        {
+          "sha": "ff23a34ede01678d8d8626022df0a9570a1a8808",
+          "message": "Register matrix runner module before dataclass import",
+          "authored_at": "2026-11-23T05:14:58Z"
+        },
+        {
+          "sha": "4eb796dc973e2cc67ec84a0b2a55c4080235b1dd",
+          "message": "Build minimized age attestations from terminal provider outcomes",
+          "authored_at": "2026-11-23T05:15:25Z"
+        },
+        {
+          "sha": "ff728401a01733de3d0812b2c9d8e21ad33f7bc9",
+          "message": "Export threshold attestation builder",
+          "authored_at": "2026-11-23T05:15:32Z"
+        },
+        {
+          "sha": "d5ace89cc6c1c697a000c6b3d2cfb335fb29a5b4",
+          "message": "Test threshold-only attestation creation and pending-result rejection",
+          "authored_at": "2026-11-23T05:15:43Z"
+        },
+        {
+          "sha": "84adf441c83c66fe524623361f541c471e5ab55c",
+          "message": "Document Yoti adapter limits and required session lifecycle integration",
+          "authored_at": "2026-11-23T05:15:52Z"
+        },
+        {
+          "sha": "51d77ac6cebac597133e9b82a16c8ef76d6d01fa",
+          "message": "Fix environment interpolation and wildcard JSON path regexes",
+          "authored_at": "2026-11-23T05:16:36Z"
+        },
+        {
+          "sha": "4a2e8ea43b5139de386a2348e0cbddb2f731a8d9",
+          "message": "Fix age evidence package exports and source formatting",
+          "authored_at": "2026-11-23T05:16:40Z"
+        },
+        {
+          "sha": "66ddfbb0f4d1b21b35f510908bb7f7d391e554cf",
+          "message": "Cap threshold attestations at fifteen minutes and require aware clocks",
+          "authored_at": "2026-11-23T05:17:00Z"
+        },
+        {
+          "sha": "0a31d654ce27a9dfa720d6d224b73e31abed2d47",
+          "message": "Add independent Click It masking false-negative evaluation scorer",
+          "authored_at": "2026-11-23T05:17:18Z"
+        },
+        {
+          "sha": "892e77e28dff8f0f8d6ccb372a5dec7ae2517d80",
+          "message": "Test independent Click It masking evaluation scorer",
+          "authored_at": "2026-11-23T05:17:29Z"
+        },
+        {
+          "sha": "9ec08ef8d9a164d7d2230a453f768284fdb93976",
+          "message": "Document independent Click It false-negative evaluation scorer",
+          "authored_at": "2026-11-23T05:17:36Z"
+        },
+        {
+          "sha": "020898353596f3aab11a9f051d53eed4daa729b8",
+          "message": "Add concurrent in-flight request versus revocation race checks",
+          "authored_at": "2026-11-23T05:18:11Z"
+        },
+        {
+          "sha": "ec6725e68997d5ca7d796c66718afa59fe46f5e4",
+          "message": "Test concurrent revocation race requirements in CAL matrix",
+          "authored_at": "2026-11-23T05:18:21Z"
+        },
+        {
+          "sha": "72d9753af3d8d6295d6291cbdf5758eb972604a3",
+          "message": "Document in-flight revocation and checkout race coverage",
+          "authored_at": "2026-11-23T05:18:30Z"
+        },
+        {
+          "sha": "b9996a8c3c94cd3481d6260291735d18404a4b88",
+          "message": "Enforce zero tolerance for privacy-critical Click It violations",
+          "authored_at": "2026-11-23T05:18:58Z"
+        },
+        {
+          "sha": "401bcceafe6f470bb328cd84f4520045fc252322",
+          "message": "Remove wall-clock expiry from provider result fixtures",
+          "authored_at": "2026-11-23T05:22:03Z"
+        },
+        {
+          "sha": "ff5f424c41d5df61cd6347ca1c5635064de5c8f0",
+          "message": "Allow trusted threshold-only age evidence in EEPL without retaining raw age",
+          "authored_at": "2026-11-23T05:22:28Z"
+        },
+        {
+          "sha": "bb743dcee2c8e3931b3c7dd34c6e0bc911cc458d",
+          "message": "Keep maximum-age policies in REVIEW when only minimum threshold evidence exists",
+          "authored_at": "2026-11-23T05:22:45Z"
+        },
+        {
+          "sha": "26dd523d40d0ac10b5bfb380f9ce9ef31d33f1ad",
+          "message": "Test threshold-only EEPL age evidence and fail-closed range handling",
+          "authored_at": "2026-11-23T05:22:59Z"
+        },
+        {
+          "sha": "7170cab42bb8e142460f009784cbb4d7ecc679d0",
+          "message": "Preserve positional EEPLContext compatibility while adding threshold evidence",
+          "authored_at": "2026-11-23T05:23:13Z"
+        },
+        {
+          "sha": "862c274713ecdc317302b415143fd42e2cf6fb07",
+          "message": "Document threshold-only age evidence semantics in EEPL",
+          "authored_at": "2026-11-23T05:23:22Z"
+        },
+        {
+          "sha": "41acccac320a05edc4fff0f6b86849c1e3b1ac06",
+          "message": "Allow intentionally public surface probes while requiring authenticated revocation",
+          "authored_at": "2026-11-23T05:24:01Z"
+        },
+        {
+          "sha": "d5a8f7b19cea00746450315e27f4f446063f2260",
+          "message": "Use explicit fixture revocation credentials in matrix contract tests",
+          "authored_at": "2026-11-23T05:24:11Z"
+        },
+        {
+          "sha": "3569191fd7947986a904c1163b6cc267da76e242",
+          "message": "Document unauthenticated public probes and authenticated revocation calls",
+          "authored_at": "2026-11-23T05:24:18Z"
+        },
+        {
+          "sha": "456fad7b7352c8a50fdbb87a1b0d40893ffa2804",
+          "message": "Test unauthenticated public Click It denial probe",
+          "authored_at": "2026-11-23T05:24:26Z"
+        },
+        {
+          "sha": "b9d3671e4d860002421cc4a830daacc30c3f1fe4",
+          "message": "Reconcile Click It detector pin status with verified Docker artifact",
+          "authored_at": "2026-11-23T05:26:03Z"
+        },
+        {
+          "sha": "1489a62428d189dbc432927fb28c57b9191baf99",
+          "message": "Add staging smoke runner for photographed-person rights intake",
+          "authored_at": "2026-11-23T05:26:42Z"
+        },
+        {
+          "sha": "fb904fb32c8071ba1dec49e251ca1bc6daaff2c6",
+          "message": "Document independent Click It evaluation and rights staging runners",
+          "authored_at": "2026-11-23T05:26:56Z"
+        },
+        {
+          "sha": "6776f5cf02fbd8ba69fb9725e841186a94503810",
+          "message": "Test staging rights intake runner configuration guards",
+          "authored_at": "2026-11-23T05:27:10Z"
+        },
+        {
+          "sha": "76df51c4e6aadf7cd0eadb919a0595a57916cb08",
+          "message": "Require quarantine for urgent rights cases without overconstraining routine reports",
+          "authored_at": "2026-11-23T05:27:21Z"
+        },
+        {
+          "sha": "414ca4525b9cf15b2bab9d24ace78c70159fc93f",
+          "message": "Record unified CAL staging harness and actual deployment blockers",
+          "authored_at": "2026-11-23T05:27:50Z"
+        },
+        {
+          "sha": "a896c91c3bbdb8c83baba7d2f87007a6dc82d67b",
+          "message": "Keep CAL staging fixture teardown safe after route transport failures",
+          "authored_at": "2026-11-23T05:29:03Z"
+        },
+        {
+          "sha": "88e96b56a9aec9d51e5d0eb2954a6f8858de52c8",
+          "message": "Add EEPL threshold-only age evidence regression tests",
+          "authored_at": "2026-11-23T05:30:14Z"
+        },
+        {
+          "sha": "a63d3aca96295c4b5a9baeb5bd1eb17d53bc5500",
+          "message": "Distinguish Cirvanna attestation issuer from Yoti evidence provider",
+          "authored_at": "2026-11-23T05:30:53Z"
+        },
+        {
+          "sha": "5f6018ed76af5690aab4065074eea7996a6236ae",
+          "message": "Assert the attestation issuer is Cirvanna and evidence provider is Yoti",
+          "authored_at": "2026-11-23T05:31:07Z"
+        },
+        {
+          "sha": "94f2ec9cc42915eb638957e1a86d6a01b0d7f580",
+          "message": "Reject attestations from unapproved age providers",
+          "authored_at": "2026-11-23T05:31:17Z"
+        },
+        {
+          "sha": "08e82edde6b401f908823c5663e7a940991d7092",
+          "message": "Use server-side polling only; remove unimplemented Yoti callback webhook",
+          "authored_at": "2026-11-23T05:31:31Z"
+        },
+        {
+          "sha": "c5648b53cad95108a50f140446824ae8483d800a",
+          "message": "Test that Yoti session creation does not enable unimplemented callbacks",
+          "authored_at": "2026-11-23T05:31:45Z"
+        },
+        {
+          "sha": "66ff2215abafae523462b4193140283a49bf63bc",
+          "message": "Add the required Yoti browser redirect callback without enabling result webhooks",
+          "authored_at": "2026-11-23T05:31:59Z"
+        },
+        {
+          "sha": "04b46c02251a1e7cb6629e0e0eedd0fd9e518bf3",
+          "message": "Test required browser callback while keeping webhook notifications disabled",
+          "authored_at": "2026-11-23T05:32:08Z"
+        },
+        {
+          "sha": "a36d9556eee1fa32af4e9d07feba85ff33e75f4f",
+          "message": "Match Yoti result schema and allow pending sessions without a selected method",
+          "authored_at": "2026-11-23T05:32:26Z"
+        },
+        {
+          "sha": "df5933c477deb2a188babf1cfd6f09f07ee8b82c",
+          "message": "Test Yoti pending-state handling and reject age-estimation results",
+          "authored_at": "2026-11-23T05:32:35Z"
+        },
+        {
+          "sha": "223c3f00beda2c3e46f232b8a0fbbd3eb5202f71",
+          "message": "Test Yoti under-threshold and mismatched threshold results",
+          "authored_at": "2026-11-23T05:32:58Z"
+        },
+        {
+          "sha": "4f47890d8e4fbeaabeea13382ae9955d9dc62d4d",
+          "message": "test(cal): provide authenticated revoke fixture token",
+          "authored_at": "2026-11-23T07:42:39Z"
+        },
+        {
+          "sha": "71c014311dffa0b3f27526987bfd879480dd8541",
+          "message": "test(privacy): avoid secret-scanner false positive in URL fixture",
+          "authored_at": "2026-11-23T07:43:41Z"
+        },
+        {
+          "sha": "2aa9a6a8f8c07fbf57f50ef82860472a7a537b3b",
+          "message": "fix(cal): require explicit safe post-revocation assertions",
+          "authored_at": "2026-11-23T07:44:18Z"
+        },
+        {
+          "sha": "6f9badced266416da0403dd5efb45f562161989e",
+          "message": "test(cal): cover fail-closed revocation replay assertions",
+          "authored_at": "2026-11-23T07:44:25Z"
+        },
+        {
+          "sha": "d341d1b391da709b9724f349e3284b2d02d798fb",
+          "message": "fix(cal): require semantic race and post-revocation assertions",
+          "authored_at": "2026-11-23T07:44:57Z"
+        },
+        {
+          "sha": "5bac1782351ec4663833de2eab06ede57e624a90",
+          "message": "test(cal): reject status-only revocation assertions",
+          "authored_at": "2026-11-23T07:45:07Z"
+        },
+        {
+          "sha": "130305ec8ceb201b6907df9795fb7dbc7ad5d7cf",
+          "message": "fix(identity): validate Yoti session expiry and terminal evidence",
+          "authored_at": "2026-11-23T07:45:24Z"
+        },
+        {
+          "sha": "961978e9dbd928d57aa54d77a3fedf45e6d6799c",
+          "message": "docs(cal): specify semantic revocation evidence requirements",
+          "authored_at": "2026-11-23T07:45:50Z"
+        },
+        {
+          "sha": "fb61908ac64017fbad6a9190fd9f215b3b63d79f",
+          "message": "fix(cal): require semantic assertions across every shopper surface",
+          "authored_at": "2026-11-23T07:46:12Z"
+        },
+        {
+          "sha": "d6650df1452d8964911d9ae9e753866765ddf228",
+          "message": "test(cal): require semantic assertions on all shopper routes",
+          "authored_at": "2026-11-23T07:46:17Z"
+        },
+        {
+          "sha": "27a0dc49c195eb02b86846b8bc2e5c820bd1952b",
+          "message": "docs(cal): require semantic assertions for all shopper routes",
+          "authored_at": "2026-11-23T07:46:22Z"
+        },
+        {
+          "sha": "c19897212daa2072474a524d8fa013383eb0fb68",
+          "message": "test(cal): use supported JSONPath syntax in revocation assertions",
+          "authored_at": "2026-11-23T07:55:22Z"
+        },
+        {
+          "sha": "2ff6283f11e7d88679d157b2a8a8eeb1089ab00c",
+          "message": "fix(cal): prevent redirects and bound staging response bodies",
+          "authored_at": "2026-11-23T07:55:44Z"
+        },
+        {
+          "sha": "939ed77a58fc802b41849de9173d370116e612b3",
+          "message": "test(cal): cover JSONPath and redirect credential safety",
+          "authored_at": "2026-11-23T07:55:53Z"
+        },
+        {
+          "sha": "818a1df3e20d46b49f2ef267207c1450ba427f48",
+          "message": "fix(cal): validate assertion schemas before activating staging fixtures",
+          "authored_at": "2026-11-23T07:56:09Z"
+        },
+        {
+          "sha": "5c5d9aacc7a6ae267222e5436280874d30f6d393",
+          "message": "fix(cal): validate complete JSONPath before resolving values",
+          "authored_at": "2026-11-23T07:56:24Z"
+        },
+        {
+          "sha": "a959029e01ff3fe7cb4ccbeb511be12deb394452",
+          "message": "fix(cal): correct JSONPath wildcard parser regex",
+          "authored_at": "2026-11-23T07:56:36Z"
+        },
+        {
+          "sha": "0a51503c82853aa55e785e71035c8da69a0094f6",
+          "message": "fix(cal): avoid duplicate revocation and normalize denial statuses",
+          "authored_at": "2026-11-23T07:56:47Z"
+        },
+        {
+          "sha": "b68453b0fb4c6ab8e67d03b82af266510b1a9d72",
+          "message": "fix(identity): pin Yoti API client to official origin",
+          "authored_at": "2026-11-23T07:57:00Z"
+        },
+        {
+          "sha": "101ee58e448671437f3275e71f7248ce341e6550",
+          "message": "test(identity): reject untrusted Yoti API origins",
+          "authored_at": "2026-11-23T07:57:07Z"
+        },
+        {
+          "sha": "afca7b494bf515d5e53fb3429e1e63ae13dc8281",
+          "message": "fix(identity): validate attestation verification bindings",
+          "authored_at": "2026-11-23T07:57:13Z"
+        },
+        {
+          "sha": "feef098dd4de8121cf62201dea81107811b79363",
+          "message": "test(identity): reject boolean threshold verification binding",
+          "authored_at": "2026-11-23T07:57:19Z"
+        },
+        {
+          "sha": "8964e160e96e878c67a35a0ad7f99aebde2025a8",
+          "message": "test(cal): reject malformed paths and weak cache assertions",
+          "authored_at": "2026-11-23T07:57:24Z"
+        },
+        {
+          "sha": "39c676092e03d4f1e3e416a990e91f76f9ee3e16",
+          "message": "fix(click-it): measure fail-closed handling of uncertain masks",
+          "authored_at": "2026-11-23T07:57:36Z"
+        },
+        {
+          "sha": "0f69d514265e1d711cdff1db90e3bbe62ff9b080",
+          "message": "test(click-it): distinguish safe uncertainty rejection from exposure",
+          "authored_at": "2026-11-23T07:57:49Z"
+        },
+        {
+          "sha": "362951900cde64987e91a7cb478e4174d252eb11",
+          "message": "docs(click-it): document uncertain-output evaluator evidence",
+          "authored_at": "2026-11-23T07:57:57Z"
+        },
+        {
+          "sha": "8b46b3c940fa05b4b54a728b1fe99966204a2d28",
+          "message": "fix(click-it): prevent rights-token redirects and validate request IDs",
+          "authored_at": "2026-11-23T07:58:09Z"
+        },
+        {
+          "sha": "3a99273a499ba5801fe976064466faab315e2586",
+          "message": "test(click-it): validate rights endpoint and status-token inputs",
+          "authored_at": "2026-11-23T07:58:20Z"
+        },
+        {
+          "sha": "1f6d26d214ead140b9b99d7dfb32eb8e2bb1175e",
+          "message": "ci: add focused age CAL and Click It release gate tests",
+          "authored_at": "2026-11-23T07:58:52Z"
+        },
+        {
+          "sha": "080dffba472423fb47fbcc480b53ce2013c0fe67",
+          "message": "fix(cal): reject malformed staging manifests before fixture setup",
+          "authored_at": "2026-11-23T07:59:16Z"
+        },
+        {
+          "sha": "d826280474b11f8182e9af87ac1755af35a336b0",
+          "message": "fix(cal): validate scenario IDs before set operations",
+          "authored_at": "2026-11-23T07:59:24Z"
+        },
+        {
+          "sha": "c2b736d2ab2dbc508fc681c143e31bfbe0996ec1",
+          "message": "test(cal): reject duplicate scenarios and unregistered surfaces",
+          "authored_at": "2026-11-23T07:59:30Z"
+        },
+        {
+          "sha": "0c9d1063492c3bfbb312f64d84abea33bea4eab4",
+          "message": "fix(cal): require consistent race and post-race revocation targets",
+          "authored_at": "2026-11-23T08:00:49Z"
+        },
+        {
+          "sha": "042fe2e7b2010558140ae854af8f424ca0a85cc0",
+          "message": "test(cal): reject inconsistent race revocation targets",
+          "authored_at": "2026-11-23T08:00:58Z"
+        },
+        {
+          "sha": "33cbfbf85477f53c889edf4a377004cf411da51c",
+          "message": "Fix exception handling syntax in staging safety runners",
+          "authored_at": "2026-11-23T08:11:05Z"
+        },
+        {
+          "sha": "49da806bd4a33cb0b44c0a44ee9fbce30a05fdff",
+          "message": "Fix exception handling syntax in staging safety runners",
+          "authored_at": "2026-11-23T08:11:08Z"
+        },
+        {
+          "sha": "b806b79e3cba495fa7595fdb008085c491aac55f",
+          "message": "Define bounded response limit for CAL staging requests",
+          "authored_at": "2026-11-23T08:11:52Z"
+        },
+        {
+          "sha": "6656da1d100b9dd551355dbb567061f5c7809240",
+          "message": "Verify purpose-bound Yoti threshold attestations in Decision Service",
+          "authored_at": "2026-11-23T08:13:15Z"
+        },
+        {
+          "sha": "149968ad581ded8d9ee30d30f6f01c6dd0bc39e0",
+          "message": "Add Decision Service age attestation regression coverage",
+          "authored_at": "2026-11-23T08:13:36Z"
+        },
+        {
+          "sha": "dcc5444f806422a1bee7edd0cecfe6fb589ba861",
+          "message": "Document Decision Service threshold attestation integration",
+          "authored_at": "2026-11-23T08:13:51Z"
+        },
+        {
+          "sha": "3fa2a280f702d33c4aa2972a99be26c369707e33",
+          "message": "Document Decision Service threshold attestation integration",
+          "authored_at": "2026-11-23T08:13:55Z"
+        },
+        {
+          "sha": "6c713e5294cd48b860df723dd07ad6ed0f963c5f",
+          "message": "Document isolated Yoti and age attestation secret configuration",
+          "authored_at": "2026-11-23T08:15:21Z"
+        },
+        {
+          "sha": "221fdcfedab8b47169ced7f28937e76ef1017fa5",
+          "message": "ci: exercise Decision Service age evidence integration",
+          "authored_at": "2026-11-23T09:25:07Z"
+        },
+        {
+          "sha": "3c4c50b18f204e9480704076ef5e7faead1de0c2",
+          "message": "ci: run Decision Service integration tests from service root",
+          "authored_at": "2026-11-23T09:26:02Z"
+        },
+        {
+          "sha": "d21b135d97ed74735806907855966c92b7b58050",
+          "message": "ci: invoke pytest for Decision Service API integration",
+          "authored_at": "2026-11-23T09:26:53Z"
+        },
+        {
+          "sha": "52ee3d5df3e870b6210bd981526148a8b776abfe",
+          "message": "feat: add durable single-use age evidence store",
+          "authored_at": "2026-11-23T09:35:14Z"
+        },
+        {
+          "sha": "c37876a8989af6f673bc5272d0365247240de9a0",
+          "message": "feat: persist age verification lifecycle and replay state",
+          "authored_at": "2026-11-23T09:35:17Z"
+        },
+        {
+          "sha": "be514bd8ae498dfbafeb48deabd5aec6669c9670",
+          "message": "test: cover durable age evidence replay and revocation",
+          "authored_at": "2026-11-23T09:35:19Z"
+        },
+        {
+          "sha": "f5480b24fe019e58921227edc54d3faa9fdffea3",
+          "message": "feat: add unique attestation identifiers for replay control",
+          "authored_at": "2026-11-23T09:35:55Z"
+        },
+        {
+          "sha": "15a35e46e83d2610e99a2d8955a7e1fa8872d5a4",
+          "message": "test: require unique age attestation identifiers",
+          "authored_at": "2026-11-23T09:35:57Z"
+        },
+        {
+          "sha": "31cc4b8907013446be887cc869a9daafd1ab69bd",
+          "message": "fix: normalize database timestamps for sqlite lifecycle tests",
+          "authored_at": "2026-11-23T09:36:31Z"
+        },
+        {
+          "sha": "559b1084105611d0fc467a4c1e7f276e56004e03",
+          "message": "test: import age evidence store and use provider UUIDs",
+          "authored_at": "2026-11-23T09:36:34Z"
+        },
+        {
+          "sha": "cf4667fc79dcb630f026bb3161fb68f2a4622fcb",
+          "message": "fix: handle sqlite timezone-naive stored expiry values",
+          "authored_at": "2026-11-23T09:36:46Z"
+        },
+        {
+          "sha": "c0c36a18488bec3b1370cddb70d43f60c24ac406",
+          "message": "feat: persist opaque provider reference for result polling",
+          "authored_at": "2026-11-23T09:37:03Z"
+        },
+        {
+          "sha": "724c7d121756877d630ade90f069ebef3400b5fc",
+          "message": "feat: persist opaque provider reference for Yoti polling",
+          "authored_at": "2026-11-23T09:37:05Z"
+        },
+        {
+          "sha": "a2e7e77c03e049cbe2de10838557406bdad924cd",
+          "message": "feat: orchestrate durable Yoti age verification sessions",
+          "authored_at": "2026-11-23T09:37:34Z"
+        },
+        {
+          "sha": "3db1c5a79d7175b417a12e755c1ec2d6773f967e",
+          "message": "feat: enforce one attestation per verified session",
+          "authored_at": "2026-11-23T09:37:37Z"
+        },
+        {
+          "sha": "546c5b01e34d8b87a5af02ba46334e0a5c2cefee",
+          "message": "feat: enforce one age attestation per provider session",
+          "authored_at": "2026-11-23T09:37:39Z"
+        },
+        {
+          "sha": "66e6f0b27e1a3c2eb7cc4c86dbdd97514d529d19",
+          "message": "security: resolve EEPL rules from server policy registry",
+          "authored_at": "2026-11-23T09:38:47Z"
+        },
+        {
+          "sha": "a951573524fc4326333b1a0765b701a45c2a3fa6",
+          "message": "feat: add server-authoritative EEPL policy registry",
+          "authored_at": "2026-11-23T09:38:50Z"
+        },
+        {
+          "sha": "d55f5de4d25db3bdb6a04b7e21b2502d18a26f74",
+          "message": "docs: declare server-authoritative EEPL policy registry",
+          "authored_at": "2026-11-23T09:38:52Z"
+        },
+        {
+          "sha": "cbe600723edc476410e20798bc8db7b4beec295d",
+          "message": "test: prove EEPL policy cannot be weakened by request payload",
+          "authored_at": "2026-11-23T09:39:19Z"
+        },
+        {
+          "sha": "a9c83c45a608f60b8601fc51aed9c9a51264b5f7",
+          "message": "fix: allow one-time redemption of verified threshold failures",
+          "authored_at": "2026-11-23T09:39:47Z"
+        },
+        {
+          "sha": "b6ad138b7af7b4a16df7d20f05c815bca741379a",
+          "message": "feat: issue signed threshold-failure evidence for explicit block",
+          "authored_at": "2026-11-23T09:39:49Z"
+        },
+        {
+          "sha": "fd6c3f53b8cddb02e2a23a87bf2d0b0fd1fecbb2",
+          "message": "feat: expose private Yoti lifecycle and one-time redemption API",
+          "authored_at": "2026-11-23T09:41:05Z"
+        },
+        {
+          "sha": "c03b3c7b165203aa65dffeb6dec912fb3695ff3a",
+          "message": "feat: mount private age evidence lifecycle endpoints",
+          "authored_at": "2026-11-23T09:41:07Z"
+        },
+        {
+          "sha": "b556fd5caca749f69b2894dfb835925200d91877",
+          "message": "test: verify one-time age attestation redemption API",
+          "authored_at": "2026-11-23T09:41:32Z"
+        },
+        {
+          "sha": "adb5e606fdc80225dc0b54f24ffff8d4ccfa44c1",
+          "message": "ci: run durable age lifecycle and redemption tests",
+          "authored_at": "2026-11-23T09:41:34Z"
+        },
+        {
+          "sha": "0a9ab3268db0dd329a93a48ab26e9623feb11621",
+          "message": "security: atomically redeem age attestations before eligibility use",
+          "authored_at": "2026-11-23T09:42:27Z"
+        },
+        {
+          "sha": "e083205fca73bae40fed21a62f610d6b0583ec75",
+          "message": "test: isolate age redemption dependency in decision API tests",
+          "authored_at": "2026-11-23T09:42:30Z"
+        },
+        {
+          "sha": "e01327fa587f8ba67005ef09254c5d897168dee9",
+          "message": "docs: add dedicated age evidence service credentials",
+          "authored_at": "2026-11-23T09:42:32Z"
+        },
+        {
+          "sha": "433e7a60365bc585dc028a733ae114d073947ccf",
+          "message": "security: centralize server-authoritative age policy resolution",
+          "authored_at": "2026-11-23T09:42:56Z"
+        },
+        {
+          "sha": "66f17d85fc7f21194ded967e5a78824142a06f33",
+          "message": "security: resolve Yoti threshold from server policy registry",
+          "authored_at": "2026-11-23T09:42:59Z"
+        },
+        {
+          "sha": "ec27aa474ced29e7cc41228074e894ff82c199d0",
+          "message": "refactor: use shared authoritative EEPL policy registry",
+          "authored_at": "2026-11-23T09:43:01Z"
+        },
+        {
+          "sha": "b4dc669cc7c28879286e2e873788bf8e96356b5b",
+          "message": "fix: preserve explicit age session policy errors",
+          "authored_at": "2026-11-23T09:43:20Z"
+        },
+        {
+          "sha": "ba727beb02e3ca225adbaee413a8f1a903982786",
+          "message": "test: enforce server policy threshold in age session creation",
+          "authored_at": "2026-11-23T09:43:22Z"
+        },
+        {
+          "sha": "14a0933933d5f2cd5e4360a5757ffc547f3211c6",
+          "message": "docs: document durable Yoti session lifecycle and private endpoints",
+          "authored_at": "2026-11-23T09:44:09Z"
+        },
+        {
+          "sha": "d23387a0cf2050f2d1f35f8154046f20443f0e6c",
+          "message": "docs: document server policy resolution and attestation redemption",
+          "authored_at": "2026-11-23T09:44:11Z"
+        },
+        {
+          "sha": "7c303584372c89516579e63cbead53f2e3c91b3d",
+          "message": "fix: make age lifecycle migration reproducible in CI",
+          "authored_at": "2026-11-23T09:45:21Z"
+        },
+        {
+          "sha": "4c0de0466ab740d032bc69ea06a6f38971ca92a6",
+          "message": "ci: apply and verify durable age evidence migration",
+          "authored_at": "2026-11-23T09:45:24Z"
+        },
+        {
+          "sha": "c9699a40dc110dbf631c7d3418bf80b288b702b0",
+          "message": "feat: persist terminal provider expiry and failure states",
+          "authored_at": "2026-11-23T09:46:51Z"
+        },
+        {
+          "sha": "0e5b74966b87b89ae0fd0d4e2f03b9c83ff76993",
+          "message": "fix: close expired and cancelled Yoti sessions durably",
+          "authored_at": "2026-11-23T09:46:53Z"
+        },
+        {
+          "sha": "7de78aba5ec2cd239f42e4a5b5a9f6e112fcd23a",
+          "message": "test: cover terminal provider expiry and failure states",
+          "authored_at": "2026-11-23T09:46:56Z"
+        },
+        {
+          "sha": "f5c4d9b42559de3dbc136a812173fc3ce870f0c7",
+          "message": "test: seed redeemable attestation with non-future issue time",
+          "authored_at": "2026-11-23T09:47:50Z"
+        },
+        {
+          "sha": "a745bcfb2563d19ba9b0dbfc92e4faca330a12e5",
+          "message": "test: sign attestations against server-owned policy threshold",
+          "authored_at": "2026-11-23T09:47:53Z"
+        },
+        {
+          "sha": "f5b8c451389698d56256f81e0c90888b727311b6",
+          "message": "build: include shared age evidence package in identity image",
+          "authored_at": "2026-11-23T09:48:55Z"
+        },
+        {
+          "sha": "1633afeca0f024adf18fbd86dd76f228d7f8c661",
+          "message": "ci: build Identity Learning image with age evidence package",
+          "authored_at": "2026-11-23T09:48:57Z"
+        },
+        {
+          "sha": "c2b700470f995f64b60092f8c7ee46ec91139c11",
+          "message": "ci: build identity image from repository root context",
+          "authored_at": "2026-11-23T09:48:59Z"
+        },
+        {
+          "sha": "19b1a4e4875a37042523cc59307629b2a2682dca",
+          "message": "fix: resolve identity Dockerfile from service working directory",
+          "authored_at": "2026-11-23T09:49:10Z"
+        },
+        {
+          "sha": "412ed0469bd4c69a1dc7abe0380361389dbf3e56",
+          "message": "test: verify age evidence repository against PostgreSQL schema",
+          "authored_at": "2026-11-23T09:50:14Z"
+        },
+        {
+          "sha": "9bf7390a4323f4493aa37cbb58fd9f60a9f8f331",
+          "message": "ci: exercise age evidence repository on PostgreSQL 17",
+          "authored_at": "2026-11-23T09:50:16Z"
+        },
+        {
+          "sha": "49c55011fe52396c46efdff9b83aad58a8a8c3b6",
+          "message": "test: load shared age package in PostgreSQL integration suite",
+          "authored_at": "2026-11-23T09:50:27Z"
+        },
+        {
+          "sha": "368f531b812bfe63e38418f5772b899aa624806a",
+          "message": "fix: keep database role provisioning outside application migration",
+          "authored_at": "2026-11-23T09:51:11Z"
+        },
+        {
+          "sha": "966b44bf938aed5609f6ad17feb533e022d1e48c",
+          "message": "ci: provision test service role before applying age migration",
+          "authored_at": "2026-11-23T09:51:13Z"
+        },
+        {
+          "sha": "54c58545070e61b9cc42b4a21fcb6bead9e7717c",
+          "message": "fix: resolve shared age package in local and container runtimes",
+          "authored_at": "2026-11-23T09:51:56Z"
+        },
+        {
+          "sha": "6e994f7d31b659de194d7cce33ebfcb27da39f7a",
+          "message": "fix: close Yoti and database clients after each lifecycle request",
+          "authored_at": "2026-11-23T09:52:43Z"
+        },
+        {
+          "sha": "ea2531c5c6a93bc3f5a53f2fbfded3ae8976d7f8",
+          "message": "fix: dispose age evidence service resources on every route",
+          "authored_at": "2026-11-23T09:52:45Z"
+        },
+        {
+          "sha": "3994491f195048f0524621addfd525e5e1db99ef",
+          "message": "fix: initialize and close Yoti service in session start route",
+          "authored_at": "2026-11-23T09:53:48Z"
+        },
+        {
+          "sha": "d67b317de1f91588ab793f63c50f8a86a14d547f",
+          "message": "test: close fake Yoti service in session policy test",
+          "authored_at": "2026-11-23T09:53:57Z"
+        },
+        {
+          "sha": "89ede550e0075576eb975a14561650c99deef6c2",
+          "message": "security: make age session creation idempotent per request and policy",
+          "authored_at": "2026-11-23T09:55:27Z"
+        },
+        {
+          "sha": "0d1dddf50631321be471dc63eb2032008465bd52",
+          "message": "security: enforce unique age session per request and policy",
+          "authored_at": "2026-11-23T09:55:30Z"
+        },
+        {
+          "sha": "d59f434e48644e25ac758b9a8acd1358d2a7cc7f",
+          "message": "fix: return conflict for duplicate age verification sessions",
+          "authored_at": "2026-11-23T09:55:32Z"
+        },
+        {
+          "sha": "56c83ec67321fa7f6bbe7869fd564e212a61e826",
+          "message": "test: prevent duplicate age provider sessions per request",
+          "authored_at": "2026-11-23T09:55:34Z"
+        },
+        {
+          "sha": "e80153836d385db1de3216e4c04e401f25b832dd",
+          "message": "ci: provision Supabase API roles for private RLS migration test",
+          "authored_at": "2026-11-23T09:55:55Z"
+        },
+        {
+          "sha": "f224defc0f6410c258ebffe73e21403b900f8c4e",
+          "message": "fix: import SQLAlchemy integrity exception from public exception module",
+          "authored_at": "2026-11-23T09:56:12Z"
+        },
+        {
+          "sha": "e6d9f9efb11e4ab3d0595fe9ca67f9a4f9c5654f",
+          "message": "test: exercise durable Yoti session lifecycle and revocation",
+          "authored_at": "2026-11-23T09:56:59Z"
+        },
+        {
+          "sha": "d1daa9a3d17977a2ae5ab29e44f17ebd92387429",
+          "message": "fix: preserve identity_private schema for PostgreSQL lifecycle store",
+          "authored_at": "2026-11-23T09:59:25Z"
+        },
+        {
+          "sha": "e932665766138f70c9b33b46350cf1fec01b626e",
+          "message": "fix: map lifecycle UUID identifiers to PostgreSQL UUID columns",
+          "authored_at": "2026-11-23T09:59:38Z"
+        },
+        {
+          "sha": "deaa2120493c213ead4948bb49c10d354845fe23",
+          "message": "fix: normalize UUID identifiers across PostgreSQL and SQLite",
+          "authored_at": "2026-11-23T10:00:04Z"
+        },
+        {
+          "sha": "f14cc2bd9097a3290b773026ffeea17e2e17989a",
+          "message": "fix: send canonical provider session UUID to Yoti polling",
+          "authored_at": "2026-11-23T10:00:06Z"
+        },
+        {
+          "sha": "bf5db0540c1de78cc21539b97235b8a67ca50a70",
+          "message": "fix: canonicalize provider UUID in attestation and terminal transitions",
+          "authored_at": "2026-11-23T10:00:25Z"
+        },
+        {
+          "sha": "5fb2862210657c3d94342639060347f39fc15a51",
+          "message": "docs: record Kenya Digital ID credential coverage limitation",
+          "authored_at": "2026-11-23T10:03:32Z"
+        },
+        {
+          "sha": "c95dcc1ac45daf86ba2ba7febdcdbcd0bd5ed52c",
+          "message": "security: serialize attestation redemption with session revocation",
+          "authored_at": "2026-11-23T10:03:48Z"
+        },
+        {
+          "sha": "729078ac49893e35d8b8c349c82472168bc3bf8c",
+          "message": "test: prove concurrent age attestation redemptions have one winner",
+          "authored_at": "2026-11-23T10:03:59Z"
+        },
+        {
+          "sha": "d94a468cd5ed6f5d6bae020dba0781d4181e461d",
+          "message": "security: disable proxy environment and redirects for Yoti requests",
+          "authored_at": "2026-11-23T10:04:06Z"
+        },
+        {
+          "sha": "a950b47258f4c678611c3e53296421c97f37e025",
+          "message": "security: persist signed age attestation for idempotent delivery",
+          "authored_at": "2026-11-23T10:05:55Z"
+        },
+        {
+          "sha": "41d3c30bca2d339e2e2459a1f7810d9c40ca0475",
+          "message": "db: persist minimized age attestation for retry-safe delivery",
+          "authored_at": "2026-11-23T10:06:02Z"
+        },
+        {
+          "sha": "6a7ea5aae0152d4fef6d157d7c33c7d7e1f3f31c",
+          "message": "fix: keep applied age lifecycle migration immutable",
+          "authored_at": "2026-11-23T10:06:12Z"
+        },
+        {
+          "sha": "18997639cfe942f2d8ec4afce172397f2b0da92d",
+          "message": "fix: return durable attestation on retried Yoti poll",
+          "authored_at": "2026-11-23T10:06:14Z"
+        },
+        {
+          "sha": "14732702b39d2b01fc31f43dca53ffc99c4414b4",
+          "message": "db: persist signed age attestation for retry-safe delivery",
+          "authored_at": "2026-11-23T10:06:24Z"
+        },
+        {
+          "sha": "3d007361a08aeb1c7318809bac516158a278209b",
+          "message": "test: provide persisted payload for age attestations",
+          "authored_at": "2026-11-23T10:06:28Z"
+        },
+        {
+          "sha": "6eed54eaef68df14221bbbd309b6899ac5518f00",
+          "message": "test: seed persisted payload for age redemption",
+          "authored_at": "2026-11-23T10:06:30Z"
+        },
+        {
+          "sha": "7ea905beef42c2e57d533a4b77024b4056150d99",
+          "message": "test: cover retry-safe delivery of persisted age attestation",
+          "authored_at": "2026-11-23T10:06:57Z"
+        },
+        {
+          "sha": "d3b209c165de0ce2007ef1d9bbb391a7b7f50706",
+          "message": "test: cover retry-safe delivery of persisted age attestation",
+          "authored_at": "2026-11-23T10:07:00Z"
+        },
+        {
+          "sha": "47208eabe7a4c6643e80cdaf691ff7d1554179b0",
+          "message": "test: cover retry-safe delivery of persisted age attestation",
+          "authored_at": "2026-11-23T10:07:02Z"
+        },
+        {
+          "sha": "c446d574e32dcccca100be8b4bb5f1e71e5ffc44",
+          "message": "ci: apply retry-safe age attestation migration in PostgreSQL tests",
+          "authored_at": "2026-11-23T10:07:13Z"
+        },
+        {
+          "sha": "3b7f557e80d5ae8586071becc6736e180cee18fc",
+          "message": "fix: make denied age attestations retry-safe too",
+          "authored_at": "2026-11-23T10:07:49Z"
+        },
+        {
+          "sha": "25e6280ee99ad71929e982730301d66fba7213da",
+          "message": "test: ensure denied Yoti attestation can be retried safely",
+          "authored_at": "2026-11-23T10:07:55Z"
+        },
+        {
+          "sha": "76209a963cd16f9a26d93056bb4ccbfc56227e17",
+          "message": "security: bind persisted attestation payload to locked session state",
+          "authored_at": "2026-11-23T10:08:19Z"
+        },
+        {
+          "sha": "89f5b231a46da1b9f7c63bca5982d29fae7e2990",
+          "message": "test: bind stored age attestation to session fixture",
+          "authored_at": "2026-11-23T10:08:32Z"
+        },
+        {
+          "sha": "c1448b8fbfa75b701855dc499f3c8c1dbad6b042",
+          "message": "test: bind stored age attestation to session fixture",
+          "authored_at": "2026-11-23T10:08:34Z"
+        },
+        {
+          "sha": "e45a41d4187caee89d35ab1b1cdbed61c31f0dc5",
+          "message": "test: bind stored age attestation to session fixture",
+          "authored_at": "2026-11-23T10:08:37Z"
+        },
+        {
+          "sha": "af424944eace6f24b96b5d5c0c5e7d99664f80ae",
+          "message": "test: use session-bound persisted attestation payload in all cases",
+          "authored_at": "2026-11-23T10:09:53Z"
+        },
+        {
+          "sha": "cd3e70714dea70f4df2b2a8032379bffdc292d2e",
+          "message": "db: enforce complete opaque attestation storage constraints",
+          "authored_at": "2026-11-23T10:10:08Z"
+        },
+        {
+          "sha": "edd9b48d621cbbf34789f474e9bef0acfbafa476",
+          "message": "fix: repair age lifecycle migration SQL definition",
+          "authored_at": "2026-11-23T10:10:46Z"
+        },
+        {
+          "sha": "f68bc43dd9b8d7d88bda9758b09a6adbe7e95b2e",
+          "message": "fix: repair retry-safe attestation migration constraints",
+          "authored_at": "2026-11-23T10:11:10Z"
+        },
+        {
+          "sha": "9a516d58180db50f41543a14f44c321d55d310d8",
+          "message": "docs: describe durable Yoti lifecycle and staging evidence accurately",
+          "authored_at": "2026-11-23T10:11:34Z"
+        },
+        {
+          "sha": "70f8d9b453c2b42143854f46cf6c9817f2974103",
+          "message": "fix: make concurrent age attestation issuance idempotent",
+          "authored_at": "2026-11-23T10:11:48Z"
+        },
+        {
+          "sha": "09060db0858ca91eb0f922b38137b48f7030e3bb",
+          "message": "fix: correct transaction and idempotency logic for age attestation issue",
+          "authored_at": "2026-11-23T10:12:05Z"
+        },
+        {
+          "sha": "9bc406d5c361470399effb1b852392f6b5769a93",
+          "message": "fix: return persisted attestation when concurrent Yoti polls race",
+          "authored_at": "2026-11-23T10:13:16Z"
+        },
+        {
+          "sha": "285762b75f6763c5641b4274d26579c96657aa28",
+          "message": "test: enforce idempotent single attestation per age session",
+          "authored_at": "2026-11-23T10:13:30Z"
+        },
+        {
+          "sha": "82d1d5ae08696f6f7f89149d5d1ab6674d7cade6",
+          "message": "fix: dispose identity DB engine on Yoti service initialization failure",
+          "authored_at": "2026-11-23T10:13:43Z"
+        },
+        {
+          "sha": "c10e68d7e45400f4f03b2ba2afae3685d835a624",
+          "message": "db: enforce complete signed age attestation persistence",
+          "authored_at": "2026-11-23T10:13:52Z"
+        },
+        {
+          "sha": "66910f246ff9a0f51a17156e21b8de55f40a6d0f",
+          "message": "fix: persist terminal evidence timestamp for verified and denied outcomes",
+          "authored_at": "2026-11-23T10:14:50Z"
+        },
+        {
+          "sha": "cb38c73b2e4325ed1546fd20190844caa72e07e6",
+          "message": "db: align terminal age evidence state constraints",
+          "authored_at": "2026-11-23T10:15:09Z"
+        },
+        {
+          "sha": "191bbe2030c428d97823e504d113c5752c150e88",
+          "message": "Fix duplicate age attestation migration constraints",
+          "authored_at": "2026-11-23T11:43:45Z"
+        },
+        {
+          "sha": "e765977ae11eb8dd8b0eda628548ae86dbc5d0b0",
+          "message": "Exercise complete age evidence migration chain in PostgreSQL CI",
+          "authored_at": "2026-11-23T11:44:13Z"
+        },
+        {
+          "sha": "14fde76410dd0c8e1336b3a754225eee43199a17",
+          "message": "Add server-owned versioned CaTaCaCi policy registry",
+          "authored_at": "2026-11-23T16:14:31Z"
+        },
+        {
+          "sha": "b38a5e0885dddb326c64abfb7e569818fe2397fc",
+          "message": "Resolve CaTaCaCi thresholds from server-owned policy",
+          "authored_at": "2026-11-23T16:14:45Z"
+        },
+        {
+          "sha": "9cbdb5404178a1244ac4c70f38991ad4ce5e9245",
+          "message": "Test server-owned CaTaCaCi policy thresholds",
+          "authored_at": "2026-11-23T16:15:15Z"
+        },
+        {
+          "sha": "f9b8e0141bc65365abdb14ff8869a12f0f6685e1",
+          "message": "Document server-owned CaTaCaCi policy registry",
+          "authored_at": "2026-11-23T16:15:24Z"
+        },
+        {
+          "sha": "4a7dd0896c0b6fa42be95ea4299d18befe870cbb",
+          "message": "Document CaTaCaCi policy registry configuration",
+          "authored_at": "2026-11-23T16:20:09Z"
+        },
+        {
+          "sha": "5fabbd033760a45623b07a13e44a01bf719127e2",
+          "message": "Resolve active CAL policy exclusively from server configuration",
+          "authored_at": "2026-11-23T16:21:28Z"
+        },
+        {
+          "sha": "fa65f0d7de6c60b6e13e7cb9b79798c527f3d077",
+          "message": "Remove caller selection of CaTaCaCi policy identity and version",
+          "authored_at": "2026-11-23T16:21:36Z"
+        },
+        {
+          "sha": "9acbfb7e2c7735746c1725adae4dbaf370b4d6df",
+          "message": "Test server-only CaTaCaCi policy selection",
+          "authored_at": "2026-11-23T16:21:47Z"
+        },
+        {
+          "sha": "2de51df4d7d25ebcb6106337d25e34969041d875",
+          "message": "Correct server CAL policy ID environment key",
+          "authored_at": "2026-11-23T16:21:56Z"
+        },
+        {
+          "sha": "18028b0b36e7ab4d5ae2b6d6a9c31bb837bd7c91",
+          "message": "Clarify server-only CaTaCaCi policy selection",
+          "authored_at": "2026-11-23T16:22:06Z"
+        },
+        {
+          "sha": "76f1a3860d6647a5017951174bdf023197a2709c",
+          "message": "Configure active server CaTaCaCi policy in tests",
+          "authored_at": "2026-11-23T16:22:25Z"
+        },
+        {
+          "sha": "04102e302192b317705233b21ce7911c28401d66",
+          "message": "Make age-assurance policy selection server-authoritative",
+          "authored_at": "2026-11-23T16:50:08Z"
+        },
+        {
+          "sha": "328dde6a13abf0cd2eb52dbd686d8f99bf1c6d78",
+          "message": "Remove caller-selected policy from age evidence sessions",
+          "authored_at": "2026-11-23T16:50:11Z"
+        },
+        {
+          "sha": "00303371879d0cf3172fc124b47d6e24bdad8438",
+          "message": "Test server-owned age policy selection and reject caller overrides",
+          "authored_at": "2026-11-23T16:50:14Z"
+        },
+        {
+          "sha": "5e9dc1eaca68452a8dae6377940e12aafcbc96f6",
+          "message": "Document active server-owned EEPL policy selector",
+          "authored_at": "2026-11-23T16:50:17Z"
+        },
+        {
+          "sha": "f970bd5b0f41cd2a2c9d419f3e2faffe099b35cf",
+          "message": "Harden shared EEPL policy registry parsing and validation",
+          "authored_at": "2026-11-23T18:07:22Z"
+        },
+        {
+          "sha": "cc5db88783c328a1122511a6399d162c26e2961f",
+          "message": "Use shared server-selected EEPL policy in API Gateway",
+          "authored_at": "2026-11-23T18:07:24Z"
+        },
+        {
+          "sha": "8f3929aaf69db60714c0e2b362d27cb43353bc6d",
+          "message": "Resolve Decision Service EEPL policy only from server configuration",
+          "authored_at": "2026-11-23T18:07:26Z"
+        },
+        {
+          "sha": "2256c235e97b1201f0881d648128083f9a0d4e15",
+          "message": "Redeem request-bound Yoti age evidence in Gateway CAL path",
+          "authored_at": "2026-11-23T18:07:59Z"
+        },
+        {
+          "sha": "61ba03bf38ebd0a6962a1abdb0ac2c47a3d866fd",
+          "message": "Test Gateway shared EEPL policy and redeemed Yoti evidence",
+          "authored_at": "2026-11-23T18:09:01Z"
+        },
+        {
+          "sha": "ad040a92fff57368b731a1cb7d7bbeb4d1df0ab5",
+          "message": "Test Decision Service ignores caller-selected EEPL policy",
+          "authored_at": "2026-11-23T18:09:07Z"
+        },
+        {
+          "sha": "f481cfa885ab8500c13f98b547223cae9c4a4119",
+          "message": "Document shared server-owned EEPL policy across services",
+          "authored_at": "2026-11-23T18:09:09Z"
+        },
+        {
+          "sha": "212d929105cec151668acda9f3c048a104b91f3f",
+          "message": "Document shared server-owned EEPL policy in Gateway",
+          "authored_at": "2026-11-23T18:09:11Z"
+        },
+        {
+          "sha": "2e1a75009f2e7a1295745158d95e01a8b5188fc1",
+          "message": "Test strict server-owned EEPL policy registry validation",
+          "authored_at": "2026-11-23T18:10:31Z"
+        },
+        {
+          "sha": "0721e055e046d3bc0f70d17272d0ba56a3cca9ca",
+          "message": "Retain immutable evaluated signal evidence in CAL results",
+          "authored_at": "2026-11-23T18:11:19Z"
+        },
+        {
+          "sha": "cf09c57f6b1abf9f1f1b5f81938aa49f07567505",
+          "message": "Add append-only PostgreSQL CAL decision receipt store",
+          "authored_at": "2026-11-23T18:11:21Z"
+        },
+        {
+          "sha": "97c915ae5fe91aa68ad71ba7e333232a0cb1ac29",
+          "message": "Persist complete versioned CAL decision receipts before release",
+          "authored_at": "2026-11-23T18:11:51Z"
+        },
+        {
+          "sha": "ab370ae4a61f07a33dea158653bcad36c0b49ba5",
+          "message": "Add PostgreSQL driver for durable CAL decision receipts",
+          "authored_at": "2026-11-23T18:11:58Z"
+        },
+        {
+          "sha": "78e59ae925906730a102b0ff7722ca0db3190db2",
+          "message": "Add PostgreSQL migration for durable CAL decision receipts",
+          "authored_at": "2026-11-23T18:12:00Z"
+        },
+        {
+          "sha": "dbd9063a63d67f6de5051819d901aa607ea344c1",
+          "message": "Bind receipt schema to catalog version and typed signal evidence",
+          "authored_at": "2026-11-23T18:12:39Z"
+        },
+        {
+          "sha": "11b789380c36f150b1fa50f568e7c150bc3fabb7",
+          "message": "Add optional Catalog version to shared CAL receipt schema",
+          "authored_at": "2026-11-23T18:12:41Z"
+        },
+        {
+          "sha": "6540f06ea60e408e2fdca542f1f518b7705611f0",
+          "message": "Apply shared CAL policy and durable PostgreSQL receipts in Gateway",
+          "authored_at": "2026-11-23T18:13:31Z"
+        },
+        {
+          "sha": "b0f4f04845933028d598455409e08e6f68683d11",
+          "message": "Configure server-owned EEPL and CAL policy fixtures for Gateway tests",
+          "authored_at": "2026-11-23T18:13:55Z"
+        },
+        {
+          "sha": "a044d16c438a9b7b17a883d7689b682ee4f56f8d",
+          "message": "Add PostgreSQL driver for shared CAL receipt persistence",
+          "authored_at": "2026-11-23T18:13:57Z"
+        },
+        {
+          "sha": "ea2105fc2f1a603ea6377192aeeca7ad78696391",
+          "message": "Include catalog-version slot in canonical decision receipt",
+          "authored_at": "2026-11-23T18:13:59Z"
+        },
+        {
+          "sha": "304350dce211360f6a5dd245ba2c029d4f80998a",
+          "message": "Document shared PostgreSQL CAL receipt connection",
+          "authored_at": "2026-11-23T18:14:01Z"
+        },
+        {
+          "sha": "3020c1ce7f3bef36bb1f915ca1405d32cb21ba24",
+          "message": "Document durable CAL receipt storage and shared policy authority",
+          "authored_at": "2026-11-23T18:15:13Z"
+        },
+        {
+          "sha": "68fc104811f908c3e2345daebb1d18fdcc5d23a4",
+          "message": "Document shared CAL policy and PostgreSQL receipts in Gateway",
+          "authored_at": "2026-11-23T18:15:15Z"
+        },
+        {
+          "sha": "fd68cd17b330d0bc9d6c8ccdd88973b0abef3c89",
+          "message": "Test fail-closed durable CAL receipt persistence contracts",
+          "authored_at": "2026-11-23T18:15:17Z"
+        },
+        {
+          "sha": "0b473367ed539eec0c08dff47d724b2533750b21",
+          "message": "Test Gateway uses active server-owned CAL policy thresholds",
+          "authored_at": "2026-11-23T18:15:19Z"
+        },
+        {
+          "sha": "d1b93760a1407c24ee7d7fb15c3b3d09ce09bfaa",
+          "message": "Bind Yoti polling and revocation to the verified session owner",
+          "authored_at": "2026-11-23T18:16:05Z"
+        },
+        {
+          "sha": "551e569f4112dc879e0415b1dd44d91fb4e24ea5",
+          "message": "Test owner-bound Yoti session polling and revocation",
+          "authored_at": "2026-11-23T18:16:16Z"
+        },
+        {
+          "sha": "abd523015b7ee17049e6926050dc5dc21791ed7f",
+          "message": "Expose owner-bound Yoti session start, poll and revocation through verified Gateway identity",
+          "authored_at": "2026-11-23T18:16:51Z"
+        },
+        {
+          "sha": "227ffc603f66bf2fc32dd559668c9623c3d8f7b7",
+          "message": "Expose verified Yoti session lifecycle through BFF and forward bound evidence to shopper discovery",
+          "authored_at": "2026-11-23T18:17:47Z"
+        },
+        {
+          "sha": "bad04f76d61ae22d60496470a5ed2e4984870421",
+          "message": "Propagate signed Yoti evidence through discovery and purchase decision requests",
+          "authored_at": "2026-11-23T18:18:19Z"
+        },
+        {
+          "sha": "4d002ab2b5173c870a7277836c9e73f059c1a70a",
+          "message": "Gate Gateway production readiness on shared policies, PostgreSQL receipts and Yoti orchestration",
+          "authored_at": "2026-11-23T18:18:49Z"
+        },
+        {
+          "sha": "fd1fed151f27e2b330beaea0c9ea7364d42d2d1c",
+          "message": "Test Gateway Yoti session ownership and attestation response validation",
+          "authored_at": "2026-11-23T18:19:17Z"
+        },
+        {
+          "sha": "bdd07a7041cd172525eeef8ac5a406f1100a7232",
+          "message": "Test BFF forwards only subject/request-bound Yoti attestations",
+          "authored_at": "2026-11-23T18:19:19Z"
+        },
+        {
+          "sha": "b6b916137bb95ebca3a7881622d84654015ce957",
+          "message": "Document owner-bound Yoti lifecycle and fail-closed age gates",
+          "authored_at": "2026-11-23T18:20:13Z"
+        },
+        {
+          "sha": "6cd296b318236b847a5aaf0d533eefaf7692796e",
+          "message": "Document BFF Yoti age verification flow across discovery surfaces",
+          "authored_at": "2026-11-23T18:20:16Z"
+        },
+        {
+          "sha": "6432ba83da32620074c4cabcf94172a6df5ca16e",
+          "message": "Document Identity Learning orchestrator credential",
+          "authored_at": "2026-11-23T18:20:18Z"
+        },
+        {
+          "sha": "56ee8f35a0528dc2fb91b9bbbb9cb17dc1e1486e",
+          "message": "Add durable CAM, DP-budgeted CIL and two-person VSL governance store",
+          "authored_at": "2026-11-23T18:21:33Z"
+        },
+        {
+          "sha": "0c1c7629145146eb57a933788b6b4e474fa8b36b",
+          "message": "Add durable CAM, privacy-budgeted CIL and VSL governance schema",
+          "authored_at": "2026-11-23T18:22:02Z"
+        },
+        {
+          "sha": "4e1ca536fd41baf31a5c9800cfc329865aab4a64",
+          "message": "Serialize CIL privacy releases under the cohort budget lock",
+          "authored_at": "2026-11-23T18:22:11Z"
+        },
+        {
+          "sha": "c0035f2213f0a86fc803c3f54b0c7897f35da22d",
+          "message": "Require server-allowlisted low-cardinality CIL cohorts",
+          "authored_at": "2026-11-23T18:22:31Z"
+        },
+        {
+          "sha": "7731a9d296711025025c0b5cdd13df2ad83eb4e9",
+          "message": "Expose durable CAM, DP-budgeted CIL and two-person VSL governance APIs",
+          "authored_at": "2026-11-23T18:23:05Z"
+        },
+        {
+          "sha": "ae6871b5e48fe0cea63209f3361efb7a2f93f2b5",
+          "message": "Persist VSL proposal events and support explicit second-person rejection",
+          "authored_at": "2026-11-23T18:23:26Z"
+        },
+        {
+          "sha": "ab56ef1753dfeb229b0a459cd1f2acb974c89daa",
+          "message": "Use strict VSL approval payload and expose second-person rejection",
+          "authored_at": "2026-11-23T18:23:40Z"
+        },
+        {
+          "sha": "0e1cfcac7391a51c82dbe7535594a6959f366c93",
+          "message": "Require complete CAM CIL VSL governance schema for readiness",
+          "authored_at": "2026-11-23T18:23:47Z"
+        },
+        {
+          "sha": "55db462bc4b5e0c185c13c13b07740ce663eb268",
+          "message": "Document durable CAM, DP-budgeted CIL and VSL two-person workflow",
+          "authored_at": "2026-11-23T18:24:07Z"
+        },
+        {
+          "sha": "57f0e07ee40865f7d0f3029fd36617f5f766bc47",
+          "message": "Document CaTaCaCi governance service credentials and privacy budget",
+          "authored_at": "2026-11-23T18:24:09Z"
+        },
+        {
+          "sha": "a3a93d5120980c93390854c45a7bcdabe9d9355f",
+          "message": "Test durable CaTaCaCi governance validation and privacy boundaries",
+          "authored_at": "2026-11-23T18:24:45Z"
+        },
+        {
+          "sha": "bf5d593332b8f425b36d4c8d114d065856aba21f",
+          "message": "Normalize CIL cohort-key test fixtures",
+          "authored_at": "2026-11-23T18:24:54Z"
+        },
+        {
+          "sha": "4e62b4b623016290c7a6c30d4a8ddf14fa0a0da3",
+          "message": "Persist CAL thresholds and expose immutable receipt lookup for CAM replay",
+          "authored_at": "2026-11-23T18:26:37Z"
+        },
+        {
+          "sha": "155765aeea0a300321c7f59924fe386418272c8f",
+          "message": "Correct CAL receipt SQL placeholder count for policy thresholds",
+          "authored_at": "2026-11-23T18:26:55Z"
+        },
+        {
+          "sha": "3889e950e8a251f27e4b8344e5547c8cf717af68",
+          "message": "Persist CAL thresholds for reproducible counterfactual replay",
+          "authored_at": "2026-11-23T18:26:58Z"
+        },
+        {
+          "sha": "c980d1cea842c24030a4e946492bd04ce2cc1be4",
+          "message": "Include immutable CAL thresholds in decision receipts",
+          "authored_at": "2026-11-23T18:27:07Z"
+        },
+        {
+          "sha": "21ae67ed903a45494ea85a786a9ec027549cc600",
+          "message": "Include immutable CAL thresholds in decision receipts",
+          "authored_at": "2026-11-23T18:27:10Z"
+        },
+        {
+          "sha": "fd5d4d2eeeec7081b49f45bf6b2cd54ce473552f",
+          "message": "Pass server-owned CAL thresholds into Gateway receipt writer",
+          "authored_at": "2026-11-23T18:27:20Z"
+        },
+        {
+          "sha": "34271cba8ff33b3934f037b4979d9a18a9555d84",
+          "message": "Bind CAM audits to persisted baselines and record exact counterfactual overrides",
+          "authored_at": "2026-11-23T18:27:49Z"
+        },
+        {
+          "sha": "de3c4f6a097a760ceffddae8984cc028c2cf6656",
+          "message": "Store exact CAM overrides and replay snapshot digest",
+          "authored_at": "2026-11-23T18:28:05Z"
+        },
+        {
+          "sha": "0ba2e4d72e619fdc1ed73d99c7dd720d4d156bb8",
+          "message": "Replay CAM counterfactuals from immutable receipts instead of trusting caller verdicts",
+          "authored_at": "2026-11-23T18:28:36Z"
+        },
+        {
+          "sha": "845856cba8d1e6e8f9479eeb2b2c67a6c9ed98d9",
+          "message": "Include CAL thresholds in durable receipt contract tests",
+          "authored_at": "2026-11-23T18:28:54Z"
+        },
+        {
+          "sha": "6b0fde310a525813132ca2dd5bbd33ca9f65567c",
+          "message": "Complete inconsistent-SHOW receipt test fixture",
+          "authored_at": "2026-11-23T18:29:14Z"
+        },
+        {
+          "sha": "671a45ff6c7d5f9fba080e30879a1c163a261388",
+          "message": "Test CAM derives counterfactual verdict from immutable stored signals",
+          "authored_at": "2026-11-23T18:29:57Z"
+        },
+        {
+          "sha": "4dd428ef9b1bff8e21766f511a7e45c8451bfe53",
+          "message": "Isolate CaTaCaCi audit and governance tables in private PostgreSQL schema",
+          "authored_at": "2026-11-23T18:31:31Z"
+        },
+        {
+          "sha": "eddf19be200e7afcff2492e51e0f3fd58acc2f7b",
+          "message": "Isolate CaTaCaCi audit and governance tables in private PostgreSQL schema",
+          "authored_at": "2026-11-23T18:31:34Z"
+        },
+        {
+          "sha": "118990f1aa5577ca8d922d89c54cc4f73db3e1ba",
+          "message": "Move CaTaCaCi persistence into locked-down decision_private schema",
+          "authored_at": "2026-11-23T18:31:48Z"
+        },
+        {
+          "sha": "ba7265ccf8a226d29e37b22bd7e1a27d5ba58603",
+          "message": "Move CaTaCaCi persistence into locked-down decision_private schema",
+          "authored_at": "2026-11-23T18:31:52Z"
+        },
+        {
+          "sha": "bd21b75684afdd7eec724d6909bbb49df7d23f7e",
+          "message": "Qualify CIL index on private schema table",
+          "authored_at": "2026-11-23T18:32:03Z"
+        },
+        {
+          "sha": "883997efa603668cd4c5723188887020dbb5ee38",
+          "message": "Apply least-privilege grants for decision audit runtime role",
+          "authored_at": "2026-11-23T18:32:23Z"
+        },
+        {
+          "sha": "afd9f6c2b81ca499b08358ced6bf157bc5b701f9",
+          "message": "Apply least-privilege grants for decision audit runtime role",
+          "authored_at": "2026-11-23T18:32:26Z"
+        },
+        {
+          "sha": "b8a7139ec97a1f896ca8ff013dedff518a02eed7",
+          "message": "Document private schema, dedicated audit role and migration/runtime credential separation",
+          "authored_at": "2026-11-23T18:32:43Z"
+        },
+        {
+          "sha": "5f57cd74cf7b6c1c4b2f81d291564d7a7061c793",
+          "message": "Close CIL contribution windows after one DP release and purge raw contributions",
+          "authored_at": "2026-11-23T18:33:33Z"
+        },
+        {
+          "sha": "d247d58ec0c09834c50655940f14f1353675e36c",
+          "message": "Grant narrowly scoped CIL contribution purge privilege",
+          "authored_at": "2026-11-23T18:33:41Z"
+        },
+        {
+          "sha": "339076f116070824cabb8053739b541e8ab807b2",
+          "message": "Serialize CIL contribution and release transactions by cohort-month",
+          "authored_at": "2026-11-23T18:33:56Z"
+        },
+        {
+          "sha": "29e18ba1c8c57c6006ca029cd17bcd4d03e4195d",
+          "message": "Document CIL single-release window and contribution purge semantics",
+          "authored_at": "2026-11-23T18:34:04Z"
+        },
+        {
+          "sha": "beab14b072bf3a4862981a7dd0c840bd96003a12",
+          "message": "Require seeded VSL baseline row for governance readiness",
+          "authored_at": "2026-11-23T18:34:29Z"
+        },
+        {
+          "sha": "eae73b2271f85d28480980a9d9109e8be3059945",
+          "message": "Gate Decision Service readiness on fully configured CAM CIL and VSL controls",
+          "authored_at": "2026-11-23T18:34:32Z"
+        },
+        {
+          "sha": "bd9602787a065b57d29e752b2c9effe5a43aded6",
+          "message": "Normalize CaTaCaCi governance readiness to boolean",
+          "authored_at": "2026-11-23T18:34:43Z"
+        },
+        {
+          "sha": "7c48caf0459adc342390b1f7c84c118abe5c261b",
+          "message": "Require active server-owned EEPL policy in Decision Service readiness",
+          "authored_at": "2026-11-23T18:34:53Z"
+        },
+        {
+          "sha": "764c7c25a66b8aa00a626379a41b48feb0d16091",
+          "message": "Gate Identity Learning readiness on Yoti provider and owner-bound age evidence configuration",
+          "authored_at": "2026-11-23T18:35:36Z"
+        },
+        {
+          "sha": "666857eddc888033cc514e0c6c94b9bbe790eb7b",
+          "message": "Expose a non-network Yoti provider configuration readiness check",
+          "authored_at": "2026-11-23T18:35:49Z"
+        },
+        {
+          "sha": "cdc58496d26a8a89eb0df608db72047fed334cda",
+          "message": "Validate full Yoti adapter configuration in Identity Learning readiness",
+          "authored_at": "2026-11-23T18:35:53Z"
+        },
+        {
+          "sha": "0d2ead8a8c3acf963cf372cd2ea10845587e1470",
+          "message": "Require Yoti signature and redemption configuration in Gateway readiness",
+          "authored_at": "2026-11-23T18:36:08Z"
+        },
+        {
+          "sha": "349681343d4488bd65b1faf8fe59124dc7913ac2",
+          "message": "Require request-bound Yoti redemption configuration in Decision Service readiness",
+          "authored_at": "2026-11-23T18:36:11Z"
+        },
+        {
+          "sha": "bf32a3a57ceb55d173dec96ed912c63a17db2721",
+          "message": "Propagate one-time Yoti evidence into Commerce cart and checkout CAL authorization",
+          "authored_at": "2026-11-23T18:37:36Z"
+        },
+        {
+          "sha": "d9fb4b2665cadd6fbb8aec0c52020c700f0b7252",
+          "message": "Forward signed Yoti evidence headers through authenticated Commerce purchase proxy",
+          "authored_at": "2026-11-23T18:38:02Z"
+        },
+        {
+          "sha": "f4c5674bf55df7750338cf90c86606b128c60810",
+          "message": "Test subject-bound Yoti evidence propagation for Commerce purchase authorization",
+          "authored_at": "2026-11-23T18:38:36Z"
+        },
+        {
+          "sha": "463702f269d485d5a1c45b0e0793981663a87e14",
+          "message": "Verify BFF forwards request-bound Yoti evidence to Commerce purchase routes",
+          "authored_at": "2026-11-23T18:39:13Z"
+        },
+        {
+          "sha": "d6c46cb97841b8b2a255f8eee8fde4fabb99aae4",
+          "message": "Bind test Yoti attestation to one checkout request only",
+          "authored_at": "2026-11-23T18:39:38Z"
+        },
+        {
+          "sha": "85ca93b8aae1818c3d6251790be31e2edd032740",
+          "message": "Document one-time Yoti evidence binding for Commerce purchase authorization",
+          "authored_at": "2026-11-23T18:40:06Z"
+        },
+        {
+          "sha": "95b1c9d0f7560c73f744dfdf9306d7f732de86b4",
+          "message": "Document Yoti attestation forwarding through BFF cart and checkout proxy",
+          "authored_at": "2026-11-23T18:40:15Z"
+        },
+        {
+          "sha": "ffb30e62547f31a9b36503b149913d387fc0e6ea",
+          "message": "Use canonical JSON for Gateway candidate receipt digest",
+          "authored_at": "2026-11-23T18:41:55Z"
+        },
+        {
+          "sha": "9a7f29fbc302a278a982dfa422f686c8d46b1728",
+          "message": "Return persisted receipt identity on idempotent retries",
+          "authored_at": "2026-11-23T18:42:04Z"
+        },
+        {
+          "sha": "6b78aa88ad1326b97ba89f9d6615e0c8c733b185",
+          "message": "Return original persisted receipt timestamp on retries",
+          "authored_at": "2026-11-23T18:42:13Z"
+        },
+        {
+          "sha": "446cfc945ddbf4d9b8705d1177e93ff5c9d5ae32",
+          "message": "Enforce explicit Yoti subject, request and active-policy binding before one-time redemption",
+          "authored_at": "2026-11-23T18:42:53Z"
+        },
+        {
+          "sha": "28bced548a0123b79db5d1668dae3f343f3e59fd",
+          "message": "Enforce explicit Yoti subject, request and active-policy binding before one-time redemption",
+          "authored_at": "2026-11-23T18:42:57Z"
+        },
+        {
+          "sha": "cfc7f932cfd13678934870eaf0a94fbeb8eb53a4",
+          "message": "Initialize isolated age-evidence schema in owner-binding test",
+          "authored_at": "2026-11-23T18:43:19Z"
+        },
+        {
+          "sha": "98ec4e70b826bad4dc07777269b73221edcbbdc3",
+          "message": "Add fixed 90-day CIL contribution retention and purge operation",
+          "authored_at": "2026-11-23T18:45:24Z"
+        },
+        {
+          "sha": "bb31fa29076780647d1337e042595a3b138365a3",
+          "message": "Add 90-day expiry to pseudonymous CIL contributions",
+          "authored_at": "2026-11-23T18:45:27Z"
+        },
+        {
+          "sha": "26b82be6b5be5b56ff5b93f4c190f06e400af8e0",
+          "message": "Expose separately authenticated 90-day CIL contribution purge endpoint",
+          "authored_at": "2026-11-23T18:45:44Z"
+        },
+        {
+          "sha": "13665da64bdc0af3a629f36db07f69866e790fc5",
+          "message": "Document separate CIL retention credential",
+          "authored_at": "2026-11-23T18:45:55Z"
+        },
+        {
+          "sha": "d5122b09f042bf4d372eb86f7cd61e1d7cc58e6b",
+          "message": "Document CIL contribution expiry and daily retention operation",
+          "authored_at": "2026-11-23T18:45:57Z"
+        },
+        {
+          "sha": "1bc652482e9726bc28c6fbfa31412b834b8a1568",
+          "message": "Reject coerced non-boolean CIL outcome submissions",
+          "authored_at": "2026-11-23T18:47:00Z"
+        },
+        {
+          "sha": "eceae98738a4dda175c1bc233e61505b442b4cd4",
+          "message": "Test strict CIL outcomes and server-derived CAM verdict contract",
+          "authored_at": "2026-11-23T18:47:12Z"
+        },
+        {
+          "sha": "3b3307b485440a92a74daf3411587b5169412d0d",
+          "message": "Make server-owned EEPL policy regression test discoverable by pytest",
+          "authored_at": "2026-11-23T18:48:41Z"
+        },
+        {
+          "sha": "ba3cfb09ad45ee3f368ad06a44f4040cc7de3fa2",
+          "message": "Add dialect-aware age-evidence schema readiness probe",
+          "authored_at": "2026-11-23T18:50:06Z"
+        },
+        {
+          "sha": "0cf1ff14af57e439f6ead6eabf4e35f5f6de141d",
+          "message": "Use age-evidence store schema probe in Identity Learning readiness",
+          "authored_at": "2026-11-23T18:50:09Z"
+        },
+        {
+          "sha": "cb2a22a4f23d3c0474aabe8a60203fae236d87b2",
+          "message": "Configure isolated Yoti provider and age schema for Identity readiness tests",
+          "authored_at": "2026-11-23T18:50:28Z"
+        },
+        {
+          "sha": "71b62955c38703bd351135cd655a0a88acbfacd1",
+          "message": "Remove obsolete manual Yoti environment list from readiness",
+          "authored_at": "2026-11-23T18:50:40Z"
+        },
+        {
+          "sha": "b4ffb1ab0bf1bbffa3c2273a89e9765e580d76ff",
+          "message": "Match normalized lowercase HTTP header names in BFF forwarding test",
+          "authored_at": "2026-11-23T18:54:57Z"
+        },
+        {
+          "sha": "ad0ea338948b9f8c2bd2f57463629fce3f6679fe",
+          "message": "Schedule daily purge of expired pseudonymous CIL contributions",
+          "authored_at": "2026-11-23T18:56:08Z"
+        },
+        {
+          "sha": "0afff48378b007440498034ec8d31fc6900ba25a",
+          "message": "Configure active server-owned EEPL policy in Decision Service tests",
+          "authored_at": "2026-11-23T18:57:29Z"
+        },
+        {
+          "sha": "f6d10ed420893c15b95168526c4d187d9fe8bdfa",
+          "message": "Run Decision Service age evidence tests in service import context",
+          "authored_at": "2026-11-23T18:57:32Z"
+        },
+        {
+          "sha": "8fc21afa8302719f57cdfd68b325938a3739b4b0",
+          "message": "Mock durable receipt persistence only in isolated Decision Service tests",
+          "authored_at": "2026-11-23T18:58:38Z"
+        },
+        {
+          "sha": "c853da223740d8ee16c06e426963a36f665aba7f",
+          "message": "Assert explicit active-policy binding rejection for mismatched age evidence",
+          "authored_at": "2026-11-23T18:58:41Z"
+        },
+        {
+          "sha": "2ab18bcfb4bbee08f4717bf0857a2ab931911db2",
+          "message": "Bind durable Decision Service receipts to Catalog version and candidate-attribute snapshot",
+          "authored_at": "2026-11-23T19:00:04Z"
+        },
+        {
+          "sha": "be6651d3eff841b2fc8281935cb4bcd74f7d551f",
+          "message": "Supply Catalog version in Decision Service API test requests",
+          "authored_at": "2026-11-23T19:00:15Z"
+        },
+        {
+          "sha": "ef45381c65dcf66b7cf6d6ed409f516acb5c512d",
+          "message": "Require an actual positive integer Catalog version for durable decisions",
+          "authored_at": "2026-11-23T19:00:26Z"
+        },
+        {
+          "sha": "83dae784067c6abc8e183a1d9d5e333bb287209f",
+          "message": "Document mandatory Catalog version in durable decision receipts",
+          "authored_at": "2026-11-23T19:00:37Z"
+        },
+        {
+          "sha": "7741af352397b3aa39c226c58f2f86775b272025",
+          "message": "Test strict Catalog version admission for durable CAL receipts",
+          "authored_at": "2026-11-23T19:00:44Z"
+        },
+        {
+          "sha": "d9c1e3401569839282efe03e9b0432bcf9d1a2d2",
+          "message": "Run release gates for CaTaCaCi receipt and governance changes",
+          "authored_at": "2026-11-23T19:01:07Z"
+        },
+        {
+          "sha": "b729cd562b14ccfb0cd27d73ee1042baf34c1006",
+          "message": "Assign CIL observation time on the server, not from callers",
+          "authored_at": "2026-11-23T19:01:40Z"
+        },
+        {
+          "sha": "6fd348c783a5ae2647d0917c40486fcbe219b449",
+          "message": "Update CIL strict boolean test for server-owned observation time",
+          "authored_at": "2026-11-23T19:01:43Z"
+        },
+        {
+          "sha": "7b92249cbcc881c9bb16b38b1b1e8674ca6a4c8e",
+          "message": "Document required GitHub Actions secrets for daily CIL retention",
+          "authored_at": "2026-11-23T19:02:18Z"
+        },
+        {
+          "sha": "6de9c58394569835ac7625d19bdf95ca36a13e12",
+          "message": "Clarify private CIL aggregate route is not a media publication route",
+          "authored_at": "2026-11-23T19:03:21Z"
+        },
+        {
+          "sha": "072076b59fbd1cf17c73fd37fa44be856c72abac",
+          "message": "Mock private governance and age-redemption readiness only in Decision Service tests",
+          "authored_at": "2026-11-23T19:03:47Z"
+        },
+        {
+          "sha": "d601bfe3460963ff108f42a243bf97e51ec53abb",
+          "message": "Mark bootstrap VSL profile as pending independent human sign-off",
+          "authored_at": "2026-11-23T19:04:58Z"
+        },
+        {
+          "sha": "38b05f3f4896f9961be258d53d3d42965ccac714",
+          "message": "Use a correctly sized fake Yoti key in Identity readiness tests",
+          "authored_at": "2026-11-23T19:06:54Z"
+        },
+        {
+          "sha": "88985928825219ff7885b99c381e1365b2b35691",
+          "message": "Import HTTPException for Commerce age-evidence rejection tests",
+          "authored_at": "2026-11-23T19:08:52Z"
+        },
+        {
+          "sha": "197029fa8a1844f83b6b9c67f8a04abf7a97027f",
+          "message": "Align Gateway test market policy with the Nairobi request fixtures",
+          "authored_at": "2026-11-23T19:09:51Z"
+        },
+        {
+          "sha": "3eb6bff5ba2dfdf658e705f299efce2a434eff1b",
+          "message": "Configure server-owned EEPL and CAL policies in Gateway identity tests",
+          "authored_at": "2026-11-23T19:09:55Z"
+        },
+        {
+          "sha": "1d252272234e841f3ae99e4584024335d161a685",
+          "message": "Keep both canonical Nairobi and KE policy scopes in Gateway fixtures",
+          "authored_at": "2026-11-23T19:10:04Z"
+        },
+        {
+          "sha": "b87f271425773d4f6e468086d266ec25932fdb34",
+          "message": "Configure server-owned EEPL policy for PNELLY Gateway contract tests",
+          "authored_at": "2026-11-23T19:10:34Z"
+        },
+        {
+          "sha": "dc2b9076d08d12171a26df901d04615b7ae07ec4",
+          "message": "Import pytest for PNELLY active-policy fixture",
+          "authored_at": "2026-11-23T19:10:43Z"
+        },
+        {
+          "sha": "f975488bfbaf1d170627a4133db402134e7eee14",
+          "message": "Keep normal Gateway fixtures age-neutral; explicitly activate age thresholds in Yoti policy tests",
+          "authored_at": "2026-11-23T19:12:16Z"
+        },
+        {
+          "sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+          "message": "Test PNELLY climate veto through server-owned EEPL policy, not legacy env",
+          "authored_at": "2026-11-23T19:12:26Z"
+        }
+      ],
+      "review_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths."
     }
   ],
   "commit_ledger_summary": {
@@ -12218,13 +13993,13 @@
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 15,
-    "pending_branch_ahead_commits": 241,
-    "pending_branch_unique_commits": 231,
+    "pending_branches_with_sha_enumeration": 16,
+    "pending_branch_ahead_commits": 592,
+    "pending_branch_unique_commits": 582,
     "pending_branch_commits_also_in_open_prs": 0,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 369,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 720,
     "pending_branch_dispositions_total": 122,
-    "pending_branches_with_no_compare_count": 107,
-    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 15 of 122 pending branches are enumerated. The remaining 107 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
+    "pending_branches_with_no_compare_count": 106,
+    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 16 of 122 pending branches are enumerated. The remaining 106 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
   }
 }
