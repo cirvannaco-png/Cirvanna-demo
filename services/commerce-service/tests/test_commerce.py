@@ -331,7 +331,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
         ))
         connection.execute(
             text("INSERT INTO alembic_version (version_num) VALUES (:revision)"),
-            {"revision": "20261121_0016"},
+            {"revision": "20261130_0017"},
         )
 
     ready = client.get("/ready")
@@ -344,7 +344,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
     assert payload["payment_configured"] is True
     assert payload["migrations_required"] is True
     assert payload["migrations_applied"] is True
-    assert payload["schema_revision"] == "20261121_0016"
+    assert payload["schema_revision"] == "20261130_0017"
     assert payload["ready"] is True
 
 
@@ -1348,6 +1348,287 @@ def test_commerce_outbox_failure_schedules_retry_and_dead_letters_after_limit(cl
     assert failed.json()["status"] == "dead_lettered"
     row = TEST_SESSION().get(main.CommerceOutboxEvent, event_id)
     assert row.dead_letter_at is not None
+
+
+def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack(client):
+    event_id = str(uuid.uuid4())
+    order_id = str(uuid.uuid4())
+    delivered_at = main.now()
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "order_id": order_id,
+            "merchant_id": "merchant-ops-1",
+            "case_id": "case-ops-1",
+            "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+        delivered_at=delivered_at,
+        attempts=1,
+    ))
+    db.commit()
+    db.close()
+
+    customer = client.get("/admin/operations/alerts", headers=auth("customer-ops"))
+    assert customer.status_code == 403
+
+    response = client.get("/admin/operations/alerts", headers=auth("ops-admin", "admin"))
+    assert response.status_code == 200, response.text
+    assert response.json()["requires_operator_action"] is True
+    item = next(row for row in response.json()["items"] if row["event_id"] == event_id)
+    assert item["delivery_state"] == "delivered"
+    assert item["order_id"] == order_id
+    assert item["reason_code"] == "SHOPIFY_CANCEL_UNCERTAIN"
+    assert item["fulfillment_blocked"] is True
+
+    denied_ack = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("customer-ops"),
+        json={"action": "acknowledged"},
+    )
+    assert denied_ack.status_code == 403
+
+    ack = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "acknowledged", "operator_note": "Reviewed by operations"},
+    )
+    assert ack.status_code == 200, ack.text
+    assert ack.json()["status"] == "acknowledged"
+
+    db = TEST_SESSION()
+    event = db.get(main.CommerceOutboxEvent, event_id)
+    acknowledgement = db.get(main.CommerceManualReviewAcknowledgement, event_id)
+    assert event is not None and event.delivered_at is not None
+    assert acknowledgement is not None
+    assert acknowledgement.operator_user_id == "ops-admin"
+    assert acknowledgement.action == "acknowledged"
+    assert acknowledgement.operator_note == "Reviewed by operations"
+    db.close()
+
+    remaining = client.get("/admin/operations/alerts", headers=auth("ops-admin", "admin"))
+    assert remaining.status_code == 200
+    assert all(row["event_id"] != event_id for row in remaining.json()["items"])
+
+    replay = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "escalated"},
+    )
+    assert replay.status_code == 200
+    assert replay.json()["status"] == "already_acknowledged"
+    assert replay.json()["action"] == "acknowledged"
+
+
+def test_admin_operations_alerts_use_stable_cursor_when_acknowledgements_remove_rows(client):
+    from urllib.parse import urlencode
+
+    db = TEST_SESSION()
+    created_at = main.now()
+    event_ids = []
+    for index in range(3):
+        event_id = str(uuid.uuid4())
+        event_ids.append(event_id)
+        db.add(main.CommerceOutboxEvent(
+            event_id=event_id,
+            aggregate_type="shopify_compensation_case",
+            aggregate_id=str(uuid.uuid4()),
+            event_type="commerce.shopify.compensation.manual_review",
+            schema_version=1,
+            payload={
+                "event_id": event_id,
+                "event_type": "commerce.shopify.compensation.manual_review",
+                "schema_version": 1,
+                "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            },
+            created_at=created_at + main.timedelta(seconds=index),
+        ))
+    db.commit()
+    db.close()
+
+    headers = auth("ops-admin", "admin")
+    first = client.get("/admin/operations/alerts?limit=2", headers=headers)
+    assert first.status_code == 200, first.text
+    first_payload = first.json()
+    first_ids = [item["event_id"] for item in first_payload["items"]]
+    assert first_ids == event_ids[:2]
+    assert first_payload["count"] == 2
+    assert first_payload["total"] == 3
+    assert first_payload["limit"] == 2
+    assert first_payload["has_more"] is True
+    assert first_payload["requires_operator_action"] is True
+    assert first_payload["next_cursor"]["event_id"] == event_ids[1]
+
+    # Another operator acknowledges an earlier row between page requests.
+    ack = client.post(
+        f"/admin/operations/alerts/{event_ids[0]}/acknowledge",
+        headers=headers,
+        json={"action": "acknowledged"},
+    )
+    assert ack.status_code == 200, ack.text
+
+    cursor = first_payload["next_cursor"]
+    query = urlencode({
+        "limit": 2,
+        "after_created_at": cursor["created_at"],
+        "after_event_id": cursor["event_id"],
+    })
+    second = client.get(f"/admin/operations/alerts?{query}", headers=headers)
+    assert second.status_code == 200, second.text
+    second_payload = second.json()
+    second_ids = [item["event_id"] for item in second_payload["items"]]
+    assert second_ids == [event_ids[2]]
+    assert second_payload["count"] == 1
+    assert second_payload["total"] == 2
+    assert second_payload["has_more"] is False
+    assert second_payload["next_cursor"] is None
+    assert second_payload["requires_operator_action"] is True
+
+    incomplete_cursor = client.get(
+        f"/admin/operations/alerts?after_event_id={event_ids[1]}",
+        headers=headers,
+    )
+    assert incomplete_cursor.status_code == 422
+    assert incomplete_cursor.json()["detail"]["code"] == "OPERATIONS_ALERT_CURSOR_INCOMPLETE"
+
+
+def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _, _, case = _seed_shopify_compensation_case(db, seeded)
+    order.fulfillment_state = "manual_review"
+    case.state = "manual_review"
+    event_id = str(uuid.uuid4())
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=case.id,
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "order_id": order.id,
+            "case_id": case.id,
+            "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    order_id, case_id = order.id, case.id
+    db.close()
+
+    response = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "escalated", "operator_note": "Escalated to provider operations"},
+    )
+    assert response.status_code == 200, response.text
+
+    db = TEST_SESSION()
+    order = db.get(main.CommerceOrder, order_id)
+    case = db.get(shopify.ShopifyCompensationCase, case_id)
+    assert order.fulfillment_state == "manual_review"
+    assert case.state == "manual_review"
+    db.close()
+
+
+def test_admin_operations_alert_ack_rejects_non_manual_review_events(client):
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="commerce_order",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.order.paid",
+        schema_version=1,
+        payload={"event_id": event_id},
+    ))
+    db.commit()
+    db.close()
+
+    response = client.post(
+        f"/admin/operations/alerts/{event_id}/acknowledge",
+        headers=auth("ops-admin", "admin"),
+        json={"action": "acknowledged"},
+    )
+    assert response.status_code == 404
+    db = TEST_SESSION()
+    assert db.get(main.CommerceManualReviewAcknowledgement, event_id) is None
+    db.close()
+
+
+def test_commerce_outbox_claims_manual_review_events_for_operations_consumer(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="shopify_compensation_case",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.shopify.compensation.manual_review",
+        schema_version=1,
+        payload={
+            "event_id": event_id,
+            "event_type": "commerce.shopify.compensation.manual_review",
+            "schema_version": 1,
+            "action_required": "operator_review",
+            "fulfillment_blocked": True,
+        },
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert any(item["event_id"] == event_id for item in claimed.json()["events"])
+
+
+def test_commerce_outbox_does_not_claim_unsupported_operations_events(client, monkeypatch):
+    token = "commerce-sync-token-with-at-least-32-bytes"
+    monkeypatch.setenv("COMMERCE_SYNC_TOKEN", token)
+    event_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.CommerceOutboxEvent(
+        event_id=event_id,
+        aggregate_type="manual_review_ack",
+        aggregate_id=str(uuid.uuid4()),
+        event_type="commerce.operations.manual_review.acknowledged",
+        schema_version=1,
+        payload={"event_id": event_id, "event_type": "commerce.operations.manual_review.acknowledged"},
+    ))
+    db.commit()
+    db.close()
+
+    claimed = client.post(
+        "/internal/outbox/claim",
+        headers={"X-Commerce-Sync-Token": token},
+        json={"worker_id": "sync-worker"},
+    )
+    assert claimed.status_code == 200, claimed.text
+    assert all(item["event_id"] != event_id for item in claimed.json()["events"])
+    db = TEST_SESSION()
+    row = db.get(main.CommerceOutboxEvent, event_id)
+    assert row is not None and row.delivered_at is None and row.attempts == 0 and row.lease_owner is None
+    db.close()
 
 
 def test_merchant_listing_directory_is_owner_scoped_and_includes_variant_inventory(client):
@@ -5321,3 +5602,281 @@ def test_oidc_jwks_mode_verifies_es256_supabase_tokens(client, monkeypatch):
     bad_token = pyjwt.encode(forged_role, private_key, algorithm="ES256", headers={"kid": "supabase-es256-test"})
     rejected = client.get("/cart", headers={"Authorization": "Bearer " + bad_token})
     assert rejected.status_code == 401
+
+
+def test_shopify_compensation_cancel_intent_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.lease_owner = "expired-compensation-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._persist_compensation_cancel_intent(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "pending"
+    assert case.lease_owner == "expired-compensation-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+def test_shopify_compensation_cancel_intent_rejects_missing_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.lease_owner = "unleased-compensation-worker"
+    case.lease_until = None
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._persist_compensation_cancel_intent(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "pending"
+    assert case.lease_owner == "unleased-compensation-worker"
+    assert case.lease_until is None
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "expired-response-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "expired-response-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_missing_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "unleased-response-worker"
+    case.lease_until = None
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "unleased-response-worker"
+    assert case.lease_until is None
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+
+def test_shopify_compensation_worker_error_does_not_clear_a_reclaimed_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "new-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    case.last_error = None
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "stale-compensation-worker", "SHOPIFY_COMPENSATION_LEASE_LOST", "manual_review"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "new-compensation-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) > main.now()
+    assert case.last_error is None
+    db.close()
+
+
+def test_shopify_compensation_worker_error_releases_only_its_own_cancel_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS", "pending"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS"
+    db.close()
+
+
+def test_shopify_compensation_worker_error_uses_fallback_before_cancel_intent(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "pending"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE", "manual_review"
+    )
+
+    db.refresh(case)
+    assert case.state == "manual_review"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE"
+    db.close()
+
+
+def test_shopify_compensation_reconciles_provider_acceptance_after_response_lease_loss(client, monkeypatch):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, reservation, case = _seed_shopify_compensation_case(db, seeded)
+    original_owner = "original-compensation-worker"
+    replacement_owner = "replacement-compensation-worker"
+    case.lease_owner = original_owner
+    case.lease_until = main.now() + main.timedelta(seconds=90)
+    db.commit()
+
+    cancel_calls = []
+    def fake_graphql(conn, session, query, variables=None):
+        if "CirvannaReadCompensationDraft" in query:
+            return {"draftOrder": {
+                "id": reservation.draft_order_gid,
+                "status": "COMPLETED",
+                "tags": [reservation.reservation_key],
+                "order": {
+                    "id": "gid://shopify/Order/response-lease-loss",
+                    "cancelledAt": None,
+                    "displayFulfillmentStatus": "UNFULFILLED",
+                    "fulfillmentOrders": {"nodes": []},
+                },
+            }}
+        if "CirvannaReadCompensationInventory" in query:
+            item_id = variables.get("id", "gid://shopify/InventoryItem/response-lease-loss")
+            return {"inventoryItem": {
+                "id": item_id,
+                "inventoryLevels": {
+                    "nodes": [{
+                        "id": "gid://shopify/InventoryLevel/response-lease-loss",
+                        "location": {"id": "gid://shopify/Location/response-lease-loss", "isActive": True},
+                        "quantities": [
+                            {"name": "available", "quantity": 8},
+                            {"name": "on_hand", "quantity": 8},
+                        ],
+                    }],
+                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                },
+            }}
+        if "CirvannaCancelCompensatedOrder" in query:
+            cancel_calls.append(variables["orderId"])
+            # Simulate another worker reclaiming the case while the provider
+            # request is in flight. The provider accepted the asynchronous job.
+            session.query(shopify.ShopifyCompensationCase).filter_by(id=case.id).update(
+                {
+                    "lease_owner": replacement_owner,
+                    "lease_until": main.now() + main.timedelta(seconds=60),
+                },
+                synchronize_session=False,
+            )
+            session.commit()
+            return {"orderCancel": {
+                "job": {"id": "gid://shopify/Job/accepted-before-lease-loss", "done": False},
+                "jobResult": None,
+                "orderCancelUserErrors": [],
+            }}
+        if "CirvannaReconcileAmbiguousCancellation" in query:
+            return {"order": {
+                "id": "gid://shopify/Order/response-lease-loss",
+                "cancelledAt": None,
+                "displayFulfillmentStatus": "UNFULFILLED",
+            }}
+        raise AssertionError("Unexpected Shopify GraphQL query")
+
+    monkeypatch.setattr(shopify, "_graphql", fake_graphql)
+
+    # The provider response arrives after lease ownership changes. The stale
+    # worker must not persist the job ID or clear the replacement worker's lease.
+    with pytest.raises(HTTPException) as rejected:
+        shopify._process_shopify_compensation_case(db, case, order)
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    assert len(cancel_calls) == 1
+
+    # This is the same owner-fenced cleanup performed by the endpoint's outer
+    # error handler; it must not alter the replacement worker's state.
+    shopify._record_compensation_worker_error(
+        db,
+        case.id,
+        original_owner,
+        "SHOPIFY_COMPENSATION_LEASE_LOST",
+        "pending",
+    )
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == replacement_owner
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) > main.now()
+
+    # With no durably stored provider job ID, retry is a read-only reconciliation
+    # and fails closed to manual review; it must never issue orderCancel twice.
+    state = shopify._process_shopify_compensation_case(db, case, order)
+    db.refresh(case)
+    db.refresh(order)
+    assert state == "manual_review"
+    assert case.state == "manual_review"
+    assert order.fulfillment_state == "manual_review"
+    assert len(cancel_calls) == 1
+    db.close()
