@@ -1429,7 +1429,9 @@ def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack
     assert replay.json()["action"] == "acknowledged"
 
 
-def test_admin_operations_alerts_are_paginated_without_hiding_outstanding_events(client):
+def test_admin_operations_alerts_use_stable_cursor_when_acknowledgements_remove_rows(client):
+    from urllib.parse import urlencode
+
     db = TEST_SESSION()
     created_at = main.now()
     event_ids = []
@@ -1454,34 +1456,49 @@ def test_admin_operations_alerts_are_paginated_without_hiding_outstanding_events
     db.close()
 
     headers = auth("ops-admin", "admin")
-    first = client.get("/admin/operations/alerts?limit=2&offset=0", headers=headers)
+    first = client.get("/admin/operations/alerts?limit=2", headers=headers)
     assert first.status_code == 200, first.text
     first_payload = first.json()
     first_ids = [item["event_id"] for item in first_payload["items"]]
+    assert first_ids == event_ids[:2]
     assert first_payload["count"] == 2
     assert first_payload["total"] == 3
-    assert first_payload["offset"] == 0
     assert first_payload["limit"] == 2
     assert first_payload["has_more"] is True
     assert first_payload["requires_operator_action"] is True
+    assert first_payload["next_cursor"]["event_id"] == event_ids[1]
 
-    second = client.get("/admin/operations/alerts?limit=2&offset=2", headers=headers)
+    # Another operator acknowledges an earlier row between page requests.
+    ack = client.post(
+        f"/admin/operations/alerts/{event_ids[0]}/acknowledge",
+        headers=headers,
+        json={"action": "acknowledged"},
+    )
+    assert ack.status_code == 200, ack.text
+
+    cursor = first_payload["next_cursor"]
+    query = urlencode({
+        "limit": 2,
+        "after_created_at": cursor["created_at"],
+        "after_event_id": cursor["event_id"],
+    })
+    second = client.get(f"/admin/operations/alerts?{query}", headers=headers)
     assert second.status_code == 200, second.text
     second_payload = second.json()
     second_ids = [item["event_id"] for item in second_payload["items"]]
+    assert second_ids == [event_ids[2]]
     assert second_payload["count"] == 1
-    assert second_payload["total"] == 3
-    assert second_payload["offset"] == 2
+    assert second_payload["total"] == 2
     assert second_payload["has_more"] is False
+    assert second_payload["next_cursor"] is None
     assert second_payload["requires_operator_action"] is True
-    assert set(first_ids).isdisjoint(second_ids)
-    assert set(first_ids + second_ids) == set(event_ids)
 
-    empty_page = client.get("/admin/operations/alerts?limit=2&offset=99", headers=headers)
-    assert empty_page.status_code == 200
-    assert empty_page.json()["items"] == []
-    assert empty_page.json()["total"] == 3
-    assert empty_page.json()["requires_operator_action"] is True
+    incomplete_cursor = client.get(
+        f"/admin/operations/alerts?after_event_id={event_ids[1]}",
+        headers=headers,
+    )
+    assert incomplete_cursor.status_code == 422
+    assert incomplete_cursor.json()["detail"]["code"] == "OPERATIONS_ALERT_CURSOR_INCOMPLETE"
 
 
 def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
