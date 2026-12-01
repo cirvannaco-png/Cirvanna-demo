@@ -5425,7 +5425,7 @@ def test_shopify_compensation_response_lease_renewal_rejects_missing_lease(clien
 
 
 
-def test_shopify_compensation_ambiguous_cancel_does_not_clear_a_new_workers_lease(client):
+def test_shopify_compensation_worker_error_does_not_clear_a_reclaimed_lease(client):
     from app import shopify
 
     seeded = seed_offer(stock=4)
@@ -5437,8 +5437,8 @@ def test_shopify_compensation_ambiguous_cancel_does_not_clear_a_new_workers_leas
     case.last_error = None
     db.commit()
 
-    shopify._mark_compensation_cancel_outcome_ambiguous(
-        db, case.id, "stale-compensation-worker"
+    shopify._record_compensation_worker_error(
+        db, case.id, "stale-compensation-worker", "SHOPIFY_COMPENSATION_LEASE_LOST", "manual_review"
     )
 
     db.refresh(case)
@@ -5450,7 +5450,7 @@ def test_shopify_compensation_ambiguous_cancel_does_not_clear_a_new_workers_leas
     db.close()
 
 
-def test_shopify_compensation_ambiguous_cancel_releases_only_the_matching_lease(client):
+def test_shopify_compensation_worker_error_releases_only_its_own_cancel_lease(client):
     from app import shopify
 
     seeded = seed_offer(stock=4)
@@ -5461,8 +5461,8 @@ def test_shopify_compensation_ambiguous_cancel_releases_only_the_matching_lease(
     case.lease_until = main.now() + main.timedelta(seconds=60)
     db.commit()
 
-    shopify._mark_compensation_cancel_outcome_ambiguous(
-        db, case.id, "same-compensation-worker"
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS", "pending"
     )
 
     db.refresh(case)
@@ -5470,4 +5470,27 @@ def test_shopify_compensation_ambiguous_cancel_releases_only_the_matching_lease(
     assert case.lease_owner is None
     assert case.lease_until is None
     assert case.last_error == "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS"
+    db.close()
+
+
+def test_shopify_compensation_worker_error_uses_fallback_before_cancel_intent(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "pending"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE", "manual_review"
+    )
+
+    db.refresh(case)
+    assert case.state == "manual_review"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE"
     db.close()

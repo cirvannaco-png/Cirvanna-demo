@@ -2680,25 +2680,36 @@ def _renew_compensation_cancel_lease(db: Session, case: ShopifyCompensationCase)
     db.refresh(case)
 
 
-def _mark_compensation_cancel_outcome_ambiguous(db: Session, case_id: str,
-                                                lease_owner: str) -> None:
-    """Release only the lease that issued an ambiguous cancellation request.
+def _record_compensation_worker_error(db: Session, case_id: str, lease_owner: str,
+                                      error_code: str, fallback_state: str) -> None:
+    """Record a worker error only while that exact worker still owns the lease.
 
-    The provider call can outlive its lease. A stale worker must never clear a
-    newer worker's lease while recording the ambiguous provider outcome.
+    A provider request can outlive its lease. A stale worker must not clear a
+    lease reclaimed by another worker or reset an irreversible cancel intent.
     """
     db.rollback()
     now_value = utcnow()
+    values = {
+        "last_error": error_code[:300],
+        "lease_owner": None,
+        "lease_until": None,
+        "updated_at": now_value,
+    }
     result = db.execute(update(ShopifyCompensationCase).where(
         ShopifyCompensationCase.id == case_id,
         ShopifyCompensationCase.lease_owner == lease_owner,
-        ShopifyCompensationCase.state == "cancel_requesting",
-    ).values(
-        last_error="SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS",
-        lease_owner=None,
-        lease_until=None,
-        updated_at=now_value,
-    ).execution_options(synchronize_session=False))
+        ShopifyCompensationCase.state.in_(["pending", "cancel_pending"]),
+    ).values(state=fallback_state, **values).execution_options(synchronize_session=False))
+    if result.rowcount != 1:
+        # Once cancellation intent exists, preserve it for provider reconciliation.
+        # Manual-review/compensated states are also never rolled back by a late worker.
+        result = db.execute(update(ShopifyCompensationCase).where(
+            ShopifyCompensationCase.id == case_id,
+            ShopifyCompensationCase.lease_owner == lease_owner,
+            ShopifyCompensationCase.state.in_(
+                ["cancel_requesting", "manual_review", "compensated"]
+            ),
+        ).values(**values).execution_options(synchronize_session=False))
     if result.rowcount == 1:
         db.commit()
     else:
@@ -2835,7 +2846,10 @@ def _process_shopify_compensation_case(db: Session, case: ShopifyCompensationCas
                 "refundMethod": {"originalPaymentMethodsRefund": False}, "restock": True,
                 "reason": "INVENTORY", "staffNote": "Cirvanna checkout compensation; Stripe refund is managed by Cirvanna."})
         except Exception:
-            _mark_compensation_cancel_outcome_ambiguous(db, case.id, cancel_lease_owner)
+            _record_compensation_worker_error(
+                db, case.id, cancel_lease_owner,
+                "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS", "cancel_requesting",
+            )
             raise
         # Keep the response fence outside the provider-call exception handler:
         # lease loss here must not clear a newer worker's lease.
@@ -3004,7 +3018,9 @@ def compensate_paid_shopify_orders(
             db.commit()
             manual_review += 1
             continue
-        case.lease_owner = uuid.uuid4().hex
+        lease_owner = uuid.uuid4().hex
+        case_id = case.id
+        case.lease_owner = lease_owner
         case.lease_until = utcnow() + timedelta(seconds=90)
         case.attempts += 1
         db.commit()
@@ -3016,29 +3032,17 @@ def compensate_paid_shopify_orders(
             elif state == "manual_review":
                 manual_review += 1
         except HTTPException as exc:
-            db.rollback()
-            current = db.get(ShopifyCompensationCase, case.id)
-            if current:
-                # Once orderCancel intent is persisted, never reset to pending:
-                # a timeout may hide a successful irreversible provider action.
-                if current.state != "cancel_requesting":
-                    current.state = "manual_review" if exc.status_code in {400, 401, 403, 404, 409} else "pending"
-                current.last_error = str((exc.detail or {}).get("code", "SHOPIFY_COMPENSATION_ERROR"))[:300]
-                current.lease_owner = None
-                current.lease_until = None
-                db.commit()
-            errors.append({"case_id": case.id, "code": (exc.detail or {}).get("code", "SHOPIFY_COMPENSATION_ERROR")})
+            error_code = str((exc.detail or {}).get("code", "SHOPIFY_COMPENSATION_ERROR"))[:300]
+            fallback_state = "manual_review" if exc.status_code in {400, 401, 403, 404, 409} else "pending"
+            _record_compensation_worker_error(
+                db, case_id, lease_owner, error_code, fallback_state
+            )
+            errors.append({"case_id": case_id, "code": error_code})
         except Exception:
-            db.rollback()
-            current = db.get(ShopifyCompensationCase, case.id)
-            if current:
-                if current.state != "cancel_requesting":
-                    current.state = "pending"
-                current.last_error = "SHOPIFY_COMPENSATION_RETRY_REQUIRED"
-                current.lease_owner = None
-                current.lease_until = None
-                db.commit()
-            errors.append({"case_id": case.id, "code": "SHOPIFY_COMPENSATION_RETRY_REQUIRED"})
+            _record_compensation_worker_error(
+                db, case_id, lease_owner, "SHOPIFY_COMPENSATION_RETRY_REQUIRED", "pending"
+            )
+            errors.append({"case_id": case_id, "code": "SHOPIFY_COMPENSATION_RETRY_REQUIRED"})
     order_ids = list(db.scalars(select(ShopifyCompensationCase.commerce_order_id).where(
         ShopifyCompensationCase.state == "compensated"
     ).distinct()).all())
