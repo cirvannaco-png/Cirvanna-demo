@@ -7,7 +7,7 @@
     "head_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e"
   },
   "inventory": {
-    "branch_count": 373,
+    "branch_count": 374,
     "pull_request_count": 349,
     "open_pull_requests": 4,
     "closed_pull_requests": 345,
@@ -18,11 +18,11 @@
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 373,
+    "total_branches": 374,
     "main_branches": 1,
     "merged_into_main": 205,
     "incorporated_into_active_pr": 6,
-    "archived_after_preservation": 12,
+    "archived_after_preservation": 13,
     "pending_disposition": 122,
     "first_orphan_batch": {
       "audited": 31,
@@ -71,7 +71,8 @@
     "Main branch metadata reports protected=false. Issue #271 remains open for administrator-applied branch protection and authorized read-back.",
     "Main's scheduled appearance-deletion and CIL-retention workflows currently fail closed because APPEARANCE_SERVICE_URL/APPEARANCE_SERVICE_TOKEN and CATACACI_CIL_RETENTION_URL/CATACACI_CIL_RETENTION_TOKEN are not configured. The workflows were not weakened; provider execution remains blocked.",
     "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection.",
-    "2026-12-01 follow-up: PR #381 head advanced to 466ff7ff12013d9dbd778d442be41f5d0992ed6c (26 commits ahead / 0 behind; eight changed paths). Added oldest-first limit/offset pagination, total outstanding count and has_more to the admin manual-review inbox, with regression coverage for multi-page and empty-page behavior. Exact-head architecture, Commerce tests and privacy-governance checks passed; container image build was still running at 05:41 UTC. PR remains active pending independent review and main protection."
+    "2026-12-01 follow-up: PR #381 head advanced to 466ff7ff12013d9dbd778d442be41f5d0992ed6c (26 commits ahead / 0 behind; eight changed paths). Added oldest-first limit/offset pagination, total outstanding count and has_more to the admin manual-review inbox, with regression coverage for multi-page and empty-page behavior. Exact-head architecture, Commerce tests and privacy-governance checks passed; container image build was still running at 05:41 UTC. PR remains active pending independent review and main protection.",
+    "2026-12-01 branch review: fix/shopify-redaction-preserve-compensation-state-2026-12-01 was explored and rejected after tracing shop/redact through the compensation refund worker. Filtering out compensated cases without a durable post-redaction refund state would remove the case rows the Stripe refund worker uses and strand the order. All experimental file changes were reverted; compare confirms zero changed files. The branch remains preserved as archived_after_preservation, with its four commit SHAs retained in Git history."
   ],
   "orphan_batch": [
     {
@@ -9387,6 +9388,20 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
+    },
+    {
+      "branch": "fix/shopify-redaction-preserve-compensation-state-2026-12-01",
+      "head_sha": "c4b45e81bfee857114eaf4b9b5a3787dfb1b7875",
+      "last_activity_at": "2026-12-01T05:49:48Z",
+      "last_activity_source": "branch-head commit timestamp from GitHub API",
+      "associated_prs": [],
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 0,
+      "disposition": "archived_after_preservation",
+      "active_pr": null,
+      "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
+      "review_required": false,
+      "comparison_status": "no_unique_diff_after_revert"
     }
   ],
   "recent_closed_unmerged_pr_audit": [
