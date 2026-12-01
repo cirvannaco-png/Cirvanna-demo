@@ -4427,7 +4427,7 @@ def list_operations_alerts(
         if after_created_at.tzinfo is None:
             raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_TIMEZONE_REQUIRED"})
         try:
-            uuid.UUID(after_event_id or "")
+            after_event_id = str(uuid.UUID(after_event_id or ""))
         except ValueError as exc:
             raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_INVALID"}) from exc
         after_created_at = after_created_at.astimezone(timezone.utc)
@@ -4489,7 +4489,7 @@ def list_operations_alerts(
                 })
             last = page_rows[-1] if page_rows else None
             next_cursor = (
-                {"created_at": last.created_at.isoformat(), "event_id": last.event_id}
+                {"created_at": _aware_utc(last.created_at).isoformat(), "event_id": last.event_id}
                 if has_more and last is not None else None
             )
             return {
