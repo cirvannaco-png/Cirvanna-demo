@@ -86,7 +86,8 @@
     "2026-12-01 evening execution: PR #386 advanced to a2a5e8944373e0c74e7f1efa1e6e694fe943a15c (9 ahead / 0 behind; 2 paths); exact-head CI 4/4 passed, Commerce API 184 passed/3 warnings, and all 28 container build steps passed. The added response-lease race regression proves simulated-provider stale-worker fencing and no duplicate cancel in the test, not real Shopify provider behavior. PR #381 exact-head CI is 4/4 with Commerce API 182 passed/3 warnings. PR #365 remains 24/24 CI; Click It stays disabled. The 23-gate denominator remains 0/23 passed.",
     "2026-12-01 evening branch audit: exact commit SHA sets are now enumerated for 26/122 pending branches; 96 remain. The ledger covers 865 pending-branch ahead commits and 784 distinct SHAs, with 2 overlaps into open PRs. All 374 branch names are represented and all 122 pending branches remain preserved.",
     "2026-12-01 exact-head audit validation: PR #385 head 62261cb5d854a78f9bf85566f957671c0ff1fee5 passed Architecture validation 1/1; the branch register now records its 18 pre-refresh commits and exact current head. The following self-ledger commit is intentionally tracked as the next head and must pass fresh CI.",
-    "2026-12-01 closed-PR reconciliation: found PR #371 as the one closed-unmerged PR not previously attached to a branch row. Its one unique documentation commit and exact SHA are now recorded. The 356-entry historical register is fully represented in the newer 374-branch PR #385 register, so #371 is explicitly superseded rather than silently omitted. All 125 closed-unmerged PRs now have branch associations; 22 have commit-set SHA enumeration and 103 remain."
+    "2026-12-01 closed-PR reconciliation: found PR #371 as the one closed-unmerged PR not previously attached to a branch row. Its one unique documentation commit and exact SHA are now recorded. The 356-entry historical register is fully represented in the newer 374-branch PR #385 register, so #371 is explicitly superseded rather than silently omitted. All 125 closed-unmerged PRs now have branch associations; 22 have commit-set SHA enumeration and 103 remain.",
+    "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence."
   ],
   "orphan_batch": [
     {
@@ -421,7 +422,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
       "last_activity_at": "2026-12-01T10:05:03Z",
       "last_activity_source": "pre-update PR #385 head; the register commit advances this same branch, so live PR metadata is authoritative",
       "associated_prs": [
@@ -431,13 +432,13 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+          "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
           "merged_at": null,
-          "updated_at": "2026-12-01T17:20:21Z",
+          "updated_at": "2026-12-01T17:28:03Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
         }
       ],
-      "unique_commits_vs_main": 18,
+      "unique_commits_vs_main": 20,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
@@ -10157,14 +10158,14 @@
       "number": 385,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvannaco-png",
-      "status": "draft; documentation/audit PR; exact current head Architecture validation 1/1 passed; next ledger refresh requires fresh CI",
-      "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+      "status": "draft; documentation/audit PR; exact current head Architecture validation 1/1 passed; new Supabase evidence commit requires fresh CI",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
       "base_branch": "main",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 18,
+      "ahead_by": 20,
       "behind_by": 0,
       "net_changed_paths": 2,
-      "tests": "Architecture validation 1/1 passed on exact head 62261cb5d854a78f9bf85566f957671c0ff1fee5; the next self-ledger commit will trigger fresh validation.",
+      "tests": "Architecture validation 1/1 passed on exact head fc0708034c70681f1707ef61097bc94ce0a5e82c; next evidence commit triggers fresh validation.",
       "provider_validation": "no provider execution; branch and release evidence ledger only",
       "next_action": "Review the refreshed 374-branch register and 23-gate evidence snapshot; obtain independent review before merge."
     },
@@ -10185,7 +10186,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:24:23Z",
+    "observed_at": "2026-12-01T17:28:03Z",
     "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "inventory": {
       "branches": 374,
@@ -10221,9 +10222,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 136,
+      "open_pr_unique_commits": 138,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 928,
+      "known_distinct_shas": 930,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0
@@ -10262,7 +10263,86 @@
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
         }
       ],
-      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused"
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused",
+      "supabase_staging": {
+        "project": "cirvanna-staging",
+        "project_id": "opmfudcofezmatqqsfho",
+        "region": "eu-central-1 (Frankfurt)",
+        "status": "ACTIVE_HEALTHY",
+        "postgres_version": "17.12",
+        "migration_history": {
+          "applied": 23,
+          "latest_version": "20261125170001",
+          "latest_name": "bff_0001_auth_private_sessions"
+        },
+        "repository_migration_chain": {
+          "identity_learning": 17,
+          "twin_registry": 5,
+          "marketplace_bff": 1,
+          "total": 23,
+          "main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+          "count_matches_staging": true
+        },
+        "private_schema_audit": {
+          "schemas": {
+            "auth_private": {
+              "tables": 2,
+              "rls_enabled": 2,
+              "force_rls": 0,
+              "policies": 2
+            },
+            "identity_private": {
+              "tables": 12,
+              "rls_enabled": 12,
+              "force_rls": 0,
+              "policies": 12
+            },
+            "twin_private": {
+              "tables": 2,
+              "rls_enabled": 2,
+              "force_rls": 0,
+              "policies": 2
+            }
+          },
+          "total_tables": 16,
+          "rls_enabled_tables": 16,
+          "force_rls_tables": 0,
+          "policies": 16,
+          "anon_and_authenticated_schema_usage": false,
+          "table_owner": "postgres"
+        },
+        "roles": {
+          "custom_group_roles": {
+            "cirvanna_bff_auth": "NOLOGIN; BYPASSRLS=false",
+            "identity_learning_service": "NOLOGIN; BYPASSRLS=false",
+            "twin_registry_service": "NOLOGIN; BYPASSRLS=false"
+          },
+          "app_group_roles": {
+            "cirvanna_bff_auth_app": "NOLOGIN; member of cirvanna_bff_auth",
+            "identity_learning_app": "NOLOGIN; member of identity_learning_service",
+            "twin_registry_app": "NOLOGIN; member of twin_registry_service"
+          },
+          "dedicated_cirvanna_login_roles_present": 0,
+          "authenticator_member_of_custom_roles": false,
+          "postgres_member_of_custom_roles": true,
+          "postgres_bypass_rls": true,
+          "application_runtime_must_not_use_postgres_or_service_role": true
+        },
+        "security_advisor": {
+          "critical": 0,
+          "warning": 0,
+          "info": 30,
+          "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
+        },
+        "verification": "read-only SQL metadata, role-membership, schema-privilege and RLS-policy inspection; no data rows queried",
+        "limitations": [
+          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles are NOLOGIN.",
+          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified. The only inspected Render service is Catalog staging.",
+          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; the owner postgres can bypass RLS. Dedicated service LOGINs must be non-owner and non-BYPASSRLS.",
+          "No Supabase backup/restore drill or application-level service connection test was run.",
+          "No DDL, DML, role creation, credential changes or migration application occurred."
+        ]
+      }
     },
     "provider_execution": {
       "shopify_mutation": "not run; no sandbox provider-state evidence",
@@ -10270,7 +10350,8 @@
       "gpu_inference": "not run",
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
-      "paid_provisioning": "not authorized"
+      "paid_provisioning": "not authorized",
+      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
     },
     "limitations": [
       "The only Render service is a free Catalog staging deployment on an old branch, 25 commits behind main; auto-deploy is off and this is not current-main staging evidence.",
@@ -10301,10 +10382,10 @@
       },
       {
         "pr": 385,
-        "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
-        "compare": "18 ahead / 0 behind; 2 paths",
+        "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+        "compare": "20 ahead / 0 behind; 2 paths",
         "exact_head_ci": "Architecture validation 1/1 successful",
-        "classification": "audit documentation only; this next self-ledger commit will require fresh CI"
+        "classification": "audit documentation only; the next Supabase evidence commit will require fresh CI"
       },
       {
         "pr": 365,
@@ -10566,9 +10647,9 @@
     {
       "pr_number": 385,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
       "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 18,
+      "ahead_by": 20,
       "behind_by": 0,
       "changed_paths": 2,
       "disposition": "active_documentation_audit_pr; self-ledger records pre-update head",
@@ -10663,6 +10744,16 @@
           "sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
           "message": "docs(audit): refresh evening branch and acceptance evidence",
           "authored_at": "2026-12-01T17:20:10Z"
+        },
+        {
+          "sha": "e62c9aea4703a8a34deb41668f0608013c730458",
+          "message": "docs(audit): record exact-head audit validation",
+          "authored_at": "2026-12-01T17:21:47Z"
+        },
+        {
+          "sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+          "message": "docs(audit): reconcile final unassociated closed PR",
+          "authored_at": "2026-12-01T17:24:49Z"
         }
       ]
     },
@@ -15788,8 +15879,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "open_prs": 4,
-    "open_pr_ahead_commits": 136,
-    "open_pr_unique_commits": 136,
+    "open_pr_ahead_commits": 138,
+    "open_pr_unique_commits": 138,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -15797,7 +15888,7 @@
     "pending_branch_ahead_commits": 865,
     "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 928,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 930,
     "pending_branch_dispositions_total": 122,
     "pending_branches_with_no_compare_count": 96,
     "note": "Exact SHA ledger covers all 4 open PRs, closed PRs #367 and #371, and 26 of 122 pending branches. 96 pending branches still need unique-commit SHA enumeration; 103 of 125 closed-unmerged PRs still need their own commit-set reconciliation. Their exact branch heads and reasons remain preserved; no work is presumed empty or discarded.",

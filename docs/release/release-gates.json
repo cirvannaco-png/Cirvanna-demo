@@ -264,7 +264,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:24:23Z",
+    "observed_at": "2026-12-01T17:28:03Z",
     "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -294,10 +294,10 @@
       },
       {
         "pr": 385,
-        "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
-        "compare": "18 ahead / 0 behind; 2 paths",
+        "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+        "compare": "20 ahead / 0 behind; 2 paths",
         "exact_head_ci": "Architecture validation 1/1 successful",
-        "classification": "audit documentation only; this next self-ledger commit will require fresh CI"
+        "classification": "audit documentation only; the next Supabase evidence commit will require fresh CI"
       },
       {
         "pr": 365,
@@ -316,9 +316,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 136,
+      "open_pr_unique_commits": 138,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 928,
+      "known_distinct_shas": 930,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -344,7 +344,86 @@
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
         }
       ],
-      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused"
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused",
+      "supabase_staging": {
+        "project": "cirvanna-staging",
+        "project_id": "opmfudcofezmatqqsfho",
+        "region": "eu-central-1 (Frankfurt)",
+        "status": "ACTIVE_HEALTHY",
+        "postgres_version": "17.12",
+        "migration_history": {
+          "applied": 23,
+          "latest_version": "20261125170001",
+          "latest_name": "bff_0001_auth_private_sessions"
+        },
+        "repository_migration_chain": {
+          "identity_learning": 17,
+          "twin_registry": 5,
+          "marketplace_bff": 1,
+          "total": 23,
+          "main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+          "count_matches_staging": true
+        },
+        "private_schema_audit": {
+          "schemas": {
+            "auth_private": {
+              "tables": 2,
+              "rls_enabled": 2,
+              "force_rls": 0,
+              "policies": 2
+            },
+            "identity_private": {
+              "tables": 12,
+              "rls_enabled": 12,
+              "force_rls": 0,
+              "policies": 12
+            },
+            "twin_private": {
+              "tables": 2,
+              "rls_enabled": 2,
+              "force_rls": 0,
+              "policies": 2
+            }
+          },
+          "total_tables": 16,
+          "rls_enabled_tables": 16,
+          "force_rls_tables": 0,
+          "policies": 16,
+          "anon_and_authenticated_schema_usage": false,
+          "table_owner": "postgres"
+        },
+        "roles": {
+          "custom_group_roles": {
+            "cirvanna_bff_auth": "NOLOGIN; BYPASSRLS=false",
+            "identity_learning_service": "NOLOGIN; BYPASSRLS=false",
+            "twin_registry_service": "NOLOGIN; BYPASSRLS=false"
+          },
+          "app_group_roles": {
+            "cirvanna_bff_auth_app": "NOLOGIN; member of cirvanna_bff_auth",
+            "identity_learning_app": "NOLOGIN; member of identity_learning_service",
+            "twin_registry_app": "NOLOGIN; member of twin_registry_service"
+          },
+          "dedicated_cirvanna_login_roles_present": 0,
+          "authenticator_member_of_custom_roles": false,
+          "postgres_member_of_custom_roles": true,
+          "postgres_bypass_rls": true,
+          "application_runtime_must_not_use_postgres_or_service_role": true
+        },
+        "security_advisor": {
+          "critical": 0,
+          "warning": 0,
+          "info": 30,
+          "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
+        },
+        "verification": "read-only SQL metadata, role-membership, schema-privilege and RLS-policy inspection; no data rows queried",
+        "limitations": [
+          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles are NOLOGIN.",
+          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified. The only inspected Render service is Catalog staging.",
+          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; the owner postgres can bypass RLS. Dedicated service LOGINs must be non-owner and non-BYPASSRLS.",
+          "No Supabase backup/restore drill or application-level service connection test was run.",
+          "No DDL, DML, role creation, credential changes or migration application occurred."
+        ]
+      }
     },
     "provider_execution": {
       "shopify_mutation": "not run; no sandbox provider-state evidence",
@@ -352,7 +431,8 @@
       "gpu_inference": "not run",
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
-      "paid_provisioning": "not authorized"
+      "paid_provisioning": "not authorized",
+      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
     },
     "main_protection": {
       "protected": false,
@@ -369,7 +449,8 @@
       "All 23 fixed release gates remain blocked; no completion percentage or gate promotion is claimed.",
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
-      "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated."
+      "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
+      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
