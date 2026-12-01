@@ -27,7 +27,7 @@ This service implements persistent, authenticated commerce APIs. Canonical produ
 - GET /cart; POST /cart/items; PATCH/DELETE /cart/items/{variant_id}
 - POST /checkout with Idempotency-Key; GET /orders; GET /orders/{id}; GET /merchant/orders
 - POST /webhooks/stripe; POST /internal/expire-reservations; GET /admin/inventory/audit
-- GET /admin/operations/alerts?limit=50&offset=0 returns a bounded, oldest-first page plus total outstanding count and `has_more`; POST /admin/operations/alerts/{event_id}/acknowledge is admin-only and records a separate audit state without resolving a refund/compensation
+- GET /admin/operations/alerts?limit=50 returns a bounded, oldest-first keyset page; pass the returned `next_cursor.created_at` and `next_cursor.event_id` as `after_created_at` and `after_event_id` for the next page. The response includes total outstanding count and `has_more`. POST /admin/operations/alerts/{event_id}/acknowledge is admin-only and records a separate audit state without resolving a refund/compensation
 
 Customer and merchant routes require bearer JWT authentication. Inventory writes are merchant-owner scoped. The approval endpoint requires a verification reference, but this API cannot itself perform business/KYC verification; a human admin and a valid verification procedure remain required.
 
