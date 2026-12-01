@@ -264,7 +264,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:17:14Z",
+    "observed_at": "2026-12-01T17:20:21Z",
     "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -294,10 +294,10 @@
       },
       {
         "pr": 385,
-        "head_sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
-        "compare": "17 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful on pre-refresh head; new ledger commit requires fresh CI",
-        "classification": "audit documentation only; no production capability"
+        "head_sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+        "compare": "18 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "Architecture validation 1/1 successful",
+        "classification": "audit documentation only; this next self-ledger commit will require fresh CI"
       },
       {
         "pr": 365,
@@ -316,9 +316,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 135,
+      "open_pr_unique_commits": 136,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 926,
+      "known_distinct_shas": 927,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0
