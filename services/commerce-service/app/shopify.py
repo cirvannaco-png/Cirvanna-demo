@@ -2666,6 +2666,8 @@ def _renew_compensation_cancel_lease(db: Session, case: ShopifyCompensationCase)
     result = db.execute(update(ShopifyCompensationCase).where(
         ShopifyCompensationCase.id == case.id,
         ShopifyCompensationCase.lease_owner == owner,
+        ShopifyCompensationCase.lease_until.is_not(None),
+        ShopifyCompensationCase.lease_until > now_value,
         ShopifyCompensationCase.state == "cancel_requesting",
     ).values(
         lease_until=now_value + timedelta(seconds=90),
