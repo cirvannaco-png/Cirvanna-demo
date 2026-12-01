@@ -5321,3 +5321,281 @@ def test_oidc_jwks_mode_verifies_es256_supabase_tokens(client, monkeypatch):
     bad_token = pyjwt.encode(forged_role, private_key, algorithm="ES256", headers={"kid": "supabase-es256-test"})
     rejected = client.get("/cart", headers={"Authorization": "Bearer " + bad_token})
     assert rejected.status_code == 401
+
+
+def test_shopify_compensation_cancel_intent_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.lease_owner = "expired-compensation-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._persist_compensation_cancel_intent(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "pending"
+    assert case.lease_owner == "expired-compensation-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+def test_shopify_compensation_cancel_intent_rejects_missing_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.lease_owner = "unleased-compensation-worker"
+    case.lease_until = None
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._persist_compensation_cancel_intent(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "pending"
+    assert case.lease_owner == "unleased-compensation-worker"
+    assert case.lease_until is None
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "expired-response-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "expired-response-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_missing_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "unleased-response-worker"
+    case.lease_until = None
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "unleased-response-worker"
+    assert case.lease_until is None
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+
+def test_shopify_compensation_worker_error_does_not_clear_a_reclaimed_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "new-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    case.last_error = None
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "stale-compensation-worker", "SHOPIFY_COMPENSATION_LEASE_LOST", "manual_review"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "new-compensation-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) > main.now()
+    assert case.last_error is None
+    db.close()
+
+
+def test_shopify_compensation_worker_error_releases_only_its_own_cancel_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS", "pending"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS"
+    db.close()
+
+
+def test_shopify_compensation_worker_error_uses_fallback_before_cancel_intent(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "pending"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._record_compensation_worker_error(
+        db, case.id, "same-compensation-worker", "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE", "manual_review"
+    )
+
+    db.refresh(case)
+    assert case.state == "manual_review"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_COMPENSATION_PROVIDER_UNAVAILABLE"
+    db.close()
+
+
+def test_shopify_compensation_reconciles_provider_acceptance_after_response_lease_loss(client, monkeypatch):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, reservation, case = _seed_shopify_compensation_case(db, seeded)
+    original_owner = "original-compensation-worker"
+    replacement_owner = "replacement-compensation-worker"
+    case.lease_owner = original_owner
+    case.lease_until = main.now() + main.timedelta(seconds=90)
+    db.commit()
+
+    cancel_calls = []
+    def fake_graphql(conn, session, query, variables=None):
+        if "CirvannaReadCompensationDraft" in query:
+            return {"draftOrder": {
+                "id": reservation.draft_order_gid,
+                "status": "COMPLETED",
+                "tags": [reservation.reservation_key],
+                "order": {
+                    "id": "gid://shopify/Order/response-lease-loss",
+                    "cancelledAt": None,
+                    "displayFulfillmentStatus": "UNFULFILLED",
+                    "fulfillmentOrders": {"nodes": []},
+                },
+            }}
+        if "CirvannaReadCompensationInventory" in query:
+            item_id = variables.get("id", "gid://shopify/InventoryItem/response-lease-loss")
+            return {"inventoryItem": {
+                "id": item_id,
+                "inventoryLevels": {
+                    "nodes": [{
+                        "id": "gid://shopify/InventoryLevel/response-lease-loss",
+                        "location": {"id": "gid://shopify/Location/response-lease-loss", "isActive": True},
+                        "quantities": [
+                            {"name": "available", "quantity": 8},
+                            {"name": "on_hand", "quantity": 8},
+                        ],
+                    }],
+                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                },
+            }}
+        if "CirvannaCancelCompensatedOrder" in query:
+            cancel_calls.append(variables["orderId"])
+            # Simulate another worker reclaiming the case while the provider
+            # request is in flight. The provider accepted the asynchronous job.
+            session.query(shopify.ShopifyCompensationCase).filter_by(id=case.id).update(
+                {
+                    "lease_owner": replacement_owner,
+                    "lease_until": main.now() + main.timedelta(seconds=60),
+                },
+                synchronize_session=False,
+            )
+            session.commit()
+            return {"orderCancel": {
+                "job": {"id": "gid://shopify/Job/accepted-before-lease-loss", "done": False},
+                "jobResult": None,
+                "orderCancelUserErrors": [],
+            }}
+        if "CirvannaReconcileAmbiguousCancellation" in query:
+            return {"order": {
+                "id": "gid://shopify/Order/response-lease-loss",
+                "cancelledAt": None,
+                "displayFulfillmentStatus": "UNFULFILLED",
+            }}
+        raise AssertionError("Unexpected Shopify GraphQL query")
+
+    monkeypatch.setattr(shopify, "_graphql", fake_graphql)
+
+    # The provider response arrives after lease ownership changes. The stale
+    # worker must not persist the job ID or clear the replacement worker's lease.
+    with pytest.raises(HTTPException) as rejected:
+        shopify._process_shopify_compensation_case(db, case, order)
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    assert len(cancel_calls) == 1
+
+    # This is the same owner-fenced cleanup performed by the endpoint's outer
+    # error handler; it must not alter the replacement worker's state.
+    shopify._record_compensation_worker_error(
+        db,
+        case.id,
+        original_owner,
+        "SHOPIFY_COMPENSATION_LEASE_LOST",
+        "pending",
+    )
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == replacement_owner
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) > main.now()
+
+    # With no durably stored provider job ID, retry is a read-only reconciliation
+    # and fails closed to manual review; it must never issue orderCancel twice.
+    state = shopify._process_shopify_compensation_case(db, case, order)
+    db.refresh(case)
+    db.refresh(order)
+    assert state == "manual_review"
+    assert case.state == "manual_review"
+    assert order.fulfillment_state == "manual_review"
+    assert len(cancel_calls) == 1
+    db.close()
