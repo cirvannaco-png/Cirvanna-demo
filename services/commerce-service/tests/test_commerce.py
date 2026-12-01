@@ -1429,6 +1429,61 @@ def test_admin_operations_alerts_remain_visible_after_webhook_delivery_until_ack
     assert replay.json()["action"] == "acknowledged"
 
 
+def test_admin_operations_alerts_are_paginated_without_hiding_outstanding_events(client):
+    db = TEST_SESSION()
+    created_at = main.now()
+    event_ids = []
+    for index in range(3):
+        event_id = str(uuid.uuid4())
+        event_ids.append(event_id)
+        db.add(main.CommerceOutboxEvent(
+            event_id=event_id,
+            aggregate_type="shopify_compensation_case",
+            aggregate_id=str(uuid.uuid4()),
+            event_type="commerce.shopify.compensation.manual_review",
+            schema_version=1,
+            payload={
+                "event_id": event_id,
+                "event_type": "commerce.shopify.compensation.manual_review",
+                "schema_version": 1,
+                "reason_code": "SHOPIFY_CANCEL_UNCERTAIN",
+            },
+            created_at=created_at + main.timedelta(seconds=index),
+        ))
+    db.commit()
+    db.close()
+
+    headers = auth("ops-admin", "admin")
+    first = client.get("/admin/operations/alerts?limit=2&offset=0", headers=headers)
+    assert first.status_code == 200, first.text
+    first_payload = first.json()
+    first_ids = [item["event_id"] for item in first_payload["items"]]
+    assert first_payload["count"] == 2
+    assert first_payload["total"] == 3
+    assert first_payload["offset"] == 0
+    assert first_payload["limit"] == 2
+    assert first_payload["has_more"] is True
+    assert first_payload["requires_operator_action"] is True
+
+    second = client.get("/admin/operations/alerts?limit=2&offset=2", headers=headers)
+    assert second.status_code == 200, second.text
+    second_payload = second.json()
+    second_ids = [item["event_id"] for item in second_payload["items"]]
+    assert second_payload["count"] == 1
+    assert second_payload["total"] == 3
+    assert second_payload["offset"] == 2
+    assert second_payload["has_more"] is False
+    assert second_payload["requires_operator_action"] is True
+    assert set(first_ids).isdisjoint(second_ids)
+    assert set(first_ids + second_ids) == set(event_ids)
+
+    empty_page = client.get("/admin/operations/alerts?limit=2&offset=99", headers=headers)
+    assert empty_page.status_code == 200
+    assert empty_page.json()["items"] == []
+    assert empty_page.json()["total"] == 3
+    assert empty_page.json()["requires_operator_action"] is True
+
+
 def test_admin_operations_ack_does_not_resolve_or_unblock_compensation_case(client):
     from app import shopify
 
