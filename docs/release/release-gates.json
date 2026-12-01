@@ -270,67 +270,81 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:49:25.916Z",
+    "observed_at": "2026-12-01T17:53:25Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-    "fixed_denominator": 23,
-    "passed_count": 0,
-    "blocked_count": 23,
-    "gate_status_counts": {
-      "blocked": 23
+    "inventory": {
+      "branches": 376,
+      "pull_requests": 350,
+      "open_pull_requests": 2,
+      "pending_branch_dispositions": 120
     },
-    "gate_movement": "none",
-    "code_validation_not_acceptance": [
+    "disposition_totals_reconcile": true,
+    "closed_unmerged_prs": 125,
+    "closed_pr_367": {
+      "unique_commits": 9,
+      "changed_paths": 1,
+      "branch_names_preserved": 356,
+      "branch_names_missing": 0,
+      "incorporation": "content-equivalent register work in PR #385"
+    },
+    "merged_prs_verified_in_main": [
       {
-        "pr": 386,
-        "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-        "compare": "9 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "4/4 successful",
-        "commerce_api_tests": "184 passed, 3 warnings",
-        "container_build": "28/28 steps successful; local image-ID manifest artifact SHA-256 51780952bb1776cfc6d4b2e00d37953ede900bef699a41d41307f13d3b7dc61d",
-        "classification": "simulated-provider race regression and CI/build evidence only; no Shopify sandbox mutation or provider-state verification"
+        "number": 338,
+        "merge_sha": "da1f08ae1ff2624c85103867e1bd2f2375416d74"
       },
       {
-        "pr": 381,
-        "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-        "compare": "32 ahead / 0 behind; 9 paths",
-        "exact_head_ci": "4/4 successful",
-        "commerce_api_tests": "182 passed, 3 warnings",
-        "postgresql": "manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
-        "classification": "migration/contract evidence only; no managed Cirvanna DB or live alert delivery"
+        "number": 368,
+        "merge_sha": "f49ab945369e40359502b7feb49be62e0e2a5976"
       },
       {
-        "pr": 385,
-        "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-        "compare": "20 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful",
-        "classification": "audit documentation only; the next Supabase evidence commit will require fresh CI"
+        "number": 369,
+        "merge_sha": "12f457838266b37a115775de2af679b4466e2c83"
       },
       {
-        "pr": 365,
-        "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-        "compare": "77 ahead / 0 behind; 136 paths",
-        "exact_head_ci": "24/24 successful",
-        "classification": "code/contract CI only; no licensed provider or real inference"
+        "number": 381,
+        "merge_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82"
+      },
+      {
+        "number": 386,
+        "merge_sha": "9faba8526162251d25a3c22590e69f120ff71139"
+      },
+      {
+        "number": 385,
+        "merge_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 374,
-      "total_pull_requests": 349,
-      "open_pull_requests": 4,
-      "pending_dispositions": 122,
-      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_branches_with_exact_commit_sha_sets": 24,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 138,
+      "pending_ahead_commits_enumerated": 858,
+      "pending_distinct_shas_enumerated": 777,
+      "open_pr_unique_commits": 87,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 930,
+      "closed_pr_371_unique_commits": 1,
+      "known_distinct_shas": 884,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
       "closed_unmerged_prs_total": 125,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103
+      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 101,
+      "closed_unmerged_prs_missing_branch_association": 0
+    },
+    "main_protection": {
+      "protected": false,
+      "rulesets": 0,
+      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
+    },
+    "independent_approved_reviews": 0,
+    "release_gates": {
+      "fixed_denominator": 23,
+      "passed": 0,
+      "blocked": 23,
+      "gate_movement": "none"
+    },
+    "external_provider_workstreams": {
+      "total": 10,
+      "blocked": 10
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -344,7 +358,7 @@
           "auto_deploy": false,
           "branch": "integration/private-identity-age-evidence-2026-11-25",
           "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
-          "main_ahead_of_deployed_commit": 25,
+          "main_ahead_of_deployed_commit": 82,
           "network_allowlist": "0.0.0.0/0",
           "metrics_window_utc": "2026-11-30T17:10:00Z to 2026-12-01T17:10:00Z",
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
@@ -440,28 +454,92 @@
       "paid_provisioning": "not authorized",
       "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
     },
-    "main_protection": {
-      "protected": false,
-      "rulesets": 0,
-      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
-    },
-    "independent_approved_reviews": 0,
-    "external_provider_workstreams": {
-      "total": 10,
-      "blocked": 10
-    },
-    "notes": [
-      "CI, unit tests, container builds and disposable PostgreSQL migration/restore probes do not satisfy production provider acceptance.",
-      "All 23 fixed release gates remain blocked; no completion percentage or gate promotion is claimed.",
-      "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
-      "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
-      "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
-      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
+    "limitations": [
+      "The only Render service is a free Catalog staging deployment on an old branch, 25 commits behind main; auto-deploy is off and this is not current-main staging evidence.",
+      "No Cirvanna-owned managed PostgreSQL instance is present in the inspected Render workspace.",
+      "The Catalog staging network allowlist is open to 0.0.0.0/0; intended exposure and endpoint authorization require a separate review.",
+      "The 24-hour Render metrics query returned no request, latency, CPU, memory or instance datapoints.",
+      "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
+      "96 pending branches still require exact unique-commit SHA enumeration; 101 closed-unmerged PRs still require commit-set reconciliation.",
+      "No independent approved review was recorded for the merged audit/commerce PRs or current draft PRs; the current PRs remain drafts until independent review."
     ],
+    "code_validation_not_acceptance": [
+      {
+        "pr": 386,
+        "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+        "merge_sha": "9faba8526162251d25a3c22590e69f120ff71139",
+        "status": "merged into main",
+        "exact_head_ci": "4/4 successful",
+        "commerce_api_tests": "184 passed, 3 warnings",
+        "container_build": "28/28 steps successful",
+        "classification": "simulated-provider race regression only; no Shopify sandbox provider-state verification; no independent review objects returned"
+      },
+      {
+        "pr": 381,
+        "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+        "merge_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82",
+        "status": "merged into main",
+        "exact_head_ci": "4/4 successful",
+        "commerce_api_tests": "182 passed, 3 warnings",
+        "postgresql": "manual-review acknowledgement and CAL audit protections passed before/after disposable pg_dump/pg_restore",
+        "classification": "disposable CI database only; no managed Cirvanna DB or live alert delivery; no independent review objects returned"
+      },
+      {
+        "pr": 385,
+        "head_sha": "fea76001cbcd42c5168e0d706d1668a42c2e207c",
+        "merge_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+        "status": "merged into main",
+        "exact_head_ci": "Architecture validation 1/1 successful on earlier head fc070803; merge-sync head fea760 not separately revalidated",
+        "classification": "documentation/audit evidence only; no provider acceptance; no independent review objects returned"
+      },
+      {
+        "pr": 365,
+        "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+        "status": "open draft; 85 ahead / 0 behind; 136 changed paths",
+        "exact_head_ci": "24 workflows: 15 completed success, 9 in progress, zero failures observed at snapshot",
+        "classification": "code/contract CI only; no licensed provider, real GPU inference, independent privacy review or production deletion verification"
+      },
+      {
+        "pr": 387,
+        "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+        "status": "open draft; 3 ahead / 0 behind; 1 changed path before register update",
+        "exact_head_ci": "Architecture validation 1/1 successful on preceding head; current snapshot requires fresh CI",
+        "classification": "fixed 23-gate acceptance ledger and branch audit only; no provider execution"
+      }
+    ],
+    "closed_unmerged_pr_reconciliation": {
+      "total": 125,
+      "commit_sets_enumerated": 24,
+      "commit_sets_remaining": 101,
+      "missing_branch_association": 0,
+      "pr_328": {
+        "unique_commits": 3,
+        "disposition": "superseded_by_mainline_content_equivalent"
+      },
+      "pr_344": {
+        "unique_commits": 4,
+        "disposition": "content_preserved_in_active_pr_365"
+      }
+    },
     "closed_pr_371": {
       "unique_commits": 1,
       "head_sha": "707804975e320118666683819e2400bf2ea8ca02",
-      "disposition": "superseded_by_mainline; historical register content represented in PR #385"
-    }
+      "disposition": "superseded_by_mainline; no unique runtime/source content"
+    },
+    "closed_pr_328": {
+      "unique_commits": 3,
+      "disposition": "superseded_by_mainline_content_equivalent"
+    },
+    "closed_pr_344": {
+      "unique_commits": 4,
+      "disposition": "content_preserved_in_active_pr_365"
+    },
+    "notes": [
+      "PR #381 and PR #386 merged into main at 17:39:16Z and 17:36:19Z; their merge commits are verified ancestors of current main. Both merged without review objects; exact-head CI passed, but independent review and provider acceptance were not established.",
+      "PR #385 merged into main at 17:45:34Z without review objects. Its two post-merge gate-ledger commits (96002e5 and 2d3902a) remain on the preserved source branch and are content-preserved in PR #387.",
+      "PR #365 was refreshed onto current main with a no-conflict three-way tree merge; visual criteria were remapped to existing gates and the fixed 23-gate denominator is tested. Current-head CI is 15/24 successful with 9 still running.",
+      "PR #328's ES256 code/test/documentation changes are present in main; PR #344's live readiness code/tests/docs are preserved in PR #365. Neither branch was deleted.",
+      "A temporary VTON readiness branch's three commits were content-preserved in PR #365. No GPU inference, model-quality or provider readiness is claimed."
+    ]
   }
 }
