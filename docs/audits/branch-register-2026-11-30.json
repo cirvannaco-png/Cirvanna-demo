@@ -69,7 +69,8 @@
     "Refreshed stale head SHAs for main, PR #365, PR #381 and the closed PR #367 branch. PR #365 is 77 commits ahead / 0 behind with 140 changed paths; PR #381 is 23 commits ahead / 0 behind with 8 unique paths. PR #385's self-branch row records its pre-update head because the register commit advances that same branch; the live PR head is authoritative.",
     "Disposition totals now reconcile to 373 refs: 1 main delivery destination, 205 merged into main, 6 incorporated into active PR work, 12 archived after preservation, 6 incorporated into main by verified functional equivalence, 21 superseded by mainline, and 122 pending individual disposition. Pending branches remain preserved; no deletion or blanket archive is authorized.",
     "Main branch metadata reports protected=false. Issue #271 remains open for administrator-applied branch protection and authorized read-back.",
-    "Main's scheduled appearance-deletion and CIL-retention workflows currently fail closed because APPEARANCE_SERVICE_URL/APPEARANCE_SERVICE_TOKEN and CATACACI_CIL_RETENTION_URL/CATACACI_CIL_RETENTION_TOKEN are not configured. The workflows were not weakened; provider execution remains blocked."
+    "Main's scheduled appearance-deletion and CIL-retention workflows currently fail closed because APPEARANCE_SERVICE_URL/APPEARANCE_SERVICE_TOKEN and CATACACI_CIL_RETENTION_URL/CATACACI_CIL_RETENTION_TOKEN are not configured. The workflows were not weakened; provider execution remains blocked.",
+    "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection."
   ],
   "orphan_batch": [
     {
@@ -404,27 +405,27 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
-      "last_activity_at": "2026-11-30T18:55:51Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "head_sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
+      "last_activity_at": "2026-12-01T05:22:05Z",
+      "last_activity_source": "latest associated PR updated_at; head SHA is the pre-update register snapshot head",
       "associated_prs": [
         {
           "number": 385,
-          "title": "docs(audit): refresh branch register to 371 remote heads",
+          "title": "docs(audit): refresh branch register to 373 remote heads (2026-12-01)",
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
+          "head_sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
           "merged_at": null,
-          "updated_at": "2026-11-30T18:55:51Z",
+          "updated_at": "2026-12-01T05:22:05Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
         }
       ],
-      "unique_commits_vs_main": 2,
+      "unique_commits_vs_main": 3,
       "changed_files_count": 1,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
-      "disposition_reason": "Open PR #385 carries the refreshed branch register. The recorded head SHA is the pre-update snapshot head; the register commit itself advances this branch, so the current head must be read from PR #385 metadata.",
+      "disposition_reason": "Open PR #385 carries the refreshed branch register. The recorded head is the pre-update snapshot head; the register commit itself advances this branch, so current head is authoritative in PR #385 metadata.",
       "review_required": true
     },
     {
@@ -6337,18 +6338,18 @@
     {
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
       "head_sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
-      "last_activity_at": "2026-12-01T05:17:54Z",
+      "last_activity_at": "2026-12-01T05:29:10Z",
       "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
       "associated_prs": [
         {
           "number": 386,
           "title": "fix(shopify): fence expired compensation leases",
           "state": "open",
-          "draft": true,
+          "draft": false,
           "base": "main",
           "head_sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
           "merged_at": null,
-          "updated_at": "2026-12-01T05:17:54Z",
+          "updated_at": "2026-12-01T05:29:10Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386"
         }
       ],
@@ -6356,7 +6357,7 @@
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 386,
-      "disposition_reason": "All six unique commits and both changed paths are preserved in open PR #386; exact-head CI is being rerun after the response-lease expiry guard was added. Do not merge until independent review and exact-head checks pass.",
+      "disposition_reason": "All six unique commits and both changed paths are preserved in open, reviewable PR #386. Exact-head CI passed 4/4; independent review is still required before merge.",
       "review_required": true
     },
     {
