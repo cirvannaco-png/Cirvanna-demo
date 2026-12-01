@@ -49,7 +49,7 @@ from app.market_provider_adapters import (
 
 from sqlalchemy import (
     JSON, Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint,
-    create_engine, func, inspect, select, text, update,
+    and_, create_engine, func, inspect, or_, select, text, update,
 )
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
@@ -4415,11 +4415,22 @@ SYNC_OUTBOX_EVENT_TYPES = {
 def list_operations_alerts(
     actor: Annotated[Actor, Depends(require_actor)],
     limit: int = Query(50, ge=1, le=200),
-    offset: int = Query(0, ge=0),
+    after_created_at: datetime | None = Query(None),
+    after_event_id: str | None = Query(None, min_length=36, max_length=36),
 ) -> dict[str, object]:
-    """Admin inbox for manual-review events; webhook delivery is not human acknowledgment."""
+    """Admin inbox with stable keyset pagination; webhook delivery is not human acknowledgment."""
     if actor.role != "admin":
         raise HTTPException(403, detail={"code": "ADMIN_REQUIRED"})
+    if (after_created_at is None) != (after_event_id is None):
+        raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_INCOMPLETE"})
+    if after_created_at is not None:
+        if after_created_at.tzinfo is None:
+            raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_TIMEZONE_REQUIRED"})
+        try:
+            uuid.UUID(after_event_id or "")
+        except ValueError as exc:
+            raise HTTPException(422, detail={"code": "OPERATIONS_ALERT_CURSOR_INVALID"}) from exc
+        after_created_at = after_created_at.astimezone(timezone.utc)
     try:
         with SessionLocal() as db:
             pending_query = (
@@ -4436,14 +4447,24 @@ def list_operations_alerts(
             total = int(db.scalar(
                 select(func.count()).select_from(pending_query.subquery())
             ) or 0)
+            page_query = pending_query
+            if after_created_at is not None and after_event_id is not None:
+                page_query = page_query.where(or_(
+                    CommerceOutboxEvent.created_at > after_created_at,
+                    and_(
+                        CommerceOutboxEvent.created_at == after_created_at,
+                        CommerceOutboxEvent.event_id > after_event_id,
+                    ),
+                ))
             rows = list(db.scalars(
-                pending_query
+                page_query
                 .order_by(CommerceOutboxEvent.created_at, CommerceOutboxEvent.event_id)
-                .offset(offset)
-                .limit(limit)
+                .limit(limit + 1)
             ).all())
+            has_more = len(rows) > limit
+            page_rows = rows[:limit]
             items = []
-            for row in rows:
+            for row in page_rows:
                 payload = row.payload if isinstance(row.payload, dict) else {}
                 delivery_state = (
                     "delivered" if row.delivered_at is not None
@@ -4466,20 +4487,24 @@ def list_operations_alerts(
                     "action_required": payload.get("action_required", "operator_review"),
                     "fulfillment_blocked": payload.get("fulfillment_blocked", True),
                 })
+            last = page_rows[-1] if page_rows else None
+            next_cursor = (
+                {"created_at": last.created_at.isoformat(), "event_id": last.event_id}
+                if has_more and last is not None else None
+            )
             return {
                 "items": items,
                 "count": len(items),
                 "total": total,
-                "offset": offset,
                 "limit": limit,
-                "has_more": offset + len(items) < total,
+                "has_more": has_more,
+                "next_cursor": next_cursor,
                 "requires_operator_action": total > 0,
             }
     except HTTPException:
         raise
     except Exception as exc:
         raise HTTPException(503, detail={"code": "OPERATIONS_ALERTS_UNAVAILABLE"}) from exc
-
 
 @app.post("/admin/operations/alerts/{event_id}/acknowledge", tags=["operations"])
 def acknowledge_operations_alert(
