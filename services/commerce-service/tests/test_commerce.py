@@ -5342,7 +5342,8 @@ def test_shopify_compensation_cancel_intent_rejects_expired_lease(client):
     db.refresh(case)
     assert case.state == "pending"
     assert case.lease_owner == "expired-compensation-worker"
-    assert case.lease_until < main.now()
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
     assert order.fulfillment_state == "compensation_pending"
     db.close()
 
