@@ -2680,6 +2680,31 @@ def _renew_compensation_cancel_lease(db: Session, case: ShopifyCompensationCase)
     db.refresh(case)
 
 
+def _mark_compensation_cancel_outcome_ambiguous(db: Session, case_id: str,
+                                                lease_owner: str) -> None:
+    """Release only the lease that issued an ambiguous cancellation request.
+
+    The provider call can outlive its lease. A stale worker must never clear a
+    newer worker's lease while recording the ambiguous provider outcome.
+    """
+    db.rollback()
+    now_value = utcnow()
+    result = db.execute(update(ShopifyCompensationCase).where(
+        ShopifyCompensationCase.id == case_id,
+        ShopifyCompensationCase.lease_owner == lease_owner,
+        ShopifyCompensationCase.state == "cancel_requesting",
+    ).values(
+        last_error="SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS",
+        lease_owner=None,
+        lease_until=None,
+        updated_at=now_value,
+    ).execution_options(synchronize_session=False))
+    if result.rowcount == 1:
+        db.commit()
+    else:
+        db.rollback()
+
+
 def _process_shopify_compensation_case(db: Session, case: ShopifyCompensationCase,
                                        order: commerce.CommerceOrder) -> str:
     connection = db.get(ShopifyConnection, case.connection_id)
@@ -2796,6 +2821,7 @@ def _process_shopify_compensation_case(db: Session, case: ShopifyCompensationCas
         case.inventory_expected_restore_json = inventory_expected
         # Atomically fence the lease owner immediately before the irreversible mutation.
         _persist_compensation_cancel_intent(db, case)
+        cancel_lease_owner = case.lease_owner
         try:
             cancelled = _graphql(connection, db, """
           mutation CirvannaCancelCompensatedOrder($orderId: ID!, $notifyCustomer: Boolean, $refundMethod: OrderCancelRefundMethodInput!, $restock: Boolean!, $reason: OrderCancelReason!, $staffNote: String) {
@@ -2808,15 +2834,12 @@ def _process_shopify_compensation_case(db: Session, case: ShopifyCompensationCas
             """, {"orderId": remote_order["id"], "notifyCustomer": False,
                 "refundMethod": {"originalPaymentMethodsRefund": False}, "restock": True,
                 "reason": "INVENTORY", "staffNote": "Cirvanna checkout compensation; Stripe refund is managed by Cirvanna."})
-            _renew_compensation_cancel_lease(db, case)
         except Exception:
-            case.state = "cancel_requesting"
-            case.last_error = "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS"
-            case.lease_owner = None
-            case.lease_until = None
-            case.updated_at = utcnow()
-            db.commit()
+            _mark_compensation_cancel_outcome_ambiguous(db, case.id, cancel_lease_owner)
             raise
+        # Keep the response fence outside the provider-call exception handler:
+        # lease loss here must not clear a newer worker's lease.
+        _renew_compensation_cancel_lease(db, case)
         result = cancelled.get("orderCancel") or {}
         errors = result.get("orderCancelUserErrors") or []
         if errors:

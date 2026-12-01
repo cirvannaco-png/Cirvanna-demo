@@ -5422,3 +5422,52 @@ def test_shopify_compensation_response_lease_renewal_rejects_missing_lease(clien
     assert case.lease_until is None
     assert order.fulfillment_state == "compensation_pending"
     db.close()
+
+
+
+def test_shopify_compensation_ambiguous_cancel_does_not_clear_a_new_workers_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "new-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    case.last_error = None
+    db.commit()
+
+    shopify._mark_compensation_cancel_outcome_ambiguous(
+        db, case.id, "stale-compensation-worker"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "new-compensation-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) > main.now()
+    assert case.last_error is None
+    db.close()
+
+
+def test_shopify_compensation_ambiguous_cancel_releases_only_the_matching_lease(client):
+    from app import shopify
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    _order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "same-compensation-worker"
+    case.lease_until = main.now() + main.timedelta(seconds=60)
+    db.commit()
+
+    shopify._mark_compensation_cancel_outcome_ambiguous(
+        db, case.id, "same-compensation-worker"
+    )
+
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner is None
+    assert case.lease_until is None
+    assert case.last_error == "SHOPIFY_ORDER_CANCEL_OUTCOME_AMBIGUOUS"
+    db.close()
