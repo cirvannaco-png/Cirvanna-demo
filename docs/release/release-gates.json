@@ -270,8 +270,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:28:03Z",
-    "canonical_main_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82",
+    "observed_at": "2026-12-01T17:49:25.916Z",
+    "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "fixed_denominator": 23,
     "passed_count": 0,
     "blocked_count": 23,
