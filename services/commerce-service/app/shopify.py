@@ -2641,6 +2641,8 @@ def _persist_compensation_cancel_intent(db: Session, case: ShopifyCompensationCa
     result = db.execute(update(ShopifyCompensationCase).where(
         ShopifyCompensationCase.id == case.id,
         ShopifyCompensationCase.lease_owner == owner,
+        ShopifyCompensationCase.lease_until.is_not(None),
+        ShopifyCompensationCase.lease_until > now_value,
         ShopifyCompensationCase.state.in_(["pending", "cancel_pending", "cancel_requesting"]),
     ).values(
         state="cancel_requesting",
