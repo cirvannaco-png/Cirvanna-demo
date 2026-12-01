@@ -73,7 +73,8 @@
     "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection.",
     "2026-12-01 follow-up: PR #381 head advanced to 466ff7ff12013d9dbd778d442be41f5d0992ed6c (26 commits ahead / 0 behind; eight changed paths). Added oldest-first limit/offset pagination, total outstanding count and has_more to the admin manual-review inbox, with regression coverage for multi-page and empty-page behavior. Exact-head architecture, Commerce tests and privacy-governance checks passed; container image build was still running at 05:41 UTC. PR remains active pending independent review and main protection.",
     "2026-12-01 branch review: fix/shopify-redaction-preserve-compensation-state-2026-12-01 was explored and rejected after tracing shop/redact through the compensation refund worker. Filtering out compensated cases without a durable post-redaction refund state would remove the case rows the Stripe refund worker uses and strand the order. All experimental file changes were reverted; compare confirms zero changed files. The branch remains preserved as archived_after_preservation, with its four commit SHAs retained in Git history.",
-    "2026-12-01 final inventory refresh: the remote branch count is now 374 (373 prior refs plus the preserved/reverted redaction experiment branch). The new branch has zero net changed files and is classified archived_after_preservation; pending dispositions remain 122. PR #381 exact head 466ff7ff12013d9dbd778d442be41f5d0992ed6c has 4/4 hosted workflows passing after the operations-inbox pagination fix."
+    "2026-12-01 final inventory refresh: the remote branch count is now 374 (373 prior refs plus the preserved/reverted redaction experiment branch). The new branch has zero net changed files and is classified archived_after_preservation; pending dispositions remain 122. PR #381 exact head 466ff7ff12013d9dbd778d442be41f5d0992ed6c has 4/4 hosted workflows passing after the operations-inbox pagination fix.",
+    "2026-12-01 follow-up: PR #381 advanced to 351024d8a117d419d5666e917e51ed9299d3997b (29 commits ahead / 0 behind; eight changed paths). Replaced offset pagination with a stable created_at/event_id keyset cursor so concurrent operator acknowledgments cannot shift offset pages and skip outstanding alerts. Exact-head CI was queued at 05:54 UTC; prior-head 4/4 results are not substituted."
   ],
   "orphan_batch": [
     {
@@ -5779,8 +5780,8 @@
     },
     {
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "head_sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
-      "last_activity_at": "2026-12-01T05:50:51Z",
+      "head_sha": "351024d8a117d419d5666e917e51ed9299d3997b",
+      "last_activity_at": "2026-12-01T05:55:06Z",
       "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
       "associated_prs": [
         {
@@ -5789,17 +5790,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+          "head_sha": "351024d8a117d419d5666e917e51ed9299d3997b",
           "merged_at": null,
-          "updated_at": "2026-12-01T05:50:51Z",
+          "updated_at": "2026-12-01T05:55:06Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381"
         }
       ],
-      "unique_commits_vs_main": 26,
+      "unique_commits_vs_main": 29,
       "changed_files_count": 8,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 381,
-      "disposition_reason": "All 26 unique commits and eight changed paths are preserved in open PR #381, now including bounded inbox pagination and regression coverage. Exact-head architecture, Commerce and privacy-governance checks passed; container image build is still running. Independent review and main branch protection remain required before merge.",
+      "disposition_reason": "All 29 unique commits and eight changed paths are preserved in open PR #381, including stable keyset pagination for the operations inbox and a regression for concurrent acknowledgments. Exact-head CI for the cursor update is pending; independent review and main branch protection remain required before merge.",
       "review_required": true
     },
     {
