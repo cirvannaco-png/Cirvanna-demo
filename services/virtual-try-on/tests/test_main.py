@@ -169,6 +169,161 @@ def test_readiness_fails_closed_without_live_dependencies(client, monkeypatch):
     assert "consent_provider" in response.json()["detail"]["missing_dependencies"]
 
 
+def test_readiness_probes_authenticated_live_upstreams(client, monkeypatch):
+    configs = _readiness_configs()
+    requests = []
+    client_options = []
+
+    class Response:
+        status_code = 200
+
+        def json(self):
+            return {"ready": True}
+
+    class FakeAsyncClient:
+        def __init__(self, **kwargs):
+            client_options.append(kwargs)
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_args):
+            return None
+
+        async def get(self, url, *, headers):
+            requests.append((url, headers))
+            return Response()
+
+    monkeypatch.setattr(main.httpx, "AsyncClient", FakeAsyncClient)
+    monkeypatch.setattr(main, "_trusted_base", lambda url_key, _token_key: configs.get(url_key))
+    monkeypatch.setattr(main, "_worker_ready", lambda: _ready())
+
+    response = client.get("/ready")
+
+    assert response.status_code == 200
+    assert response.json()["ready"] is True
+    assert {url for url, _headers in requests} == {
+        "https://identity.example.test/ready",
+        "https://asset.example.test/ready",
+        "https://twin.example.test/ready",
+    }
+    for url, headers in requests:
+        key = next(key for key, value in configs.items() if value[0] + "/ready" == url)
+        assert headers == {
+            "Authorization": "Bearer " + configs[key][1],
+            "Accept": "application/json",
+        }
+    assert len(client_options) == 3
+    for options in client_options:
+        assert options["trust_env"] is False
+        assert options["follow_redirects"] is False
+        assert options["timeout"].connect == 1.0
+
+
+@pytest.mark.parametrize(
+    ("status_code", "payload_value"),
+    [
+        (302, {"ready": True}),
+        (401, {"ready": True}),
+        (503, {"ready": True}),
+        (200, {}),
+        (200, {"ready": False}),
+        (200, {"ready": 1}),
+    ],
+)
+def test_readiness_rejects_non_ready_upstream_responses(client, monkeypatch, status_code, payload_value):
+    configs = _readiness_configs()
+
+    class Response:
+        def __init__(self, status, payload):
+            self.status_code = status
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    class FakeAsyncClient:
+        def __init__(self, **_kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_args):
+            return None
+
+        async def get(self, url, *, headers):
+            if url.startswith("https://asset.example.test/"):
+                return Response(status_code, payload_value)
+            return Response(200, {"ready": True})
+
+    monkeypatch.setattr(main.httpx, "AsyncClient", FakeAsyncClient)
+    monkeypatch.setattr(main, "_trusted_base", lambda url_key, _token_key: configs.get(url_key))
+    monkeypatch.setattr(main, "_worker_ready", lambda: _ready())
+
+    response = client.get("/ready")
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["ready"] is False
+    assert "asset_service" in response.json()["detail"]["missing_dependencies"]
+
+
+@pytest.mark.parametrize("failure", ["malformed_json", "transport"])
+def test_readiness_fails_closed_on_upstream_probe_errors(client, monkeypatch, failure):
+    configs = _readiness_configs()
+
+    class Response:
+        status_code = 200
+
+        def json(self):
+            raise ValueError("invalid provider JSON")
+
+    class FakeAsyncClient:
+        def __init__(self, **_kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_args):
+            return None
+
+        async def get(self, url, *, headers):
+            if url.startswith("https://asset.example.test/"):
+                if failure == "transport":
+                    raise main.httpx.ConnectError("provider unavailable")
+                return Response()
+            return type("ReadyResponse", (), {"status_code": 200, "json": lambda self: {"ready": True}})()
+
+    monkeypatch.setattr(main.httpx, "AsyncClient", FakeAsyncClient)
+    monkeypatch.setattr(main, "_trusted_base", lambda url_key, _token_key: configs.get(url_key))
+    monkeypatch.setattr(main, "_worker_ready", lambda: _ready())
+
+    response = client.get("/ready")
+
+    assert response.status_code == 503
+    assert "asset_service" in response.json()["detail"]["missing_dependencies"]
+
+
+def test_capabilities_do_not_report_configured_but_unreachable_providers_as_ready(client, monkeypatch):
+    configs = _readiness_configs()
+
+    async def dependency_ready(config):
+        return config is not None and config[0] != "https://asset.example.test"
+
+    monkeypatch.setattr(main, "_trusted_base", lambda url_key, _token_key: configs.get(url_key))
+    monkeypatch.setattr(main, "_dependency_ready", dependency_ready)
+    monkeypatch.setattr(main, "_worker_ready", lambda: _ready())
+
+    data = client.get("/capabilities").json()
+
+    assert data["renderer_configured"] is True
+    assert data["consent_verifier_configured"] is True
+    assert data["asset_service_configured"] is False
+    assert data["twin_service_configured"] is True
+    assert data["output_persistence"] is False
+
+
 async def _not_ready():
     return None
 
