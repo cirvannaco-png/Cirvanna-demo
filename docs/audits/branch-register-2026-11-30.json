@@ -81,7 +81,8 @@
     "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied.",
     "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded.",
     "2026-12-01 branch audit tranche: PR branches #332, #328, #334, #326, #364 and #333 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 101 unique commits across 6 preserved pending branches and 27 changed paths. All remain pending for auth, age-evidence, BFF pooling and CaTaCaCi semantic review; no source work was discarded.",
-    "2026-12-01 large-branch audit: PR #331 feat/cal-cross-surface-release-harness compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e; enumerated all 351 unique commit SHAs and 62 changed paths. The branch remains preserved and pending because overlapping later mainline code does not prove complete functional equivalence across its age-evidence, CAL, governance and Click It privacy work."
+    "2026-12-01 large-branch audit: PR #331 feat/cal-cross-surface-release-harness compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e; enumerated all 351 unique commit SHAs and 62 changed paths. The branch remains preserved and pending because overlapping later mainline code does not prove complete functional equivalence across its age-evidence, CAL, governance and Click It privacy work.",
+    "2026-12-01 visual branch audit tranche: PR branches #335, #344, #345, #349, #350, #361, #351, #352, #353 and #354 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 273 unique commits across 10 preserved pending branches and 228 changed paths. Stacked PR base relationships were used to include parent-branch commits for #350/#351/#352/#353 and #354. Twin/Try-On/Click It/Look It and developer-environment changes remain pending for overlap, rights, provider and independent acceptance review; no source work was discarded."
   ],
   "orphan_batch": [
     {
@@ -982,12 +983,24 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/335"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 10,
+      "changed_files_count": 7,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 10 unique commits / 7 changed paths; 325 commits behind.",
+        "Changed path: .devcontainer/README.md",
+        "Changed path: .devcontainer/devcontainer.json",
+        "Changed path: .devcontainer/scripts/post-create.sh",
+        "Changed path: .devcontainer/scripts/start-postgres.sh",
+        "Changed path: .devcontainer/scripts/stop-postgres.sh",
+        "Changed path: .devcontainer/scripts/test-service.sh",
+        "Changed path: .github/workflows/codespaces-config.yml",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #335 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "chore/codespaces-workspace-bootstrap",
@@ -2251,12 +2264,31 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/351"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 19,
+      "changed_files_count": 17,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Nineteen unique commits include the 11-commit CVI foundation plus eight Click It-specific commits. Rights-cleared datasets, child-masking benchmark, independent privacy review and real retrieval quality are absent. Preserve pending; keep Click It disabled.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 19 unique commits / 17 changed paths; 320 commits behind.",
+        "Changed path: .github/workflows/clickit-training-contracts.yml",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: tests/model_evaluation/test_data_rights.py",
+        "Changed path: tests/model_evaluation/test_look_it_decomposition.py",
+        "Changed path: tests/model_training/test_click_it_dataset.py",
+        "Changed path: tests/visual_intelligence/test_release_contracts.py",
+        "Changed path: tools/model_training/click_it/README.md",
+        "Changed path: tools/model_training/click_it/annotation-sample.example.jsonl",
+        "Changed path: tools/model_training/click_it/data-rights.template.json",
+        "Changed path: tools/model_training/click_it/dataset-manifest.example.json",
+        "Changed path: tools/model_training/click_it/train_retrieval.py",
+        "Changed path: tools/model_training/click_it/validate_dataset.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #351 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/commerce-wardrobe-sync-worker",
@@ -2301,12 +2333,26 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/349"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 11,
+      "changed_files_count": 9,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Eleven unique commits introduce the CVI contract/evaluation foundation across nine paths. Contracts and evaluation tooling overlap later #365 work; preserve until exact functional equivalence and data-rights requirements are reviewed.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 11 unique commits / 9 changed paths; 320 commits behind.",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: tests/model_evaluation/test_data_rights.py",
+        "Changed path: tests/model_evaluation/test_look_it_decomposition.py",
+        "Changed path: tests/visual_intelligence/test_release_contracts.py",
+        "Changed path: tools/model_evaluation/fashion_retrieval/data_rights.py",
+        "Changed path: tools/model_evaluation/look_it_decomposition/README.md",
+        "Changed path: tools/model_evaluation/look_it_decomposition/evaluate.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #349 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/cvi-proprietary-models-2026-11-28",
@@ -2351,12 +2397,30 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/354"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 52,
+      "changed_files_count": 33,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 52 unique commits / 33 changed paths; 320 commits behind.",
+        "Changed path: .github/workflows/cvi-vton-worker-security.yml",
+        "Changed path: .github/workflows/virtual-try-on-training-contracts.yml",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: services/virtual-try-on/cvi-worker/Dockerfile",
+        "Changed path: services/virtual-try-on/cvi-worker/README.md",
+        "Changed path: services/virtual-try-on/cvi-worker/app/main.py",
+        "Changed path: services/virtual-try-on/cvi-worker/deploy/gpu-worker.yaml",
+        "Changed path: services/virtual-try-on/cvi-worker/scripts/build_artifact_manifest.py",
+        "Changed path: services/virtual-try-on/cvi-worker/tests/test_worker_security.py",
+        "Changed path: tools/model_training/virtual_try_on/model.py",
+        "Changed path: tools/model_training/virtual_try-on/validate_dataset.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #354 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/daily-look-retention-experiments",
@@ -2709,12 +2773,34 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/350"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 22,
+      "changed_files_count": 17,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Twenty-two unique commits include the 11-commit CVI foundation plus 11 Look It-specific commits. The branch adds dataset/training contracts but no rights-cleared held-out benchmark or real retrieval acceptance. Preserve pending; do not enable Look It.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 22 unique commits / 17 changed paths; 320 commits behind.",
+        "Changed path: .github/workflows/lookit-training-contracts.yml",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: tests/model_evaluation/test_data_rights.py",
+        "Changed path: tests/model_evaluation/test_look_it_decomposition.py",
+        "Changed path: tests/model_training/test_look_it_dataset.py",
+        "Changed path: tests/visual_intelligence/test_release_contracts.py",
+        "Changed path: tools/model_evaluation/fashion_retrieval/data_rights.py",
+        "Changed path: tools/model_evaluation/look_it_decomposition/README.md",
+        "Changed path: tools/model_evaluation/look_it_decomposition/evaluate.py",
+        "Changed path: tools/model_training/look_it/README.md",
+        "Changed path: tools/model_training/look_it/annotation-sample.example.jsonl",
+        "Changed path: tools/model_training/look_it/data-rights.template.json",
+        "Changed path: tools/model_training/look_it/dataset-manifest.example.json",
+        "Changed path: tools/model_training/look_it/train_detector.py",
+        "Changed path: tools/model_training/look_it/validate_dataset.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #350 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/multi-market-commerce-current-main",
@@ -2944,12 +3030,28 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/361"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 5,
+      "changed_files_count": 82,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Five unique commits carry an 82-path visual-model bundle, mostly overlapping later #365 work. Preserve pending until commit overlap and exact implementation equivalence are checked; do not merge the broad diff wholesale.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 5 unique commits / 82 changed paths; 318 commits behind.",
+        "Changed path: .github/workflows/clickit-training-contracts.yml",
+        "Changed path: .github/workflows/container-image-builds.yml",
+        "Changed path: .github/workflows/cvi-model-training-runtime.yml",
+        "Changed path: .github/workflows/cvi-vton-worker-security.yml",
+        "Changed path: .github/workflows/fashion-retrieval-evaluation.yml",
+        "Changed path: .github/workflows/lookit-training-contracts.yml",
+        "Changed path: .github/workflows/twin-geometry-training-contracts.yml",
+        "Changed path: .github/workflows/virtual-try-on-training-contracts.yml",
+        "Changed path: services/virtual-try-on/cvi-worker/app/main.py",
+        "Changed path: services/virtual-try-on/cvi-worker/deploy/gpu-worker.yaml",
+        "Changed path: tools/model_training/virtual_try_on/model.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #361 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/proprietary-visual-models-ci-fix-2026-11-29",
@@ -3354,12 +3456,34 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/352"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 60,
+      "changed_files_count": 23,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Sixty unique commits include the 11-commit CVI foundation plus 49 Twin geometry commits. No validated full-body reconstruction, calibrated held-out measurement accuracy or licensed production dataset is evidenced. Preserve pending; require independent anatomical/measurement validation.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 60 unique commits / 23 changed paths; 320 commits behind.",
+        "Changed path: .github/workflows/twin-geometry-training-contracts.yml",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: tests/model_training/test_twin_geometry_dataset.py",
+        "Changed path: tests/model_training/test_twin_measurement_accuracy_gate.py",
+        "Changed path: tests/model_training/test_twin_multiview_fit.py",
+        "Changed path: tools/model_training/twin_geometry/README.md",
+        "Changed path: tools/model_training/twin_geometry/annotation-sample.example.jsonl",
+        "Changed path: tools/model_training/twin_geometry/capture.example.json",
+        "Changed path: tools/model_training/twin_geometry/data-rights-inference.template.json",
+        "Changed path: tools/model_training/twin_geometry/data-rights.template.json",
+        "Changed path: tools/model_training/twin_geometry/dataset-manifest.example.json",
+        "Changed path: tools/model_training/twin_geometry/fit_multiview_capture.py",
+        "Changed path: tools/model_training/twin_geometry/parametric_body.py",
+        "Changed path: tools/model_training/twin_geometry/train_shape_model.py",
+        "Changed path: tools/model_training/twin_geometry/validate_dataset.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #352 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/verified-purchase-wardrobe-outbox",
@@ -3584,12 +3708,30 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/353"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 27,
+      "changed_files_count": 21,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Twenty-seven unique commits include the 11-commit CVI foundation plus 16 VTON warp-refinement commits. No licensed held-out data, GPU inference or independently measured try-on quality is evidenced. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 27 unique commits / 21 changed paths; 320 commits behind.",
+        "Changed path: .github/workflows/virtual-try-on-training-contracts.yml",
+        "Changed path: docs/architecture/cirvanna-visual-intelligence-architecture-2026-11-27.md",
+        "Changed path: packages/cirvanna_visual_intelligence/__init__.py",
+        "Changed path: packages/cirvanna_visual_intelligence/contracts.py",
+        "Changed path: tests/model_training/test_training_provenance.py",
+        "Changed path: tests/model_training/test_virtual_try_on_dataset.py",
+        "Changed path: tools/model_training/virtual_try_on/README.md",
+        "Changed path: tools/model_training/virtual_try_on/annotation-sample.example.jsonl",
+        "Changed path: tools/model_training/virtual_try_on/dataset-manifest.example.json",
+        "Changed path: tools/model_training/virtual_try_on/garment-rights.template.json",
+        "Changed path: tools/model_training/virtual_try_on/model.py",
+        "Changed path: tools/model_training/virtual_try_on/train_warp_net.py",
+        "Changed path: tools/model_training/virtual_try_on/validate_dataset.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #353 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "feat/vton-worker-artifact-integrity",
@@ -9044,12 +9186,20 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/344"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 3,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Four unique commits alter Virtual Try-On readiness behavior. Compare its fail-closed dependency checks with current #365 and require provider-backed health/readiness before any acceptance. No real GPU inference is evidenced; preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 3 changed paths; 324 commits behind.",
+        "Changed path: services/virtual-try-on/README.md",
+        "Changed path: services/virtual-try-on/app/main.py",
+        "Changed path: services/virtual-try-on/tests/test_main.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #344 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "repair/source-candidate-syntax",
@@ -9468,12 +9618,33 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/345"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 63,
+      "changed_files_count": 16,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Sixty-three unique commits change photographed-person declarations, identity/guardian flow, Look It/CVI service contracts and privacy/release evidence across 16 paths. Security-sensitive and overlapping #365: preserve pending until every consent receipt, guardian authority, masking, photographed-person and provider-failure path is compared and independently reviewed.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 63 unique commits / 16 changed paths; 324 commits behind.",
+        "Changed path: apps/demo-web/marketplace.html",
+        "Changed path: docs/privacy/click-it-independent-verification-plan.md",
+        "Changed path: docs/release/release-gates.json",
+        "Changed path: docs/release/visual-capabilities-qualification-plan-2026-11-27.md",
+        "Changed path: docs/security/public-image-publication-inventory.md",
+        "Changed path: services/identity-learning-service/app/main.py",
+        "Changed path: services/identity-learning-service/tests/test_main.py",
+        "Changed path: services/marketplace-bff/README.md",
+        "Changed path: services/marketplace-bff/app/main.py",
+        "Changed path: services/marketplace-bff/tests/test_main.py",
+        "Changed path: services/vision-intelligence/README.md",
+        "Changed path: services/vision-intelligence/app/main.py",
+        "Changed path: services/vision-intelligence/tests/test_api.py",
+        "Changed path: services/xari/README.md",
+        "Changed path: services/xari/app/main.py",
+        "Changed path: services/xari/tests/test_api.py",
+        "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #345 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "security/media-delivery-inventory-2026-11-20",
@@ -13983,6 +14154,1501 @@
         }
       ],
       "review_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths."
+    },
+    {
+      "branch": "chore/codespaces-dev-environment",
+      "head_sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+      "base_branch": "main",
+      "ahead_by": 10,
+      "behind_by": 325,
+      "changed_paths": 7,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/335",
+      "unique_commits": [
+        {
+          "sha": "2e44b9ab37cca7c2ccdbfac741c0f32aab3559c9",
+          "message": "chore(devcontainer): prepare Python and Docker Codespaces",
+          "authored_at": "2026-11-23T20:13:21Z"
+        },
+        {
+          "sha": "d44211fd3963e3fa8429460e1df293edb95e9de7",
+          "message": "chore(devcontainer): add Codespaces bootstrap script",
+          "authored_at": "2026-11-23T20:13:49Z"
+        },
+        {
+          "sha": "bde9e13746a2f048096cf5b581ed8f12d10583eb",
+          "message": "chore(devcontainer): add targeted service test runner",
+          "authored_at": "2026-11-23T20:13:52Z"
+        },
+        {
+          "sha": "d27a8dcfccac9f9807a591e4bfd6f0a83504e2b2",
+          "message": "chore(devcontainer): add disposable PostgreSQL helper",
+          "authored_at": "2026-11-23T20:13:54Z"
+        },
+        {
+          "sha": "4974a3cf90d9d4b918fb712a04f3a46011e06c0a",
+          "message": "chore(devcontainer): add disposable PostgreSQL stop helper",
+          "authored_at": "2026-11-23T20:13:56Z"
+        },
+        {
+          "sha": "f990a97895adc7f31bec52eec8b4830e92d07d21",
+          "message": "docs(devcontainer): document Cirvanna Codespaces workflow",
+          "authored_at": "2026-11-23T20:13:59Z"
+        },
+        {
+          "sha": "33657641a47ad7931b467b505559881d7e0f5616",
+          "message": "ci(codespaces): validate devcontainer and helper scripts",
+          "authored_at": "2026-11-23T20:14:11Z"
+        },
+        {
+          "sha": "14c412cbef2bc60e00b152802d988f34d1536e0f",
+          "message": "test(codespaces): simplify helper presence checks",
+          "authored_at": "2026-11-23T20:15:02Z"
+        },
+        {
+          "sha": "0a72fd373ff4386096ac57d01b584a1ba4151e6c",
+          "message": "Use the Codespaces virtualenv for targeted service tests",
+          "authored_at": "2026-11-24T04:54:58Z"
+        },
+        {
+          "sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+          "message": "Document the targeted test environment consistently",
+          "authored_at": "2026-11-24T04:55:01Z"
+        }
+      ],
+      "review_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed."
+    },
+    {
+      "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
+      "head_sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
+      "base_branch": "main",
+      "ahead_by": 4,
+      "behind_by": 324,
+      "changed_paths": 3,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/344",
+      "unique_commits": [
+        {
+          "sha": "a700cfbde1ef6d0600d84e7b8061f5cd5470ca69",
+          "message": "fix(vton): probe live consent asset and twin dependencies",
+          "authored_at": "2026-11-27T17:29:06Z"
+        },
+        {
+          "sha": "1da2a76388e4815bb3cb8727f0a3b3657063d6af",
+          "message": "test(vton): fail readiness on unavailable upstream services",
+          "authored_at": "2026-11-27T17:29:19Z"
+        },
+        {
+          "sha": "dca05440023203ea122231199a4fcaf65b28e8a6",
+          "message": "docs(vton): clarify live dependency readiness contract",
+          "authored_at": "2026-11-27T17:29:31Z"
+        },
+        {
+          "sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
+          "message": "fix(vton): normalize dependency readiness flags",
+          "authored_at": "2026-11-27T17:38:18Z"
+        }
+      ],
+      "review_reason": "Four unique commits alter Virtual Try-On readiness behavior. Compare its fail-closed dependency checks with current #365 and require provider-backed health/readiness before any acceptance. No real GPU inference is evidenced; preserve pending."
+    },
+    {
+      "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
+      "head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+      "base_branch": "main",
+      "ahead_by": 63,
+      "behind_by": 324,
+      "changed_paths": 16,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/345",
+      "unique_commits": [
+        {
+          "sha": "de2373c594e1c12f377859dba5470bcb0f27de67",
+          "message": "security(look-it): mask faces before image retrieval",
+          "authored_at": "2026-11-27T17:24:44Z"
+        },
+        {
+          "sha": "43e01f9b4db4766bf28d74680766c63a24b51c38",
+          "message": "test(look-it): enforce masked-only image processing",
+          "authored_at": "2026-11-27T17:25:01Z"
+        },
+        {
+          "sha": "770e9ad687f5faec824089fe21752373bbfc2583",
+          "message": "docs(privacy): reconcile Look It face-masking boundary",
+          "authored_at": "2026-11-27T17:25:27Z"
+        },
+        {
+          "sha": "2126ea7ff3846b0a5d95a1cdaa32891c2ec33cfb",
+          "message": "docs(privacy): document Look It masking and separate workflow",
+          "authored_at": "2026-11-27T17:25:30Z"
+        },
+        {
+          "sha": "3933eb9b7eba47a3bc196b489fa4c4b76ac53f75",
+          "message": "docs(release): require masked-only Look It image processing",
+          "authored_at": "2026-11-27T17:25:34Z"
+        },
+        {
+          "sha": "17ed6978e53823e5b6afc2061ff0ddf76702d427",
+          "message": "fix(look-it): prevent caching image-search responses",
+          "authored_at": "2026-11-27T17:26:33Z"
+        },
+        {
+          "sha": "c1ab5f821437d9093cd11e705a7cae16698bb0db",
+          "message": "feat(consent): support photographed-person declarations for Look It",
+          "authored_at": "2026-11-27T17:32:33Z"
+        },
+        {
+          "sha": "6dd27f4bc6bbef59691da98323b99bb10fb9a1e6",
+          "message": "security(look-it): require photographed-person declaration",
+          "authored_at": "2026-11-27T17:32:38Z"
+        },
+        {
+          "sha": "4b5e905a099b7db73a84672a3bf52257b51b7989",
+          "message": "security(look-it): verify person declaration at PNELLY boundary",
+          "authored_at": "2026-11-27T17:32:41Z"
+        },
+        {
+          "sha": "484c068a781ff789fabf1a1f313242369026b4c4",
+          "message": "security(look-it): fail closed on missing adult face detection",
+          "authored_at": "2026-11-27T17:32:51Z"
+        },
+        {
+          "sha": "696a2a385021183f37da178b894a38de57838b2b",
+          "message": "test(look-it): require adult or no-person attestation",
+          "authored_at": "2026-11-27T17:33:06Z"
+        },
+        {
+          "sha": "7560cf521521f862871c838e7f1f38ecf4ff65e8",
+          "message": "test(look-it): verify photographed-person scope at PNELLY",
+          "authored_at": "2026-11-27T17:33:17Z"
+        },
+        {
+          "sha": "2096b41690471bb7b4ed19e92ebb6b8899c25edf",
+          "message": "test(look-it): enforce person declaration and face-detection gates",
+          "authored_at": "2026-11-27T17:33:30Z"
+        },
+        {
+          "sha": "b36928c9dbe5c5c8d72bb13db073d16b7b50fd9c",
+          "message": "test(xari): require Look It photographed-person declaration",
+          "authored_at": "2026-11-27T17:34:02Z"
+        },
+        {
+          "sha": "d25df32bc7289854d85ae7042fbbf6d9cb5c6a4f",
+          "message": "test(bff): revoke all three Look It consent receipts",
+          "authored_at": "2026-11-27T17:34:10Z"
+        },
+        {
+          "sha": "09eaef4e2bc5226cd539802b994519b48f894314",
+          "message": "docs(privacy): record Look It photographed-person controls",
+          "authored_at": "2026-11-27T17:34:24Z"
+        },
+        {
+          "sha": "6c36ee79d7181965ddd278b57b3fe21fcd0a32b7",
+          "message": "docs(privacy): specify Look It person declaration and minor gate",
+          "authored_at": "2026-11-27T17:34:27Z"
+        },
+        {
+          "sha": "69094f6690c2585e9cd1a69983bab149107d2c75",
+          "message": "docs(release): gate Look It on photographed-person consent",
+          "authored_at": "2026-11-27T17:34:31Z"
+        },
+        {
+          "sha": "ba2a6b58b3403fa75e2e25d256cc67324ada67a1",
+          "message": "docs(bff): document Look It photographed-person consent",
+          "authored_at": "2026-11-27T17:35:24Z"
+        },
+        {
+          "sha": "3887dc341f06024088d4bda59060ac9fc82955db",
+          "message": "docs(xari): document Look It declaration contract",
+          "authored_at": "2026-11-27T17:35:27Z"
+        },
+        {
+          "sha": "0955ecf13206bb5642007c23b2295ff3e206fcd2",
+          "message": "docs(vision): document Look It masking and declaration gates",
+          "authored_at": "2026-11-27T17:35:31Z"
+        },
+        {
+          "sha": "65a287466b6013a35d08658d0b979fe71b5f0c20",
+          "message": "test(identity): accept Look It declaration consent scopes",
+          "authored_at": "2026-11-27T17:35:48Z"
+        },
+        {
+          "sha": "0c47cfb1d8bd2733b212ac170c86190814dcae11",
+          "message": "feat(look-it): collect photographed-person declaration",
+          "authored_at": "2026-11-27T17:37:01Z"
+        },
+        {
+          "sha": "62756bb899ddd398e6b4ab0ff7ebb411ceea428a",
+          "message": "docs(vision): clarify Look It zero-detection behavior",
+          "authored_at": "2026-11-27T17:39:17Z"
+        },
+        {
+          "sha": "f6c7dc751485c25204a50dda9a8be7df3dfb80ea",
+          "message": "fix(vision): return explicit error for missing Look It declaration",
+          "authored_at": "2026-11-27T17:40:10Z"
+        },
+        {
+          "sha": "8d1e0d822b9c93d80127976dbfcaccf14aa66731",
+          "message": "fix(xari): reject missing Look It declaration explicitly",
+          "authored_at": "2026-11-27T17:40:14Z"
+        },
+        {
+          "sha": "d780286b84c870cdcefc32f4f0a98c0cbc702fc7",
+          "message": "docs(release): add dedicated Try-On and visual retrieval gates",
+          "authored_at": "2026-11-27T17:41:37Z"
+        },
+        {
+          "sha": "401582512431f90abe925aca596f68bcc6424f9c",
+          "message": "docs(release): strengthen Twin geometry and measurement acceptance",
+          "authored_at": "2026-11-27T17:41:50Z"
+        },
+        {
+          "sha": "0504a1f36c7723e5064d83fff97aa1cabbd2b9e0",
+          "message": "fix(vision): default absent person declaration to rejectable state",
+          "authored_at": "2026-11-27T17:42:49Z"
+        },
+        {
+          "sha": "58da7738d52d485de28796836f3890b6b38428ae",
+          "message": "fix(xari): default absent person declaration to rejectable state",
+          "authored_at": "2026-11-27T17:42:52Z"
+        },
+        {
+          "sha": "16c029543656d124d341ef2078754dcbed408bc8",
+          "message": "docs(release): define visual capability qualification evidence",
+          "authored_at": "2026-11-27T17:43:21Z"
+        },
+        {
+          "sha": "f1c13d7e43cffeef6f97bcc35e641bdcdf24500c",
+          "message": "docs(release): link visual capability qualification plan",
+          "authored_at": "2026-11-27T17:43:32Z"
+        },
+        {
+          "sha": "f9a60e08afc0a24b03f3d600539f7e8bd0e0e6d0",
+          "message": "docs(release): distinguish 2D Try-On from Twin-mesh rendering",
+          "authored_at": "2026-11-27T17:45:18Z"
+        },
+        {
+          "sha": "fd0b30f6a630aa79c47d2ba7c22408884692f74c",
+          "message": "security(identity): limit Look It declarations to supported scopes",
+          "authored_at": "2026-11-27T17:47:09Z"
+        },
+        {
+          "sha": "a6a014b881eb89b7ef1c20274cca0c3d659f963c",
+          "message": "test(identity): restrict Look It consent to supported declarations",
+          "authored_at": "2026-11-27T17:47:13Z"
+        },
+        {
+          "sha": "c49aa347ae3089a4c158c0b80350071cac649c2c",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:05Z"
+        },
+        {
+          "sha": "b5172d3b22fef0d8ade4960016565697d730fc26",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:08Z"
+        },
+        {
+          "sha": "fc836ddcf1ea802dfff318bc13668fc911736410",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:10Z"
+        },
+        {
+          "sha": "7e9c924ed998c4861c0813360244c5d937343d74",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:12Z"
+        },
+        {
+          "sha": "47fa72d56c2b9c0a1a9d3fdf65b182d1da343291",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:15Z"
+        },
+        {
+          "sha": "8a29c34b1e302e57c964bbc79f11b277732cd99b",
+          "message": "fix(look-it): require no-people attestation without age claims",
+          "authored_at": "2026-11-28T04:05:17Z"
+        },
+        {
+          "sha": "3271db39a6eeff1628747f69af705b106205c05a",
+          "message": "fix(look-it): accept only no-people attestation",
+          "authored_at": "2026-11-28T04:06:00Z"
+        },
+        {
+          "sha": "a8d4d99f9212a4d06a1c3cbb5283e359a2ceb8e3",
+          "message": "test(look-it): reject people-containing declarations",
+          "authored_at": "2026-11-28T04:06:03Z"
+        },
+        {
+          "sha": "9ef83a1eb6bb59b32c1ec17f35825a169f4a7435",
+          "message": "docs(vision): qualify Look It people attestation",
+          "authored_at": "2026-11-28T04:06:05Z"
+        },
+        {
+          "sha": "e75f7b848e5b7c1b7e2ec0b1a388ae5a421c5c6a",
+          "message": "fix(vision): reject Look It people declarations",
+          "authored_at": "2026-11-28T04:06:16Z"
+        },
+        {
+          "sha": "da2f113d54d76f06ca76e6d484db7561fb3016aa",
+          "message": "test(vision): reject Look It people declarations",
+          "authored_at": "2026-11-28T04:06:19Z"
+        },
+        {
+          "sha": "d683d7fe7418781077f84192a35e0be0714fb2e4",
+          "message": "docs(pnelly): qualify Look It people attestation",
+          "authored_at": "2026-11-28T04:06:21Z"
+        },
+        {
+          "sha": "87f0d3b274c9cebd01fbfb162f8693ccb4309fbe",
+          "message": "fix(pnelly): require no-people attestation for Look It",
+          "authored_at": "2026-11-28T04:06:28Z"
+        },
+        {
+          "sha": "e70aacbd32a8028f4d2e24ab06232548f4bc3977",
+          "message": "test(pnelly): use no-people Look It attestation",
+          "authored_at": "2026-11-28T04:06:31Z"
+        },
+        {
+          "sha": "8fdba39eb4ee0786e71b5bd9a112bdb4a053172e",
+          "message": "fix(vision): reject detected faces against no-people declaration",
+          "authored_at": "2026-11-28T04:07:51Z"
+        },
+        {
+          "sha": "d94e5de71959725893bf45f8988a644bd3d9f017",
+          "message": "test(vision): block Look It when face detector finds people",
+          "authored_at": "2026-11-28T04:07:54Z"
+        },
+        {
+          "sha": "b062528b4d98c12ad2d7074b6bd29831458c5786",
+          "message": "docs(vision): document face-positive Look It rejection",
+          "authored_at": "2026-11-28T04:07:56Z"
+        },
+        {
+          "sha": "d0ba8ebb23d0313f7dfcebfb1c344648c2ecf99d",
+          "message": "docs(privacy): specify Look It face-positive rejection",
+          "authored_at": "2026-11-28T04:07:58Z"
+        },
+        {
+          "sha": "1eed646600884a3a86486b4f764f1f778c4c92b7",
+          "message": "docs(vision): align Look It face-positive rejection",
+          "authored_at": "2026-11-28T04:09:19Z"
+        },
+        {
+          "sha": "afc73be811b099c26c44c6f37eca7804c1a17900",
+          "message": "docs(release): specify Look It face-positive rejection",
+          "authored_at": "2026-11-28T04:09:22Z"
+        },
+        {
+          "sha": "732016b47ff4c09b0b576445e7c58e80c0ea8bf4",
+          "message": "docs(security): align Look It face-positive behavior",
+          "authored_at": "2026-11-28T04:09:24Z"
+        },
+        {
+          "sha": "2399d20a31c88f7ade4a2476d1348d809b709177",
+          "message": "docs(privacy): align Look It detector behavior",
+          "authored_at": "2026-11-28T04:09:26Z"
+        },
+        {
+          "sha": "9facfb411c5ec3d087a833a4b4374a0337383d26",
+          "message": "test(vision): preserve Click It mask count and Look It zero-face gate",
+          "authored_at": "2026-11-28T04:10:08Z"
+        },
+        {
+          "sha": "6cfcbdb07765f964be9743822fd84790f339f0db",
+          "message": "docs(vton): record parser commercial licensing blocker",
+          "authored_at": "2026-11-28T04:11:56Z"
+        },
+        {
+          "sha": "3535b02594c2940f5cea2c96e7def58d79557b58",
+          "message": "docs(release): block VTON until parser license is cleared",
+          "authored_at": "2026-11-28T04:11:58Z"
+        },
+        {
+          "sha": "8640d2b7f7fbae4719b9f9ec826a2c49aea240e2",
+          "message": "docs(vton): record parser commercial licensing blocker",
+          "authored_at": "2026-11-28T04:12:09Z"
+        },
+        {
+          "sha": "522c325728267d44a32707bd3b40eb98b618fe80",
+          "message": "docs(release): remove duplicate qualification plan file",
+          "authored_at": "2026-11-28T04:12:11Z"
+        },
+        {
+          "sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+          "message": "docs(release): keep VTON blocked pending parser clearance",
+          "authored_at": "2026-11-28T04:12:21Z"
+        }
+      ],
+      "review_reason": "Sixty-three unique commits change photographed-person declarations, identity/guardian flow, Look It/CVI service contracts and privacy/release evidence across 16 paths. Security-sensitive and overlapping #365: preserve pending until every consent receipt, guardian authority, masking, photographed-person and provider-failure path is compared and independently reviewed."
+    },
+    {
+      "branch": "feat/cvi-foundation-2026-11-27",
+      "head_sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+      "base_branch": "main",
+      "ahead_by": 11,
+      "behind_by": 320,
+      "changed_paths": 9,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/349",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        }
+      ],
+      "review_reason": "Eleven unique commits introduce the CVI contract/evaluation foundation across nine paths. Contracts and evaluation tooling overlap later #365 work; preserve until exact functional equivalence and data-rights requirements are reviewed."
+    },
+    {
+      "branch": "feat/lookit-training-foundation-2026-11-27",
+      "head_sha": "960e3b6dd367830fc86848bc4456a05484599298",
+      "base_branch": "feat/cvi-foundation-2026-11-27",
+      "ahead_by": 22,
+      "behind_by": 320,
+      "changed_paths": 17,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/350",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        },
+        {
+          "sha": "da791d31ed2d4478a64dcaa0a544dfd113147796",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:18:51Z"
+        },
+        {
+          "sha": "21208c2503eb44a5a2c94fec73deaee243c84c8b",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:18:53Z"
+        },
+        {
+          "sha": "98c90a517c36babef2eb02cd6cecdf053a5f5c30",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:18:56Z"
+        },
+        {
+          "sha": "1e38c938050f1871e8b887187b5f1af44dcd3fd0",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:18:58Z"
+        },
+        {
+          "sha": "8501c1b3c2024b38ae07bd5aea454fcb652b75e5",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:19:00Z"
+        },
+        {
+          "sha": "3e891e7355014fb9ffe95ddabd4085802f5346df",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:19:02Z"
+        },
+        {
+          "sha": "7a967d6c42e8e6e355da26c91c861eba05e9ff25",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:19:04Z"
+        },
+        {
+          "sha": "ac8c48a9257fca0b9ad88ae89f144842e1bc317b",
+          "message": "feat(lookit): add proprietary training data and detector pipeline",
+          "authored_at": "2026-11-27T20:19:06Z"
+        },
+        {
+          "sha": "f1b574d0dd7a53eec00d29cefb64e00f2b3bfa9d",
+          "message": "test(lookit): strengthen data rights and component matching",
+          "authored_at": "2026-11-27T20:19:09Z"
+        },
+        {
+          "sha": "8bfa7fd1a6f77024beea7da845f0d61e215429f9",
+          "message": "test(lookit): strengthen data rights and component matching",
+          "authored_at": "2026-11-27T20:19:12Z"
+        },
+        {
+          "sha": "960e3b6dd367830fc86848bc4456a05484599298",
+          "message": "test(lookit): strengthen data rights and component matching",
+          "authored_at": "2026-11-27T20:19:15Z"
+        }
+      ],
+      "review_reason": "Twenty-two unique commits include the 11-commit CVI foundation plus 11 Look It-specific commits. The branch adds dataset/training contracts but no rights-cleared held-out benchmark or real retrieval acceptance. Preserve pending; do not enable Look It."
+    },
+    {
+      "branch": "feat/proprietary-visual-models-2026-11-28",
+      "head_sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+      "base_branch": "main",
+      "ahead_by": 5,
+      "behind_by": 318,
+      "changed_paths": 82,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/361",
+      "unique_commits": [
+        {
+          "sha": "4a9d4ec3a855f3ac4c717be00028629998663337",
+          "message": "feat(cvi): rebase proprietary visual model foundation onto current main",
+          "authored_at": "2026-11-28T17:54:06Z"
+        },
+        {
+          "sha": "55e651e45a09adc82bc38de451785628694354ed",
+          "message": "fix(eval): keep Try-On evaluator imports lightweight",
+          "authored_at": "2026-11-28T17:55:30Z"
+        },
+        {
+          "sha": "d3ec0e0483d5b53889074db9be291e182dd542a8",
+          "message": "feat(twin): isolate held-out geometry and measurement evaluation",
+          "authored_at": "2026-11-28T17:58:14Z"
+        },
+        {
+          "sha": "f6cdaf06b0ea2b0287822707b132d5d38ebf6aa3",
+          "message": "docs(cvi): document independent model evaluation gates",
+          "authored_at": "2026-11-28T18:01:32Z"
+        },
+        {
+          "sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+          "message": "build(cvi): add pinned visual model training runtime",
+          "authored_at": "2026-11-28T18:06:30Z"
+        }
+      ],
+      "review_reason": "Five unique commits carry an 82-path visual-model bundle, mostly overlapping later #365 work. Preserve pending until commit overlap and exact implementation equivalence are checked; do not merge the broad diff wholesale."
+    },
+    {
+      "branch": "feat/clickit-training-foundation-2026-11-27",
+      "head_sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+      "base_branch": "feat/cvi-foundation-2026-11-27",
+      "ahead_by": 19,
+      "behind_by": 320,
+      "changed_paths": 17,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/351",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        },
+        {
+          "sha": "d456f613a0b94dfacde0a0603660e29837ff0ae3",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:42Z"
+        },
+        {
+          "sha": "5491d18ac183df448bcfc1ef5f365a585b592d12",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:44Z"
+        },
+        {
+          "sha": "54eecd0b329cf56e1051be310f2cc8fe694c5aa6",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:46Z"
+        },
+        {
+          "sha": "8ddc142e759a48f6e2909146a7812640ba6a1ea1",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:49Z"
+        },
+        {
+          "sha": "b8b7721264f76368a0903030c2521c3925a35db6",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:51Z"
+        },
+        {
+          "sha": "1868651c29ff43c254f7aadc8ee320102ea5358b",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:54Z"
+        },
+        {
+          "sha": "963a65be3f0cd723b20ce93857d76d23e11c3092",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:56Z"
+        },
+        {
+          "sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+          "message": "feat(clickit): add proprietary image retrieval training pipeline",
+          "authored_at": "2026-11-27T20:25:58Z"
+        }
+      ],
+      "review_reason": "Nineteen unique commits include the 11-commit CVI foundation plus eight Click It-specific commits. Rights-cleared datasets, child-masking benchmark, independent privacy review and real retrieval quality are absent. Preserve pending; keep Click It disabled."
+    },
+    {
+      "branch": "feat/twin-geometry-shape-basis-2026-11-27",
+      "head_sha": "40f647318d9630932294d42228ae5b349018bbb4",
+      "base_branch": "feat/cvi-foundation-2026-11-27",
+      "ahead_by": 60,
+      "behind_by": 320,
+      "changed_paths": 23,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/352",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        },
+        {
+          "sha": "01970fc6e3ba4f4800866cc1a51c3e1836266dfd",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:12Z"
+        },
+        {
+          "sha": "d2c7260e07153ed0374a190b4be82c1928f3480f",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:14Z"
+        },
+        {
+          "sha": "db079a101a883d25b28f397abd33927da4957c67",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:17Z"
+        },
+        {
+          "sha": "bafa7cfd3fc841c3f64b947ab5982fef8b96e40a",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:19Z"
+        },
+        {
+          "sha": "f3f6b76a035a78896e6441405adb53298dc7bb5c",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:22Z"
+        },
+        {
+          "sha": "010599a7739b8354f2bf94f42fc0b3bf1de1a94c",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:24Z"
+        },
+        {
+          "sha": "139e9116e5fcbb8d4ef3cfa1d0813b22537b9009",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:26Z"
+        },
+        {
+          "sha": "78254350381bd6340a52edeecb0b882a35a7604b",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:28Z"
+        },
+        {
+          "sha": "9c4c356287ed48b9ef345f7089acb5a9c5d5b01c",
+          "message": "feat(twin): add Cirvanna parametric body geometry foundation",
+          "authored_at": "2026-11-27T20:32:31Z"
+        },
+        {
+          "sha": "a83ceb96b81dc6e13d59adf573e4ef2bf313f4cd",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:44:50Z"
+        },
+        {
+          "sha": "228ab0d909eea581afedc694638e6a3a068cbc76",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:44:54Z"
+        },
+        {
+          "sha": "40a9e9cf8182ea32a9e870cbd71d16a59edcb6f5",
+          "message": "feat(twin): add calibrated multi-view reconstruction and GLB export",
+          "authored_at": "2026-11-27T20:44:56Z"
+        },
+        {
+          "sha": "a4736c65dafe596dae796b04f76c866463adb99c",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:44:59Z"
+        },
+        {
+          "sha": "a271d1e3a990814f96f564c0d920612e93bf93ca",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:45:02Z"
+        },
+        {
+          "sha": "7b8e2d34f2688bcc9c2c01d70a79f31c7ae6f1ad",
+          "message": "feat(twin): add calibrated multi-view reconstruction and GLB export",
+          "authored_at": "2026-11-27T20:45:05Z"
+        },
+        {
+          "sha": "b188a076375a29028d095ba2e7d341f8eb5dafc4",
+          "message": "feat(twin): add calibrated multi-view reconstruction and GLB export",
+          "authored_at": "2026-11-27T20:45:07Z"
+        },
+        {
+          "sha": "55bc7a5498efdb47829ee2f8ed74322ed4215c69",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:45:09Z"
+        },
+        {
+          "sha": "f022f62835e58a71009a20f671d930ddd967ce24",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:45:13Z"
+        },
+        {
+          "sha": "e1128fa24c226dca3c9968276bc0ff7d1f973942",
+          "message": "feat(twin): extend parametric geometry to multi-view fitting",
+          "authored_at": "2026-11-27T20:45:16Z"
+        },
+        {
+          "sha": "b55b6717f1278d21522acba29e9ceff654b5e542",
+          "message": "feat(twin): add calibrated multi-view reconstruction and GLB export",
+          "authored_at": "2026-11-27T20:45:18Z"
+        },
+        {
+          "sha": "c0c1936cb986326338efc8e73bbb66020ab28b40",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:27Z"
+        },
+        {
+          "sha": "c0ceded7f0accf9267df0e9223229cb3e360862f",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:31Z"
+        },
+        {
+          "sha": "631ef8a2831de5f343fc7e4347da5346920cbef5",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:33Z"
+        },
+        {
+          "sha": "4c23186154276a57e60f0189441475a4f1be433a",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:36Z"
+        },
+        {
+          "sha": "465188d166231132c8a4459dcafff7c355f61e4b",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:39Z"
+        },
+        {
+          "sha": "a054a734660e1f8fa656da536a142a20c81f5a53",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:41Z"
+        },
+        {
+          "sha": "acf2f36c726f53ef152f829505b93c9494b01165",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:44Z"
+        },
+        {
+          "sha": "1d31e48b162dccda3090160d2e9888d5415c4563",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:47Z"
+        },
+        {
+          "sha": "14bfa512a70057e69f47bfe75f6f21b1abbe0b72",
+          "message": "feat(twin): add multi-view parametric reconstruction and GLB candidate export",
+          "authored_at": "2026-11-27T20:46:50Z"
+        },
+        {
+          "sha": "c297f235380301cf0bc94abd3b1225fcd335e940",
+          "message": "feat(twin): complete multi-view reconstruction and GLB validation",
+          "authored_at": "2026-11-27T20:47:00Z"
+        },
+        {
+          "sha": "563562a66a91c99be589a94ba7685e80d1084e9c",
+          "message": "feat(twin): complete multi-view reconstruction and GLB validation",
+          "authored_at": "2026-11-27T20:47:03Z"
+        },
+        {
+          "sha": "f2b4b3ad984ed075ce80979d12595c35a3286276",
+          "message": "feat(twin): complete multi-view reconstruction and GLB validation",
+          "authored_at": "2026-11-27T20:47:06Z"
+        },
+        {
+          "sha": "705f5ed04a60e926f7dd5908c5a397dd2fa53343",
+          "message": "feat(twin): complete multi-view reconstruction and GLB validation",
+          "authored_at": "2026-11-27T20:47:09Z"
+        },
+        {
+          "sha": "c0a2a63a8123ad24bf821488d094769ba153fa41",
+          "message": "feat(twin): pin multi-view capture and mesh artifacts",
+          "authored_at": "2026-11-27T20:47:18Z"
+        },
+        {
+          "sha": "4caead56e24c2185e907d82e46c7c4b004f0a19a",
+          "message": "feat(twin): pin multi-view capture and mesh artifacts",
+          "authored_at": "2026-11-27T20:47:21Z"
+        },
+        {
+          "sha": "b55be3b7864c7ab5e50081812f0b2cfa9350c2d7",
+          "message": "feat(twin): pin multi-view capture and mesh artifacts",
+          "authored_at": "2026-11-27T20:47:24Z"
+        },
+        {
+          "sha": "e282cd03181e86c29093bd3522f5463039b25faf",
+          "message": "feat(twin): pin multi-view capture and mesh artifacts",
+          "authored_at": "2026-11-27T20:47:27Z"
+        },
+        {
+          "sha": "474ac7e4a043c15aab4f26a30d0fb36504a39671",
+          "message": "feat(twin): add inverse fitting and document geometry strategy",
+          "authored_at": "2026-11-27T20:47:37Z"
+        },
+        {
+          "sha": "6579654eefeb13acd50a54e287ce908fafc9bd1a",
+          "message": "feat(twin): add inverse fitting and document geometry strategy",
+          "authored_at": "2026-11-27T20:47:39Z"
+        },
+        {
+          "sha": "d78e4a2ad732319e33beeba00b2779d34959cf8d",
+          "message": "feat(twin): add inverse fitting and document geometry strategy",
+          "authored_at": "2026-11-27T20:47:42Z"
+        },
+        {
+          "sha": "801975de294df6d9ecb45680dc399c27c17d4c49",
+          "message": "feat(twin): add inverse fitting and document geometry strategy",
+          "authored_at": "2026-11-27T20:47:45Z"
+        },
+        {
+          "sha": "b70c7d602dc52fb0a6d9c8c6a770218bc72cd7e9",
+          "message": "fix(twin): reject geometry behind calibrated cameras",
+          "authored_at": "2026-11-28T04:14:29Z"
+        },
+        {
+          "sha": "c2d2adedbc3ca8580e37905a06f39909b0d6a638",
+          "message": "test(twin): reject negative camera depth during reconstruction",
+          "authored_at": "2026-11-28T04:14:39Z"
+        },
+        {
+          "sha": "9b53dcf10bcdafc66da092a788b719a6e310290d",
+          "message": "docs(twin): define independent four-percent measurement gate",
+          "authored_at": "2026-11-28T04:18:11Z"
+        },
+        {
+          "sha": "0dbb9bcdfe99accd1c96a3c4b6c88fe9294ecf67",
+          "message": "ci(twin): install pinned trimesh graph dependency",
+          "authored_at": "2026-11-28T04:23:21Z"
+        },
+        {
+          "sha": "af8b68a07c9831ffb8643da003c802a0a7ed1dde",
+          "message": "ci(twin): install mesh validator contract dependencies",
+          "authored_at": "2026-11-28T04:24:24Z"
+        },
+        {
+          "sha": "ed6978b79fe3b24ea9db5d7e57719980d16b6a20",
+          "message": "feat(twin): gate held-out measurements against 4 percent MAPE target",
+          "authored_at": "2026-11-28T17:39:27Z"
+        },
+        {
+          "sha": "2bf8caa40c67ad59635c01eb89020e9c1b143d02",
+          "message": "test(twin): enforce held-out measurement accuracy ceiling",
+          "authored_at": "2026-11-28T17:39:45Z"
+        },
+        {
+          "sha": "40f647318d9630932294d42228ae5b349018bbb4",
+          "message": "docs(twin): pre-register four percent per-measurement acceptance",
+          "authored_at": "2026-11-28T17:39:54Z"
+        }
+      ],
+      "review_reason": "Sixty unique commits include the 11-commit CVI foundation plus 49 Twin geometry commits. No validated full-body reconstruction, calibrated held-out measurement accuracy or licensed production dataset is evidenced. Preserve pending; require independent anatomical/measurement validation."
+    },
+    {
+      "branch": "feat/vton-warp-refine-training-2026-11-27",
+      "head_sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+      "base_branch": "feat/cvi-foundation-2026-11-27",
+      "ahead_by": 27,
+      "behind_by": 320,
+      "changed_paths": 21,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/353",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        },
+        {
+          "sha": "a98cfde7c8314cd22194088d90d9cd122b050d54",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:35Z"
+        },
+        {
+          "sha": "05bf290266ab63eb580decd5783338adc850b195",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:37Z"
+        },
+        {
+          "sha": "ff45f565e449c8aa249e81c3ff15f704904bcafd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:40Z"
+        },
+        {
+          "sha": "15022283b36cd35af21687e11f50a6d9cbeea3c6",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:42Z"
+        },
+        {
+          "sha": "f370cfd273354b9c7662094a59ef5d1d9470ca19",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:44Z"
+        },
+        {
+          "sha": "e7f73a535f43e543e085f7de6340fa4fcdec2fa9",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:47Z"
+        },
+        {
+          "sha": "ca5301274d0f6472497139cb4b9203b8d3534abd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:49Z"
+        },
+        {
+          "sha": "5af4b46ba5b873424ddef957d5dd59bc1ff2dde8",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:51Z"
+        },
+        {
+          "sha": "feb9f235d34e06fdb6964afcac788ff56115d5b8",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:53Z"
+        },
+        {
+          "sha": "6e02da17231ecf9e26f8a07e306545469b34b4bd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:57Z"
+        },
+        {
+          "sha": "38fc7d8e11693d3ff1c9cb75c87f86d6a2e33330",
+          "message": "docs(cvi): catalogue initial proprietary visual model candidates",
+          "authored_at": "2026-11-27T20:59:41Z"
+        },
+        {
+          "sha": "b12b4b08fb250bcba88dfc662c3b9e73fdcd2ccd",
+          "message": "fix(training): require clean source revision for reproducible training",
+          "authored_at": "2026-11-27T21:13:51Z"
+        },
+        {
+          "sha": "c100f45bc3b7677efcc61393fa78d127c2bc84c1",
+          "message": "fix(training): require clean source revision for reproducible training",
+          "authored_at": "2026-11-27T21:13:53Z"
+        },
+        {
+          "sha": "8fcfa93c2f776618af0b366a31e3853079d8f6d9",
+          "message": "fix(vton): bind training report to a clean committed source revision",
+          "authored_at": "2026-11-27T21:13:57Z"
+        },
+        {
+          "sha": "863e28656f184c1aa5948699fb25bfd72428de2d",
+          "message": "fix(vton): bind training report to a clean committed source revision",
+          "authored_at": "2026-11-27T21:14:00Z"
+        },
+        {
+          "sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+          "message": "test(vton): include clean-source provenance gate in CI",
+          "authored_at": "2026-11-27T21:19:10Z"
+        }
+      ],
+      "review_reason": "Twenty-seven unique commits include the 11-commit CVI foundation plus 16 VTON warp-refinement commits. No licensed held-out data, GPU inference or independently measured try-on quality is evidenced. Preserve pending."
+    },
+    {
+      "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
+      "head_sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
+      "base_branch": "feat/vton-warp-refine-training-2026-11-27",
+      "ahead_by": 52,
+      "behind_by": 320,
+      "changed_paths": 33,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/354",
+      "unique_commits": [
+        {
+          "sha": "928928ff2394f2b7dd7f43a9ab18e1e04d300b93",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:31Z"
+        },
+        {
+          "sha": "35e8ffab8dff29e2fe417079eb4a7b4ab3b3e998",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:33Z"
+        },
+        {
+          "sha": "79421d4cfa87c1c865b89ceec1a34f246d9c2a36",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:35Z"
+        },
+        {
+          "sha": "1d91d13dc986b4c4296be5ba2ad884f595520f99",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:37Z"
+        },
+        {
+          "sha": "11453c1a11f1e66bca37e3be3b8c47eb4fa5ec15",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:40Z"
+        },
+        {
+          "sha": "879176d578902d25f81fae896133bc92a8e14199",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:42Z"
+        },
+        {
+          "sha": "d1497be49cad6a7db68acabd1e27924314d84566",
+          "message": "feat(cvi): add proprietary visual intelligence foundation",
+          "authored_at": "2026-11-27T20:08:44Z"
+        },
+        {
+          "sha": "371b6e2ddc89e485472fb81de3b1a6691ade03bb",
+          "message": "refactor(evaluation): support capability-specific rights scopes",
+          "authored_at": "2026-11-27T20:08:47Z"
+        },
+        {
+          "sha": "0693d9a8d57918a47722110be293bbde8fa6a8f4",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:40Z"
+        },
+        {
+          "sha": "2f58130f1d05955bd8fe84c8862a6ce8feddbe92",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:42Z"
+        },
+        {
+          "sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "message": "test(cvi): strengthen Look It evaluation matching and rights scope",
+          "authored_at": "2026-11-27T20:10:45Z"
+        },
+        {
+          "sha": "a98cfde7c8314cd22194088d90d9cd122b050d54",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:35Z"
+        },
+        {
+          "sha": "05bf290266ab63eb580decd5783338adc850b195",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:37Z"
+        },
+        {
+          "sha": "ff45f565e449c8aa249e81c3ff15f704904bcafd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:40Z"
+        },
+        {
+          "sha": "15022283b36cd35af21687e11f50a6d9cbeea3c6",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:42Z"
+        },
+        {
+          "sha": "f370cfd273354b9c7662094a59ef5d1d9470ca19",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:44Z"
+        },
+        {
+          "sha": "e7f73a535f43e543e085f7de6340fa4fcdec2fa9",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:47Z"
+        },
+        {
+          "sha": "ca5301274d0f6472497139cb4b9203b8d3534abd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:49Z"
+        },
+        {
+          "sha": "5af4b46ba5b873424ddef957d5dd59bc1ff2dde8",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:51Z"
+        },
+        {
+          "sha": "feb9f235d34e06fdb6964afcac788ff56115d5b8",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:53Z"
+        },
+        {
+          "sha": "6e02da17231ecf9e26f8a07e306545469b34b4bd",
+          "message": "feat(vton): add Cirvanna warp-and-refine training foundation",
+          "authored_at": "2026-11-27T20:57:57Z"
+        },
+        {
+          "sha": "38fc7d8e11693d3ff1c9cb75c87f86d6a2e33330",
+          "message": "docs(cvi): catalogue initial proprietary visual model candidates",
+          "authored_at": "2026-11-27T20:59:41Z"
+        },
+        {
+          "sha": "b12b4b08fb250bcba88dfc662c3b9e73fdcd2ccd",
+          "message": "fix(training): require clean source revision for reproducible training",
+          "authored_at": "2026-11-27T21:13:51Z"
+        },
+        {
+          "sha": "c100f45bc3b7677efcc61393fa78d127c2bc84c1",
+          "message": "fix(training): require clean source revision for reproducible training",
+          "authored_at": "2026-11-27T21:13:53Z"
+        },
+        {
+          "sha": "8fcfa93c2f776618af0b366a31e3853079d8f6d9",
+          "message": "fix(vton): bind training report to a clean committed source revision",
+          "authored_at": "2026-11-27T21:13:57Z"
+        },
+        {
+          "sha": "863e28656f184c1aa5948699fb25bfd72428de2d",
+          "message": "fix(vton): bind training report to a clean committed source revision",
+          "authored_at": "2026-11-27T21:14:00Z"
+        },
+        {
+          "sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+          "message": "test(vton): include clean-source provenance gate in CI",
+          "authored_at": "2026-11-27T21:19:10Z"
+        },
+        {
+          "sha": "f15d64b3d3ae915211948f294c0a36617bd74b2f",
+          "message": "feat(vton): add private GPU inference worker and signed privacy gates",
+          "authored_at": "2026-11-27T21:19:26Z"
+        },
+        {
+          "sha": "4651296e808d0164f2478b3f96e0112ff4a383ca",
+          "message": "feat(vton): add private GPU inference worker and signed privacy gates",
+          "authored_at": "2026-11-27T21:19:28Z"
+        },
+        {
+          "sha": "a4892bbe63fc6893515d156aec0c1f223595ad63",
+          "message": "feat(vton): add private GPU inference worker and signed privacy gates",
+          "authored_at": "2026-11-27T21:19:31Z"
+        },
+        {
+          "sha": "9c5bc9df185a449c921fda6884a47176a60affe0",
+          "message": "feat(vton): add private GPU inference worker and signed privacy gates",
+          "authored_at": "2026-11-27T21:19:33Z"
+        },
+        {
+          "sha": "7111f8c274c6017dde9a299aa55fb8b0943a9907",
+          "message": "feat(vton): add private GPU inference worker and signed privacy gates",
+          "authored_at": "2026-11-27T21:19:35Z"
+        },
+        {
+          "sha": "5ada715cc385637650c393a3dbdd6a704cf227f2",
+          "message": "feat(vton): add pinned CUDA image and isolated GPU deployment",
+          "authored_at": "2026-11-27T21:19:44Z"
+        },
+        {
+          "sha": "3e81b2b8df997b7001189d2754c2caf17799fe90",
+          "message": "feat(vton): add pinned CUDA image and isolated GPU deployment",
+          "authored_at": "2026-11-27T21:19:46Z"
+        },
+        {
+          "sha": "5baf69aa7f92aba8a60ecc04681ea8c46c1fe08c",
+          "message": "feat(vton): add pinned CUDA image and isolated GPU deployment",
+          "authored_at": "2026-11-27T21:19:48Z"
+        },
+        {
+          "sha": "e80f004b534cf83ae0416393bef0d5412f02454f",
+          "message": "feat(vton): add pinned CUDA image and isolated GPU deployment",
+          "authored_at": "2026-11-27T21:19:51Z"
+        },
+        {
+          "sha": "179aa7adc5a46efdf99f87cc78026d8c3634f582",
+          "message": "feat(vton): add pinned CUDA image and isolated GPU deployment",
+          "authored_at": "2026-11-27T21:19:53Z"
+        },
+        {
+          "sha": "2abf3b80dc74db4e86740cb761e65ce664bdf672",
+          "message": "docs(vton): document fail-closed GPU worker and qualification gates",
+          "authored_at": "2026-11-27T21:20:00Z"
+        },
+        {
+          "sha": "21fbc707371eac57aecd5d80a65f29f10a70c5c6",
+          "message": "docs(vton): document fail-closed GPU worker and qualification gates",
+          "authored_at": "2026-11-27T21:20:31Z"
+        },
+        {
+          "sha": "c5f560b11916fa4df64e7f3c8941209abc08d062",
+          "message": "test(privacy): recognize authenticated ephemeral CVI GPU inference boundary",
+          "authored_at": "2026-11-27T21:22:56Z"
+        },
+        {
+          "sha": "f3020af3311631380243700d726e50441f10e4ed",
+          "message": "fix(vton): persist one-time privacy receipt replay ledger",
+          "authored_at": "2026-11-28T04:06:07Z"
+        },
+        {
+          "sha": "21082b20d698af2b975963a1c87548713bc647a1",
+          "message": "test(vton): cover durable privacy receipt replay ledger",
+          "authored_at": "2026-11-28T04:06:20Z"
+        },
+        {
+          "sha": "afabd7ebcc1ada9ab91a7a26125deedffffb6ef4",
+          "message": "deploy(vton): mount durable receipt replay ledger volume",
+          "authored_at": "2026-11-28T04:07:07Z"
+        },
+        {
+          "sha": "6c4caf5d26f2e236222188641de520a1a9a1d029",
+          "message": "fix(vton): require healthy durable replay ledger for readiness",
+          "authored_at": "2026-11-28T04:07:34Z"
+        },
+        {
+          "sha": "3b6956dc5ddf074742f2d2a8ce667c79e43088d2",
+          "message": "docs(vton): document durable receipt replay ledger operations",
+          "authored_at": "2026-11-28T04:07:44Z"
+        },
+        {
+          "sha": "38606faa5bd6162694649803a60559f7b141a6f2",
+          "message": "fix(vton): close replay ledger database connections",
+          "authored_at": "2026-11-28T04:08:02Z"
+        },
+        {
+          "sha": "4e383d00d25f7580be3ec5b9173a0717b5de1a5a",
+          "message": "ci(vton): validate persistent replay ledger claim",
+          "authored_at": "2026-11-28T04:08:16Z"
+        },
+        {
+          "sha": "f3b890f7cc9efa16ca038e18a3deda5d745044e0",
+          "message": "test(vton): isolate replay ledger paths in security tests",
+          "authored_at": "2026-11-28T04:09:20Z"
+        },
+        {
+          "sha": "664eb3d32ddc368f89119a19eb4f505c86013d59",
+          "message": "test(vton): keep readiness closed without replay storage",
+          "authored_at": "2026-11-28T04:09:29Z"
+        },
+        {
+          "sha": "f7153a2d6b804c6441cb60186bffcb24c9380f12",
+          "message": "test(vton): match sanitized replay ledger readiness detail",
+          "authored_at": "2026-11-28T04:16:43Z"
+        },
+        {
+          "sha": "6eeba0e736da3145a343fd904a24f9108d59c229",
+          "message": "test(vton): verify receipt replay across separate processes",
+          "authored_at": "2026-11-28T04:17:36Z"
+        },
+        {
+          "sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
+          "message": "test(vton): make restart fixture import path explicit",
+          "authored_at": "2026-11-28T04:17:43Z"
+        }
+      ],
+      "review_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence."
     }
   ],
   "commit_ledger_summary": {
@@ -13993,13 +15659,13 @@
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 16,
-    "pending_branch_ahead_commits": 592,
-    "pending_branch_unique_commits": 582,
-    "pending_branch_commits_also_in_open_prs": 0,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 720,
+    "pending_branches_with_sha_enumeration": 26,
+    "pending_branch_ahead_commits": 865,
+    "pending_branch_unique_commits": 784,
+    "pending_branch_commits_also_in_open_prs": 2,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 920,
     "pending_branch_dispositions_total": 122,
-    "pending_branches_with_no_compare_count": 106,
-    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 16 of 122 pending branches are enumerated. The remaining 106 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
+    "pending_branches_with_no_compare_count": 96,
+    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 26 of 122 pending branches are enumerated. The remaining 96 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
   }
 }
