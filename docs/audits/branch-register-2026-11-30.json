@@ -76,7 +76,9 @@
     "2026-12-01 final inventory refresh: the remote branch count is now 374 (373 prior refs plus the preserved/reverted redaction experiment branch). The new branch has zero net changed files and is classified archived_after_preservation; pending dispositions remain 122. PR #381 exact head 466ff7ff12013d9dbd778d442be41f5d0992ed6c has 4/4 hosted workflows passing after the operations-inbox pagination fix.",
     "2026-12-01 follow-up: PR #381 advanced to 351024d8a117d419d5666e917e51ed9299d3997b (29 commits ahead / 0 behind; eight changed paths). Replaced offset pagination with a stable created_at/event_id keyset cursor so concurrent operator acknowledgments cannot shift offset pages and skip outstanding alerts. Exact-head CI was queued at 05:54 UTC; prior-head 4/4 results are not substituted.",
     "2026-12-01 final PR #381 head refresh: cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e (30 commits ahead / 0 behind; eight changed paths). Cursor timestamps are normalized to UTC for SQLite/PostgreSQL parity. Exact-head CI was queued at 05:56 UTC; no earlier-head result is substituted.",
-    "2026-12-01 evening execution refresh: 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented. Main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. PR #386 head 7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98: 8 ahead/0 behind, 2 paths, 4/4 exact-head workflows passed, Commerce 183 passed. PR #381 head 5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1: 32 ahead/0 behind, 9 paths; Architecture, Commerce and Privacy Governance passed, container build still in progress at snapshot; Commerce 182 passed and PostgreSQL audit/restore probes passed. PR #385 pre-update head a7e1c808ce82e02923ffdfef74439b95004a79ba: 11 ahead/0 behind, 1 path, architecture 1/1 passed. PR #365 head 65cb30e3eaa05ff1a7df3096192e0e8f478c9470: 77 ahead/0 behind, 136 paths, exact-head CI 24/24 passed. No independent APPROVED review is recorded on any open PR. Main is unprotected and no rulesets exist. All 23 fixed release gates remain blocked; no production provider, managed DB, deployment or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded."
+    "2026-12-01 evening execution refresh: 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented. Main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. PR #386 head 7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98: 8 ahead/0 behind, 2 paths, 4/4 exact-head workflows passed, Commerce 183 passed. PR #381 head 5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1: 32 ahead/0 behind, 9 paths; Architecture, Commerce and Privacy Governance passed, container build still in progress at snapshot; Commerce 182 passed and PostgreSQL audit/restore probes passed. PR #385 pre-update head a7e1c808ce82e02923ffdfef74439b95004a79ba: 11 ahead/0 behind, 1 path, architecture 1/1 passed. PR #365 head 65cb30e3eaa05ff1a7df3096192e0e8f478c9470: 77 ahead/0 behind, 136 paths, exact-head CI 24/24 passed. No independent APPROVED review is recorded on any open PR. Main is unprotected and no rulesets exist. All 23 fixed release gates remain blocked; no production provider, managed DB, deployment or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded.",
+    "2026-12-01 commit-SHA ledger: exact unique commit SHA/message sets are now recorded for all four open PRs (129 distinct commits, zero overlap), closed PR #367 (9 register-only commits; content-equivalent in PR #385; source branch preserved), and six pending high-impact branches (135 commits across DSI Android, DSI P0, Complementer, Shopify compensation review, Vision pose integrity and rollback evidence). The six pending branches remain pending for the recorded provenance, physical-device, integration or fixed-scope reasons; listing their SHAs is not acceptance.",
+    "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied."
   ],
   "orphan_batch": [
     {
@@ -432,7 +434,22 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
       "disposition_reason": "The audit register is preserved in draft PR #385. This row records the pre-update self-head (11 ahead/0 behind, one path); the live PR head after the next register commit is authoritative. Independent review remains pending.",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "14d856d0724de167963d293d910b752d9f3fb124",
+        "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
+        "ea828c3272ab2018a085aff23d440800a9d49bfd",
+        "c6d4ad5428b251e2f73e70419f50c9deba063476",
+        "636bf69ef5836072154cc780ceee76c43dc16d7f",
+        "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
+        "17ed49d905a1b28f5f3f5045d78e196981721e03",
+        "a8d5680188a90c0f3af867f14a7478f56704ae93",
+        "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
+        "785e62b408a30b134bb20090eae09ca46c2b6765",
+        "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+        "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c"
+      ],
+      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -2344,7 +2361,7 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 46,
-      "changed_files_count": 24,
+      "changed_files_count": 26,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass.",
@@ -2355,7 +2372,56 @@
         "apps/dsi-android-capture/docs/PHYSICAL_DEVICE_TEST_MATRIX.md on branch: execution state BLOCKED / NOT RUN; no physical Android device, Google Play installation context or live Play Integrity credentials were attached.",
         "services/vision-intelligence/app/dsi_capture_verification.py on branch: server-side verification contract exists, but mocked/unit contract tests are not live Google Play Integrity or physical-device proof.",
         "Current main has not adopted the Android SDK/verifier branch; preserve as a candidate pending device evidence and policy review."
-      ]
+      ],
+      "unique_commit_shas": [
+        "d32be5d5c4e3aff40d9830996556004564044de0",
+        "17ccf2670183f6617fc8e14616d31b38cd52a33f",
+        "db0d281e2ea948ff6db148d47ccfc29cad8b66fa",
+        "a4f7efcd800962b86b8ecc2fb534b009d928ec54",
+        "5542e40ec5edb919998aab1a4161d787318ede70",
+        "4217e49b2ffef5b19f73ca36f58946b477482807",
+        "f67e1afb3ee0d9954a1d9a6ea77067ca045cd799",
+        "948c370575e2ef81096acac61bc58499975c5195",
+        "570bda7b4eebed5ca8fec651207fc75278bd8730",
+        "b5123a825e41bbd442d457799e3a126db703a9e8",
+        "9847e5a61abaecdbcd0511322cf1ac1698c70773",
+        "cf00f1436c66f65666b81e1f636648821d8b313d",
+        "5d41dd002a59a89fb86452bc84f35eed65927ec4",
+        "271a4c9ba526c9ca38249a833a19bf88706e209f",
+        "d699f4bf7835214b0c7de77977626c4d5ae1fca0",
+        "a4020b2a1336045e6e2509e2be38db3bdc2972a2",
+        "93ec96cc62ebed8a11fc75cfb8c0ac108757917d",
+        "2676bc10f27e335cd5cb013038cdf1c6ecc0b3bf",
+        "df5fd49af7bf3bed17b42aa1ec194053c5cae1d0",
+        "38c69edab0df373f4f451284be4fccab1c506a95",
+        "6794ffe51a6895664a86672c17c312f465f42c26",
+        "149bfbffdcc1000db1e28a2a62926e5e1febc237",
+        "828982da3a60ddc1bd363f95017ca7961edd431f",
+        "296c19fc04e55b19285d7a012eb18e20216e2e7a",
+        "68b4be91ece3b35b69481301c8a4a518247c30d5",
+        "03a4d558079c71f593c4c237bbe44e54863a68c6",
+        "efff758daa39f06c4ca9d8e9afb032aff0f0d3bf",
+        "138b7b3c762923e1052c807a04ab3778fcbc4816",
+        "857a03a190e73f5a4e3910e1caa95271a837a4d8",
+        "038c89b31be238539171868b0697604260ad55fc",
+        "15c3aa9ca3f482ae62567b8dd79c52703df3a9fc",
+        "d59648cbccc5451eb3093a878f55bca5e5bc5362",
+        "4eaccb56b65b7ef7a7a8059442d99316adc98bed",
+        "adc0bd1dc23cfba8a8e7c9693ca4beb33c86a096",
+        "e4249c4ece40fe6a5e6f1688f1882eae8792c0ca",
+        "d67be6223741d855adafde711002c88cbb109c4e",
+        "0bce934b95a46805c03cf7c0475508f326017e91",
+        "13b03e7b0f3b15462b2fffbc1b3ac5acef95795b",
+        "de13117ae76ded6fea7f42ec1d7d11b7b3ecdd45",
+        "6410e98085dfd2355d56a5cdd844633f821c73ac",
+        "9bf789dc4f038f120aa71fde0843ae782b4e8cb6",
+        "ee3993369768d7957a8cc7fdf92927d258bd98c9",
+        "49c23c721087805bdece0b4f9f93b1b6000ba237",
+        "f281674b3fbf994c775e8279989077a518b07b14",
+        "98986a0bd5319a898833bf9e1f164c3ff3003e3b",
+        "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "feat/dsi-calibrated-color-measurement",
@@ -2439,7 +2505,7 @@
       "last_activity_source": "branch-head timestamp not yet fetched",
       "associated_prs": [],
       "unique_commits_vs_main": 41,
-      "changed_files_count": 25,
+      "changed_files_count": 27,
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete.",
@@ -2450,7 +2516,51 @@
         ".gitmodules on branch: adds https://github.com/android/keyattestation.git; exact submodule commit, license compatibility and reproducible vendoring need verification before integration.",
         "services/vision-intelligence/dsi-capture-verifier.example.env on branch: requires production package/signing identity, private Identity Learning credentials, and server-side Google Play Integrity credentials not supplied by Android clients.",
         "Physical-device acceptance protocol requires camera/result timestamp binding, Android Key Attestation, Play Integrity, replay/deletion and calibrated colour protocol; all matrix rows are NOT RUN."
-      ]
+      ],
+      "unique_commit_shas": [
+        "d32be5d5c4e3aff40d9830996556004564044de0",
+        "17ccf2670183f6617fc8e14616d31b38cd52a33f",
+        "db0d281e2ea948ff6db148d47ccfc29cad8b66fa",
+        "a4f7efcd800962b86b8ecc2fb534b009d928ec54",
+        "5542e40ec5edb919998aab1a4161d787318ede70",
+        "4217e49b2ffef5b19f73ca36f58946b477482807",
+        "f67e1afb3ee0d9954a1d9a6ea77067ca045cd799",
+        "948c370575e2ef81096acac61bc58499975c5195",
+        "570bda7b4eebed5ca8fec651207fc75278bd8730",
+        "b5123a825e41bbd442d457799e3a126db703a9e8",
+        "50eb7b155f0c39446fbe21f97a7de81a2265b8f4",
+        "430db0f367a9ce505e3a8afd5b72feb7d6f2259a",
+        "34c6fa0854deab019748c042e4cb20cf054f88f0",
+        "9b5ca3dbeef7125dab31222bae3617456b7617d2",
+        "08ad3f5de5c59e5aa5f14a20e98d02f395e10794",
+        "851c03cfe8d2035632d84bb4d0042ffeef6bc523",
+        "2bc1f6320dc51c30aeb0653d093aa9d376b37dc4",
+        "4e9df9ae325cfeb2e6950cef707cb8eddf3e35d4",
+        "cc0bab317369d637768e0589f590ec8b58a4ac28",
+        "3fdc8fa2ae1854ae9f6632642602d8c117e3842e",
+        "8793319bf6eabf72a5e73ac00153795ecf51f297",
+        "54a83e8a8dbea4a3ef9cb981e75f7f427d3c7ccd",
+        "cb9273998628126a044faf24a6a0379067385e73",
+        "b091ffd28f1dfd39b06add1f5863f790bc46e26a",
+        "2d5c77751ef1e065b88bc39ca1c4dd6d847105b8",
+        "2eb55be6b99adbda74bc1f193ef86b80ea6a0a2e",
+        "80660f9ceabe51decc78cdc84a4f9395a2bdff43",
+        "8a8e0501d347df90e0703848a89ee5e5810df62e",
+        "3413cdc9315a3dc2a2c4ba4881a720f57a88da79",
+        "c56f18d08e39fc0745cd73ab2c7873f52ca040fe",
+        "514d3283ff8c73229282cef386539c5f864d9a1b",
+        "b652dd400345a088e256c6ffbdc09439888571e0",
+        "35a38d26f52a09d9bfbb83ea1b7668fcf937c614",
+        "3d16094b000ca110524b578925fcb338487df93c",
+        "f59ffd8518cb7fde7ce201950412634d02949ec1",
+        "f3aff79837632b755db78dc2daaae163dc562a7b",
+        "7ec0322d7d554304bcbc5f064b1cba5acbf96640",
+        "eed9f6c75e401b504ad652c30085f64fae2ee7a0",
+        "3f8d17cd6c6693055576b2601bacb5d930395089",
+        "a03d7f1fe277281de54e7921679dca132f453fd0",
+        "509eca0f43595e16c95fb04c20781f9fc4fcd3e2"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "feat/dsi-perception-and-consent-integration",
@@ -3295,7 +3405,87 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 365,
       "disposition_reason": "Open draft PR #365 preserves 77 unique commits and 136 net changed paths relative to canonical main (GitHub PR history reports 140 changed files). Exact-head contract/CI passed 30/30, but independent privacy/security approval, rights-cleared held-out datasets, licensed model artifact qualification, live GPU inference, measurement-quality validation and source-to-CDN deletion evidence remain outstanding. Keep draft and feature gates disabled.",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "4a9d4ec3a855f3ac4c717be00028629998663337",
+        "55e651e45a09adc82bc38de451785628694354ed",
+        "3586c5801975290592675c10d4c12e3461b66cc2",
+        "22b49ff35080663de3ee12b7c14e24887f6efe12",
+        "3030f46734791fd386dfab384a09628e3e833155",
+        "454c26223962a4f4dc12107b3da75b7220974390",
+        "5548217199272b68f7e2f2b42c04e222fe33b7f1",
+        "e8e3aeb8e9d5d80a3111c8216907b56791bec1b0",
+        "d8dc9ccafa6ebf0ae57a63d44ebc8449b83be684",
+        "4378e7ac85af6f06974872382b1aa68b65f62121",
+        "50b42bbe770e785c579d855295a2eebd62af27d1",
+        "607ffdfb58f4936cbda1301b9fa564a697a2479c",
+        "db20961601f0a7c8a8547e624a3ebb20b1aafaa9",
+        "f564727d847f4786b0ffd111ba162e800876bb69",
+        "6ef134bd931e4c5aa56333518709b40cf42ef40a",
+        "c553ac663d9d528a0e152aa3440db8eab97a1bca",
+        "0cb570a725a523ed342130411a88739bbd236fb1",
+        "5e0da9a79cdbefe0a23c718876f5f06034c4a0dd",
+        "9d248fc7c06e524452d5715406316a55f49d3e2d",
+        "7d82ada845b06f43c8c34f582c4817da2962af27",
+        "d5a2d780172bc14806e9f0cd06af36d316edb25e",
+        "4dee11061353a2ad2fe47da8286b57674c3b2758",
+        "a27f4b4d5c9c8e04ea67c91664e63cbe057ca79d",
+        "05c7b41f91ce9d5dd024c9b2b07a3022d4900f07",
+        "a202360ee8ccbfcac809e4f07da5fe2f9220126d",
+        "fc6ae63916cee0b0a2bb638fd4025e0d37e50fac",
+        "f643b4cb9fc3fc40ed77d415163316fa58dd645e",
+        "c04f6e9ef9c6959cbd2546859c19cf27c227b3b7",
+        "7ccdc477b088f284d421e37dff8708ee75ecd1ec",
+        "7ab8f42837c38083c02b4c039a38bad7657b4887",
+        "fdc91e51af6373778ac54c8f25f9b67ec0503b73",
+        "e903c2445aab6692ee3e55bc87737b10bcb6d5c3",
+        "daba80b53e1f4b6824009a84f1b2ce19562397aa",
+        "a9616a764f027d58cffb298535ae07a2655c7243",
+        "c083f8069d973f6ffe06d9fd6570d219a235b95e",
+        "2b2258384daade12d64d271e291f66b507e2575e",
+        "74e76d9ab19972c801e932b5da24ddfde5516b2f",
+        "d7924da17b4ac2996e91351765ba0490ab6574f4",
+        "c32ce629a8486f0e9508b298d05892d783382793",
+        "407c7e19c601a2c7c523b90d2ae545cec58989dc",
+        "fac727634c98b56879364b0747f82ea06ca34257",
+        "c57a8dd2cb8dee42b141067904c9655f3800855b",
+        "0461afed2df84ddb438c63676d87f2b3bec8c479",
+        "d037f6e099befdd0db100f749c0fae90fad6c9b5",
+        "33a54c1b32cdd97ccc3201ab221dbd2db4fca956",
+        "91c6a7eb5c8fb9b8f0e5bf5adb118255332f02f9",
+        "97b403f57878d0fee93b70a3c789d8a63e6d90e3",
+        "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
+        "c7b5c5aa1b3863195231f42d7a92d323dfaf484a",
+        "c614b0fa3dd27b9a997a3e96187f9e640f302e75",
+        "d2e7dc678b9d15a9b94e14a6ce6ac17412a1c3b0",
+        "3e5209f9189fec89bd4c4370c382e6442c9b9870",
+        "6bcec79bce15a939999deabc91ae037cc0029d41",
+        "a3697480f3d64a3c5c48987244159241646c1549",
+        "f405766af4194391a8d92f9dbe4e4b63ef7c2a5f",
+        "f90a2f50bc73bb66ffac17c240f79066a5be8d41",
+        "500afe59d6104c727b1e415983b85eff86b8b286",
+        "d0d72da94ae7344a46b1b51622803ef55011cd7c",
+        "0f329e598c529771882da334c7d99e268ee7ebb4",
+        "4e99d0689d78bd207b98f9aed6392e472eeb41c2",
+        "8b791ab1fb40b2f9b7572dbc5805858a9f85024b",
+        "d833e04a31f93b07b4d1548ebddd84286c51c188",
+        "58c1500a60392adecff585534fde81c7bc0104f8",
+        "a9a04ea09b81a6b2106e40bceb29e96023c6361d",
+        "fa56ba398168968d565577a383e736b2a8470a65",
+        "e151a59e5a6adffa4832a61f8b3496e8c3936248",
+        "8a0950ff121743827ea66bf6a803e5ed949eb768",
+        "f2522ef4d862816686f10cf1ba35d3ae79e24dda",
+        "d5c01b67f35347752f3168985ab9c7f28c2badda",
+        "c4b8b5fe710f0011f5b1bf6ef4ddff3ce6109100",
+        "591685992bff52f858f2629f23f1ec06c0b2070c",
+        "a3aaf96991831dfe9826a939c1b029721ca8038e",
+        "b413381d3d1ef1216e0f501dbed3e1116048c32e",
+        "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
+        "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
+        "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
+        "65cb30e3eaa05ff1a7df3096192e0e8f478c9470"
+      ],
+      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
     },
     {
       "branch": "feat/vton-maskless-flat-lay-2026-11-21",
@@ -4284,7 +4474,33 @@
         "docs/product/cirvanna-master-product-engineering-checklist.md on main leaves optional Complementer suggestions and Upgrade my look mode into Twin/Try-On unchecked.",
         "README.md on main defines Complementer as optional/advisory and not an authority over Catalog/Commerce product truth, NPL, FCI or CAL.",
         "No independent evaluation evidence establishes aesthetic-fit calibration, preference-feedback quality, product-claim rights or safe skin-scenario behavior."
-      ]
+      ],
+      "unique_commit_shas": [
+        "3835f8add5d4cab0ff6e88f426a82561482b1c36",
+        "c3b72d7df4f4c5698202ea41379f75e205390da0",
+        "81264e2224441a308ca0b3dac488ef6865bb0ce9",
+        "de1ffab05578b1d7fea6005929bfc7d363aa1c04",
+        "c08b96c2d19e725878048749b1fdaf1f7171244f",
+        "c418413bcd78d14e36fcd275595245dd1a0ffd5f",
+        "83cd8261713fdebc0c478e35bcc2f320b3b89259",
+        "a146d57e63d94d36906d423961b038db5d316569",
+        "6c40ba824e6e6b1a05398b0612a1f07f754810bb",
+        "f4819d956261a69648cf7f8bd5a6648a8a0146a8",
+        "e3b874a9f851c81a9ad26a26b55387ab8e504afe",
+        "eceeedc1ff37bf29a8c8d207a017f4569dcff539",
+        "8a046fbc0d5ceac938b2fe277d2e47a31b742ad5",
+        "59b8e889e776c212534efe38490632f7f64ac966",
+        "5ad128a7102b9c6ea18b7647b98165f69404c713",
+        "16b6954050efa22f1d783df103054e27a4f38f8d",
+        "1397a5372b76700176e5fdb640966b2032dd7919",
+        "664d914aa6977d586d1cf95f66e345e93fce0b1b",
+        "b7f6a7523d6e094cd21c66c9f005587fd1c90809",
+        "4866f14b92af53f17e6a45770fb720e1177b47dd",
+        "d82dd01156f3523414a9ff0e9d2937d8e693724b",
+        "151caa8dca4e632cd1ec775501707d3b3cac9825",
+        "16aab548ed9dc4dd5a42542cc195dba007f58297"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "feature/complete-appearance-transformation",
@@ -5803,7 +6019,42 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 381,
       "disposition_reason": "Thirty-two unique commits are preserved in open PR #381 (32 ahead/0 behind, nine net paths). Architecture, Commerce and Privacy Governance checks passed; container image build remained in progress at the evidence snapshot. PostgreSQL audit immutability and restore probes passed; independent human review remains pending.",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
+        "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
+        "3f3514d9ee7f3746606eb28637c1b72a38516922",
+        "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
+        "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
+        "6ca8142691503d2728d1479b67744bbf9666080e",
+        "712b9913f22376302a3e875651b84229442358ba",
+        "9b4a64046a03153d3d722f945ef7977ce71a33ec",
+        "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
+        "9f97460cfced8cf05c4a81572ce828f4753a210d",
+        "67925ec400dbee9f61392499246e57f557f73a21",
+        "fe33d736bd68f556e1e4f4b911538495ad28f936",
+        "43c107acb4bbb78f6973310e362e6227072cab9a",
+        "b7960a8593951260000ce50a6809435a5c0345f9",
+        "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
+        "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
+        "27e1ddeeaddced302e2872ab17752f18dc485a59",
+        "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
+        "0e9538af8120f9d6db60811512bb0de0d075ca48",
+        "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
+        "708e64093c04b44c47cbbaef9a8af492e8774867",
+        "8788727cec956a7c8ac58cb8e447a1259780712f",
+        "289ff5fa28958252979e72d30f817a9683ba5532",
+        "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
+        "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
+        "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+        "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
+        "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
+        "351024d8a117d419d5666e917e51ed9299d3997b",
+        "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
+        "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
+        "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1"
+      ],
+      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
     },
     {
       "branch": "fix/commerce-provider-evidence-regressions-2026-11-21",
@@ -6364,7 +6615,18 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 386,
       "disposition_reason": "Eight unique commits are preserved in open PR #386 (8 ahead/0 behind, two net paths). Exact-head CI passed 4/4; independent human review and Shopify sandbox evidence remain pending.",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "0ba8a01fdea425ea976a24a46fff385423be2b9a",
+        "03ff29d98e758a5c0e3701d10a9423729964e437",
+        "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
+        "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
+        "c6670c2685130e1d636d3b573efe766ef9a8b523",
+        "6576bfbcc5ef426b09239dd892d70e47bacf1485",
+        "748277afc6f52533eeaad12dc23aeb113902b5ba",
+        "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98"
+      ],
+      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
     },
     {
       "branch": "fix/shopify-compensation-review-2026-11-21",
@@ -6384,7 +6646,25 @@
         "Branch list_manual_review_queue filters on delivered_at IS NULL and acknowledge_manual_review_event mutates delivered_at, conflating webhook delivery with human acknowledgment.",
         "Current main docs/commerce/shopify-commerce-connector.md documents admin operations alerts, but the Commerce endpoints were absent; PR #381 implements the documented routes with a separate acknowledgment table and keeps underlying refund/fulfillment cases blocked.",
         "PR #381 remains open pending exact-head CI; no merge or production readiness is claimed."
-      ]
+      ],
+      "unique_commit_shas": [
+        "b0758f993112a61e43ec241acda1c23df97293f7",
+        "2c3b91194376b98ab937dffb5d4aa35f80f6a822",
+        "221528435afdb81ca30dfbfe4f475804ddd37b4d",
+        "5e1b961f8ebbe483e6219e727481aca840b7148c",
+        "0edb001d1455c0a1b515640610d89a257ac96d69",
+        "821f24429992120a780a37ef3ce19529c326125d",
+        "2e21d728152579849f83807aa798fb7c49c8b1a0",
+        "14f513a71ab25958d220486d1065b3be7edb35ce",
+        "8bb4c1cef7b1949e5f008a95f8799f2d344e0ef6",
+        "26dd019528a75fe6ff765b9cf6b5d867b767398e",
+        "c7f2c5b6dcca4baaa71c1ef96f954bee96748d4a",
+        "f1c5630ec2fd02cf3de851c7ea98058aef37b688",
+        "8379a3db4ed4904aa4286a7ae0e94b8204d60687",
+        "100df589f9e3c5792aad0644aa06264076ce9956",
+        "69ffde53c173f2a80f595b56cad029c639ebcb08"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "fix/shopify-prepayment-hold-revalidation",
@@ -6740,7 +7020,12 @@
         "The same branch's _pose() still uses model_asset_path after validation, so replacement between hash and MediaPipe reopen remains possible.",
         "PR #365 head e9be688d039ed8e98a43f0576ac65e5dc7cca37f fixes the path TOCTOU by loading a bounded buffer, hashing those exact bytes and using model_asset_buffer.",
         "Current docs/research/model-candidate-register.md does not yet establish the orphan digest's artifact provenance, license or immutable source manifest."
-      ]
+      ],
+      "unique_commit_shas": [
+        "f0d2e22ba765f729b290a2fbdf8a8fa391570fd1",
+        "3d9617348de88319cac07ee4f6842e57bb865b33"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
@@ -8258,7 +8543,19 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
       "disposition_reason": "PR #367 is closed unmerged. Its 9 unique commits all modify the branch-register file; 356/356 branch names from that snapshot are present in active PR #385, and 21 existing rows were refined using newer compare evidence. No runtime code was in its diff. Source branch remains preserved.",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "b73fa4583d74ffc575031a86bf04f35abd655b80",
+        "d3f66f2098fe74a1a2df6fcd85711c85b6202d82",
+        "1b56c4154768ad4d45b0dbec7e283e70a4861b5f",
+        "473f16eb52c513c4465ab83679d588bd019b6c99",
+        "fea6eb7322d9207fc3d0f9f979d4c39f29871297",
+        "926a644c73733907ee632293c9089b69a615c050",
+        "924770411b016023cd15c56e327074e8b84abd28",
+        "5d312e6c63b2869861cb607e2bbd6b62bce55ecf",
+        "a9f9bd5b404ca0c385afc23de94f1f767ba4e4f7"
+      ],
+      "commit_set_status": "enumerated_content_equivalent_in_pr_385_source_branch_preserved"
     },
     {
       "branch": "reconcile/branch-register-mainline-2026-11-30",
@@ -8621,15 +8918,26 @@
     {
       "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
       "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
-      "last_activity_at": null,
-      "last_activity_source": "branch-head timestamp not yet fetched",
+      "last_activity_at": "2026-11-19T10:46:41Z",
+      "last_activity_source": "latest unique branch-head commit timestamp",
       "associated_prs": [],
       "unique_commits_vs_main": 8,
-      "changed_files_count": null,
+      "changed_files_count": 8,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Eight unique commits across the rollback evidence procedure, unexecuted evidence template, validator/tests and release documentation. The branch also changes release-gate acceptance wording; keep pending until the fixed-scope owner reviews that wording and the validator. The template is explicitly not_executed and is not rollback evidence. Source branch preserved.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "824723b078e7f51a168294b944917d65f73bfb5f",
+        "0b8d2791588302f01825d92aa8c639ca493a0be6",
+        "d7cd2aa39868663d5afc0905b59cb9f96b97102c",
+        "8df331c5f532dd069eb2df5db3728ef94af90870",
+        "252d28a02da56f1afece51a8a3c26385a0c8f833",
+        "0cf2209f04baea6038f92b07a7eafb899f82d2a2",
+        "a40ecabf626159b00c015b7f06198f027a72db4b",
+        "fd554fc0def8e36641006466127b2b87c48e8348"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_review"
     },
     {
       "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
@@ -9683,5 +9991,1523 @@
       "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
       "PR #381 container build remained in progress at the snapshot; earlier-head results are not substituted."
     ]
+  },
+  "open_pr_commit_ledger": [
+    {
+      "pr_number": 386,
+      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "preserved_in_active_pr_pending_review",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
+      "unique_commits": [
+        {
+          "sha": "0ba8a01fdea425ea976a24a46fff385423be2b9a",
+          "message": "fix(shopify): reject expired compensation worker leases",
+          "authored_at": "2026-12-01T03:58:41Z"
+        },
+        {
+          "sha": "03ff29d98e758a5c0e3701d10a9423729964e437",
+          "message": "test(shopify): cover expired compensation lease fencing",
+          "authored_at": "2026-12-01T03:58:51Z"
+        },
+        {
+          "sha": "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
+          "message": "test(shopify): reject compensation workers without leases",
+          "authored_at": "2026-12-01T03:59:24Z"
+        },
+        {
+          "sha": "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
+          "message": "test(shopify): normalize persisted lease timestamp in regression",
+          "authored_at": "2026-12-01T04:04:06Z"
+        },
+        {
+          "sha": "c6670c2685130e1d636d3b573efe766ef9a8b523",
+          "message": "fix(shopify): reject expired lease during cancellation response write",
+          "authored_at": "2026-12-01T05:17:50Z"
+        },
+        {
+          "sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
+          "message": "test(shopify): cover expired and missing response leases",
+          "authored_at": "2026-12-01T05:17:53Z"
+        },
+        {
+          "sha": "748277afc6f52533eeaad12dc23aeb113902b5ba",
+          "message": "fix(shopify): preserve a reclaimed compensation lease on ambiguous cancel",
+          "authored_at": "2026-12-01T16:40:55Z"
+        },
+        {
+          "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+          "message": "fix(shopify): fence compensation error cleanup by lease owner",
+          "authored_at": "2026-12-01T16:43:52Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 381,
+      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "changed_paths": 9,
+      "disposition": "preserved_in_active_pr_pending_review",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
+      "unique_commits": [
+        {
+          "sha": "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
+          "message": "feat(commerce): add durable admin manual-review inbox",
+          "authored_at": "2026-11-30T12:48:34Z"
+        },
+        {
+          "sha": "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
+          "message": "feat(commerce): migrate manual-review acknowledgment audit",
+          "authored_at": "2026-11-30T12:48:42Z"
+        },
+        {
+          "sha": "3f3514d9ee7f3746606eb28637c1b72a38516922",
+          "message": "test(commerce): cover admin manual-review inbox and acknowledgment",
+          "authored_at": "2026-11-30T12:48:57Z"
+        },
+        {
+          "sha": "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
+          "message": "docs(commerce): document admin operations alert inbox",
+          "authored_at": "2026-11-30T12:49:07Z"
+        },
+        {
+          "sha": "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
+          "message": "docs(shopify): clarify operations alert delivery and acknowledgment",
+          "authored_at": "2026-11-30T12:49:18Z"
+        },
+        {
+          "sha": "6ca8142691503d2728d1479b67744bbf9666080e",
+          "message": "docs(ops): document manual-review inbox and unresolved alert gates",
+          "authored_at": "2026-11-30T12:49:29Z"
+        },
+        {
+          "sha": "712b9913f22376302a3e875651b84229442358ba",
+          "message": "docs(release): require Commerce manual-review audit migration",
+          "authored_at": "2026-11-30T12:49:42Z"
+        },
+        {
+          "sha": "9b4a64046a03153d3d722f945ef7977ce71a33ec",
+          "message": "fix(commerce): restrict outbox claims to Sync-supported events",
+          "authored_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "sha": "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
+          "message": "test(commerce): restrict Sync outbox to supported event types",
+          "authored_at": "2026-11-30T12:50:31Z"
+        },
+        {
+          "sha": "9f97460cfced8cf05c4a81572ce828f4753a210d",
+          "message": "test(commerce): keep fulfillment blocked after alert acknowledgment",
+          "authored_at": "2026-11-30T12:51:05Z"
+        },
+        {
+          "sha": "67925ec400dbee9f61392499246e57f557f73a21",
+          "message": "perf(commerce): index operations alert inbox lookup",
+          "authored_at": "2026-11-30T12:51:12Z"
+        },
+        {
+          "sha": "fe33d736bd68f556e1e4f4b911538495ad28f936",
+          "message": "perf(commerce): index manual-review event inbox lookup",
+          "authored_at": "2026-11-30T12:51:19Z"
+        },
+        {
+          "sha": "43c107acb4bbb78f6973310e362e6227072cab9a",
+          "message": "test(commerce): assert webhook delivery remains recorded",
+          "authored_at": "2026-11-30T12:51:39Z"
+        },
+        {
+          "sha": "b7960a8593951260000ce50a6809435a5c0345f9",
+          "message": "test(commerce): close manual-review test sessions",
+          "authored_at": "2026-11-30T12:52:35Z"
+        },
+        {
+          "sha": "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
+          "message": "test(commerce): reference Shopify compensation model correctly",
+          "authored_at": "2026-11-30T12:53:40Z"
+        },
+        {
+          "sha": "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
+          "message": "ci(commerce): verify restored migration head 20261130_0017",
+          "authored_at": "2026-11-30T12:59:01Z"
+        },
+        {
+          "sha": "27e1ddeeaddced302e2872ab17752f18dc485a59",
+          "message": "docs(shopify): require latest Commerce migration head",
+          "authored_at": "2026-11-30T12:59:11Z"
+        },
+        {
+          "sha": "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
+          "message": "test(commerce): expect manual-review migration schema head",
+          "authored_at": "2026-11-30T12:59:27Z"
+        },
+        {
+          "sha": "0e9538af8120f9d6db60811512bb0de0d075ca48",
+          "message": "test(commerce): import Shopify compensation models in test",
+          "authored_at": "2026-11-30T13:01:23Z"
+        },
+        {
+          "sha": "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
+          "message": "merge: reconcile Commerce operations inbox with current main",
+          "authored_at": "2026-11-30T14:40:40Z"
+        },
+        {
+          "sha": "708e64093c04b44c47cbbaef9a8af492e8774867",
+          "message": "fix(commerce): enforce manual-review acknowledgement immutability",
+          "authored_at": "2026-12-01T04:26:49Z"
+        },
+        {
+          "sha": "8788727cec956a7c8ac58cb8e447a1259780712f",
+          "message": "test(commerce): verify restored manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:17Z"
+        },
+        {
+          "sha": "289ff5fa28958252979e72d30f817a9683ba5532",
+          "message": "test(commerce): verify SQLite manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:29Z"
+        },
+        {
+          "sha": "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
+          "message": "fix(commerce): paginate manual review operations inbox",
+          "authored_at": "2026-12-01T05:39:56Z"
+        },
+        {
+          "sha": "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
+          "message": "test(commerce): cover operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:10Z"
+        },
+        {
+          "sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+          "message": "docs(commerce): document operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:25Z"
+        },
+        {
+          "sha": "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
+          "message": "fix(commerce): use stable cursor pagination for operations inbox",
+          "authored_at": "2026-12-01T05:54:03Z"
+        },
+        {
+          "sha": "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
+          "message": "test(commerce): cover stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:24Z"
+        },
+        {
+          "sha": "351024d8a117d419d5666e917e51ed9299d3997b",
+          "message": "docs(commerce): document stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:35Z"
+        },
+        {
+          "sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
+          "message": "fix(commerce): normalize operations cursor timestamps",
+          "authored_at": "2026-12-01T05:55:36Z"
+        },
+        {
+          "sha": "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
+          "message": "test(commerce): verify manual-review audit immutability after PostgreSQL restore",
+          "authored_at": "2026-12-01T16:49:25Z"
+        },
+        {
+          "sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+          "message": "chore(commerce): annotate audit verifier types",
+          "authored_at": "2026-12-01T16:49:42Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 385,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "head_sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 12,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "preserved_in_active_pr_pending_review",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
+      "unique_commits": [
+        {
+          "sha": "14d856d0724de167963d293d910b752d9f3fb124",
+          "message": "docs(audit): refresh branch register to 371 remote heads",
+          "authored_at": "2026-11-30T15:08:04Z"
+        },
+        {
+          "sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
+          "message": "audit: disposition 14 superseded branch-register snapshots",
+          "authored_at": "2026-11-30T18:55:13Z"
+        },
+        {
+          "sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
+          "message": "docs(audit): refresh branch register to 373 remote heads",
+          "authored_at": "2026-12-01T05:20:32Z"
+        },
+        {
+          "sha": "c6d4ad5428b251e2f73e70419f50c9deba063476",
+          "message": "docs(audit): record exact-head Shopify lease fix review state",
+          "authored_at": "2026-12-01T05:29:35Z"
+        },
+        {
+          "sha": "636bf69ef5836072154cc780ceee76c43dc16d7f",
+          "message": "docs(audit): refresh PR 381 branch head and validation",
+          "authored_at": "2026-12-01T05:42:22Z"
+        },
+        {
+          "sha": "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
+          "message": "docs(audit): record rejected redaction experiment",
+          "authored_at": "2026-12-01T05:50:27Z"
+        },
+        {
+          "sha": "17ed49d905a1b28f5f3f5045d78e196981721e03",
+          "message": "docs(audit): reconcile latest PR heads and 374 branches",
+          "authored_at": "2026-12-01T05:51:17Z"
+        },
+        {
+          "sha": "a8d5680188a90c0f3af867f14a7478f56704ae93",
+          "message": "docs(audit): refresh PR 381 cursor-pagination head",
+          "authored_at": "2026-12-01T05:55:18Z"
+        },
+        {
+          "sha": "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
+          "message": "docs(audit): record PR 381 final cursor head",
+          "authored_at": "2026-12-01T05:56:20Z"
+        },
+        {
+          "sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
+          "message": "docs(audit): refresh midday branch and PR evidence",
+          "authored_at": "2026-12-01T10:00:59Z"
+        },
+        {
+          "sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+          "message": "docs(audit): correct net branch deltas for open PRs",
+          "authored_at": "2026-12-01T10:03:38Z"
+        },
+        {
+          "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+          "message": "docs(audit): reconcile evening branch and acceptance evidence",
+          "authored_at": "2026-12-01T16:56:34Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 365,
+      "branch": "feat/visual-privacy-drafts-2026-11-28",
+      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 77,
+      "behind_by": 0,
+      "changed_paths": 136,
+      "disposition": "preserved_in_active_pr_pending_review",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+      "unique_commits": [
+        {
+          "sha": "4a9d4ec3a855f3ac4c717be00028629998663337",
+          "message": "feat(cvi): rebase proprietary visual model foundation onto current main",
+          "authored_at": "2026-11-28T17:54:06Z"
+        },
+        {
+          "sha": "55e651e45a09adc82bc38de451785628694354ed",
+          "message": "fix(eval): keep Try-On evaluator imports lightweight",
+          "authored_at": "2026-11-28T17:55:30Z"
+        },
+        {
+          "sha": "3586c5801975290592675c10d4c12e3461b66cc2",
+          "message": "Integrate Visual Intelligence and image-safety draft work",
+          "authored_at": "2026-11-28T18:07:14Z"
+        },
+        {
+          "sha": "22b49ff35080663de3ee12b7c14e24887f6efe12",
+          "message": "perf(bff): reuse pooled transport for PNELLY discovery",
+          "authored_at": "2026-11-28T18:09:07Z"
+        },
+        {
+          "sha": "3030f46734791fd386dfab384a09628e3e833155",
+          "message": "feat(twin): seal held-out scans for independent evaluation",
+          "authored_at": "2026-11-28T18:48:48Z"
+        },
+        {
+          "sha": "454c26223962a4f4dc12107b3da75b7220974390",
+          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
+          "authored_at": "2026-11-28T18:50:31Z"
+        },
+        {
+          "sha": "5548217199272b68f7e2f2b42c04e222fe33b7f1",
+          "message": "feat(look-it): add held-out detector inference and AP evaluation",
+          "authored_at": "2026-11-28T18:56:31Z"
+        },
+        {
+          "sha": "e8e3aeb8e9d5d80a3111c8216907b56791bec1b0",
+          "message": "fix(click-it): revalidate training corpus provenance at evaluation",
+          "authored_at": "2026-11-28T18:58:29Z"
+        },
+        {
+          "sha": "d8dc9ccafa6ebf0ae57a63d44ebc8449b83be684",
+          "message": "feat(vton): seal test split and add independent evaluation",
+          "authored_at": "2026-11-28T19:04:31Z"
+        },
+        {
+          "sha": "4378e7ac85af6f06974872382b1aa68b65f62121",
+          "message": "fix(vton): keep dataset validation lightweight for evaluator tests",
+          "authored_at": "2026-11-29T05:11:32Z"
+        },
+        {
+          "sha": "50b42bbe770e785c579d855295a2eebd62af27d1",
+          "message": "fix(twin): reserve held-out scans for independent evaluation",
+          "authored_at": "2026-11-29T05:15:08Z"
+        },
+        {
+          "sha": "607ffdfb58f4936cbda1301b9fa564a697a2479c",
+          "message": "feat(twin): add independent held-out geometry evaluator",
+          "authored_at": "2026-11-29T05:17:39Z"
+        },
+        {
+          "sha": "db20961601f0a7c8a8547e624a3ebb20b1aafaa9",
+          "message": "docs(twin): seal held-out evaluation and wire evaluator CI",
+          "authored_at": "2026-11-29T05:18:25Z"
+        },
+        {
+          "sha": "f564727d847f4786b0ffd111ba162e800876bb69",
+          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
+          "authored_at": "2026-11-29T05:19:25Z"
+        },
+        {
+          "sha": "6ef134bd931e4c5aa56333518709b40cf42ef40a",
+          "message": "ci(cvi): install pinned numpy for evaluation test suite",
+          "authored_at": "2026-11-29T05:20:55Z"
+        },
+        {
+          "sha": "c553ac663d9d528a0e152aa3440db8eab97a1bca",
+          "message": "ci(cvi): keep retrieval contract job dependency-light",
+          "authored_at": "2026-11-29T05:23:57Z"
+        },
+        {
+          "sha": "0cb570a725a523ed342130411a88739bbd236fb1",
+          "message": "feat(cvi): share canonical Ed25519 attestation verification",
+          "authored_at": "2026-11-29T05:28:49Z"
+        },
+        {
+          "sha": "5e0da9a79cdbefe0a23c718876f5f06034c4a0dd",
+          "message": "refactor(cvi): use shared attestation verifier in worker",
+          "authored_at": "2026-11-29T05:29:07Z"
+        },
+        {
+          "sha": "9d248fc7c06e524452d5715406316a55f49d3e2d",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:20Z"
+        },
+        {
+          "sha": "7d82ada845b06f43c8c34f582c4817da2962af27",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:22Z"
+        },
+        {
+          "sha": "d5a2d780172bc14806e9f0cd06af36d316edb25e",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:24Z"
+        },
+        {
+          "sha": "4dee11061353a2ad2fe47da8286b57674c3b2758",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:25Z"
+        },
+        {
+          "sha": "a27f4b4d5c9c8e04ea67c91664e63cbe057ca79d",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:27Z"
+        },
+        {
+          "sha": "05c7b41f91ce9d5dd024c9b2b07a3022d4900f07",
+          "message": "security(vton): require signed per-sample masking attestations",
+          "authored_at": "2026-11-29T05:30:18Z"
+        },
+        {
+          "sha": "a202360ee8ccbfcac809e4f07da5fe2f9220126d",
+          "message": "security(vton): verify signed privacy receipts before training and evaluation",
+          "authored_at": "2026-11-29T05:30:35Z"
+        },
+        {
+          "sha": "fc6ae63916cee0b0a2bb638fd4025e0d37e50fac",
+          "message": "security(vton): verify signed privacy receipts before training and evaluation",
+          "authored_at": "2026-11-29T05:30:37Z"
+        },
+        {
+          "sha": "f643b4cb9fc3fc40ed77d415163316fa58dd645e",
+          "message": "test(vton): verify signed preprocessing consent and masking attestations",
+          "authored_at": "2026-11-29T05:31:42Z"
+        },
+        {
+          "sha": "c04f6e9ef9c6959cbd2546859c19cf27c227b3b7",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:15Z"
+        },
+        {
+          "sha": "7ccdc477b088f284d421e37dff8708ee75ecd1ec",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:17Z"
+        },
+        {
+          "sha": "7ab8f42837c38083c02b4c039a38bad7657b4887",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:19Z"
+        },
+        {
+          "sha": "fdc91e51af6373778ac54c8f25f9b67ec0503b73",
+          "message": "docs(vton): add signed preprocessing attestation template",
+          "authored_at": "2026-11-29T05:32:21Z"
+        },
+        {
+          "sha": "e903c2445aab6692ee3e55bc87737b10bcb6d5c3",
+          "message": "security(vton): bind held-out evaluation to signed preprocessing receipts",
+          "authored_at": "2026-11-29T05:33:29Z"
+        },
+        {
+          "sha": "daba80b53e1f4b6824009a84f1b2ce19562397aa",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:40Z"
+        },
+        {
+          "sha": "a9616a764f027d58cffb298535ae07a2655c7243",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:42Z"
+        },
+        {
+          "sha": "c083f8069d973f6ffe06d9fd6570d219a235b95e",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:44Z"
+        },
+        {
+          "sha": "2b2258384daade12d64d271e291f66b507e2575e",
+          "message": "build(vton): pin signed dataset contract test dependencies",
+          "authored_at": "2026-11-29T05:34:33Z"
+        },
+        {
+          "sha": "74e76d9ab19972c801e932b5da24ddfde5516b2f",
+          "message": "ci(vton): use pinned privacy contract test dependencies",
+          "authored_at": "2026-11-29T05:34:35Z"
+        },
+        {
+          "sha": "d7924da17b4ac2996e91351765ba0490ab6574f4",
+          "message": "security(vton): bind preprocessing receipts into dataset manifest",
+          "authored_at": "2026-11-29T05:35:49Z"
+        },
+        {
+          "sha": "c32ce629a8486f0e9508b298d05892d783382793",
+          "message": "test(vton): bind signed receipts in dataset fixture manifest",
+          "authored_at": "2026-11-29T05:35:58Z"
+        },
+        {
+          "sha": "407c7e19c601a2c7c523b90d2ae545cec58989dc",
+          "message": "docs(vton): bind preprocessing receipts in dataset manifest template",
+          "authored_at": "2026-11-29T05:36:05Z"
+        },
+        {
+          "sha": "fac727634c98b56879364b0747f82ea06ca34257",
+          "message": "security(vton): emit signed preprocessing provenance in evaluation report",
+          "authored_at": "2026-11-29T05:36:18Z"
+        },
+        {
+          "sha": "c57a8dd2cb8dee42b141067904c9655f3800855b",
+          "message": "security(vton): require training and evaluation receipt provenance match",
+          "authored_at": "2026-11-29T05:36:32Z"
+        },
+        {
+          "sha": "0461afed2df84ddb438c63676d87f2b3bec8c479",
+          "message": "test(vton): bind signed receipts through artifact qualification chain",
+          "authored_at": "2026-11-29T05:36:44Z"
+        },
+        {
+          "sha": "d037f6e099befdd0db100f749c0fae90fad6c9b5",
+          "message": "docs(vton): document signed receipt provenance chain",
+          "authored_at": "2026-11-29T05:37:02Z"
+        },
+        {
+          "sha": "33a54c1b32cdd97ccc3201ab221dbd2db4fca956",
+          "message": "test(vton): cover receipt digest and revocation fail-closed paths",
+          "authored_at": "2026-11-29T05:37:23Z"
+        },
+        {
+          "sha": "91c6a7eb5c8fb9b8f0e5bf5adb118255332f02f9",
+          "message": "refactor(vton): defer cryptographic validator import until evaluation",
+          "authored_at": "2026-11-29T05:38:34Z"
+        },
+        {
+          "sha": "97b403f57878d0fee93b70a3c789d8a63e6d90e3",
+          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
+          "authored_at": "2026-11-29T05:38:48Z"
+        },
+        {
+          "sha": "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
+          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
+          "authored_at": "2026-11-29T05:38:50Z"
+        },
+        {
+          "sha": "c7b5c5aa1b3863195231f42d7a92d323dfaf484a",
+          "message": "Integrate visual privacy drafts with identity CAL and guardian-gated minor masking",
+          "authored_at": "2026-11-29T05:45:00Z"
+        },
+        {
+          "sha": "c614b0fa3dd27b9a997a3e96187f9e640f302e75",
+          "message": "Merge proprietary visual model foundation into visual privacy integration",
+          "authored_at": "2026-11-29T05:56:31Z"
+        },
+        {
+          "sha": "d2e7dc678b9d15a9b94e14a6ce6ac17412a1c3b0",
+          "message": "Rename VTON training test to avoid pytest module collision",
+          "authored_at": "2026-11-29T05:58:44Z"
+        },
+        {
+          "sha": "3e5209f9189fec89bd4c4370c382e6442c9b9870",
+          "message": "reconcile: preserve unique visual model training runtime from PR #361",
+          "authored_at": "2026-11-30T06:29:13Z"
+        },
+        {
+          "sha": "6bcec79bce15a939999deabc91ae037cc0029d41",
+          "message": "reconcile: strengthen Twin held-out evaluation and model runtime contracts from PR #361",
+          "authored_at": "2026-11-30T06:32:14Z"
+        },
+        {
+          "sha": "a3697480f3d64a3c5c48987244159241646c1549",
+          "message": "fix(privacy): require guardian scope in BFF consent receipt validation",
+          "authored_at": "2026-11-30T06:34:51Z"
+        },
+        {
+          "sha": "f405766af4194391a8d92f9dbe4e4b63ef7c2a5f",
+          "message": "test(privacy): reject minor Look It when guardian scope is absent",
+          "authored_at": "2026-11-30T06:34:54Z"
+        },
+        {
+          "sha": "f90a2f50bc73bb66ffac17c240f79066a5be8d41",
+          "message": "fix(privacy): scale face blur radius for high-resolution images",
+          "authored_at": "2026-11-30T06:35:26Z"
+        },
+        {
+          "sha": "500afe59d6104c727b1e415983b85eff86b8b286",
+          "message": "test(privacy): verify face blur scales with detected region",
+          "authored_at": "2026-11-30T06:35:28Z"
+        },
+        {
+          "sha": "d0d72da94ae7344a46b1b51622803ef55011cd7c",
+          "message": "fix(ci): remove duplicate Twin geometry test module name",
+          "authored_at": "2026-11-30T06:38:26Z"
+        },
+        {
+          "sha": "0f329e598c529771882da334c7d99e268ee7ebb4",
+          "message": "fix(privacy): preserve fail-closed deletion reconciliation in visual consolidation",
+          "authored_at": "2026-11-30T06:44:25Z"
+        },
+        {
+          "sha": "4e99d0689d78bd207b98f9aed6392e472eeb41c2",
+          "message": "test(privacy): retain deletion reconciliation fail-closed regression",
+          "authored_at": "2026-11-30T06:44:28Z"
+        },
+        {
+          "sha": "8b791ab1fb40b2f9b7572dbc5805858a9f85024b",
+          "message": "test(privacy): correct scaled blur radius fixture expectation",
+          "authored_at": "2026-11-30T06:45:30Z"
+        },
+        {
+          "sha": "d833e04a31f93b07b4d1548ebddd84286c51c188",
+          "message": "test(privacy): align scaled blur fixture with padded face region",
+          "authored_at": "2026-11-30T06:47:42Z"
+        },
+        {
+          "sha": "58c1500a60392adecff585534fde81c7bc0104f8",
+          "message": "perf(bff): reconcile shopper transport pooling",
+          "authored_at": "2026-11-30T12:23:43Z"
+        },
+        {
+          "sha": "a9a04ea09b81a6b2106e40bceb29e96023c6361d",
+          "message": "test(bff): preserve visual privacy and shopper pooling contracts",
+          "authored_at": "2026-11-30T12:23:48Z"
+        },
+        {
+          "sha": "fa56ba398168968d565577a383e736b2a8470a65",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:21Z"
+        },
+        {
+          "sha": "e151a59e5a6adffa4832a61f8b3496e8c3936248",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:26Z"
+        },
+        {
+          "sha": "8a0950ff121743827ea66bf6a803e5ed949eb768",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:30Z"
+        },
+        {
+          "sha": "f2522ef4d862816686f10cf1ba35d3ae79e24dda",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:35Z"
+        },
+        {
+          "sha": "d5c01b67f35347752f3168985ab9c7f28c2badda",
+          "message": "Merge current main into visual privacy integration",
+          "authored_at": "2026-11-30T12:25:51Z"
+        },
+        {
+          "sha": "c4b8b5fe710f0011f5b1bf6ef4ddff3ce6109100",
+          "message": "fix(vision): load pose model from verified pinned bytes",
+          "authored_at": "2026-11-30T12:25:56Z"
+        },
+        {
+          "sha": "591685992bff52f858f2629f23f1ec06c0b2070c",
+          "message": "test(vision): reject pose model replacement after digest check",
+          "authored_at": "2026-11-30T12:26:04Z"
+        },
+        {
+          "sha": "a3aaf96991831dfe9826a939c1b029721ca8038e",
+          "message": "test(vision): assert pinned pose replacement fails closed",
+          "authored_at": "2026-11-30T12:26:11Z"
+        },
+        {
+          "sha": "b413381d3d1ef1216e0f501dbed3e1116048c32e",
+          "message": "test(vision): import digest and HTTP exception helpers",
+          "authored_at": "2026-11-30T12:26:35Z"
+        },
+        {
+          "sha": "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
+          "message": "test(vision): add required pose integrity test imports",
+          "authored_at": "2026-11-30T12:26:43Z"
+        },
+        {
+          "sha": "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
+          "message": "test(vision): exercise pose model replacement after readiness",
+          "authored_at": "2026-11-30T12:26:56Z"
+        },
+        {
+          "sha": "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
+          "message": "chore(visual): sync branch register with current main",
+          "authored_at": "2026-11-30T12:31:47Z"
+        },
+        {
+          "sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+          "message": "merge: reconcile visual privacy integration with current main",
+          "authored_at": "2026-11-30T14:39:35Z"
+        }
+      ]
+    }
+  ],
+  "closed_pr_commit_ledger": [
+    {
+      "pr_number": 367,
+      "branch": "reconcile/branch-register-2026-11-30",
+      "head_sha": "a9f9bd5b404ca0c385afc23de94f1f767ba4e4f7",
+      "ahead_by": 9,
+      "behind_by": 15,
+      "changed_paths": 1,
+      "disposition": "content_equivalent_in_active_pr_385_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/367",
+      "unique_commits": [
+        {
+          "sha": "b73fa4583d74ffc575031a86bf04f35abd655b80",
+          "message": "docs(audit): record complete branch inventory and first reconciliation batch",
+          "authored_at": "2026-11-30T05:41:09Z"
+        },
+        {
+          "sha": "d3f66f2098fe74a1a2df6fcd85711c85b6202d82",
+          "message": "docs(audit): correct orphan branch batch evidence",
+          "authored_at": "2026-11-30T05:42:23Z"
+        },
+        {
+          "sha": "1b56c4154768ad4d45b0dbec7e283e70a4861b5f",
+          "message": "docs(audit): record visual branch divergence review",
+          "authored_at": "2026-11-30T05:47:01Z"
+        },
+        {
+          "sha": "473f16eb52c513c4465ab83679d588bd019b6c99",
+          "message": "docs(audit): refresh branch register against current main and refs",
+          "authored_at": "2026-11-30T06:52:46Z"
+        },
+        {
+          "sha": "fea6eb7322d9207fc3d0f9f979d4c39f29871297",
+          "message": "docs(audit): correct issue and branch disposition counts",
+          "authored_at": "2026-11-30T06:53:22Z"
+        },
+        {
+          "sha": "926a644c73733907ee632293c9089b69a615c050",
+          "message": "docs(audit): register new shopper-read performance branch",
+          "authored_at": "2026-11-30T06:59:15Z"
+        },
+        {
+          "sha": "924770411b016023cd15c56e327074e8b84abd28",
+          "message": "docs(audit): update performance branch head in register",
+          "authored_at": "2026-11-30T07:00:22Z"
+        },
+        {
+          "sha": "5d312e6c63b2869861cb607e2bbd6b62bce55ecf",
+          "message": "docs(audit): refresh branch register after PR 369 merge",
+          "authored_at": "2026-11-30T12:21:46Z"
+        },
+        {
+          "sha": "a9f9bd5b404ca0c385afc23de94f1f767ba4e4f7",
+          "message": "docs(audit): reconcile branch register after PR 369 merge",
+          "authored_at": "2026-11-30T12:22:29Z"
+        }
+      ]
+    }
+  ],
+  "pending_branch_commit_ledger": [
+    {
+      "branch": "feat/dsi-android-server-verification",
+      "head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+      "ahead_by": 46,
+      "behind_by": 417,
+      "changed_paths": 26,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "d32be5d5c4e3aff40d9830996556004564044de0",
+          "message": "feat(identity): persist consent-bound one-time DSI capture challenges and receipts",
+          "authored_at": "2026-11-16T06:11:05Z"
+        },
+        {
+          "sha": "17ccf2670183f6617fc8e14616d31b38cd52a33f",
+          "message": "fix(identity): enforce DSI receipt TTL and purge capture records on deletion",
+          "authored_at": "2026-11-16T06:13:40Z"
+        },
+        {
+          "sha": "db0d281e2ea948ff6db148d47ccfc29cad8b66fa",
+          "message": "db(identity): add DSI one-time capture challenge and receipt tables",
+          "authored_at": "2026-11-16T06:14:29Z"
+        },
+        {
+          "sha": "a4f7efcd800962b86b8ecc2fb534b009d928ec54",
+          "message": "db(identity): add rollback for DSI capture challenge tables",
+          "authored_at": "2026-11-16T06:14:32Z"
+        },
+        {
+          "sha": "5542e40ec5edb919998aab1a4161d787318ede70",
+          "message": "test(identity): cover DSI challenge replay consent revocation and receipt expiry",
+          "authored_at": "2026-11-16T06:17:40Z"
+        },
+        {
+          "sha": "4217e49b2ffef5b19f73ca36f58946b477482807",
+          "message": "fix(identity): require DSI capture state schema for service readiness",
+          "authored_at": "2026-11-16T06:19:03Z"
+        },
+        {
+          "sha": "f67e1afb3ee0d9954a1d9a6ea77067ca045cd799",
+          "message": "docs(identity): document DSI capture state ownership and security boundary",
+          "authored_at": "2026-11-16T06:19:45Z"
+        },
+        {
+          "sha": "948c370575e2ef81096acac61bc58499975c5195",
+          "message": "ci(identity): migrate and restore DSI capture challenge state in PostgreSQL",
+          "authored_at": "2026-11-16T06:20:40Z"
+        },
+        {
+          "sha": "570bda7b4eebed5ca8fec651207fc75278bd8730",
+          "message": "fix(identity): import JSONResponse for private DSI responses",
+          "authored_at": "2026-11-16T06:24:46Z"
+        },
+        {
+          "sha": "b5123a825e41bbd442d457799e3a126db703a9e8",
+          "message": "fix(identity): avoid SQLite timezone evaluation in atomic DSI challenge claim",
+          "authored_at": "2026-11-16T06:26:14Z"
+        },
+        {
+          "sha": "9847e5a61abaecdbcd0511322cf1ac1698c70773",
+          "message": "feat(dsi): add pinned Android key attestation verifier",
+          "authored_at": "2026-11-16T10:15:18Z"
+        },
+        {
+          "sha": "cf00f1436c66f65666b81e1f636648821d8b313d",
+          "message": "feat(dsi): add pinned Android key attestation verifier",
+          "authored_at": "2026-11-16T10:15:21Z"
+        },
+        {
+          "sha": "5d41dd002a59a89fb86452bc84f35eed65927ec4",
+          "message": "feat(dsi): add pinned Android key attestation verifier",
+          "authored_at": "2026-11-16T10:15:24Z"
+        },
+        {
+          "sha": "271a4c9ba526c9ca38249a833a19bf88706e209f",
+          "message": "feat(dsi): add pinned Android key attestation verifier",
+          "authored_at": "2026-11-16T10:15:27Z"
+        },
+        {
+          "sha": "d699f4bf7835214b0c7de77977626c4d5ae1fca0",
+          "message": "feat(dsi): verify signed capture proofs and Google integrity",
+          "authored_at": "2026-11-16T10:15:37Z"
+        },
+        {
+          "sha": "a4020b2a1336045e6e2509e2be38db3bdc2972a2",
+          "message": "feat(dsi): verify signed capture proofs and Google integrity",
+          "authored_at": "2026-11-16T10:15:40Z"
+        },
+        {
+          "sha": "93ec96cc62ebed8a11fc75cfb8c0ac108757917d",
+          "message": "feat(dsi): wire server-side capture verification runtime",
+          "authored_at": "2026-11-16T10:15:51Z"
+        },
+        {
+          "sha": "2676bc10f27e335cd5cb013038cdf1c6ecc0b3bf",
+          "message": "feat(dsi): wire server-side capture verification runtime",
+          "authored_at": "2026-11-16T10:15:54Z"
+        },
+        {
+          "sha": "df5fd49af7bf3bed17b42aa1ec194053c5cae1d0",
+          "message": "feat(dsi): wire server-side capture verification runtime",
+          "authored_at": "2026-11-16T10:15:58Z"
+        },
+        {
+          "sha": "38c69edab0df373f4f451284be4fccab1c506a95",
+          "message": "feat(dsi): wire server-side capture verification runtime",
+          "authored_at": "2026-11-16T10:16:01Z"
+        },
+        {
+          "sha": "6794ffe51a6895664a86672c17c312f465f42c26",
+          "message": "fix(dsi): align capture verifier contracts and image limits",
+          "authored_at": "2026-11-16T10:16:48Z"
+        },
+        {
+          "sha": "149bfbffdcc1000db1e28a2a62926e5e1febc237",
+          "message": "fix(dsi): align capture verifier contracts and image limits",
+          "authored_at": "2026-11-16T10:16:51Z"
+        },
+        {
+          "sha": "828982da3a60ddc1bd363f95017ca7961edd431f",
+          "message": "fix(dsi): align capture verifier contracts and image limits",
+          "authored_at": "2026-11-16T10:16:54Z"
+        },
+        {
+          "sha": "296c19fc04e55b19285d7a012eb18e20216e2e7a",
+          "message": "fix(dsi): align Identity receipt response contract",
+          "authored_at": "2026-11-16T10:17:27Z"
+        },
+        {
+          "sha": "68b4be91ece3b35b69481301c8a4a518247c30d5",
+          "message": "feat(dsi): add authenticated capture challenge and receipt gates",
+          "authored_at": "2026-11-16T10:17:59Z"
+        },
+        {
+          "sha": "03a4d558079c71f593c4c237bbe44e54863a68c6",
+          "message": "test(dsi): prove dual-verification precedes receipt persistence",
+          "authored_at": "2026-11-16T10:18:39Z"
+        },
+        {
+          "sha": "efff758daa39f06c4ca9d8e9afb032aff0f0d3bf",
+          "message": "test(dsi): enforce capture receipt before trusted inference",
+          "authored_at": "2026-11-16T10:19:23Z"
+        },
+        {
+          "sha": "138b7b3c762923e1052c807a04ab3778fcbc4816",
+          "message": "feat(dsi): distinguish rejected capture proofs from provider failures",
+          "authored_at": "2026-11-16T10:22:58Z"
+        },
+        {
+          "sha": "857a03a190e73f5a4e3910e1caa95271a837a4d8",
+          "message": "feat(dsi): expose trusted Vision capture challenge and verification client",
+          "authored_at": "2026-11-16T10:23:01Z"
+        },
+        {
+          "sha": "038c89b31be238539171868b0697604260ad55fc",
+          "message": "feat(dsi): expose consent-bound Android capture submission API",
+          "authored_at": "2026-11-16T10:23:24Z"
+        },
+        {
+          "sha": "15c3aa9ca3f482ae62567b8dd79c52703df3a9fc",
+          "message": "test(dsi): cover consent-bound Android capture gateway",
+          "authored_at": "2026-11-16T10:23:47Z"
+        },
+        {
+          "sha": "d59648cbccc5451eb3093a878f55bca5e5bc5362",
+          "message": "fix(dsi): harden canonical manifest and verifier failure handling",
+          "authored_at": "2026-11-16T10:25:25Z"
+        },
+        {
+          "sha": "4eaccb56b65b7ef7a7a8059442d99316adc98bed",
+          "message": "fix(dsi): serialize capture challenge to Android SDK wire contract",
+          "authored_at": "2026-11-16T10:25:43Z"
+        },
+        {
+          "sha": "adc0bd1dc23cfba8a8e7c9693ca4beb33c86a096",
+          "message": "fix(dsi): align challenge response with Android data class",
+          "authored_at": "2026-11-16T10:25:59Z"
+        },
+        {
+          "sha": "e4249c4ece40fe6a5e6f1688f1882eae8792c0ca",
+          "message": "test(dsi): verify Android challenge serialization",
+          "authored_at": "2026-11-16T10:26:03Z"
+        },
+        {
+          "sha": "d67be6223741d855adafde711002c88cbb109c4e",
+          "message": "feat(dsi): add receipt-bound inference client methods",
+          "authored_at": "2026-11-16T10:26:41Z"
+        },
+        {
+          "sha": "0bce934b95a46805c03cf7c0475508f326017e91",
+          "message": "feat(dsi): gate trusted DSI inference on active capture receipt",
+          "authored_at": "2026-11-16T10:27:01Z"
+        },
+        {
+          "sha": "13b03e7b0f3b15462b2fffbc1b3ac5acef95795b",
+          "message": "test(dsi): verify receipt-bound DSI inference gateway",
+          "authored_at": "2026-11-16T10:27:22Z"
+        },
+        {
+          "sha": "de13117ae76ded6fea7f42ec1d7d11b7b3ecdd45",
+          "message": "test(dsi): assert SDK-compatible challenge response",
+          "authored_at": "2026-11-16T10:28:10Z"
+        },
+        {
+          "sha": "6410e98085dfd2355d56a5cdd844633f821c73ac",
+          "message": "docs(dsi): add physical Android security acceptance matrix",
+          "authored_at": "2026-11-16T10:29:06Z"
+        },
+        {
+          "sha": "9bf789dc4f038f120aa71fde0843ae782b4e8cb6",
+          "message": "docs(dsi): document Android capture verification and release boundaries",
+          "authored_at": "2026-11-16T10:29:42Z"
+        },
+        {
+          "sha": "ee3993369768d7957a8cc7fdf92927d258bd98c9",
+          "message": "docs(dsi): document Android SDK submission to trusted capture gateway",
+          "authored_at": "2026-11-16T10:29:45Z"
+        },
+        {
+          "sha": "49c23c721087805bdece0b4f9f93b1b6000ba237",
+          "message": "fix(dsi): configure explicit JUnit 5 runtime",
+          "authored_at": "2026-11-16T10:31:04Z"
+        },
+        {
+          "sha": "f281674b3fbf994c775e8279989077a518b07b14",
+          "message": "ci(dsi): add Python, Gradle and container verification gates",
+          "authored_at": "2026-11-16T10:31:08Z"
+        },
+        {
+          "sha": "98986a0bd5319a898833bf9e1f164c3ff3003e3b",
+          "message": "test(dsi): cover exact decimal canonicalization",
+          "authored_at": "2026-11-16T10:31:11Z"
+        },
+        {
+          "sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+          "message": "fix(dsi): load trusted capture verifier in Vision routes",
+          "authored_at": "2026-11-16T10:33:01Z"
+        }
+      ],
+      "review_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass."
+    },
+    {
+      "branch": "feat/dsi-p0-verified-capture-pipeline",
+      "head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+      "ahead_by": 41,
+      "behind_by": 417,
+      "changed_paths": 27,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "d32be5d5c4e3aff40d9830996556004564044de0",
+          "message": "feat(identity): persist consent-bound one-time DSI capture challenges and receipts",
+          "authored_at": "2026-11-16T06:11:05Z"
+        },
+        {
+          "sha": "17ccf2670183f6617fc8e14616d31b38cd52a33f",
+          "message": "fix(identity): enforce DSI receipt TTL and purge capture records on deletion",
+          "authored_at": "2026-11-16T06:13:40Z"
+        },
+        {
+          "sha": "db0d281e2ea948ff6db148d47ccfc29cad8b66fa",
+          "message": "db(identity): add DSI one-time capture challenge and receipt tables",
+          "authored_at": "2026-11-16T06:14:29Z"
+        },
+        {
+          "sha": "a4f7efcd800962b86b8ecc2fb534b009d928ec54",
+          "message": "db(identity): add rollback for DSI capture challenge tables",
+          "authored_at": "2026-11-16T06:14:32Z"
+        },
+        {
+          "sha": "5542e40ec5edb919998aab1a4161d787318ede70",
+          "message": "test(identity): cover DSI challenge replay consent revocation and receipt expiry",
+          "authored_at": "2026-11-16T06:17:40Z"
+        },
+        {
+          "sha": "4217e49b2ffef5b19f73ca36f58946b477482807",
+          "message": "fix(identity): require DSI capture state schema for service readiness",
+          "authored_at": "2026-11-16T06:19:03Z"
+        },
+        {
+          "sha": "f67e1afb3ee0d9954a1d9a6ea77067ca045cd799",
+          "message": "docs(identity): document DSI capture state ownership and security boundary",
+          "authored_at": "2026-11-16T06:19:45Z"
+        },
+        {
+          "sha": "948c370575e2ef81096acac61bc58499975c5195",
+          "message": "ci(identity): migrate and restore DSI capture challenge state in PostgreSQL",
+          "authored_at": "2026-11-16T06:20:40Z"
+        },
+        {
+          "sha": "570bda7b4eebed5ca8fec651207fc75278bd8730",
+          "message": "fix(identity): import JSONResponse for private DSI responses",
+          "authored_at": "2026-11-16T06:24:46Z"
+        },
+        {
+          "sha": "b5123a825e41bbd442d457799e3a126db703a9e8",
+          "message": "fix(identity): avoid SQLite timezone evaluation in atomic DSI challenge claim",
+          "authored_at": "2026-11-16T06:26:14Z"
+        },
+        {
+          "sha": "50eb7b155f0c39446fbe21f97a7de81a2265b8f4",
+          "message": "build(dsi): pin Google's Android key attestation verifier source",
+          "authored_at": "2026-11-16T08:48:41Z"
+        },
+        {
+          "sha": "430db0f367a9ce505e3a8afd5b72feb7d6f2259a",
+          "message": "build(dsi): pin Google Android key attestation verifier v0.4",
+          "authored_at": "2026-11-16T08:49:05Z"
+        },
+        {
+          "sha": "34c6fa0854deab019748c042e4cb20cf054f88f0",
+          "message": "feat(dsi): add pinned Android Key Attestation verifier",
+          "authored_at": "2026-11-16T08:51:25Z"
+        },
+        {
+          "sha": "9b5ca3dbeef7125dab31222bae3617456b7617d2",
+          "message": "feat(dsi): add pinned Android Key Attestation verifier",
+          "authored_at": "2026-11-16T08:51:30Z"
+        },
+        {
+          "sha": "08ad3f5de5c59e5aa5f14a20e98d02f395e10794",
+          "message": "feat(dsi): add pinned Android Key Attestation verifier",
+          "authored_at": "2026-11-16T08:51:33Z"
+        },
+        {
+          "sha": "851c03cfe8d2035632d84bb4d0042ffeef6bc523",
+          "message": "feat(dsi): verify Android attestation and Play Integrity server-side",
+          "authored_at": "2026-11-16T08:56:47Z"
+        },
+        {
+          "sha": "2bc1f6320dc51c30aeb0653d093aa9d376b37dc4",
+          "message": "test(dsi): cover attestation, integrity and capture tampering failures",
+          "authored_at": "2026-11-16T08:58:49Z"
+        },
+        {
+          "sha": "4e9df9ae325cfeb2e6950cef707cb8eddf3e35d4",
+          "message": "feat(dsi): connect trusted verifier to Identity capture receipts",
+          "authored_at": "2026-11-16T09:01:23Z"
+        },
+        {
+          "sha": "cc0bab317369d637768e0589f590ec8b58a4ac28",
+          "message": "feat(dsi): add DermalSight client for capture challenges and receipts",
+          "authored_at": "2026-11-16T09:02:26Z"
+        },
+        {
+          "sha": "3fdc8fa2ae1854ae9f6632642602d8c117e3842e",
+          "message": "feat(dsi): require verified image receipts before DermalSight inference",
+          "authored_at": "2026-11-16T09:04:01Z"
+        },
+        {
+          "sha": "8793319bf6eabf72a5e73ac00153795ecf51f297",
+          "message": "fix(dsi): keep capture receipt helper off the face preview route",
+          "authored_at": "2026-11-16T09:05:41Z"
+        },
+        {
+          "sha": "54a83e8a8dbea4a3ef9cb981e75f7f427d3c7ccd",
+          "message": "test(dsi): require consent-bound capture receipts before inference",
+          "authored_at": "2026-11-16T09:06:35Z"
+        },
+        {
+          "sha": "cb9273998628126a044faf24a6a0379067385e73",
+          "message": "feat(dsi): close legacy skin-analysis bypass with capture receipt gate",
+          "authored_at": "2026-11-16T09:10:02Z"
+        },
+        {
+          "sha": "b091ffd28f1dfd39b06add1f5863f790bc46e26a",
+          "message": "build(dsi): add server-side Play Integrity decode dependencies",
+          "authored_at": "2026-11-16T09:10:53Z"
+        },
+        {
+          "sha": "2d5c77751ef1e065b88bc39ca1c4dd6d847105b8",
+          "message": "build(dsi): add server-side Play Integrity decode dependencies",
+          "authored_at": "2026-11-16T09:10:57Z"
+        },
+        {
+          "sha": "2eb55be6b99adbda74bc1f193ef86b80ea6a0a2e",
+          "message": "test(dsi): enforce capture receipts on legacy analyze endpoint",
+          "authored_at": "2026-11-16T09:14:56Z"
+        },
+        {
+          "sha": "80660f9ceabe51decc78cdc84a4f9395a2bdff43",
+          "message": "fix(dsi): verify returned consent scope and receipt identity",
+          "authored_at": "2026-11-16T09:17:25Z"
+        },
+        {
+          "sha": "8a8e0501d347df90e0703848a89ee5e5810df62e",
+          "message": "test(dsi): import pytest for legacy capture gate assertions",
+          "authored_at": "2026-11-16T09:17:42Z"
+        },
+        {
+          "sha": "3413cdc9315a3dc2a2c4ba4881a720f57a88da79",
+          "message": "fix(dsi): harden base64 and canonical number handling",
+          "authored_at": "2026-11-16T09:17:44Z"
+        },
+        {
+          "sha": "c56f18d08e39fc0745cd73ab2c7873f52ca040fe",
+          "message": "build(dsi): add asyncio test runner dependency",
+          "authored_at": "2026-11-16T09:17:46Z"
+        },
+        {
+          "sha": "514d3283ff8c73229282cef386539c5f864d9a1b",
+          "message": "build(dsi): package Android attestation verifier in Vision image",
+          "authored_at": "2026-11-16T09:18:32Z"
+        },
+        {
+          "sha": "b652dd400345a088e256c6ffbdc09439888571e0",
+          "message": "ci(dsi): build Vision container with pinned attestation submodule",
+          "authored_at": "2026-11-16T09:19:27Z"
+        },
+        {
+          "sha": "35a38d26f52a09d9bfbb83ea1b7668fcf937c614",
+          "message": "ci(dsi): add attestation, integrity and DermalSight security pipeline",
+          "authored_at": "2026-11-16T09:19:30Z"
+        },
+        {
+          "sha": "3d16094b000ca110524b578925fcb338487df93c",
+          "message": "feat(dsi): enforce capture receipts inside Vision inference routes",
+          "authored_at": "2026-11-16T09:24:44Z"
+        },
+        {
+          "sha": "f59ffd8518cb7fde7ce201950412634d02949ec1",
+          "message": "feat(dsi): pass capture receipts to Vision as defense in depth",
+          "authored_at": "2026-11-16T09:25:23Z"
+        },
+        {
+          "sha": "f3aff79837632b755db78dc2daaae163dc562a7b",
+          "message": "feat(dsi): pass exact verified receipt to direct Vision checks",
+          "authored_at": "2026-11-16T09:26:15Z"
+        },
+        {
+          "sha": "7ec0322d7d554304bcbc5f064b1cba5acbf96640",
+          "message": "test(dsi): block direct Vision inference without exact active capture receipt",
+          "authored_at": "2026-11-16T09:27:45Z"
+        },
+        {
+          "sha": "eed9f6c75e401b504ad652c30085f64fae2ee7a0",
+          "message": "feat(dsi): include verified capture configuration in readiness gate",
+          "authored_at": "2026-11-16T09:28:14Z"
+        },
+        {
+          "sha": "3f8d17cd6c6693055576b2601bacb5d930395089",
+          "message": "docs(dsi): add non-secret verifier deployment configuration template",
+          "authored_at": "2026-11-16T09:29:06Z"
+        },
+        {
+          "sha": "a03d7f1fe277281de54e7921679dca132f453fd0",
+          "message": "docs(dsi): define real Android device and adversarial acceptance protocol",
+          "authored_at": "2026-11-16T09:29:08Z"
+        },
+        {
+          "sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+          "message": "fix(dsi): bind declared frame dimensions and JPEG encoding to uploaded bytes",
+          "authored_at": "2026-11-16T09:36:23Z"
+        }
+      ],
+      "review_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete."
+    },
+    {
+      "branch": "feature/complementer-personal-aesthetic-intelligence",
+      "head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+      "ahead_by": 23,
+      "behind_by": 542,
+      "changed_paths": 20,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "3835f8add5d4cab0ff6e88f426a82561482b1c36",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:21:53Z"
+        },
+        {
+          "sha": "c3b72d7df4f4c5698202ea41379f75e205390da0",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:21:56Z"
+        },
+        {
+          "sha": "81264e2224441a308ca0b3dac488ef6865bb0ce9",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:21:59Z"
+        },
+        {
+          "sha": "de1ffab05578b1d7fea6005929bfc7d363aa1c04",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:01Z"
+        },
+        {
+          "sha": "c08b96c2d19e725878048749b1fdaf1f7171244f",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:04Z"
+        },
+        {
+          "sha": "c418413bcd78d14e36fcd275595245dd1a0ffd5f",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:06Z"
+        },
+        {
+          "sha": "83cd8261713fdebc0c478e35bcc2f320b3b89259",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:16Z"
+        },
+        {
+          "sha": "a146d57e63d94d36906d423961b038db5d316569",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:19Z"
+        },
+        {
+          "sha": "6c40ba824e6e6b1a05398b0612a1f07f754810bb",
+          "message": "Build Complementer advisory agent foundation",
+          "authored_at": "2026-11-02T07:22:21Z"
+        },
+        {
+          "sha": "f4819d956261a69648cf7f8bd5a6648a8a0146a8",
+          "message": "Document Complementer advisory agent contract",
+          "authored_at": "2026-11-02T07:22:23Z"
+        },
+        {
+          "sha": "e3b874a9f851c81a9ad26a26b55387ab8e504afe",
+          "message": "Add expanded identity-preserving Complementer composition",
+          "authored_at": "2026-11-02T07:48:21Z"
+        },
+        {
+          "sha": "eceeedc1ff37bf29a8c8d207a017f4569dcff539",
+          "message": "Add provenance-aware marketplace product intelligence contract",
+          "authored_at": "2026-11-02T07:48:50Z"
+        },
+        {
+          "sha": "8a046fbc0d5ceac938b2fe277d2e47a31b742ad5",
+          "message": "Add consented skin scenario contract with forecast fail-closed",
+          "authored_at": "2026-11-02T07:49:05Z"
+        },
+        {
+          "sha": "59b8e889e776c212534efe38490632f7f64ac966",
+          "message": "Add explicit preference feedback event contract",
+          "authored_at": "2026-11-02T07:49:22Z"
+        },
+        {
+          "sha": "5ad128a7102b9c6ea18b7647b98165f69404c713",
+          "message": "Define strict Complementer and marketplace intelligence v2 contracts",
+          "authored_at": "2026-11-02T07:50:02Z"
+        },
+        {
+          "sha": "16b6954050efa22f1d783df103054e27a4f38f8d",
+          "message": "Expose Complementer v2 and governed intelligence contracts",
+          "authored_at": "2026-11-02T07:50:28Z"
+        },
+        {
+          "sha": "1397a5372b76700176e5fdb640966b2032dd7919",
+          "message": "Normalize single-valued marketplace context fields",
+          "authored_at": "2026-11-02T07:51:28Z"
+        },
+        {
+          "sha": "664d914aa6977d586d1cf95f66e345e93fce0b1b",
+          "message": "Keep optional makeup and accessories from blocking look readiness",
+          "authored_at": "2026-11-02T07:51:51Z"
+        },
+        {
+          "sha": "b7f6a7523d6e094cd21c66c9f005587fd1c90809",
+          "message": "Add Complementer v2 contract and API tests",
+          "authored_at": "2026-11-02T07:52:25Z"
+        },
+        {
+          "sha": "4866f14b92af53f17e6a45770fb720e1177b47dd",
+          "message": "Add Complementer v2 contract and API tests",
+          "authored_at": "2026-11-02T07:52:27Z"
+        },
+        {
+          "sha": "d82dd01156f3523414a9ff0e9d2937d8e693724b",
+          "message": "Add Complementer v2 contract and API tests",
+          "authored_at": "2026-11-02T07:52:30Z"
+        },
+        {
+          "sha": "151caa8dca4e632cd1ec775501707d3b3cac9825",
+          "message": "Add Complementer v2 contract and API tests",
+          "authored_at": "2026-11-02T07:52:33Z"
+        },
+        {
+          "sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+          "message": "Add Complementer v2 contract and API tests",
+          "authored_at": "2026-11-02T07:52:35Z"
+        }
+      ],
+      "review_reason": "Unique candidate work remains pending review: the branch adds personal_aesthetic, preference_feedback, product_intelligence and skin_scenario modules that are not present in current main. Main's recommendation-service is still explicitly an implementation scaffold, and the master product checklist leaves Complementer suggestions and Upgrade my look mode in Twin/Try-On unchecked. Do not merge wholesale: review scoring provenance, user-consent and preference-learning boundaries, advisory-only authority, non-diagnostic skin language, product evidence rights, and per-item acceptance. Selectively port only tested modules into the current recommendation-service contract; retain this branch pending."
+    },
+    {
+      "branch": "fix/shopify-compensation-review-2026-11-21",
+      "head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+      "ahead_by": 15,
+      "behind_by": 386,
+      "changed_paths": 6,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "b0758f993112a61e43ec241acda1c23df97293f7",
+          "message": "fix(commerce): resolve refund webhook charge identity",
+          "authored_at": "2026-11-21T17:18:01Z"
+        },
+        {
+          "sha": "2c3b91194376b98ab937dffb5d4aa35f80f6a822",
+          "message": "fix(commerce): emit downstream-compatible compensation refunds",
+          "authored_at": "2026-11-21T17:18:18Z"
+        },
+        {
+          "sha": "221528435afdb81ca30dfbfe4f475804ddd37b4d",
+          "message": "fix(wardrobe): allow verified order-level charges in refund totals",
+          "authored_at": "2026-11-21T17:18:29Z"
+        },
+        {
+          "sha": "5e1b961f8ebbe483e6219e727481aca840b7148c",
+          "message": "fix(shopify): fence cancellation against current compensation lease",
+          "authored_at": "2026-11-21T17:19:02Z"
+        },
+        {
+          "sha": "0edb001d1455c0a1b515640610d89a257ac96d69",
+          "message": "fix(shopify): preserve unresolved compensation during redaction",
+          "authored_at": "2026-11-21T17:19:16Z"
+        },
+        {
+          "sha": "821f24429992120a780a37ef3ce19529c326125d",
+          "message": "fix(operations): route compensation alerts to admin review queue",
+          "authored_at": "2026-11-21T17:19:39Z"
+        },
+        {
+          "sha": "2e21d728152579849f83807aa798fb7c49c8b1a0",
+          "message": "test(shopify): cover lease fencing and manual review isolation",
+          "authored_at": "2026-11-21T17:20:39Z"
+        },
+        {
+          "sha": "14f513a71ab25958d220486d1065b3be7edb35ce",
+          "message": "fix(shopify): compare lease against pre-lock owner token",
+          "authored_at": "2026-11-21T17:20:52Z"
+        },
+        {
+          "sha": "8bb4c1cef7b1949e5f008a95f8799f2d344e0ef6",
+          "message": "test(shopify): simulate concurrent lease reclamation",
+          "authored_at": "2026-11-21T17:21:03Z"
+        },
+        {
+          "sha": "26dd019528a75fe6ff765b9cf6b5d867b767398e",
+          "message": "test(wardrobe): cover refund totals with order-level charges",
+          "authored_at": "2026-11-21T17:21:29Z"
+        },
+        {
+          "sha": "c7f2c5b6dcca4baaa71c1ef96f954bee96748d4a",
+          "message": "test(operations): cover redaction recovery and manual review queue",
+          "authored_at": "2026-11-21T17:21:56Z"
+        },
+        {
+          "sha": "f1c5630ec2fd02cf3de851c7ea98058aef37b688",
+          "message": "test(operations): make redaction event lookup portable",
+          "authored_at": "2026-11-21T17:22:06Z"
+        },
+        {
+          "sha": "8379a3db4ed4904aa4286a7ae0e94b8204d60687",
+          "message": "feat(operations): add audited manual review acknowledgements",
+          "authored_at": "2026-11-21T17:22:40Z"
+        },
+        {
+          "sha": "100df589f9e3c5792aad0644aa06264076ce9956",
+          "message": "test(operations): verify audited manual review acknowledgement",
+          "authored_at": "2026-11-21T17:22:53Z"
+        },
+        {
+          "sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+          "message": "docs(shopify): document manual review operations",
+          "authored_at": "2026-11-21T17:23:12Z"
+        }
+      ],
+      "review_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence."
+    },
+    {
+      "branch": "fix/vision-pose-model-integrity",
+      "head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
+      "ahead_by": 2,
+      "behind_by": 544,
+      "changed_paths": 2,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "f0d2e22ba765f729b290a2fbdf8a8fa391570fd1",
+          "message": "Pin reviewed MediaPipe Pose Landmarker asset checksum",
+          "authored_at": "2026-10-23T18:37:37Z"
+        },
+        {
+          "sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
+          "message": "Test reviewed MediaPipe checksum enforcement",
+          "authored_at": "2026-10-23T18:38:22Z"
+        }
+      ],
+      "review_reason": "Unique source-pin candidate remains pending provenance review. This branch hard-codes PINNED_POSE_MODEL_SHA256 and tests configuration against that value, but its _pose() still passes model_asset_path after validation and retains a digest TOCTOU window. PR #365 now loads bounded bytes once, verifies the exact bytes and passes model_asset_buffer; it still uses deployment-provided expected SHA. Before adopting this branch's source pin, tie the digest to an approved, licensed, immutable model artifact manifest and then bind that reviewed pin to the exact-byte loader. Do not adopt the orphan hash without provenance."
+    },
+    {
+      "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
+      "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
+      "ahead_by": 8,
+      "behind_by": 396,
+      "changed_paths": 8,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "824723b078e7f51a168294b944917d65f73bfb5f",
+          "message": "docs: define release rollback procedure and evidence requirements",
+          "authored_at": "2026-11-19T10:45:44Z"
+        },
+        {
+          "sha": "0b8d2791588302f01825d92aa8c639ca493a0be6",
+          "message": "docs: add unexecuted rollback evidence template",
+          "authored_at": "2026-11-19T10:45:46Z"
+        },
+        {
+          "sha": "d7cd2aa39868663d5afc0905b59cb9f96b97102c",
+          "message": "test: validate rollback evidence completeness",
+          "authored_at": "2026-11-19T10:45:49Z"
+        },
+        {
+          "sha": "8df331c5f532dd069eb2df5db3728ef94af90870",
+          "message": "test: cover rollback evidence acceptance rules",
+          "authored_at": "2026-11-19T10:45:51Z"
+        },
+        {
+          "sha": "252d28a02da56f1afece51a8a3c26385a0c8f833",
+          "message": "docs: record current PR and branch reconciliation audit",
+          "authored_at": "2026-11-19T10:45:54Z"
+        },
+        {
+          "sha": "0cf2209f04baea6038f92b07a7eafb899f82d2a2",
+          "message": "release: require evidenced rollback exercises for operational gates",
+          "authored_at": "2026-11-19T10:46:37Z"
+        },
+        {
+          "sha": "a40ecabf626159b00c015b7f06198f027a72db4b",
+          "message": "docs: document rollback evidence workflow",
+          "authored_at": "2026-11-19T10:46:39Z"
+        },
+        {
+          "sha": "fd554fc0def8e36641006466127b2b87c48e8348",
+          "message": "ci: validate rollback evidence template and contract",
+          "authored_at": "2026-11-19T10:46:41Z"
+        }
+      ],
+      "review_reason": "Unique work and downstream integration not yet fully audited."
+    }
+  ],
+  "commit_ledger_summary": {
+    "observed_against_main": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "open_prs": 4,
+    "open_pr_ahead_commits": 129,
+    "open_pr_unique_commits": 129,
+    "open_pr_duplicate_commits": 0,
+    "closed_pr_367_unique_commits": 9,
+    "closed_pr_367_content_preserved_in_pr_385": true,
+    "pending_branches_with_sha_enumeration": 6,
+    "pending_branch_ahead_commits": 135,
+    "pending_branch_unique_commits": 125,
+    "pending_branch_commits_also_in_open_prs": 0,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 263,
+    "pending_branch_dispositions_total": 122,
+    "pending_branches_with_no_compare_count": 116,
+    "note": "This is a bounded exact-SHA ledger for all four open PRs, closed PR #367, and the six pending high-impact branches listed here. The remaining 116 pending branches retain exact head SHAs but still require unique-commit enumeration; do not infer they are empty or redundant. PR #385's self-ledger records its pre-update head; live PR metadata includes the commit that writes this ledger."
   }
 }
