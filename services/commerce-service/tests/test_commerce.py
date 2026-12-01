@@ -5321,3 +5321,27 @@ def test_oidc_jwks_mode_verifies_es256_supabase_tokens(client, monkeypatch):
     bad_token = pyjwt.encode(forged_role, private_key, algorithm="ES256", headers={"kid": "supabase-es256-test"})
     rejected = client.get("/cart", headers={"Authorization": "Bearer " + bad_token})
     assert rejected.status_code == 401
+
+
+def test_shopify_compensation_cancel_intent_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.lease_owner = "expired-compensation-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._persist_compensation_cancel_intent(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "pending"
+    assert case.lease_owner == "expired-compensation-worker"
+    assert case.lease_until < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
