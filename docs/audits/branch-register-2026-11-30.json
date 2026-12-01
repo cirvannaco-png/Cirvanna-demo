@@ -7,23 +7,23 @@
     "head_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e"
   },
   "inventory": {
-    "branch_count": 374,
-    "pull_request_count": 349,
-    "open_pull_requests": 4,
-    "closed_pull_requests": 345,
-    "merged_pull_requests": 220,
+    "branch_count": 375,
+    "pull_request_count": 350,
+    "open_pull_requests": 2,
+    "closed_pull_requests": 348,
+    "merged_pull_requests": 223,
     "closed_unmerged_pull_requests": 125,
     "issue_count": 37,
     "open_issues": 34,
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 374,
+    "total_branches": 375,
     "main_branches": 1,
-    "merged_into_main": 205,
-    "incorporated_into_active_pr": 6,
+    "merged_into_main": 207,
+    "incorporated_into_active_pr": 4,
     "archived_after_preservation": 13,
-    "pending_disposition": 122,
+    "pending_disposition": 123,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -422,27 +422,37 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-      "last_activity_at": "2026-12-01T10:05:03Z",
-      "last_activity_source": "pre-update PR #385 head; the register commit advances this same branch, so live PR metadata is authoritative",
+      "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+      "last_activity_at": "2026-12-01T17:49:27Z",
+      "last_activity_source": "last verified pre-sync branch commit; current branch ref is authoritative",
       "associated_prs": [
         {
           "number": 385,
           "title": "docs(audit): refresh branch register to 374 remote heads (2026-12-01)",
+          "state": "merged",
+          "draft": true,
+          "base": "main",
+          "head_sha": "fea76001cbcd42c5168e0d706d1668a42c2e207c",
+          "merge_commit_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+          "merged_at": "2026-12-01T17:45:34Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
+        },
+        {
+          "number": 388,
+          "title": "docs(audit): reconcile current branch inventory and visual release criteria",
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-          "merged_at": null,
-          "updated_at": "2026-12-01T17:28:03Z",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
+          "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+          "updated_at": "2026-12-01T17:51:42Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388"
         }
       ],
-      "unique_commits_vs_main": 20,
+      "unique_commits_vs_main": 2,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
-      "active_pr": 385,
-      "disposition_reason": "The audit register is preserved in draft PR #385. This row records the pre-update self-head (11 ahead/0 behind, one path); the live PR head after the next register commit is authoritative. Independent review remains pending.",
+      "active_pr": 388,
+      "disposition_reason": "PR #385 merged at main SHA 8bf550e4fbd9730cb54b654cb782e337800da3b5. Two post-merge commits (96002e5 and 2d3902a) preserve stricter visual acceptance criteria and refresh this register; follow-up PR #388 is active. The branch is one commit behind main and is being synchronized with a non-force merge commit.",
       "review_required": true,
       "unique_commit_shas": [
         "14d856d0724de167963d293d910b752d9f3fb124",
@@ -456,9 +466,11 @@
         "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
         "785e62b408a30b134bb20090eae09ca46c2b6765",
         "a7e1c808ce82e02923ffdfef74439b95004a79ba",
-        "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c"
+        "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+        "96002e5cecbcd70623dc9ef406a1c8641551354f",
+        "2d3902a38f028b7a0d512fbe0c9ea894e6109e70"
       ],
-      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
+      "commit_set_status": "historical_pr_385_set_merged; two_post_merge_commits_enumerated; pr_388_active"
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -3567,9 +3579,9 @@
     },
     {
       "branch": "feat/visual-privacy-drafts-2026-11-28",
-      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-      "last_activity_at": "2026-11-30T14:58:11Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+      "last_activity_at": "2026-12-01T17:49:31Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 365,
@@ -3577,17 +3589,17 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-          "merged_at": null,
-          "updated_at": "2026-11-30T14:58:11Z",
+          "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+          "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+          "updated_at": "2026-12-01T17:49:35Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
         }
       ],
-      "unique_commits_vs_main": 77,
+      "unique_commits_vs_main": 84,
       "changed_files_count": 136,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 365,
-      "disposition_reason": "Open draft PR #365 preserves 77 unique commits and 136 net changed paths relative to canonical main (GitHub PR history reports 140 changed files). Exact-head contract/CI passed 30/30, but independent privacy/security approval, rights-cleared held-out datasets, licensed model artifact qualification, live GPU inference, measurement-quality validation and source-to-CDN deletion evidence remain outstanding. Keep draft and feature gates disabled.",
+      "disposition_reason": "PR #365 is updated onto current main (84 ahead/0 behind; 136 changed paths). The missing _readiness_configs test fixture was added in commit f37a9ce; the previous exact-head run's 10 NameErrors are being revalidated by fresh CI. Draft remains: independent privacy/security review, licensed model/provider qualification, real GPU inference, quality and deletion evidence are outstanding.",
       "review_required": true,
       "unique_commit_shas": [
         "4a9d4ec3a855f3ac4c717be00028629998663337",
@@ -3666,9 +3678,16 @@
         "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
         "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
         "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
-        "65cb30e3eaa05ff1a7df3096192e0e8f478c9470"
+        "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+        "dfbd6ec089c2d89aabb05b758936b7f23966c442",
+        "c339e15d870fd5e81da0e4ef4387806e613e4795",
+        "78d13ecfb6ea4ce9ce05f54fdb6a50acab2090be",
+        "70a75f7faf1fa249f34bd804f1651a186b6748e9",
+        "8f54356506be5008bdb04e85707149c291cf3460",
+        "f37a9ce6ea78ad5fa378cba81e5c470fb86ade58",
+        "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d"
       ],
-      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
+      "commit_set_status": "84_ahead_shas_enumerated; latest_exact_head_ci_pending"
     },
     {
       "branch": "feat/vton-maskless-flat-lay-2026-11-21",
@@ -6224,20 +6243,20 @@
         {
           "number": 381,
           "title": "fix(commerce): add durable admin manual-review inbox",
-          "state": "open",
+          "state": "merged",
           "draft": false,
           "base": "main",
           "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-          "merged_at": null,
-          "updated_at": "2026-12-01T16:54:43Z",
+          "merge_commit_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82",
+          "merged_at": "2026-12-01T17:39:16Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381"
         }
       ],
-      "unique_commits_vs_main": 32,
-      "changed_files_count": 9,
-      "disposition": "incorporated_into_active_pr",
-      "active_pr": 381,
-      "disposition_reason": "Thirty-two unique commits are preserved in open PR #381 (32 ahead/0 behind, nine net paths). Architecture, Commerce and Privacy Governance checks passed; container image build remained in progress at the evidence snapshot. PostgreSQL audit immutability and restore probes passed; independent human review remains pending.",
+      "unique_commits_vs_main": 0,
+      "changed_files_count": 0,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #381 merged into main at ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82. Branch head is an ancestor of current main (0 ahead); all 32 unique commit SHAs are preserved in merged_pr_commit_ledger. CI was 4/4; external on-call alert delivery remains unverified.",
       "review_required": true,
       "unique_commit_shas": [
         "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
@@ -6273,7 +6292,7 @@
         "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
         "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1"
       ],
-      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
+      "commit_set_status": "enumerated_and_merged_into_main"
     },
     {
       "branch": "fix/commerce-provider-evidence-regressions-2026-11-21",
@@ -6828,20 +6847,20 @@
         {
           "number": 386,
           "title": "fix(shopify): fence expired compensation leases",
-          "state": "open",
+          "state": "merged",
           "draft": false,
           "base": "main",
           "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-          "merged_at": null,
-          "updated_at": "2026-12-01T17:08:36Z",
+          "merge_commit_sha": "9faba8526162251d25a3c22590e69f120ff71139",
+          "merged_at": "2026-12-01T17:36:19Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386"
         }
       ],
       "unique_commits_vs_main": 9,
       "changed_files_count": 2,
-      "disposition": "incorporated_into_active_pr",
-      "active_pr": 386,
-      "disposition_reason": "Eight unique commits are preserved in open PR #386 (8 ahead/0 behind, two net paths). Exact-head CI passed 4/4; independent human review and Shopify sandbox evidence remain pending.",
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #386 squash-merged into main at 9faba8526162251d25a3c22590e69f120ff71139. The Shopify app blob is identical on main; all 158 branch test functions are present on main (the only body difference is an unrelated readiness test). The 9 original commit SHAs are preserved in merged_pr_commit_ledger. Exact-head CI 4/4 passed; no live Shopify sandbox mutation was performed.",
       "review_required": true,
       "unique_commit_shas": [
         "0ba8a01fdea425ea976a24a46fff385423be2b9a",
@@ -6853,7 +6872,7 @@
         "748277afc6f52533eeaad12dc23aeb113902b5ba",
         "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98"
       ],
-      "commit_set_status": "enumerated_vs_main_preserved_in_active_pr"
+      "commit_set_status": "enumerated_content_equivalent_to_squash_merge_in_main"
     },
     {
       "branch": "fix/shopify-compensation-review-2026-11-21",
@@ -9989,6 +10008,25 @@
       "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
       "review_required": false,
       "comparison_status": "no_unique_diff_after_revert"
+    },
+    {
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+      "last_activity_at": "2026-12-01T17:39:24Z",
+      "last_activity_source": "verified latest commit timestamp",
+      "associated_prs": [],
+      "unique_commits_vs_main": 3,
+      "changed_files_count": 3,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Three unique commits implement authenticated live readiness probes for Consent, Asset Service, Twin Registry and the pinned worker, add fail-closed response/error tests, and document readiness semantics. Branch is 3 ahead/57 behind main. Similar readiness code exists in PR #365 and the missing test fixture was ported there in f37a9ce; exact code/test/doc equivalence is not yet proven. Preserve this branch pending focused review; do not merge wholesale or delete.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "1b5cdbef917fbb715d85c8f2518e3c566325a393",
+        "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
+        "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_equivalence_review"
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -10125,74 +10163,44 @@
   ],
   "open_pull_request_reconciliation": [
     {
-      "number": 386,
-      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "owner": "cirvannaco-png",
-      "status": "open; not independently approved; exact-head CI 4/4 passed",
-      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-      "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 9,
-      "behind_by": 0,
-      "net_changed_paths": 2,
-      "tests": "Commerce API 184 passed, 3 warnings; PostgreSQL CAL immutability checks, offline migration SQL, schema compilation, portal contracts and JavaScript syntax passed; container image build 28/28 steps succeeded with local image-ID manifest",
-      "provider_validation": "simulated-provider race regression only; no live Shopify sandbox mutation or provider-state verification",
-      "next_action": "Obtain independent human review, then run the isolated Shopify two-worker lease-expiry/reclaim test and independently observe provider state before any merge."
-    },
-    {
-      "number": 381,
-      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "owner": "cirvannaco-png",
-      "status": "open; not independently approved; exact-head CI 4/4 passed",
-      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-      "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 32,
-      "behind_by": 0,
-      "net_changed_paths": 9,
-      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
-      "provider_validation": "disposable CI PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
-      "next_action": "Obtain independent human review, then validate HTTPS alert delivery to a named operator and the on-call escalation procedure separately."
-    },
-    {
-      "number": 385,
-      "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "owner": "cirvannaco-png",
-      "status": "draft; documentation/audit PR; exact current head Architecture validation 1/1 passed; new Supabase evidence commit requires fresh CI",
-      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-      "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 20,
-      "behind_by": 0,
-      "net_changed_paths": 2,
-      "tests": "Architecture validation 1/1 passed on exact head fc0708034c70681f1707ef61097bc94ce0a5e82c; next evidence commit triggers fresh validation.",
-      "provider_validation": "no provider execution; branch and release evidence ledger only",
-      "next_action": "Review the refreshed 374-branch register and 23-gate evidence snapshot; obtain independent review before merge."
-    },
-    {
       "number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
       "owner": "cirvannaco-png",
-      "status": "draft; no independent privacy/security approval",
-      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "status": "open draft; refreshed onto current main; exact-head CI in progress after readiness fixture fix",
+      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
       "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 77,
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 84,
       "behind_by": 0,
       "net_changed_paths": 136,
-      "tests": "Exact-head hosted CI 24/24 passed",
-      "provider_validation": "no licensed detector, real GPU inference, held-out quality validation or deletion drill",
-      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before selective integration."
+      "tests": "Fresh workflow run triggered; prior VTON suite had 10 NameErrors from missing _readiness_configs helper; helper added in f37a9ce; new exact-head run pending.",
+      "provider_validation": "no licensed model approval, real GPU inference, quality validation or independent deletion evidence",
+      "next_action": "Wait for exact-head CI; then independent privacy/security review and selective decomposition of the oversized 136-path PR."
+    },
+    {
+      "number": 388,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "open draft; follow-up audit/acceptance reconciliation",
+      "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+      "base_branch": "main",
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 2,
+      "behind_by": 1,
+      "net_changed_paths": 1,
+      "tests": "Fresh architecture validation pending after the branch-register/release-ledger update.",
+      "provider_validation": "documentation only; no provider execution",
+      "next_action": "Synchronize branch to main with a two-parent merge commit and validate the 375-branch register before review."
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:28:03Z",
-    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "observed_at": "2026-12-01T17:54:34.180Z",
+    "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
-      "branches": 374,
-      "pull_requests": 349,
-      "open_pull_requests": 4,
-      "pending_branch_dispositions": 122
+      "branches": 375,
+      "pull_requests": 350,
+      "open_pull_requests": 2,
+      "pending_branch_dispositions": 123
     },
     "disposition_totals_reconcile": true,
     "closed_unmerged_prs": 125,
@@ -10215,19 +10223,36 @@
       {
         "number": 369,
         "merge_sha": "12f457838266b37a115775de2af679b4466e2c83"
+      },
+      {
+        "number": 381,
+        "merge_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82"
+      },
+      {
+        "number": 386,
+        "merge_sha": "9faba8526162251d25a3c22590e69f120ff71139",
+        "verification": "squash merge; app blob identical and branch test functions present in main"
+      },
+      {
+        "number": 385,
+        "merge_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
       }
     ],
     "branch_reconciliation": {
-      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_branches_with_exact_commit_sha_sets": 27,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 138,
+      "pending_ahead_commits_enumerated": 868,
+      "pending_distinct_shas_enumerated": 787,
+      "open_pr_unique_commits": 87,
       "closed_pr_367_unique_commits": 9,
       "known_distinct_shas": 930,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
-      "force_pushes": 0
+      "force_pushes": 0,
+      "remote_branches": 375,
+      "total_pull_requests": 350,
+      "open_pull_requests": 2,
+      "pending_branch_dispositions": 123
     },
     "main_protection": {
       "protected": false,
@@ -10363,36 +10388,41 @@
     ],
     "code_validation_not_acceptance": [
       {
-        "pr": 386,
-        "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-        "compare": "9 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "4/4 successful",
-        "commerce_api_tests": "184 passed, 3 warnings",
-        "container_build": "28/28 steps successful; local image-ID manifest artifact SHA-256 51780952bb1776cfc6d4b2e00d37953ede900bef699a41d41307f13d3b7dc61d",
-        "classification": "simulated-provider race regression and CI/build evidence only; no Shopify sandbox mutation or provider-state verification"
-      },
-      {
         "pr": 381,
         "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-        "compare": "32 ahead / 0 behind; 9 paths",
+        "merge_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82",
         "exact_head_ci": "4/4 successful",
         "commerce_api_tests": "182 passed, 3 warnings",
-        "postgresql": "manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
-        "classification": "migration/contract evidence only; no managed Cirvanna DB or live alert delivery"
+        "classification": "merged into main; external on-call alert delivery remains unverified"
+      },
+      {
+        "pr": 386,
+        "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+        "merge_sha": "9faba8526162251d25a3c22590e69f120ff71139",
+        "exact_head_ci": "4/4 successful",
+        "commerce_api_tests": "184 passed, 3 warnings",
+        "container_build": "28/28 steps successful",
+        "classification": "squash-merged into main; no live Shopify sandbox provider-state verification"
       },
       {
         "pr": 385,
-        "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-        "compare": "20 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful",
-        "classification": "audit documentation only; the next Supabase evidence commit will require fresh CI"
+        "head_sha": "fea76001cbcd42c5168e0d706d1668a42c2e207c",
+        "merge_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+        "classification": "merged into main; follow-up audit/acceptance updates are preserved in PR #388"
       },
       {
         "pr": 365,
-        "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-        "compare": "77 ahead / 0 behind; 136 paths",
-        "exact_head_ci": "24/24 successful",
-        "classification": "code/contract CI only; no licensed provider or real inference"
+        "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+        "compare": "84 ahead / 0 behind; 136 paths",
+        "exact_head_ci": "fresh workflow set in progress after VTON fixture fix",
+        "classification": "draft; CI/contract evidence only, no licensed provider execution, real GPU inference, privacy assessor or deletion drill"
+      },
+      {
+        "pr": 388,
+        "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+        "compare": "2 ahead / 1 behind before non-force sync",
+        "exact_head_ci": "fresh checks pending",
+        "classification": "draft documentation/audit PR; no provider acceptance"
       }
     ],
     "closed_unmerged_pr_reconciliation": {
@@ -10410,362 +10440,23 @@
       "unique_commits": 1,
       "head_sha": "707804975e320118666683819e2400bf2ea8ca02",
       "disposition": "superseded_by_mainline; no unique runtime/source content"
-    }
+    },
+    "notes": [
+      "Live branch inventory refreshed to 375; one new VTON readiness branch is preserved with all 3 unique commit SHAs and remains pending review.",
+      "PR #381, #386 and #385 are merged; #365 is updated onto current main and its readiness fixture regression fix is awaiting fresh exact-head CI.",
+      "Follow-up audit PR #388 carries the updated branch register and stricter acceptance text; no release gate was promoted."
+    ]
   },
   "open_pr_commit_ledger": [
     {
-      "pr_number": 386,
-      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 9,
-      "behind_by": 0,
-      "changed_paths": 2,
-      "disposition": "active_reviewable_code_pr; independent review and sandbox provider acceptance pending",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
-      "unique_commits": [
-        {
-          "sha": "0ba8a01fdea425ea976a24a46fff385423be2b9a",
-          "message": "fix(shopify): reject expired compensation worker leases",
-          "authored_at": "2026-12-01T03:58:41Z"
-        },
-        {
-          "sha": "03ff29d98e758a5c0e3701d10a9423729964e437",
-          "message": "test(shopify): cover expired compensation lease fencing",
-          "authored_at": "2026-12-01T03:58:51Z"
-        },
-        {
-          "sha": "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
-          "message": "test(shopify): reject compensation workers without leases",
-          "authored_at": "2026-12-01T03:59:24Z"
-        },
-        {
-          "sha": "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
-          "message": "test(shopify): normalize persisted lease timestamp in regression",
-          "authored_at": "2026-12-01T04:04:06Z"
-        },
-        {
-          "sha": "c6670c2685130e1d636d3b573efe766ef9a8b523",
-          "message": "fix(shopify): reject expired lease during cancellation response write",
-          "authored_at": "2026-12-01T05:17:50Z"
-        },
-        {
-          "sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
-          "message": "test(shopify): cover expired and missing response leases",
-          "authored_at": "2026-12-01T05:17:53Z"
-        },
-        {
-          "sha": "748277afc6f52533eeaad12dc23aeb113902b5ba",
-          "message": "fix(shopify): preserve a reclaimed compensation lease on ambiguous cancel",
-          "authored_at": "2026-12-01T16:40:55Z"
-        },
-        {
-          "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
-          "message": "fix(shopify): fence compensation error cleanup by lease owner",
-          "authored_at": "2026-12-01T16:43:52Z"
-        },
-        {
-          "sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-          "message": "test(shopify): cover compensation response lease loss",
-          "authored_at": "2026-12-01T17:08:36Z"
-        }
-      ]
-    },
-    {
-      "pr_number": 381,
-      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 32,
-      "behind_by": 0,
-      "changed_paths": 9,
-      "disposition": "active_reviewable_code_pr; independent review and real alert delivery pending",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
-      "unique_commits": [
-        {
-          "sha": "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
-          "message": "feat(commerce): add durable admin manual-review inbox",
-          "authored_at": "2026-11-30T12:48:34Z"
-        },
-        {
-          "sha": "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
-          "message": "feat(commerce): migrate manual-review acknowledgment audit",
-          "authored_at": "2026-11-30T12:48:42Z"
-        },
-        {
-          "sha": "3f3514d9ee7f3746606eb28637c1b72a38516922",
-          "message": "test(commerce): cover admin manual-review inbox and acknowledgment",
-          "authored_at": "2026-11-30T12:48:57Z"
-        },
-        {
-          "sha": "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
-          "message": "docs(commerce): document admin operations alert inbox",
-          "authored_at": "2026-11-30T12:49:07Z"
-        },
-        {
-          "sha": "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
-          "message": "docs(shopify): clarify operations alert delivery and acknowledgment",
-          "authored_at": "2026-11-30T12:49:18Z"
-        },
-        {
-          "sha": "6ca8142691503d2728d1479b67744bbf9666080e",
-          "message": "docs(ops): document manual-review inbox and unresolved alert gates",
-          "authored_at": "2026-11-30T12:49:29Z"
-        },
-        {
-          "sha": "712b9913f22376302a3e875651b84229442358ba",
-          "message": "docs(release): require Commerce manual-review audit migration",
-          "authored_at": "2026-11-30T12:49:42Z"
-        },
-        {
-          "sha": "9b4a64046a03153d3d722f945ef7977ce71a33ec",
-          "message": "fix(commerce): restrict outbox claims to Sync-supported events",
-          "authored_at": "2026-11-30T12:50:18Z"
-        },
-        {
-          "sha": "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
-          "message": "test(commerce): restrict Sync outbox to supported event types",
-          "authored_at": "2026-11-30T12:50:31Z"
-        },
-        {
-          "sha": "9f97460cfced8cf05c4a81572ce828f4753a210d",
-          "message": "test(commerce): keep fulfillment blocked after alert acknowledgment",
-          "authored_at": "2026-11-30T12:51:05Z"
-        },
-        {
-          "sha": "67925ec400dbee9f61392499246e57f557f73a21",
-          "message": "perf(commerce): index operations alert inbox lookup",
-          "authored_at": "2026-11-30T12:51:12Z"
-        },
-        {
-          "sha": "fe33d736bd68f556e1e4f4b911538495ad28f936",
-          "message": "perf(commerce): index manual-review event inbox lookup",
-          "authored_at": "2026-11-30T12:51:19Z"
-        },
-        {
-          "sha": "43c107acb4bbb78f6973310e362e6227072cab9a",
-          "message": "test(commerce): assert webhook delivery remains recorded",
-          "authored_at": "2026-11-30T12:51:39Z"
-        },
-        {
-          "sha": "b7960a8593951260000ce50a6809435a5c0345f9",
-          "message": "test(commerce): close manual-review test sessions",
-          "authored_at": "2026-11-30T12:52:35Z"
-        },
-        {
-          "sha": "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
-          "message": "test(commerce): reference Shopify compensation model correctly",
-          "authored_at": "2026-11-30T12:53:40Z"
-        },
-        {
-          "sha": "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
-          "message": "ci(commerce): verify restored migration head 20261130_0017",
-          "authored_at": "2026-11-30T12:59:01Z"
-        },
-        {
-          "sha": "27e1ddeeaddced302e2872ab17752f18dc485a59",
-          "message": "docs(shopify): require latest Commerce migration head",
-          "authored_at": "2026-11-30T12:59:11Z"
-        },
-        {
-          "sha": "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
-          "message": "test(commerce): expect manual-review migration schema head",
-          "authored_at": "2026-11-30T12:59:27Z"
-        },
-        {
-          "sha": "0e9538af8120f9d6db60811512bb0de0d075ca48",
-          "message": "test(commerce): import Shopify compensation models in test",
-          "authored_at": "2026-11-30T13:01:23Z"
-        },
-        {
-          "sha": "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
-          "message": "merge: reconcile Commerce operations inbox with current main",
-          "authored_at": "2026-11-30T14:40:40Z"
-        },
-        {
-          "sha": "708e64093c04b44c47cbbaef9a8af492e8774867",
-          "message": "fix(commerce): enforce manual-review acknowledgement immutability",
-          "authored_at": "2026-12-01T04:26:49Z"
-        },
-        {
-          "sha": "8788727cec956a7c8ac58cb8e447a1259780712f",
-          "message": "test(commerce): verify restored manual-review audit guards",
-          "authored_at": "2026-12-01T04:27:17Z"
-        },
-        {
-          "sha": "289ff5fa28958252979e72d30f817a9683ba5532",
-          "message": "test(commerce): verify SQLite manual-review audit guards",
-          "authored_at": "2026-12-01T04:27:29Z"
-        },
-        {
-          "sha": "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
-          "message": "fix(commerce): paginate manual review operations inbox",
-          "authored_at": "2026-12-01T05:39:56Z"
-        },
-        {
-          "sha": "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
-          "message": "test(commerce): cover operations inbox pagination",
-          "authored_at": "2026-12-01T05:40:10Z"
-        },
-        {
-          "sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
-          "message": "docs(commerce): document operations inbox pagination",
-          "authored_at": "2026-12-01T05:40:25Z"
-        },
-        {
-          "sha": "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
-          "message": "fix(commerce): use stable cursor pagination for operations inbox",
-          "authored_at": "2026-12-01T05:54:03Z"
-        },
-        {
-          "sha": "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
-          "message": "test(commerce): cover stable operations inbox cursors",
-          "authored_at": "2026-12-01T05:54:24Z"
-        },
-        {
-          "sha": "351024d8a117d419d5666e917e51ed9299d3997b",
-          "message": "docs(commerce): document stable operations inbox cursors",
-          "authored_at": "2026-12-01T05:54:35Z"
-        },
-        {
-          "sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
-          "message": "fix(commerce): normalize operations cursor timestamps",
-          "authored_at": "2026-12-01T05:55:36Z"
-        },
-        {
-          "sha": "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
-          "message": "test(commerce): verify manual-review audit immutability after PostgreSQL restore",
-          "authored_at": "2026-12-01T16:49:25Z"
-        },
-        {
-          "sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-          "message": "chore(commerce): annotate audit verifier types",
-          "authored_at": "2026-12-01T16:49:42Z"
-        }
-      ]
-    },
-    {
-      "pr_number": 385,
-      "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 20,
-      "behind_by": 0,
-      "changed_paths": 2,
-      "disposition": "active_documentation_audit_pr; self-ledger records pre-update head",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
-      "unique_commits": [
-        {
-          "sha": "14d856d0724de167963d293d910b752d9f3fb124",
-          "message": "docs(audit): refresh branch register to 371 remote heads",
-          "authored_at": "2026-11-30T15:08:04Z"
-        },
-        {
-          "sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
-          "message": "audit: disposition 14 superseded branch-register snapshots",
-          "authored_at": "2026-11-30T18:55:13Z"
-        },
-        {
-          "sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
-          "message": "docs(audit): refresh branch register to 373 remote heads",
-          "authored_at": "2026-12-01T05:20:32Z"
-        },
-        {
-          "sha": "c6d4ad5428b251e2f73e70419f50c9deba063476",
-          "message": "docs(audit): record exact-head Shopify lease fix review state",
-          "authored_at": "2026-12-01T05:29:35Z"
-        },
-        {
-          "sha": "636bf69ef5836072154cc780ceee76c43dc16d7f",
-          "message": "docs(audit): refresh PR 381 branch head and validation",
-          "authored_at": "2026-12-01T05:42:22Z"
-        },
-        {
-          "sha": "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
-          "message": "docs(audit): record rejected redaction experiment",
-          "authored_at": "2026-12-01T05:50:27Z"
-        },
-        {
-          "sha": "17ed49d905a1b28f5f3f5045d78e196981721e03",
-          "message": "docs(audit): reconcile latest PR heads and 374 branches",
-          "authored_at": "2026-12-01T05:51:17Z"
-        },
-        {
-          "sha": "a8d5680188a90c0f3af867f14a7478f56704ae93",
-          "message": "docs(audit): refresh PR 381 cursor-pagination head",
-          "authored_at": "2026-12-01T05:55:18Z"
-        },
-        {
-          "sha": "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
-          "message": "docs(audit): record PR 381 final cursor head",
-          "authored_at": "2026-12-01T05:56:20Z"
-        },
-        {
-          "sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
-          "message": "docs(audit): refresh midday branch and PR evidence",
-          "authored_at": "2026-12-01T10:00:59Z"
-        },
-        {
-          "sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
-          "message": "docs(audit): correct net branch deltas for open PRs",
-          "authored_at": "2026-12-01T10:03:38Z"
-        },
-        {
-          "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
-          "message": "docs(audit): reconcile evening branch and acceptance evidence",
-          "authored_at": "2026-12-01T16:56:34Z"
-        },
-        {
-          "sha": "757d2bd7a4992043b2eeb6fd9999dfc72d811eca",
-          "message": "docs(audit): enumerate active and high-impact pending commit SHAs",
-          "authored_at": "2026-12-01T16:59:49Z"
-        },
-        {
-          "sha": "f482696343b47fb5c5d0902f32e386e6710e02d4",
-          "message": "docs(audit): enumerate three pending branch commit sets",
-          "authored_at": "2026-12-01T17:13:03Z"
-        },
-        {
-          "sha": "f69eac4700824c95150247d74f82efebf6116e65",
-          "message": "docs(audit): enumerate six pending branch commit sets",
-          "authored_at": "2026-12-01T17:13:33Z"
-        },
-        {
-          "sha": "d8d956378ccaaa662553d5a703fefd87afcca9d3",
-          "message": "docs(audit): enumerate CAL harness branch commit history",
-          "authored_at": "2026-12-01T17:13:54Z"
-        },
-        {
-          "sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
-          "message": "docs(audit): enumerate ten visual and readiness branches",
-          "authored_at": "2026-12-01T17:16:19Z"
-        },
-        {
-          "sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
-          "message": "docs(audit): refresh evening branch and acceptance evidence",
-          "authored_at": "2026-12-01T17:20:10Z"
-        },
-        {
-          "sha": "e62c9aea4703a8a34deb41668f0608013c730458",
-          "message": "docs(audit): record exact-head audit validation",
-          "authored_at": "2026-12-01T17:21:47Z"
-        },
-        {
-          "sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-          "message": "docs(audit): reconcile final unassociated closed PR",
-          "authored_at": "2026-12-01T17:24:49Z"
-        }
-      ]
-    },
-    {
       "pr_number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
-      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 77,
+      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 84,
       "behind_by": 0,
       "changed_paths": 136,
-      "disposition": "active_draft_visual-privacy integration; independent privacy/security review and provider acceptance pending",
+      "disposition": "active_draft_visual_privacy_integration; exact-head CI pending after readiness fixture fix",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
       "unique_commits": [
         {
@@ -11152,6 +10843,64 @@
           "sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
           "message": "merge: reconcile visual privacy integration with current main",
           "authored_at": "2026-11-30T14:39:35Z"
+        },
+        {
+          "sha": "dfbd6ec089c2d89aabb05b758936b7f23966c442",
+          "message": "test(vton): strengthen live dependency readiness contracts",
+          "authored_at": "2026-12-01T17:40:09Z"
+        },
+        {
+          "sha": "c339e15d870fd5e81da0e4ef4387806e613e4795",
+          "message": "Merge latest main into feat/visual-privacy-drafts-2026-11-28",
+          "authored_at": "2026-12-01T17:42:49Z"
+        },
+        {
+          "sha": "78d13ecfb6ea4ce9ce05f54fdb6a50acab2090be",
+          "message": "fix(release): preserve the fixed 23-gate denominator",
+          "authored_at": "2026-12-01T17:47:08Z"
+        },
+        {
+          "sha": "70a75f7faf1fa249f34bd804f1651a186b6748e9",
+          "message": "docs(release): map visual qualification to existing gates",
+          "authored_at": "2026-12-01T17:47:10Z"
+        },
+        {
+          "sha": "8f54356506be5008bdb04e85707149c291cf3460",
+          "message": "test(release): lock the fixed 23-gate denominator",
+          "authored_at": "2026-12-01T17:47:12Z"
+        },
+        {
+          "sha": "f37a9ce6ea78ad5fa378cba81e5c470fb86ade58",
+          "message": "test(vton): define dependency readiness fixture helper",
+          "authored_at": "2026-12-01T17:47:17Z"
+        },
+        {
+          "sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+          "message": "Merge latest main into feat/visual-privacy-drafts-2026-11-28",
+          "authored_at": "2026-12-01T17:49:31Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 388,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "head_sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 2,
+      "behind_by": 1,
+      "changed_paths": 1,
+      "disposition": "draft_audit_follow_up; branch-register and fixed-gate evidence update; branch sync pending",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
+      "unique_commits": [
+        {
+          "sha": "96002e5cecbcd70623dc9ef406a1c8641551354f",
+          "message": "docs(release): consolidate visual acceptance into the fixed 23 gates",
+          "authored_at": "2026-12-01T17:47:47Z"
+        },
+        {
+          "sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+          "message": "docs(release): preserve visual acceptance criteria alongside latest main evidence",
+          "authored_at": "2026-12-01T17:49:27Z"
         }
       ]
     }
@@ -15874,28 +15623,409 @@
         }
       ],
       "review_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence."
+    },
+    {
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+      "ahead_by": 3,
+      "behind_by": 57,
+      "changed_paths": 3,
+      "disposition": "pending_review_source_branch_preserved",
+      "unique_commits": [
+        {
+          "sha": "1b5cdbef917fbb715d85c8f2518e3c566325a393",
+          "message": "fix(vton): probe live authenticated upstream readiness",
+          "authored_at": "2026-12-01T17:38:59Z"
+        },
+        {
+          "sha": "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
+          "message": "test(vton): verify authenticated live dependency readiness",
+          "authored_at": "2026-12-01T17:39:22Z"
+        },
+        {
+          "sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+          "message": "docs(vton): define live dependency readiness semantics",
+          "authored_at": "2026-12-01T17:39:24Z"
+        }
+      ],
+      "review_reason": "Readiness code is partially present in PR #365; its missing test fixture helper was ported in f37a9ce. Exact app/test/doc equivalence is still pending; keep this branch and do not merge wholesale."
     }
   ],
   "commit_ledger_summary": {
-    "observed_against_main": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-    "open_prs": 4,
-    "open_pr_ahead_commits": 138,
-    "open_pr_unique_commits": 138,
-    "open_pr_duplicate_commits": 0,
+    "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+    "open_prs": 2,
+    "open_pr_ahead_commits": 87,
+    "open_pr_unique_commits": 86,
+    "open_pr_duplicate_commits": 1,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 26,
-    "pending_branch_ahead_commits": 865,
-    "pending_branch_unique_commits": 784,
+    "pending_branches_with_sha_enumeration": 27,
+    "pending_branch_ahead_commits": 868,
+    "pending_branch_unique_commits": 787,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 930,
-    "pending_branch_dispositions_total": 122,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 942,
+    "pending_branch_dispositions_total": 123,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Exact SHA ledger covers all 4 open PRs, closed PRs #367 and #371, and 26 of 122 pending branches. 96 pending branches still need unique-commit SHA enumeration; 103 of 125 closed-unmerged PRs still need their own commit-set reconciliation. Their exact branch heads and reasons remain preserved; no work is presumed empty or discarded.",
+    "note": "Current SHA ledgers cover both open PRs (#365 and #388), merged PRs #381/#385/#386, closed PRs #367/#371, and 27 of 123 pending branches. 96 pending branch commit sets still require enumeration. 103 of 125 closed-unmerged PR commit sets still require reconciliation. All source branches and original SHA sets are preserved; no branch was deleted or force-pushed.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 125,
     "closed_unmerged_prs_with_commit_sha_enumeration": 22,
     "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
-    "closed_unmerged_prs_missing_branch_association": 0
-  }
+    "closed_unmerged_prs_missing_branch_association": 0,
+    "merged_pr_381_unique_commits": 32,
+    "merged_pr_386_unique_commits": 9,
+    "merged_pr_385_unique_commits": 20
+  },
+  "merged_pr_commit_ledger": [
+    {
+      "pr_number": 386,
+      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "merged_into_main",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
+      "unique_commits": [
+        {
+          "sha": "0ba8a01fdea425ea976a24a46fff385423be2b9a",
+          "message": "fix(shopify): reject expired compensation worker leases",
+          "authored_at": "2026-12-01T03:58:41Z"
+        },
+        {
+          "sha": "03ff29d98e758a5c0e3701d10a9423729964e437",
+          "message": "test(shopify): cover expired compensation lease fencing",
+          "authored_at": "2026-12-01T03:58:51Z"
+        },
+        {
+          "sha": "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
+          "message": "test(shopify): reject compensation workers without leases",
+          "authored_at": "2026-12-01T03:59:24Z"
+        },
+        {
+          "sha": "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
+          "message": "test(shopify): normalize persisted lease timestamp in regression",
+          "authored_at": "2026-12-01T04:04:06Z"
+        },
+        {
+          "sha": "c6670c2685130e1d636d3b573efe766ef9a8b523",
+          "message": "fix(shopify): reject expired lease during cancellation response write",
+          "authored_at": "2026-12-01T05:17:50Z"
+        },
+        {
+          "sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
+          "message": "test(shopify): cover expired and missing response leases",
+          "authored_at": "2026-12-01T05:17:53Z"
+        },
+        {
+          "sha": "748277afc6f52533eeaad12dc23aeb113902b5ba",
+          "message": "fix(shopify): preserve a reclaimed compensation lease on ambiguous cancel",
+          "authored_at": "2026-12-01T16:40:55Z"
+        },
+        {
+          "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+          "message": "fix(shopify): fence compensation error cleanup by lease owner",
+          "authored_at": "2026-12-01T16:43:52Z"
+        },
+        {
+          "sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+          "message": "test(shopify): cover compensation response lease loss",
+          "authored_at": "2026-12-01T17:08:36Z"
+        }
+      ],
+      "merge_commit_sha": "9faba8526162251d25a3c22590e69f120ff71139",
+      "merged_at": "2026-12-01T17:36:19Z"
+    },
+    {
+      "pr_number": 381,
+      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "changed_paths": 9,
+      "disposition": "merged_into_main",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
+      "unique_commits": [
+        {
+          "sha": "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
+          "message": "feat(commerce): add durable admin manual-review inbox",
+          "authored_at": "2026-11-30T12:48:34Z"
+        },
+        {
+          "sha": "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
+          "message": "feat(commerce): migrate manual-review acknowledgment audit",
+          "authored_at": "2026-11-30T12:48:42Z"
+        },
+        {
+          "sha": "3f3514d9ee7f3746606eb28637c1b72a38516922",
+          "message": "test(commerce): cover admin manual-review inbox and acknowledgment",
+          "authored_at": "2026-11-30T12:48:57Z"
+        },
+        {
+          "sha": "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
+          "message": "docs(commerce): document admin operations alert inbox",
+          "authored_at": "2026-11-30T12:49:07Z"
+        },
+        {
+          "sha": "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
+          "message": "docs(shopify): clarify operations alert delivery and acknowledgment",
+          "authored_at": "2026-11-30T12:49:18Z"
+        },
+        {
+          "sha": "6ca8142691503d2728d1479b67744bbf9666080e",
+          "message": "docs(ops): document manual-review inbox and unresolved alert gates",
+          "authored_at": "2026-11-30T12:49:29Z"
+        },
+        {
+          "sha": "712b9913f22376302a3e875651b84229442358ba",
+          "message": "docs(release): require Commerce manual-review audit migration",
+          "authored_at": "2026-11-30T12:49:42Z"
+        },
+        {
+          "sha": "9b4a64046a03153d3d722f945ef7977ce71a33ec",
+          "message": "fix(commerce): restrict outbox claims to Sync-supported events",
+          "authored_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "sha": "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
+          "message": "test(commerce): restrict Sync outbox to supported event types",
+          "authored_at": "2026-11-30T12:50:31Z"
+        },
+        {
+          "sha": "9f97460cfced8cf05c4a81572ce828f4753a210d",
+          "message": "test(commerce): keep fulfillment blocked after alert acknowledgment",
+          "authored_at": "2026-11-30T12:51:05Z"
+        },
+        {
+          "sha": "67925ec400dbee9f61392499246e57f557f73a21",
+          "message": "perf(commerce): index operations alert inbox lookup",
+          "authored_at": "2026-11-30T12:51:12Z"
+        },
+        {
+          "sha": "fe33d736bd68f556e1e4f4b911538495ad28f936",
+          "message": "perf(commerce): index manual-review event inbox lookup",
+          "authored_at": "2026-11-30T12:51:19Z"
+        },
+        {
+          "sha": "43c107acb4bbb78f6973310e362e6227072cab9a",
+          "message": "test(commerce): assert webhook delivery remains recorded",
+          "authored_at": "2026-11-30T12:51:39Z"
+        },
+        {
+          "sha": "b7960a8593951260000ce50a6809435a5c0345f9",
+          "message": "test(commerce): close manual-review test sessions",
+          "authored_at": "2026-11-30T12:52:35Z"
+        },
+        {
+          "sha": "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
+          "message": "test(commerce): reference Shopify compensation model correctly",
+          "authored_at": "2026-11-30T12:53:40Z"
+        },
+        {
+          "sha": "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
+          "message": "ci(commerce): verify restored migration head 20261130_0017",
+          "authored_at": "2026-11-30T12:59:01Z"
+        },
+        {
+          "sha": "27e1ddeeaddced302e2872ab17752f18dc485a59",
+          "message": "docs(shopify): require latest Commerce migration head",
+          "authored_at": "2026-11-30T12:59:11Z"
+        },
+        {
+          "sha": "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
+          "message": "test(commerce): expect manual-review migration schema head",
+          "authored_at": "2026-11-30T12:59:27Z"
+        },
+        {
+          "sha": "0e9538af8120f9d6db60811512bb0de0d075ca48",
+          "message": "test(commerce): import Shopify compensation models in test",
+          "authored_at": "2026-11-30T13:01:23Z"
+        },
+        {
+          "sha": "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
+          "message": "merge: reconcile Commerce operations inbox with current main",
+          "authored_at": "2026-11-30T14:40:40Z"
+        },
+        {
+          "sha": "708e64093c04b44c47cbbaef9a8af492e8774867",
+          "message": "fix(commerce): enforce manual-review acknowledgement immutability",
+          "authored_at": "2026-12-01T04:26:49Z"
+        },
+        {
+          "sha": "8788727cec956a7c8ac58cb8e447a1259780712f",
+          "message": "test(commerce): verify restored manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:17Z"
+        },
+        {
+          "sha": "289ff5fa28958252979e72d30f817a9683ba5532",
+          "message": "test(commerce): verify SQLite manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:29Z"
+        },
+        {
+          "sha": "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
+          "message": "fix(commerce): paginate manual review operations inbox",
+          "authored_at": "2026-12-01T05:39:56Z"
+        },
+        {
+          "sha": "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
+          "message": "test(commerce): cover operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:10Z"
+        },
+        {
+          "sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+          "message": "docs(commerce): document operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:25Z"
+        },
+        {
+          "sha": "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
+          "message": "fix(commerce): use stable cursor pagination for operations inbox",
+          "authored_at": "2026-12-01T05:54:03Z"
+        },
+        {
+          "sha": "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
+          "message": "test(commerce): cover stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:24Z"
+        },
+        {
+          "sha": "351024d8a117d419d5666e917e51ed9299d3997b",
+          "message": "docs(commerce): document stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:35Z"
+        },
+        {
+          "sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
+          "message": "fix(commerce): normalize operations cursor timestamps",
+          "authored_at": "2026-12-01T05:55:36Z"
+        },
+        {
+          "sha": "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
+          "message": "test(commerce): verify manual-review audit immutability after PostgreSQL restore",
+          "authored_at": "2026-12-01T16:49:25Z"
+        },
+        {
+          "sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+          "message": "chore(commerce): annotate audit verifier types",
+          "authored_at": "2026-12-01T16:49:42Z"
+        }
+      ],
+      "merge_commit_sha": "ef65a4c9c8dc2f5cd990a4ebf370d049308f1d82",
+      "merged_at": "2026-12-01T17:39:16Z"
+    },
+    {
+      "pr_number": 385,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 20,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "merged_into_main",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
+      "unique_commits": [
+        {
+          "sha": "14d856d0724de167963d293d910b752d9f3fb124",
+          "message": "docs(audit): refresh branch register to 371 remote heads",
+          "authored_at": "2026-11-30T15:08:04Z"
+        },
+        {
+          "sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
+          "message": "audit: disposition 14 superseded branch-register snapshots",
+          "authored_at": "2026-11-30T18:55:13Z"
+        },
+        {
+          "sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
+          "message": "docs(audit): refresh branch register to 373 remote heads",
+          "authored_at": "2026-12-01T05:20:32Z"
+        },
+        {
+          "sha": "c6d4ad5428b251e2f73e70419f50c9deba063476",
+          "message": "docs(audit): record exact-head Shopify lease fix review state",
+          "authored_at": "2026-12-01T05:29:35Z"
+        },
+        {
+          "sha": "636bf69ef5836072154cc780ceee76c43dc16d7f",
+          "message": "docs(audit): refresh PR 381 branch head and validation",
+          "authored_at": "2026-12-01T05:42:22Z"
+        },
+        {
+          "sha": "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
+          "message": "docs(audit): record rejected redaction experiment",
+          "authored_at": "2026-12-01T05:50:27Z"
+        },
+        {
+          "sha": "17ed49d905a1b28f5f3f5045d78e196981721e03",
+          "message": "docs(audit): reconcile latest PR heads and 374 branches",
+          "authored_at": "2026-12-01T05:51:17Z"
+        },
+        {
+          "sha": "a8d5680188a90c0f3af867f14a7478f56704ae93",
+          "message": "docs(audit): refresh PR 381 cursor-pagination head",
+          "authored_at": "2026-12-01T05:55:18Z"
+        },
+        {
+          "sha": "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
+          "message": "docs(audit): record PR 381 final cursor head",
+          "authored_at": "2026-12-01T05:56:20Z"
+        },
+        {
+          "sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
+          "message": "docs(audit): refresh midday branch and PR evidence",
+          "authored_at": "2026-12-01T10:00:59Z"
+        },
+        {
+          "sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+          "message": "docs(audit): correct net branch deltas for open PRs",
+          "authored_at": "2026-12-01T10:03:38Z"
+        },
+        {
+          "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+          "message": "docs(audit): reconcile evening branch and acceptance evidence",
+          "authored_at": "2026-12-01T16:56:34Z"
+        },
+        {
+          "sha": "757d2bd7a4992043b2eeb6fd9999dfc72d811eca",
+          "message": "docs(audit): enumerate active and high-impact pending commit SHAs",
+          "authored_at": "2026-12-01T16:59:49Z"
+        },
+        {
+          "sha": "f482696343b47fb5c5d0902f32e386e6710e02d4",
+          "message": "docs(audit): enumerate three pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:03Z"
+        },
+        {
+          "sha": "f69eac4700824c95150247d74f82efebf6116e65",
+          "message": "docs(audit): enumerate six pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:33Z"
+        },
+        {
+          "sha": "d8d956378ccaaa662553d5a703fefd87afcca9d3",
+          "message": "docs(audit): enumerate CAL harness branch commit history",
+          "authored_at": "2026-12-01T17:13:54Z"
+        },
+        {
+          "sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
+          "message": "docs(audit): enumerate ten visual and readiness branches",
+          "authored_at": "2026-12-01T17:16:19Z"
+        },
+        {
+          "sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+          "message": "docs(audit): refresh evening branch and acceptance evidence",
+          "authored_at": "2026-12-01T17:20:10Z"
+        },
+        {
+          "sha": "e62c9aea4703a8a34deb41668f0608013c730458",
+          "message": "docs(audit): record exact-head audit validation",
+          "authored_at": "2026-12-01T17:21:47Z"
+        },
+        {
+          "sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+          "message": "docs(audit): reconcile final unassociated closed PR",
+          "authored_at": "2026-12-01T17:24:49Z"
+        }
+      ],
+      "merge_commit_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "merged_at": "2026-12-01T17:45:34Z"
+    }
+  ]
 }
