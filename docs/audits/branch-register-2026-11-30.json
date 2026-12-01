@@ -78,7 +78,8 @@
     "2026-12-01 final PR #381 head refresh: cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e (30 commits ahead / 0 behind; eight changed paths). Cursor timestamps are normalized to UTC for SQLite/PostgreSQL parity. Exact-head CI was queued at 05:56 UTC; no earlier-head result is substituted.",
     "2026-12-01 evening execution refresh: 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented. Main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. PR #386 head 7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98: 8 ahead/0 behind, 2 paths, 4/4 exact-head workflows passed, Commerce 183 passed. PR #381 head 5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1: 32 ahead/0 behind, 9 paths; Architecture, Commerce and Privacy Governance passed, container build still in progress at snapshot; Commerce 182 passed and PostgreSQL audit/restore probes passed. PR #385 pre-update head a7e1c808ce82e02923ffdfef74439b95004a79ba: 11 ahead/0 behind, 1 path, architecture 1/1 passed. PR #365 head 65cb30e3eaa05ff1a7df3096192e0e8f478c9470: 77 ahead/0 behind, 136 paths, exact-head CI 24/24 passed. No independent APPROVED review is recorded on any open PR. Main is unprotected and no rulesets exist. All 23 fixed release gates remain blocked; no production provider, managed DB, deployment or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded.",
     "2026-12-01 commit-SHA ledger: exact unique commit SHA/message sets are now recorded for all four open PRs (129 distinct commits, zero overlap), closed PR #367 (9 register-only commits; content-equivalent in PR #385; source branch preserved), and six pending high-impact branches (135 commits across DSI Android, DSI P0, Complementer, Shopify compensation review, Vision pose integrity and rollback evidence). The six pending branches remain pending for the recorded provenance, physical-device, integration or fixed-scope reasons; listing their SHAs is not acceptance.",
-    "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied."
+    "The remaining 116 of 122 pending branch dispositions still need unique-commit SHA enumeration. Their exact branch-head SHAs and pending rationale remain recorded; no zero-commit assumption, rejection, deletion or archive is implied.",
+    "2026-12-01 branch audit tranche: PR branches #316, #319 and #336 compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Enumerated 5 unique commits across 3 preserved pending branches and 5 changed paths. All remain pending because their historical release/audit evidence needs content-level reconciliation; no source work was discarded."
   ],
   "orphan_batch": [
     {
@@ -1130,12 +1131,19 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/316"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 2,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Two unique documentation commits remain in README and the historical branch-reconciliation report. The path-level diff is known, but the historical evidence has not been reconciled line-by-line with the current 374-branch ledger. Preserve pending; do not overwrite current audit evidence.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 2 unique commits / 2 changed paths; 325 commits behind.",
+        "Unique changed path: README.md",
+        "Unique changed path: docs/audits/branch-reconciliation-2026-11-22-latest.md",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #316 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "docs/cal-cross-surface-evidence-matrix",
@@ -1694,12 +1702,19 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/319"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 2,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "Two unique commits change the release ledger and validator. Their gate semantics and evidence references must be checked against the fixed 23-gate contract before any port or rejection. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 2 unique commits / 2 changed paths; 325 commits behind.",
+        "Unique changed path: docs/release/release-gates.json",
+        "Unique changed path: tests/architecture/test_release_gates.py",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #319 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "docs/shopify-prepayment-guard-mainline-status",
@@ -1919,12 +1934,18 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/336"
         }
       ],
-      "unique_commits_vs_main": null,
-      "changed_files_count": 0,
+      "unique_commits_vs_main": 1,
+      "changed_files_count": 1,
       "disposition": null,
       "active_pr": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
-      "review_required": true
+      "disposition_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending.",
+      "review_required": true,
+      "comparison_status": "unique_commits_require_review",
+      "disposition_evidence": [
+        "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 1 unique commits / 1 changed paths; 325 commits behind.",
+        "Unique changed path: docs/release/release-gates.json",
+        "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #336 is closed and the source branch remains preserved."
+      ]
     },
     {
       "branch": "docs/virtual-try-on-model-readiness-2026-10-21",
@@ -11491,6 +11512,67 @@
         }
       ],
       "review_reason": "Unique work and downstream integration not yet fully audited."
+    },
+    {
+      "branch": "docs/branch-reconciliation-refresh-2026-11-22-r2",
+      "head_sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
+      "ahead_by": 2,
+      "behind_by": 325,
+      "changed_paths": 2,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/316",
+      "unique_commits": [
+        {
+          "sha": "d4874d5c3110f000b84d5502a2696fc59de776f3",
+          "message": "docs: add reconciled branch audit after PR 315",
+          "authored_at": "2026-11-22T20:51:27Z"
+        },
+        {
+          "sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
+          "message": "docs: refresh README release and branch status",
+          "authored_at": "2026-11-22T20:51:50Z"
+        }
+      ],
+      "review_reason": "Two unique documentation commits remain in README and the historical branch-reconciliation report. The path-level diff is known, but the historical evidence has not been reconciled line-by-line with the current 374-branch ledger. Preserve pending; do not overwrite current audit evidence."
+    },
+    {
+      "branch": "docs/release-progress-evidence-2026-11-22",
+      "head_sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
+      "ahead_by": 2,
+      "behind_by": 325,
+      "changed_paths": 2,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/319",
+      "unique_commits": [
+        {
+          "sha": "5a6408c4effa10ce2497a5badbecbb176aa03c54",
+          "message": "docs(release): record active gate evidence without claiming pass",
+          "authored_at": "2026-11-22T21:03:59Z"
+        },
+        {
+          "sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
+          "message": "test(release): isolate missing evidence validation fixture",
+          "authored_at": "2026-11-22T21:04:51Z"
+        }
+      ],
+      "review_reason": "Two unique commits change the release ledger and validator. Their gate semantics and evidence references must be checked against the fixed 23-gate contract before any port or rejection. Preserve pending."
+    },
+    {
+      "branch": "docs/verified-release-evidence-2026-11-25",
+      "head_sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
+      "ahead_by": 1,
+      "behind_by": 325,
+      "changed_paths": 1,
+      "disposition": "pending_review_source_branch_preserved",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/336",
+      "unique_commits": [
+        {
+          "sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
+          "message": "docs(release): record exact-head CI evidence without passing gates",
+          "authored_at": "2026-11-25T04:23:45Z"
+        }
+      ],
+      "review_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending."
     }
   ],
   "commit_ledger_summary": {
@@ -11501,13 +11583,13 @@
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 6,
-    "pending_branch_ahead_commits": 135,
-    "pending_branch_unique_commits": 125,
+    "pending_branches_with_sha_enumeration": 9,
+    "pending_branch_ahead_commits": 140,
+    "pending_branch_unique_commits": 130,
     "pending_branch_commits_also_in_open_prs": 0,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 263,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 268,
     "pending_branch_dispositions_total": 122,
-    "pending_branches_with_no_compare_count": 116,
-    "note": "This is a bounded exact-SHA ledger for all four open PRs, closed PR #367, and the six pending high-impact branches listed here. The remaining 116 pending branches retain exact head SHAs but still require unique-commit enumeration; do not infer they are empty or redundant. PR #385's self-ledger records its pre-update head; live PR metadata includes the commit that writes this ledger."
+    "pending_branches_with_no_compare_count": 113,
+    "note": "Bounded exact-SHA ledger: all 4 open PRs, closed PR #367, and 9 of 122 pending branches are enumerated. The remaining 113 pending branches retain exact head SHAs and explicit reasons but still require unique-commit enumeration; do not infer they are empty or redundant."
   }
 }
