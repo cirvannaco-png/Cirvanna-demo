@@ -5370,3 +5370,55 @@ def test_shopify_compensation_cancel_intent_rejects_missing_lease(client):
     assert case.lease_until is None
     assert order.fulfillment_state == "compensation_pending"
     db.close()
+
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_expired_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "expired-response-worker"
+    case.lease_until = main.now() - main.timedelta(seconds=1)
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "expired-response-worker"
+    assert case.lease_until is not None
+    assert main._aware_utc(case.lease_until) < main.now()
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
+
+
+def test_shopify_compensation_response_lease_renewal_rejects_missing_lease(client):
+    from app import shopify
+    from fastapi import HTTPException
+
+    seeded = seed_offer(stock=4)
+    db = TEST_SESSION()
+    order, _connection, _reservation, case = _seed_shopify_compensation_case(db, seeded)
+    case.state = "cancel_requesting"
+    case.lease_owner = "unleased-response-worker"
+    case.lease_until = None
+    db.commit()
+
+    with pytest.raises(HTTPException) as rejected:
+        shopify._renew_compensation_cancel_lease(db, case)
+
+    assert rejected.value.status_code == 409
+    assert rejected.value.detail["code"] == "SHOPIFY_COMPENSATION_LEASE_LOST"
+    db.refresh(case)
+    assert case.state == "cancel_requesting"
+    assert case.lease_owner == "unleased-response-worker"
+    assert case.lease_until is None
+    assert order.fulfillment_state == "compensation_pending"
+    db.close()
