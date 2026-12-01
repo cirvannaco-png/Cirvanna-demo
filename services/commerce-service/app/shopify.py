@@ -1648,29 +1648,38 @@ def _resource_gid(topic: str, payload: dict[str, Any]) -> str | None:
 
 
 def _flag_connection_orders_manual_review(db: Session, connection: ShopifyConnection, reason: str) -> int:
-    """Preserve fulfilment safety before uninstall/redaction removes provider linkage."""
-    handled: set[str] = set()
+    """Hold unresolved orders without reopening completed or already-reviewed cases."""
+    case_order_ids: set[str] = set()
+    flagged = 0
     cases = list(db.scalars(select(ShopifyCompensationCase).where(
         ShopifyCompensationCase.connection_id == connection.id
     )).all())
     for case in cases:
         order = db.get(commerce.CommerceOrder, case.commerce_order_id)
-        if order is not None and order.refund_state != "refunded":
-            _case_manual_review(db, case, order, reason)
-            handled.add(order.id)
+        if order is None:
+            continue
+        # Every case-backed order is handled here. A compensated case may still
+        # have a Stripe refund pending; the reservation/order-link fallback must
+        # not turn that completed provider compensation back into manual review.
+        case_order_ids.add(order.id)
+        if order.refund_state == "refunded" or case.state in {"compensated", "manual_review"}:
+            continue
+        # Unknown/nonterminal states fail closed. Keep an operator hold for
+        # pending, cancel-pending, cancel-requesting, and future unrecognized states.
+        _case_manual_review(db, case, order, reason)
+        flagged += 1
     order_ids = set(db.scalars(select(ShopifyInventoryReservation.commerce_order_id).where(
         ShopifyInventoryReservation.connection_id == connection.id
     )).all())
     order_ids.update(db.scalars(select(ShopifyOrderLink.commerce_order_id).where(
         ShopifyOrderLink.connection_id == connection.id
     )).all())
-    flagged = len(handled)
     if order_ids:
         orders = list(db.scalars(select(commerce.CommerceOrder).where(
             commerce.CommerceOrder.id.in_(order_ids)
         )).all())
         for order in orders:
-            if order.id in handled or order.refund_state == "refunded":
+            if order.id in case_order_ids or order.refund_state == "refunded":
                 continue
             if order.state not in {"pending_payment", "paid"}:
                 continue
@@ -1695,7 +1704,6 @@ def _flag_connection_orders_manual_review(db: Session, connection: ShopifyConnec
             flagged += 1
     db.commit()
     return flagged
-
 
 @router.post("/webhooks/shopify")
 async def receive_shopify_webhook(
