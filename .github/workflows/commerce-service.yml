@@ -86,6 +86,21 @@ jobs:
           alembic upgrade 20261109_0007
           alembic upgrade head
           python scripts/verify_cal_purchase_audit_immutability.py
+          python - <<'PY'
+          import sqlite3
+          connection = sqlite3.connect("migration-ci.db")
+          names = {row[0] for row in connection.execute(
+              "SELECT name FROM sqlite_master WHERE type='trigger'"
+          )}
+          required = {
+              "trg_commerce_manual_review_ack_no_update_delete",
+              "trg_commerce_manual_review_ack_no_update_delete_delete",
+          }
+          missing = required - names
+          if missing:
+              raise SystemExit(f"Missing SQLite manual-review immutability triggers: {sorted(missing)}")
+          print("PASS: SQLite manual-review acknowledgement immutability triggers are installed")
+          PY
           alembic downgrade 20261109_0007
           alembic upgrade head
       - name: Verify CAL purchase audit immutability on PostgreSQL
