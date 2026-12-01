@@ -36,7 +36,7 @@
     "superseded_by_mainline": 21
   },
   "reconciliation_notes": [
-    "This is a complete branch-name/head-SHA inventory for the 353 branches returned across all four GitHub branch pages.",
+    "Historical 2026-11-30 inventory snapshot: 353 branch refs. Superseded by the 2026-12-01 complete 374-ref inventory recorded in this register.",
     "First no-PR batch: 31 branches compared; 12 are behind-only with zero unique commits, 17 have unique commits across 17 branches requiring review, and 2 comparisons remain unresolved (404). The unique-file counts are recorded per branch.",
     "Last activity uses the latest associated PR update timestamp where available. Branch-head commit timestamps for branches without PRs are still to be fetched; null means not yet verified, not no activity.",
     "A branch disposition is assigned only where the available graph/compare evidence supports it. Pending rows are intentionally not given a false final disposition.",
@@ -65,9 +65,9 @@
     "Branch disposition review 2026-11-30: 14 newly observed audit/reconciliation branches were compared individually against canonical main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Each contains only a historical branch-register JSON update; the CRFP branch's ADR file has the same blob SHA as main. All 356 entries in those historical snapshots are present in the newer 371-branch register. Marked the 14 snapshot branches superseded_by_mainline, preserving all source refs; no runtime code was discarded and no source branch was deleted. Pending dispositions decrease from 137 to 123.",
     "2026-12-01 paginated refresh: GitHub returned 373 remote branches across four pages, 349 pull requests (4 open, 220 merged, 125 closed-unmerged), and 37 non-PR issues (34 open, 3 closed). Current canonical main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e.",
     "PR #367 was closed unmerged. Its 356 branch records are all present in PR #385's newer register; 13 dispositions were refined with current compare evidence. The one-file audit work is preserved in active PR #385 and the source branch remains preserved. Its branch is now incorporated_into_active_pr #385.",
-    "The two additional remote refs are audit/branch-register-371-current-main-2026-11-30 (2 unique commits, 1 path, active PR #385) and fix/shopify-compensation-expired-lease-fence-2026-12-01 (6 unique commits, 2 paths, active PR #386).",
-    "Refreshed stale head SHAs for main, PR #365, PR #381 and the closed PR #367 branch. PR #365 is 77 commits ahead / 0 behind with 140 changed paths; PR #381 is 23 commits ahead / 0 behind with 8 unique paths. PR #385's self-branch row records its pre-update head because the register commit advances that same branch; the live PR head is authoritative.",
-    "Disposition totals now reconcile to 373 refs: 1 main delivery destination, 205 merged into main, 6 incorporated into active PR work, 12 archived after preservation, 6 incorporated into main by verified functional equivalence, 21 superseded by mainline, and 122 pending individual disposition. Pending branches remain preserved; no deletion or blanket archive is authorized.",
+    "The two additional remote refs were added to the register: audit/branch-register-371-current-main-2026-11-30 (now 11 unique commits / 1 path in PR #385) and fix/shopify-compensation-expired-lease-fence-2026-12-01 (now 8 unique commits / 2 paths in PR #386).",
+    "Refreshed stale head SHAs for main, PR #365, PR #381, PR #385 and PR #386. PR #365 remains 77 ahead / 0 behind with 136 net paths; PR #381 is 32 ahead / 0 behind with 9 net paths; PR #385 is 11 ahead / 0 behind with 1 path before this self-updating register commit; PR #386 is 8 ahead / 0 behind with 2 paths.",
+    "Disposition totals now reconcile to 374 refs: 1 main delivery destination, 205 merged into main, 6 incorporated into active PR work, 13 archived after preservation, 6 incorporated into main by verified functional equivalence, 21 superseded by mainline, and 122 pending individual disposition.",
     "Main branch metadata reports protected=false. Issue #271 remains open for administrator-applied branch protection and authorized read-back.",
     "Main's scheduled appearance-deletion and CIL-retention workflows currently fail closed because APPEARANCE_SERVICE_URL/APPEARANCE_SERVICE_TOKEN and CATACACI_CIL_RETENTION_URL/CATACACI_CIL_RETENTION_TOKEN are not configured. The workflows were not weakened; provider execution remains blocked.",
     "2026-12-01 follow-up: PR #386 was marked ready for review after exact-head Commerce, container-build, architecture and privacy-governance workflows all passed (4/4). It remains unmerged pending independent review and main-branch protection.",
@@ -76,7 +76,7 @@
     "2026-12-01 final inventory refresh: the remote branch count is now 374 (373 prior refs plus the preserved/reverted redaction experiment branch). The new branch has zero net changed files and is classified archived_after_preservation; pending dispositions remain 122. PR #381 exact head 466ff7ff12013d9dbd778d442be41f5d0992ed6c has 4/4 hosted workflows passing after the operations-inbox pagination fix.",
     "2026-12-01 follow-up: PR #381 advanced to 351024d8a117d419d5666e917e51ed9299d3997b (29 commits ahead / 0 behind; eight changed paths). Replaced offset pagination with a stable created_at/event_id keyset cursor so concurrent operator acknowledgments cannot shift offset pages and skip outstanding alerts. Exact-head CI was queued at 05:54 UTC; prior-head 4/4 results are not substituted.",
     "2026-12-01 final PR #381 head refresh: cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e (30 commits ahead / 0 behind; eight changed paths). Cursor timestamps are normalized to UTC for SQLite/PostgreSQL parity. Exact-head CI was queued at 05:56 UTC; no earlier-head result is substituted.",
-    "2026-12-01 midday execution refresh: paginated live GitHub APIs verified 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented; no stale register names or missing live refs were found. The only head mismatch is the self-referential audit branch #385: this row records pre-correction snapshot head 785e62b408a30b134bb20090eae09ca46c2b6765 (10 ahead / 0 behind); the register correction commit itself advances the branch, so live PR metadata is authoritative after commit. Canonical main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. Open PR comparisons at this snapshot: #386 6 ahead / 0 behind (2 paths; 4/4 checks passed); #381 30 ahead / 0 behind (8 net changed paths; GitHub PR history reports 33 commits / 10 changed files, while compare against main shows 30 unique commits / 8 net paths; 4/4 checks passed); #385 10 ahead / 0 behind (1 path; architecture 1/1 passed); #365 77 ahead / 0 behind (136 net changed paths; 30/30 checks passed). No independent approval is recorded on any active PR; main is unprotected and no repository rulesets are configured. All 23 fixed release gates remain blocked; no production provider, deployment, managed-database or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded."
+    "2026-12-01 evening execution refresh: 374 unique remote branch refs and 349 pull requests (4 open, 345 closed, 220 merged, 125 closed-unmerged). All 374 branch names are represented. Main is c3f52450306dbd77c5cbdba6687a3a65bbef8f4e. PR #386 head 7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98: 8 ahead/0 behind, 2 paths, 4/4 exact-head workflows passed, Commerce 183 passed. PR #381 head 5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1: 32 ahead/0 behind, 9 paths; Architecture, Commerce and Privacy Governance passed, container build still in progress at snapshot; Commerce 182 passed and PostgreSQL audit/restore probes passed. PR #385 pre-update head a7e1c808ce82e02923ffdfef74439b95004a79ba: 11 ahead/0 behind, 1 path, architecture 1/1 passed. PR #365 head 65cb30e3eaa05ff1a7df3096192e0e8f478c9470: 77 ahead/0 behind, 136 paths, exact-head CI 24/24 passed. No independent APPROVED review is recorded on any open PR. Main is unprotected and no rulesets exist. All 23 fixed release gates remain blocked; no production provider, managed DB, deployment or live payment evidence was added. 122 branch dispositions remain pending and preserved; no branch was deleted, force-pushed or discarded."
   ],
   "orphan_batch": [
     {
@@ -411,9 +411,9 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
-      "last_activity_at": "2026-12-01T05:58:57Z",
-      "last_activity_source": "live PR #385 metadata; register row is the pre-refresh self-branch snapshot",
+      "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+      "last_activity_at": "2026-12-01T10:05:03Z",
+      "last_activity_source": "pre-update PR #385 head; the register commit advances this same branch, so live PR metadata is authoritative",
       "associated_prs": [
         {
           "number": 385,
@@ -421,17 +421,17 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
+          "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
           "merged_at": null,
-          "updated_at": "2026-12-01T05:58:57Z",
+          "updated_at": "2026-12-01T10:05:03Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385"
         }
       ],
-      "unique_commits_vs_main": 10,
+      "unique_commits_vs_main": 11,
       "changed_files_count": 1,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
-      "disposition_reason": "Open draft PR #385 carries this register. The pre-correction snapshot head was 785e62b408a30b134bb20090eae09ca46c2b6765 (10 commits ahead / 0 behind; one changed path). The correction commit itself advances this audit branch, so live PR metadata remains authoritative for the post-update head. Independent review and 122 pending branch dispositions remain.",
+      "disposition_reason": "The audit register is preserved in draft PR #385. This row records the pre-update self-head (11 ahead/0 behind, one path); the live PR head after the next register commit is authoritative. Independent review remains pending.",
       "review_required": true
     },
     {
@@ -5782,9 +5782,9 @@
     },
     {
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "head_sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
-      "last_activity_at": "2026-12-01T05:56:08Z",
-      "last_activity_source": "live PR #381 updated_at and exact-head compare against canonical main",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "last_activity_at": "2026-12-01T16:54:43Z",
+      "last_activity_source": "latest PR #381 update timestamp; exact head verified against main",
       "associated_prs": [
         {
           "number": 381,
@@ -5792,17 +5792,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
+          "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
           "merged_at": null,
-          "updated_at": "2026-12-01T05:56:08Z",
+          "updated_at": "2026-12-01T16:54:43Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381"
         }
       ],
-      "unique_commits_vs_main": 30,
-      "changed_files_count": 8,
+      "unique_commits_vs_main": 32,
+      "changed_files_count": 9,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 381,
-      "disposition_reason": "Open PR #381 preserves 30 unique commits and eight net changed paths relative to canonical main (GitHub PR history reports 33 commits and 10 changed files). Exact-head architecture, Commerce tests, privacy-governance and build-images passed 4/4. Stable keyset pagination and database-enforced immutable acknowledgements are included. Independent review and main-branch protection remain required; managed production migration and live operations delivery are not evidenced.",
+      "disposition_reason": "Thirty-two unique commits are preserved in open PR #381 (32 ahead/0 behind, nine net paths). Architecture, Commerce and Privacy Governance checks passed; container image build remained in progress at the evidence snapshot. PostgreSQL audit immutability and restore probes passed; independent human review remains pending.",
       "review_required": true
     },
     {
@@ -6343,9 +6343,9 @@
     },
     {
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "head_sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
-      "last_activity_at": "2026-12-01T05:29:10Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "last_activity_at": "2026-12-01T16:44:12Z",
+      "last_activity_source": "latest PR #386 update timestamp; exact head verified against main",
       "associated_prs": [
         {
           "number": 386,
@@ -6353,17 +6353,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
+          "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
           "merged_at": null,
-          "updated_at": "2026-12-01T05:29:10Z",
+          "updated_at": "2026-12-01T16:53:55Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386"
         }
       ],
-      "unique_commits_vs_main": 6,
+      "unique_commits_vs_main": 8,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 386,
-      "disposition_reason": "All six unique commits and both changed paths are preserved in open, reviewable PR #386. Exact-head CI passed 4/4; independent review is still required before merge.",
+      "disposition_reason": "Eight unique commits are preserved in open PR #386 (8 ahead/0 behind, two net paths). Exact-head CI passed 4/4; independent human review and Shopify sandbox evidence remain pending.",
       "review_required": true
     },
     {
@@ -8257,7 +8257,7 @@
       "changed_files_count": 1,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 385,
-      "disposition_reason": "PR #367 closed unmerged. All 356 branch records from its snapshot are present in the newer PR #385 register, which extends the inventory and refines 13 dispositions using newer compare evidence. Its single-file audit work is preserved in active PR #385; the source branch remains preserved.",
+      "disposition_reason": "PR #367 is closed unmerged. Its 9 unique commits all modify the branch-register file; 356/356 branch names from that snapshot are present in active PR #385, and 21 existing rows were refined using newer compare evidence. No runtime code was in its diff. Source branch remains preserved.",
       "review_required": true
     },
     {
@@ -9539,5 +9539,149 @@
       "disposition": "incorporated_into_active_pr",
       "reason": "PR #367 closed unmerged; all 356 branch rows from its one-file snapshot are present in the newer PR #385 register, and 13 dispositions were refined with newer compare evidence. Source branch remains preserved."
     }
-  ]
+  ],
+  "open_pull_request_reconciliation": [
+    {
+      "number": 386,
+      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "owner": "cirvannaco-png",
+      "status": "open; not independently approved; exact-head CI 4/4 passed",
+      "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "tests": "Commerce API 183 passed, 3 warnings; all service image build steps succeeded",
+      "provider_validation": "no live Shopify mutation or provider-state verification",
+      "next_action": "Obtain independent human review; then run the isolated Shopify two-worker lease-expiry/reclaim test before merge."
+    },
+    {
+      "number": 381,
+      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "open; not independently approved; 3/4 exact-head workflows passed, container build in progress at snapshot",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "net_changed_paths": 9,
+      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL migration/restore audit UPDATE/DELETE/TRUNCATE probes passed before and after restore",
+      "provider_validation": "disposable PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
+      "next_action": "Complete container build, obtain independent human review, then validate named on-call alert delivery separately."
+    },
+    {
+      "number": 385,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "draft; documentation/audit PR; no independent approval",
+      "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 11,
+      "behind_by": 0,
+      "net_changed_paths": 1,
+      "tests": "Architecture validation 1/1 passed on pre-update head",
+      "provider_validation": "no provider execution; ledger snapshot only",
+      "next_action": "Review the updated 374-branch register and 23-gate evidence snapshot; merge only after independent review."
+    },
+    {
+      "number": 365,
+      "branch": "feat/visual-privacy-drafts-2026-11-28",
+      "owner": "cirvannaco-png",
+      "status": "draft; no independent privacy/security approval",
+      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 77,
+      "behind_by": 0,
+      "net_changed_paths": 136,
+      "tests": "Exact-head CI 24/24 passed",
+      "provider_validation": "no licensed detector, real GPU inference, held-out quality validation or deletion drill",
+      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before integration."
+    }
+  ],
+  "execution_snapshot": {
+    "observed_at": "2026-12-01T16:53:29Z",
+    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "inventory": {
+      "branches": 374,
+      "pull_requests": 349,
+      "open_pull_requests": 4,
+      "pending_branch_dispositions": 122
+    },
+    "disposition_totals_reconcile": true,
+    "closed_unmerged_prs": 125,
+    "closed_pr_367": {
+      "unique_commits": 9,
+      "changed_paths": 1,
+      "branch_names_preserved": 356,
+      "branch_names_missing": 0,
+      "incorporation": "content-equivalent register work in PR #385"
+    },
+    "merged_prs_verified_in_main": [
+      {
+        "number": 338,
+        "merge_sha": "da1f08ae1ff2624c85103867e1bd2f2375416d74"
+      },
+      {
+        "number": 368,
+        "merge_sha": "f49ab945369e40359502b7feb49be62e0e2a5976"
+      },
+      {
+        "number": 369,
+        "merge_sha": "12f457838266b37a115775de2af679b4466e2c83"
+      }
+    ],
+    "main_protection": {
+      "protected": false,
+      "rulesets": 0
+    },
+    "independent_approved_reviews": 0,
+    "release_gates": {
+      "fixed_denominator": 23,
+      "passed": 0,
+      "blocked": 23,
+      "gate_movement": "none"
+    },
+    "external_provider_workstreams": {
+      "total": 10,
+      "blocked": 10
+    },
+    "provider_observations": {
+      "render_workspace": "Cirvanna",
+      "service_count": 1,
+      "services": [
+        {
+          "name": "cirvanna-catalog-staging-bpqz",
+          "service_id": "srv-dc46g7ijnfac73bm8g5g",
+          "plan": "free",
+          "region": "frankfurt",
+          "auto_deploy": false,
+          "branch": "integration/private-identity-age-evidence-2026-11-25",
+          "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
+          "main_ahead_of_deployed_commit": 25,
+          "network_allowlist": "0.0.0.0/0",
+          "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
+        }
+      ],
+      "cirvanna_managed_postgres": "none present in this Render workspace; the visible PostgreSQL resources belong to Midas and were not reused"
+    },
+    "provider_execution": {
+      "shopify_mutation": "not run",
+      "stripe_transactions": "none; Stripe test mode policy unchanged",
+      "gpu_inference": "not run",
+      "managed_database_mutation": "not run",
+      "production_deployment": "not run",
+      "paid_provisioning": "not authorized"
+    },
+    "limitations": [
+      "The only Render service is a free Catalog staging deployment on a branch whose deployed commit is 25 commits behind main; it is not current-main staging evidence.",
+      "No Cirvanna-owned managed PostgreSQL instance is present in the inspected Render workspace.",
+      "The Catalog staging network allowlist is open to 0.0.0.0/0; endpoint-level authorization and intended exposure require a separate review.",
+      "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
+      "PR #381 container build remained in progress at the snapshot; earlier-head results are not substituted."
+    ]
+  }
 }

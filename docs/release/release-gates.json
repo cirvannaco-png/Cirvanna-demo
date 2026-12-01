@@ -262,5 +262,85 @@
       "evidence_refs": [],
       "verified_commit": null
     }
-  ]
+  ],
+  "execution_snapshot": {
+    "observed_at": "2026-12-01T16:53:29Z",
+    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "fixed_denominator": 23,
+    "passed_count": 0,
+    "blocked_count": 23,
+    "gate_status_counts": {
+      "blocked": 23
+    },
+    "gate_movement": "none",
+    "code_validation_not_acceptance": [
+      {
+        "pr": 386,
+        "head_sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+        "compare": "8 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "4/4 successful",
+        "commerce_api_tests": "183 passed, 3 warnings",
+        "classification": "code and container-build evidence only; no Shopify provider mutation"
+      },
+      {
+        "pr": 381,
+        "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+        "compare": "32 ahead / 0 behind; 9 paths",
+        "exact_head_ci": "3/4 successful; container build in progress at snapshot",
+        "commerce_api_tests": "182 passed, 3 warnings",
+        "postgresql": "manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed on disposable PostgreSQL and after pg_dump/pg_restore",
+        "classification": "migration/contract evidence only; no managed Cirvanna DB"
+      },
+      {
+        "pr": 385,
+        "head_sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+        "compare": "11 ahead / 0 behind; 1 path before ledger update",
+        "exact_head_ci": "architecture 1/1 successful",
+        "classification": "audit documentation only"
+      },
+      {
+        "pr": 365,
+        "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+        "compare": "77 ahead / 0 behind; 136 paths",
+        "exact_head_ci": "24/24 successful",
+        "classification": "code/contract CI only; no licensed provider or real inference"
+      }
+    ],
+    "provider_observations": {
+      "render_workspace": "Cirvanna",
+      "service": "cirvanna-catalog-staging-bpqz",
+      "service_id": "srv-dc46g7ijnfac73bm8g5g",
+      "plan": "free",
+      "region": "frankfurt",
+      "auto_deploy": false,
+      "branch": "integration/private-identity-age-evidence-2026-11-25",
+      "live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
+      "main_ahead_of_deployed_commit": 25,
+      "network_allowlist": "0.0.0.0/0",
+      "metrics_24h": "no datapoints returned for request count, latency, CPU, memory or instance count",
+      "cirvanna_managed_postgres": "none present; Midas databases not reused"
+    },
+    "provider_execution": {
+      "shopify_mutation": "not run",
+      "stripe_transactions": "none; test mode only",
+      "gpu_inference": "not run",
+      "managed_database_mutation": "not run",
+      "production_deployment": "not run",
+      "paid_provisioning": "not authorized"
+    },
+    "main_protection": {
+      "protected": false,
+      "rulesets": 0
+    },
+    "independent_approved_reviews": 0,
+    "external_provider_workstreams": {
+      "total": 10,
+      "blocked": 10
+    },
+    "notes": [
+      "PR CI, unit tests, container builds and disposable PostgreSQL migration/restore probes do not satisfy production provider acceptance.",
+      "All 23 gates remain blocked; no percentage completion or gate promotion is claimed.",
+      "No production database, paid resource, live payment, provider mutation or deployment was performed."
+    ]
+  }
 }
