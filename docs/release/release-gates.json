@@ -272,7 +272,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T09:43:02Z",
+    "observed_at": "2026-12-02T16:50:45Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -311,29 +311,29 @@
         "pr": 365,
         "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
         "compare": "85 ahead / 0 behind main; 136 changed paths",
-        "exact_head_ci": "30/30 successful",
-        "classification": "Contract, privacy/security and container-build CI only; no licensed provider qualification, real GPU inference, anatomical reconstruction or independent deletion verification."
+        "exact_head_ci": "24/24 GitHub Actions workflows successful",
+        "classification": "Code/contract, privacy/security and container-build CI only; no licensed provider qualification, real GPU inference, anatomical reconstruction or independent deletion verification."
       },
       {
         "pr": 388,
-        "head_sha": "8d4590d15a2fc49c8df66e93e202194aba99e4c9",
-        "compare": "16 ahead / 0 behind main; two documentation paths",
-        "exact_head_ci": "Architecture validation 1/1 successful on this head before the current ledger refresh; fresh exact-head CI is required after this run's documentation update.",
-        "classification": "Branch and release-ledger reconciliation only; no provider execution and no gate promotion."
+        "head_sha": "335f935d3ff17c2daee31a503a7a54616a85c7ec",
+        "compare": "23 ahead / 0 behind main; 3 documentation paths",
+        "exact_head_ci": "Architecture validation 1/1 successful on pre-update head; current ledger self-update requires fresh exact-head CI.",
+        "classification": "Branch/commit reconciliation and fixed-gate evidence only; no provider execution and no gate promotion."
       },
       {
         "pr": 389,
         "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
-        "compare": "13 ahead / 0 behind main; four paths",
+        "compare": "13 ahead / 0 behind main; 4 paths",
         "exact_head_ci": "3/3 successful: Architecture, Privacy Governance, Supabase service LOGIN provisioning contracts",
         "classification": "Disposable PostgreSQL role-provisioning contract tests only; no Supabase staging DDL, credential creation or deployed service connection."
       },
       {
         "pr": 390,
-        "head_sha": "94cb6fe4b23995817d37a173b39ed82b5eddd51e",
-        "compare": "4 ahead / 0 behind parent PR #365; 89 ahead / 0 behind main; two paths",
-        "exact_head_ci": "2/3 successful; worker-security and privacy-governance passed; build-images remains in progress.",
-        "classification": "ASGI bearer authentication now rejects unauthenticated, malformed configured-token and duplicate-Authorization requests before multipart/body reads; no live GPU inference, model licensing or deployment."
+        "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+        "compare": "5 ahead / 0 behind parent PR #365; 90 ahead / 0 behind main; 2 paths",
+        "exact_head_ci": "3/3 successful: worker-security, privacy-governance, build-images",
+        "classification": "ASGI bearer authentication rejects wrong, undersized, non-ASCII and duplicate Authorization credentials before multipart/body reads; no live GPU inference, model licensing or deployment."
       },
       {
         "pr": 391,
@@ -354,20 +354,20 @@
       "remote_branches": 379,
       "total_pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_dispositions": 121,
-      "pending_branches_with_exact_commit_sha_sets": 26,
-      "pending_branches_remaining_for_sha_enumeration": 95,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 118,
+      "pending_dispositions": 113,
+      "pending_branches_with_exact_commit_sha_sets": 17,
+      "pending_branches_remaining_for_sha_enumeration": 96,
+      "pending_ahead_commits_enumerated": 839,
+      "pending_distinct_shas_enumerated": 758,
+      "open_pr_unique_commits": 126,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 990,
+      "known_distinct_shas": 984,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
       "closed_unmerged_prs_total": 127,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 25,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 102,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
       "open_pr_commits_not_yet_enumerated": 1,
       "pending_branch_commits_also_in_open_prs": 2,
       "closed_unmerged_prs_missing_branch_association": 0,
@@ -390,8 +390,8 @@
           "network_allowlist": "0.0.0.0/0",
           "health_check_path": "/ready",
           "url": "https://cirvanna-catalog-staging-bpqz.onrender.com",
-          "metrics_window_utc": "2026-12-01T05:00:00Z to 2026-12-02T05:00:00Z",
-          "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
+          "metrics_window_utc": "2026-12-01T16:50:00Z to 2026-12-02T16:50:00Z",
+          "metrics_24h": "live Render metrics query returned no datapoints for http_request_count, http_latency (p95), cpu_usage, memory_usage or instance_count."
         }
       ],
       "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Supabase is the managed staging database",
@@ -463,9 +463,10 @@
           "critical": 0,
           "warning": 0,
           "info": 30,
-          "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
+          "checks_complete": true,
+          "info_note": "30 informational unused-index notices; no warning or critical findings in the returned result."
         },
-        "verification": "2026-12-02 read-only Supabase project, migration, role-membership and RLS recheck; no data rows queried and no database mutation performed",
+        "verification": "Live read-only Supabase project and PostgreSQL catalog query at 2026-12-02T16:50:45Z; no row data queried and no database mutation.",
         "limitations": [
           "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles remain NOLOGIN.",
           "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified; the inspected Cirvanna Render workspace has only the Catalog staging service.",
@@ -474,7 +475,7 @@
           "No DDL, DML, role creation, credential change, migration application or service-secret binding occurred."
         ],
         "latest_status_migration_recheck": {
-          "observed_at": "2026-12-02T09:43:02Z",
+          "observed_at": "2026-12-02T16:50:45Z",
           "project": "cirvanna-staging",
           "region": "eu-central-1",
           "status": "ACTIVE_HEALTHY",
@@ -482,7 +483,14 @@
           "applied_migrations": 23,
           "latest_version": "20261125170001",
           "latest_name": "bff_0001_auth_private_sessions",
-          "verification": "read-only Supabase project and migration listing",
+          "verification": "live read-only Supabase connector project and PostgreSQL catalog query",
+          "role_probe": {
+            "dedicated_login_count": 0,
+            "safe_nologin_group_count": 6,
+            "rls_tables": 16,
+            "force_rls_tables": 0,
+            "policies": 16
+          },
           "mutations": "none"
         }
       }
@@ -494,8 +502,8 @@
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
       "paid_provisioning": "not authorized",
-      "supabase_staging": "Read-only Supabase project and migration recheck at 2026-12-02T09:43:02Z confirmed ACTIVE_HEALTHY, PostgreSQL 17.12 and 23 applied migrations. Earlier same-day read-only catalog evidence still shows 16/16 private tables with RLS, 0/16 FORCE RLS, and no dedicated LOGIN principals. No DDL, DML, role creation, credential change or service-secret binding.",
-      "render": "read-only service, deployment and metrics inspection; no deployment or configuration mutation"
+      "supabase_staging": "Live read-only Supabase recheck at 2026-12-02T16:50:45Z: ACTIVE_HEALTHY, PostgreSQL 17.12, 23 migrations, six safe NOLOGIN group roles, zero dedicated LOGIN principals, 16/16 RLS-enabled private tables, 0 FORCE RLS and 16 policies. No DDL, DML, role creation, credentials, secret binding or service connection test.",
+      "render": "Live read-only Render inspection: one Cirvanna Catalog staging service on the 2026-11-25 integration branch, 82 commits behind main, auto-deploy off, 0.0.0.0/0 allowlist; 24-hour request/latency/CPU/memory/instance metrics returned no datapoints. No deployment or configuration mutation."
     },
     "main_protection": {
       "protected": false,
@@ -525,12 +533,22 @@
       "Branch disposition review: infra/postgres-restore-drill-ci-2026-11-23 (PR #322; 12 unique commits, 4 workflow paths, 382 behind main) is superseded by current main's PostgreSQL 17 dump/restore checks across Catalog, Commerce, Privacy Governance and Asset. Main has newer migration heads and stronger CAL/manual-review immutability, role-ownership and private-default assertions. All 12 source SHAs are recorded; branch and PR remain preserved, no cherry-pick or deletion.",
       "Branch disposition review: audit/acceptance-ledger-23gate-2026-12-01-evening has four commits / two documentation paths. Its two post-PR #387 commits retain a stale 376-branch / 350-PR / 2-open snapshot; newer PR #388 carries 379 branches / 354 PRs / 4 open and the same fixed 23 blocked gates. The source branch is preserved and classified as superseded by active PR #388; its two post-close SHAs are separately enumerated.",
       "Supabase status and migration listing were rechecked read-only at 2026-12-02T09:43:02Z: cirvanna-staging remains ACTIVE_HEALTHY in Frankfurt on PostgreSQL 17.12 with 23 migrations, latest 20261125170001. No staging or production mutation, credential creation, service-secret binding, paid provisioning, deployment, live payment or GPU inference occurred.",
-      "All 23 release gates remain blocked. CI and disposable PostgreSQL restore tests are code validation only. Main protection remains unverified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration; independent approved reviews remain zero."
+      "All 23 release gates remain blocked. CI and disposable PostgreSQL restore tests are code validation only. Main protection remains unverified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration; independent approved reviews remain zero.",
+      "2026-12-02 evening: exact branch inventory 379/379 names matches register; PR inventory 354 (4 open, 223 merged, 127 closed-unmerged). Corrected three stale branch-head records and enumerated all four commits on the superseded acceptance-ledger branch; its post-close audit snapshots are superseded by PR #388's newer inventory while all 23 gate acceptance criteria remain unchanged.",
+      "2026-12-02 evening exact-head CI: #365 24/24 GitHub Actions workflows, #388 pre-update head Architecture 1/1, #389 3/3, #390 3/3. These are code/contract checks only; no release gate moved.",
+      "2026-12-02 evening live provider evidence: Supabase staging ACTIVE_HEALTHY with 23 migrations, 6 safe NOLOGIN groups, 0 dedicated LOGINs, 16/16 RLS tables, 0 FORCE RLS, 16 policies; 30 info-only advisor notices. Render Catalog staging is 82 commits behind main with auto-deploy off, public 0.0.0.0/0 allowlist and no 24-hour metrics datapoints. No provider mutation, deployment, GPU inference, or payment.",
+      "No independent approved review exists on open PRs #365, #388, #389 or #390. #390 remains dependent on #365. All 23 gates remain blocked."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
       "head_sha": "707804975e320118666683819e2400bf2ea8ca02",
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
+    },
+    "closed_unmerged_pr_reconciliation": {
+      "total": 127,
+      "commit_sets_enumerated": 24,
+      "commit_sets_remaining": 103,
+      "missing_branch_association": 0
     }
   }
 }
