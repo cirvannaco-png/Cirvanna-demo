@@ -270,7 +270,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T05:32:20Z",
+    "observed_at": "2026-12-02T05:52:30Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -314,9 +314,9 @@
       },
       {
         "pr": 388,
-        "head_sha": "a77c5457fba8da423bdbfa548e6bb63bed3fa370",
-        "compare": "7 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation in progress on this head",
+        "head_sha": "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
+        "compare": "11 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "Architecture validation 1/1 successful",
         "classification": "branch/release documentation only; no provider execution"
       },
       {
@@ -332,25 +332,32 @@
         "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
         "exact_head_ci": "3/3 successful: CVI worker security contracts, Privacy Governance, Container image builds",
         "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
+      },
+      {
+        "pr": 391,
+        "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+        "compare": "3 ahead / 142 behind parent PR #365; 3 paths",
+        "exact_head_ci": "not run; closed as duplicate after exact source/parent equivalence review",
+        "classification": "readiness helper and all five readiness test functions already present byte-for-byte in PR #365; source branch and SHAs preserved"
       }
     ],
     "branch_reconciliation": {
       "remote_branches": 379,
-      "total_pull_requests": 353,
+      "total_pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_dispositions": 123,
-      "pending_branches_with_exact_commit_sha_sets": 27,
+      "pending_dispositions": 122,
+      "pending_branches_with_exact_commit_sha_sets": 26,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 868,
-      "pending_distinct_shas_enumerated": 787,
-      "open_pr_unique_commits": 101,
+      "pending_ahead_commits_enumerated": 865,
+      "pending_distinct_shas_enumerated": 784,
+      "open_pr_unique_commits": 105,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 959,
+      "known_distinct_shas": 963,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
-      "closed_unmerged_prs_total": 126,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 23,
+      "closed_unmerged_prs_total": 127,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
       "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
       "open_pr_commits_not_yet_enumerated": 1
     },
@@ -484,7 +491,10 @@
       "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
       "2026-12-02 live provider recheck: Supabase staging remains ACTIVE_HEALTHY with 23 migrations, 16/16 private tables under RLS and no dedicated LOGIN roles; no DDL or credentials changed. Render Catalog staging remains on an old integration branch 82 commits behind main, auto-deploy off, allowlist 0.0.0.0/0 and no 24-hour metrics datapoints.",
       "All 23 gates remain blocked. Exact-head CI for PR #389 is 3/3 and for PR #390 is 3/3; these are code/contract checks only and do not satisfy provider acceptance.",
-      "Main branch protection could not be verified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration."
+      "Main branch protection could not be verified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration.",
+      "2026-12-02 inventory update: 379 branches, 354 PRs (4 open; 127 closed-unmerged), 122 pending branch dispositions, 26 pending branch SHA sets enumerated and 96 remaining. 24 of 127 closed-unmerged PR commit sets are SHA-enumerated; 103 remain.",
+      "PR #388 exact-head Architecture validation passed 1/1 on 1da3cff0f68d70fadf19bdfde0facd7eab9148e2. PR #389 and #390 exact-head CI each passed 3/3; PR #365 passed 24/24. These are code/contract checks, not provider acceptance.",
+      "PR #391 was closed as a duplicate after confirming its readiness helper and five readiness tests are already present byte-for-byte in PR #365; its source branch and three commit SHAs remain preserved."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
