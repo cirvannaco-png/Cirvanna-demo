@@ -458,8 +458,8 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-02T17:27:00Z",
-      "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "observed_at": "2026-12-02T22:15:00+03:00",
+      "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
       "fixed_denominator": 23,
       "passed_count": 0,
       "blocked_count": 23,
@@ -467,45 +467,66 @@
       "pull_requests": [
         {
           "number": 365,
-          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
           "state": "open",
           "draft": true,
-          "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-          "compare": "85 ahead / 0 behind",
+          "compare": "86 ahead / 0 behind main",
           "exact_head_workflows": "24/24 successful",
-          "independent_security_privacy_review": false,
+          "independent_review": false,
           "provider_qualification": false,
-          "decision": "do not merge"
+          "decision": "hold; Click It remains disabled"
+        },
+        {
+          "number": 388,
+          "head_sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3",
+          "state": "open",
+          "draft": false,
+          "compare": "40 ahead / 0 behind main",
+          "changed_paths": 3,
+          "exact_head_workflows": "Architecture 1/1 successful",
+          "independent_review": false,
+          "decision": "hold; audit evidence needs independent verification"
+        },
+        {
+          "number": 389,
+          "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+          "state": "open",
+          "draft": false,
+          "compare": "19 ahead / 0 behind main",
+          "changed_paths": 4,
+          "exact_head_workflows": "3/3 successful: PostgreSQL provisioning contracts, Privacy Governance, Architecture",
+          "independent_review": false,
+          "decision": "hold pending independent security review and authorized staging execution"
         },
         {
           "number": 390,
-          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
+          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
           "state": "open",
           "draft": false,
-          "base": "feat/visual-privacy-drafts-2026-11-28",
-          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-          "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
-          "exact_head_workflows": "3/3 successful",
-          "independent_security_review": false,
-          "decision": "dependent hardening; do not merge separately"
+          "base_pr": 365,
+          "compare": "6 ahead / 0 behind parent #365",
+          "exact_head_workflows": "3/3 successful: worker security, Privacy Governance, container build",
+          "independent_review": false,
+          "decision": "dependent on #365; do not merge independently"
         }
       ],
-      "reviewed_hardening": {
-        "scope": "CVI Try-On worker bearer authentication before multipart body parsing",
-        "evidence": "outer ASGI middleware rejects missing, wrong, non-ASCII configured, undersized, or duplicate authorization credentials before downstream app/body reads; route-level validation remains",
-        "exact_head_tests": "wrong bearer and short secret return 401 before body read; duplicate authorization and non-ASCII secret regressions also present",
-        "limitation": "contract tests do not prove deployed network isolation, real GPU inference, model qualification, or production readiness"
+      "merged_documentation": {
+        "pr": 392,
+        "merge_commit": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
+        "scope": "release evidence ledger refresh only",
+        "exact_head_check_runs": "none visible before merge; no code or runtime behavior changed"
       },
-      "production_constraints": {
-        "click_it": "disabled",
-        "visual_models": "no qualified production checkpoint or real GPU inference",
-        "independent_approved_reviews": 0,
-        "external_provider_workstreams_blocked": 10,
-        "no_production_deployment": true,
-        "no_paid_provisioning": true,
-        "no_live_provider_mutation": true
+      "provider_state": {
+        "supabase_staging": "Previously read-only verified ACTIVE_HEALTHY, PostgreSQL 17.12, 23 migrations; no dedicated service LOGINs or service connections",
+        "staging_mutation": "none",
+        "credentials_or_secrets_created": "none",
+        "gpu_inference": "none",
+        "production_deployment": "none",
+        "paid_provisioning": "none",
+        "live_payment_or_shopify_mutation": "none"
       },
-      "evidence_scope": "GitHub PR metadata, exact-head workflow runs, compare API, review submissions, and source inspection. This is a code-validation refresh only; no provider or production state was changed."
+      "independent_approved_reviews": 0,
+      "release_boundary": "CI and documentation are not production acceptance; do not promote any release gate"
     }
   }
 }
