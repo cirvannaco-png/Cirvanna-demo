@@ -108,7 +108,8 @@
     "2026-12-02 midday: PR #390 advanced to 4cf80943f733ce9288a764e1c2520acc18e6f448 with a new wrong-bearer/undersized-secret-before-body regression. The child branch now has five unique commits relative to PR #365 and is 90 ahead / 0 behind main. Exact-head worker-security and privacy-governance passed; build-images remained in progress at the recorded observation.",
     "2026-12-02 main scheduled Appearance deletion reconciliation run 46776869330 failed closed before provider processing because APPEARANCE_SERVICE_URL and APPEARANCE_SERVICE_TOKEN are absent. The workflow was not weakened; deletion provider execution remains unverified.",
     "2026-12-02 midday branch-register refresh: PR #388 pre-update head 94951311deac48536a02130967a057ffe660d8f7 has 20 exact commit SHAs and 3 net paths. Its prior self-update commit is now included; the next register self-update commit is excluded. Current open-PR ledger enumerates 123 unique SHAs; pending branch ledger has 17 branches, 839 ahead commits and 758 distinct SHAs.",
-    "End-of-run exact-head CI recheck: PR #365 30/30, PR #389 3/3, PR #390 3/3; PR #388 Architecture passed 1/1 on pre-update head 4f099da603d39be8eb829ced2b5607dfcfd4559e. The subsequent branch-register self-update is intentionally excluded from its own commit set and will receive a fresh Architecture check. All CI remains code/contract evidence only; no release gate moved."
+    "End-of-run exact-head CI recheck: PR #365 30/30, PR #389 3/3, PR #390 3/3; PR #388 Architecture passed 1/1 on pre-update head 4f099da603d39be8eb829ced2b5607dfcfd4559e. The subsequent branch-register self-update is intentionally excluded from its own commit set and will receive a fresh Architecture check. All CI remains code/contract evidence only; no release gate moved.",
+    "Final register self-update: exact head 412ea0413d767dd67947bf7f0a7f72363ef168fc passed Architecture 1/1. Its 22 prior commit SHAs are now enumerated; the next self-updating register commit is excluded. Open PR ledger now enumerates 125 unique SHAs; no release gate moved."
   ],
   "orphan_batch": [
     {
@@ -473,8 +474,8 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
-      "last_activity_at": "2026-12-02T10:25:43Z",
+      "head_sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+      "last_activity_at": "2026-12-02T10:27:37Z",
       "last_activity_source": "verified PR branch commit history",
       "associated_prs": [
         {
@@ -501,7 +502,7 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 21,
+      "unique_commits_vs_main": 22,
       "changed_files_count": 3,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
@@ -528,9 +529,10 @@
         "ba5619c24d3aa99b15b8bc8069f2a82aaf649f79",
         "739245e8b46e09d63158b9ebf8842af4bfd40834",
         "94951311deac48536a02130967a057ffe660d8f7",
-        "4f099da603d39be8eb829ced2b5607dfcfd4559e"
+        "4f099da603d39be8eb829ced2b5607dfcfd4559e",
+        "412ea0413d767dd67947bf7f0a7f72363ef168fc"
       ],
-      "commit_set_status": "21 exact unique commit SHAs enumerated through pre-update head 4f099da603d39be8eb829ced2b5607dfcfd4559e; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "22 exact unique commit SHAs enumerated through pre-update head 412ea0413d767dd67947bf7f0a7f72363ef168fc; the next self-updating register commit is intentionally excluded."
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -10551,9 +10553,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 124,
+      "open_pr_unique_commits": 125,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 982,
+      "known_distinct_shas": 983,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10743,9 +10745,9 @@
       },
       {
         "pr": 388,
-        "head_sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
-        "compare": "21 commits / 0 behind; 3 paths; latest self-updating register commit excluded",
-        "exact_head_ci": "Architecture validation 1/1 successful on exact pre-update head 4f099da603d39be8eb829ced2b5607dfcfd4559e; next self-update triggers fresh validation",
+        "head_sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+        "compare": "22 commits / 0 behind; 3 paths; next self-updating register commit excluded",
+        "exact_head_ci": "Architecture validation 1/1 successful on exact pre-update head; next self-update triggers fresh validation",
         "classification": "branch/release documentation only; no provider execution and no release-gate promotion"
       },
       {
@@ -10835,10 +10837,10 @@
         "blocked": 23
       },
       "pr388": {
-        "head_sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
-        "commits": 21,
+        "head_sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+        "commits": 22,
         "changed_paths": 3,
-        "ci": "Architecture validation passed 1/1 on exact pre-update head; the next self-updating register commit will trigger a fresh check"
+        "ci": "Architecture validation passed 1/1 on exact pre-update head; next self-update triggers fresh validation"
       }
     }
   },
@@ -11285,9 +11287,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
+      "head_sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 21,
+      "ahead_by": 22,
       "behind_by": 0,
       "changed_paths": 3,
       "disposition": "active_draft_audit_register_and_fixed_gate_snapshot; exact-head Architecture validation 1/1 successful",
@@ -11397,9 +11399,14 @@
           "sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
           "message": "docs(audit): close current PR ledger before self-update",
           "authored_at": "2026-12-02T10:25:43Z"
+        },
+        {
+          "sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+          "message": "docs(audit): record completed exact-head CI and final commit ledger",
+          "authored_at": "2026-12-02T10:27:37Z"
         }
       ],
-      "commit_set_status": "21 exact unique commit SHAs enumerated through pre-update head 4f099da603d39be8eb829ced2b5607dfcfd4559e; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "22 exact unique commit SHAs enumerated through pre-update head 412ea0413d767dd67947bf7f0a7f72363ef168fc; the next self-updating register commit is intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -16056,8 +16063,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "open_prs": 4,
-    "open_pr_ahead_commits": 124,
-    "open_pr_unique_commits": 124,
+    "open_pr_ahead_commits": 125,
+    "open_pr_unique_commits": 125,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16065,10 +16072,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 982,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 983,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 26 of 122 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and the equivalent code/tests are in PR #365. PR #388's fifteen prior-head commits are enumerated; the latest self-updating register commit is intentionally not embedded in its own ledger.",
+    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 17 of 113 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and equivalent code/tests are in PR #365. PR #388's 22 prior-head commits are enumerated; the next self-updating register commit is intentionally not embedded in its own ledger.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
