@@ -97,7 +97,8 @@
     "PR #388 advanced to 5ecc12906592f2b2cd397783bc35d187eb41027c (8 ahead / 0 behind; 2 paths) after refreshing the release-gate evidence snapshot. Exact-head Architecture validation is in progress; the next register commit is self-referential and is tracked through live PR metadata.",
     "PR #389 exact-head CI completed 3/3 successfully on 784960a52ea48d93d255d207d8a8ca18f3d4a3d1. This verifies the disposable PostgreSQL role-provisioning contracts only; Supabase staging remains read-only and the dedicated LOGIN roles are still absent.",
     "PR #391 was closed as a duplicate after verifying the readiness helper and all five readiness test functions are already present byte-for-byte in parent PR #365; the parent README already documents equivalent readiness behavior. The original source branch and all three commit SHAs remain preserved, and the branch is now archived after preservation.",
-    "PR #388 advanced to 3cc11de6e961b4e4e858e664e5027b9884830bca (10 ahead / 0 behind; two documentation paths) after closing PR #391 as a preserved duplicate and refreshing the closed-PR ledger. Exact-head Architecture validation is in progress."
+    "PR #388 advanced to 3cc11de6e961b4e4e858e664e5027b9884830bca (10 ahead / 0 behind; two documentation paths) after closing PR #391 as a preserved duplicate and refreshing the closed-PR ledger. Exact-head Architecture validation is in progress.",
+    "PR #388 advanced to a843b0fcd1f93e64c04b2ba45588544bfcad2b53 (12 ahead / 0 behind; two documentation paths) after refreshing the closed-PR reconciliation and fixed 23-gate provider snapshot. Exact-head Architecture validation is in progress."
   ],
   "orphan_batch": [
     {
@@ -462,9 +463,9 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
-      "last_activity_at": "2026-12-02T05:51:43Z",
-      "last_activity_source": "verified branch-head commit timestamp; next register refresh is self-referential",
+      "head_sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+      "last_activity_at": "2026-12-02T05:54:07Z",
+      "last_activity_source": "verified current branch head; next register refresh is self-referential",
       "associated_prs": [
         {
           "number": 385,
@@ -483,17 +484,17 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
-          "updated_at": "2026-12-02T05:51:44Z",
+          "head_sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+          "updated_at": "2026-12-02T05:54:08Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 10,
+      "unique_commits_vs_main": 12,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "PR #388 is 10 commits ahead / 0 behind main with two documentation paths. It contains the 379-branch inventory, updated 354-PR/127 closed-unmerged reconciliation and fixed 23-gate provider evidence. Exact-head Architecture validation is in progress; independent review remains outstanding.",
+      "disposition_reason": "PR #388 is 12 commits ahead / 0 behind main with two documentation paths. It carries the 379-branch/354-PR inventory, closed-PR #391 preservation and refreshed fixed 23-gate provider evidence. Exact-head Architecture validation is in progress; independent review remains outstanding.",
       "review_required": true,
       "unique_commit_shas": [
         "14d856d0724de167963d293d910b752d9f3fb124",
@@ -517,9 +518,11 @@
         "a77c5457fba8da423bdbfa548e6bb63bed3fa370",
         "5ecc12906592f2b2cd397783bc35d187eb41027c",
         "d636ef5a5b6dc1535d04f64f9c110cf1b7f7339d",
-        "3cc11de6e961b4e4e858e664e5027b9884830bca"
+        "3cc11de6e961b4e4e858e664e5027b9884830bca",
+        "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
+        "a843b0fcd1f93e64c04b2ba45588544bfcad2b53"
       ],
-      "commit_set_status": "Ten unique SHAs enumerated through the current pre-refresh head; the next self-referential register commit is not embedded in its own ledger."
+      "commit_set_status": "Twelve unique SHAs enumerated through the current pre-refresh head; the next self-referential register commit is not embedded in its own ledger."
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -10336,14 +10339,14 @@
       "number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvanna-co-png",
-      "status": "open draft; 10 ahead / 0 behind main; two documentation paths; exact-head Architecture validation in progress",
-      "head_sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
+      "status": "open draft; 12 ahead / 0 behind main; two documentation paths; exact-head Architecture validation in progress",
+      "head_sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
       "base_branch": "main",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 10,
+      "ahead_by": 12,
       "behind_by": 0,
       "net_changed_paths": 2,
-      "tests": "Architecture validation in progress on exact head 3cc11de6e961b4e4e858e664e5027b9884830bca; no passing exact-head run yet.",
+      "tests": "Architecture validation in progress on exact head a843b0fcd1f93e64c04b2ba45588544bfcad2b53; previous exact head 1da3cff0f68d70fadf19bdfde0facd7eab9148e2 passed 1/1.",
       "provider_validation": "Documentation/reconciliation only; no provider execution and no release-gate promotion.",
       "next_action": "Wait for exact-head Architecture CI and obtain independent review of branch/commit accounting and fixed-gate wording."
     },
@@ -10379,7 +10382,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T05:51:43Z",
+    "observed_at": "2026-12-02T05:54:07Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
       "branches": 379,
@@ -10428,9 +10431,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 105,
+      "open_pr_unique_commits": 107,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 963,
+      "known_distinct_shas": 965,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10618,9 +10621,9 @@
       },
       {
         "pr": 388,
-        "head_sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
-        "compare": "10 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation in progress on exact head 3cc11de6e961b4e4e858e664e5027b9884830bca",
+        "head_sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+        "compare": "12 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "Architecture validation in progress on exact head a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
         "classification": "branch/release documentation only; no provider execution"
       },
       {
@@ -11125,9 +11128,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
+      "head_sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 10,
+      "ahead_by": 12,
       "behind_by": 0,
       "changed_paths": 2,
       "disposition": "active_draft_audit_register_and_fixed_gate_snapshot; exact-head Architecture validation in progress",
@@ -11182,9 +11185,19 @@
           "sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
           "message": "docs(audit): preserve duplicate VTON readiness branch and close reconciliation",
           "authored_at": "2026-12-02T05:51:43Z"
+        },
+        {
+          "sha": "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
+          "message": "docs(audit): reconcile latest branch register head and closed PR",
+          "authored_at": "2026-12-02T05:52:29Z"
+        },
+        {
+          "sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+          "message": "docs(release): reconcile closed PR and exact provider evidence",
+          "authored_at": "2026-12-02T05:54:07Z"
         }
       ],
-      "commit_set_status": "Ten unique SHAs enumerated through the current pre-refresh head; the next register-refresh commit is self-referential and not embedded."
+      "commit_set_status": "Twelve unique SHAs enumerated through the current pre-refresh head; the next register-refresh commit is self-referential and not embedded."
     },
     {
       "pr_number": 389,
@@ -16042,8 +16055,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "open_prs": 4,
-    "open_pr_ahead_commits": 105,
-    "open_pr_unique_commits": 105,
+    "open_pr_ahead_commits": 107,
+    "open_pr_unique_commits": 107,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16051,7 +16064,7 @@
     "pending_branch_ahead_commits": 865,
     "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 963,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 965,
     "pending_branch_dispositions_total": 122,
     "pending_branches_with_no_compare_count": 96,
     "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 26 of 122 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and the equivalent code/tests are in PR #365. The current PR #388 register-refresh commit is self-referential and is not embedded in its own ledger.",
