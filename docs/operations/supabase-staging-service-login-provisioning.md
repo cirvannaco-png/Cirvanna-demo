@@ -32,14 +32,14 @@ psql -X --set=ON_ERROR_STOP=1 "$STAGING_DATABASE_URL" \
   --file services/supabase-operations/provision-staging-service-logins.sql
 ```
 
-The SQL first verifies that all six existing app/service group roles are present, inherited, non-login and non-privileged, and that each app group belongs to its service group. It completes this preflight before creating any LOGIN principal, then creates all three principals and grants their app-group memberships in one transaction. A missing or unsafe group therefore fails before any LOGIN role is created. The `\\password` psql commands prompt interactively; use a unique randomly generated password for each role. Do not provide passwords through `-v`, environment-expanded SQL, or command-line arguments.
+The SQL first verifies that all six existing app/service group roles are present, inherited, non-login and non-privileged, and that each app group belongs only to its expected service group. It also rejects service groups that inherit any additional role, preventing hidden transitive privilege expansion. The LOGIN membership is granted with explicit non-admin, inherited, settable options. All checks complete before any LOGIN principal is created; the three principals and memberships are then created in one transaction. A missing, unsafe or unexpectedly connected role therefore fails before any LOGIN role is created. The `\\password` psql commands prompt interactively; use a unique randomly generated password for each role. Do not provide passwords through `-v`, environment-expanded SQL, or command-line arguments.
 
 If the script aborts after creating the roles or during password entry, do not rerun it blindly. Inspect each role's attributes and memberships, then have the database owner complete or remove the incomplete identity under a separately reviewed recovery procedure.
 
 ## Required verification before service configuration
 
-- The final query must return exactly three rows, with `rolcanlogin=true`, all privilege-escalation flags false, and `member_of_expected_group=true`.
-- Verify effective privileges while connected as each LOGIN principal: it must access only its own private schema and required tables; it must not own tables, create schemas, create roles/databases, bypass RLS, or access another service's private schema.
+- The final query must return exactly three rows, with `rolcanlogin=true`, all privilege-escalation flags false, `member_of_expected_group=true`, `direct_membership_count=1`, and `membership_options_safe=true`.
+- Verify effective privileges while connected as each LOGIN principal: it must have exactly one direct membership (its matching app group), inherit that group without admin option, and access only its own private schema and required tables; it must not own tables, create schemas, create roles/databases, bypass RLS, or access another service's private schema.
 - Run negative cross-service SELECT/INSERT/UPDATE/DELETE probes and confirm denial. Run positive service-specific read/write probes only against disposable sentinel rows and roll back.
 - Confirm the application connection uses the dedicated LOGIN principal, TLS, a bounded pool, and a secret-manager-backed URL. Do not use `postgres`, `service_role`, or the NOLOGIN group as the application credential.
 - Configure only the matching service secret: `IDENTITY_DATABASE_URL`, `TWIN_REGISTRY_DATABASE_URL`, or `AUTH_SESSION_DATABASE_URL`. Never reuse one service's credential for another.
