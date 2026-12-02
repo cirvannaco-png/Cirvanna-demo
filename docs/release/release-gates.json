@@ -38,7 +38,8 @@
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
-        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
+        "docs/release/evidence/2026-12-02-midday-provider-blockers.md"
       ],
       "verified_commit": null
     },
@@ -104,7 +105,8 @@
       "owner_role": "Security/privacy owner",
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-staging-database-security-verification.md"
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-12-02-midday-provider-blockers.md"
       ],
       "verified_commit": null
     },
