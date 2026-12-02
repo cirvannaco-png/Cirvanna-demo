@@ -264,8 +264,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:28:03Z",
-    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "observed_at": "2026-12-02T20:33:00+03:00",
+    "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
     "fixed_denominator": 23,
     "passed_count": 0,
     "blocked_count": 23,
@@ -450,7 +450,8 @@
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
-      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
+      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
+      "Mainline reconciliation: main's latest commit b8674216abe1c8ba8e16deed295e9f5d1d78aa32 changes only this release-gates.json evidence snapshot. The updated visual candidate retains its existing gate definitions/evidence and incorporates the current main verification snapshot; the merge commit includes main as a second parent. The visual candidate's new merge head requires fresh exact-head CI and remains draft."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -458,8 +459,8 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-02T17:27:00Z",
-      "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "observed_at": "2026-12-02T20:33:00+03:00",
+      "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
       "fixed_denominator": 23,
       "passed_count": 0,
       "blocked_count": 23,
@@ -472,40 +473,54 @@
           "draft": true,
           "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
           "compare": "85 ahead / 0 behind",
-          "exact_head_workflows": "24/24 successful",
+          "exact_head_workflows": "30/30 successful (code/contract only)",
           "independent_security_privacy_review": false,
           "provider_qualification": false,
           "decision": "do not merge"
+        },
+        {
+          "number": 388,
+          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
+          "state": "open",
+          "draft": false,
+          "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+          "exact_head_workflows": "pending on latest reconciliation head",
+          "independent_review": false,
+          "decision": "do not merge until exact-head CI and independent review",
+          "compare": "31 ahead / 0 behind"
+        },
+        {
+          "number": 389,
+          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
+          "state": "open",
+          "draft": false,
+          "head_sha": "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
+          "compare": "18 ahead / 0 behind",
+          "exact_head_workflows": "not visible / pending",
+          "independent_security_review": false,
+          "decision": "do not merge until exact-head CI and independent review"
         },
         {
           "number": 390,
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
           "state": "open",
           "draft": false,
-          "base": "feat/visual-privacy-drafts-2026-11-28",
-          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
           "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+          "base": "feat/visual-privacy-drafts-2026-11-28",
           "exact_head_workflows": "3/3 successful",
           "independent_security_review": false,
           "decision": "dependent hardening; do not merge separately"
         }
       ],
-      "reviewed_hardening": {
-        "scope": "CVI Try-On worker bearer authentication before multipart body parsing",
-        "evidence": "outer ASGI middleware rejects missing, wrong, non-ASCII configured, undersized, or duplicate authorization credentials before downstream app/body reads; route-level validation remains",
-        "exact_head_tests": "wrong bearer and short secret return 401 before body read; duplicate authorization and non-ASCII secret regressions also present",
-        "limitation": "contract tests do not prove deployed network isolation, real GPU inference, model qualification, or production readiness"
-      },
       "production_constraints": {
         "click_it": "disabled",
         "visual_models": "no qualified production checkpoint or real GPU inference",
         "independent_approved_reviews": 0,
-        "external_provider_workstreams_blocked": 10,
         "no_production_deployment": true,
         "no_paid_provisioning": true,
         "no_live_provider_mutation": true
       },
-      "evidence_scope": "GitHub PR metadata, exact-head workflow runs, compare API, review submissions, and source inspection. This is a code-validation refresh only; no provider or production state was changed."
+      "evidence_scope": "GitHub API branch/PR inventories, commit tree comparison, PR metadata, exact-head workflow observations and source inspection. Provider state was not mutated."
     }
   }
 }

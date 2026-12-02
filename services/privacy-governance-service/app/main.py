@@ -176,6 +176,13 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class GuardianAuthorizationVerifyIn(StrictModel):
+    subject_id: str = Field(min_length=1, max_length=128)
+    verification_reference: str = Field(min_length=12, max_length=200)
+    purpose: Literal["cirvanna_look_it_photographed_minor", "cirvanna_click_it_photographed_minor"]
+    resource_id: str = Field(min_length=3, max_length=160)
+
+
 class ConsentGrantIn(StrictModel):
     subject_id: str = Field(min_length=1, max_length=128)
     consent_image_processing: bool
@@ -278,7 +285,7 @@ class AssetPublicationGateIn(StrictModel):
 
 class JurisdictionEvaluateIn(StrictModel):
     subject_id: str = Field(min_length=1, max_length=128)
-    service: Literal["cirvanna-click-it"]
+    service: Literal["cirvanna-click-it", "cirvanna-look-it"]
     purpose: Literal["visual_product_discovery"]
     photographed_people_status: Literal["no_people", "adults_only", "contains_minor"]
     capture_jurisdiction_hint: str | None = Field(default=None, max_length=100)
@@ -531,6 +538,82 @@ async def ready(db: Session = Depends(session_for_request)) -> dict:
     return payload
 
 
+def _minor_product_discovery_policy_request(subject_id: str, service: str) -> JurisdictionEvaluateIn:
+    return JurisdictionEvaluateIn(
+        subject_id=subject_id,
+        service=service,
+        purpose="visual_product_discovery",
+        photographed_people_status="contains_minor",
+        capture_jurisdiction_hint=None,
+        capture_jurisdiction_hint_is_unverified=True,
+        service_deployment_region=os.getenv("SERVICE_DEPLOYMENT_REGION") or None,
+        controller_profile_id=os.getenv("PRIVACY_CONTROLLER_PROFILE_ID") or None,
+        requested_retention_seconds=0,
+        requested_public_display=False,
+        prohibited_processing=[
+            "facial_recognition", "face_identity_analysis", "face_embeddings",
+            "identity_matching", "sensitive_trait_inference",
+            "child_behavioural_profiling", "child_facial_identity_analysis",
+        ],
+        jurisdiction_resolution={},
+    )
+
+
+async def _require_minor_product_discovery_policy(subject_id: str, service: str, db: Session) -> dict:
+    policy = await evaluate_click_it_policy(_minor_product_discovery_policy_request(subject_id, service), db)
+    if not isinstance(policy, dict) or policy.get("decision") != "PASS" or policy.get("current") is not True:
+        reasons = policy.get("block_reasons", []) if isinstance(policy, dict) else []
+        raise HTTPException(403, detail={"code": "CHILD_PRODUCT_DISCOVERY_NOT_AUTHORIZED", "reasons": reasons})
+    return policy
+
+
+@app.post("/internal/v1/guardian-authorizations/verify", dependencies=[Depends(require_internal)])
+async def verify_guardian_authorization(
+    payload: GuardianAuthorizationVerifyIn,
+    db: Session = Depends(session_for_request),
+) -> dict:
+    """Verify guardian authority without returning or persisting the raw reference."""
+    await _require_minor_product_discovery_policy(payload.subject_id, "cirvanna-look-it", db)
+    verified = await post_trusted(
+        "GUARDIAN_VERIFICATION",
+        "/internal/v1/guardian-authorizations/verify",
+        {
+            "subject_id": payload.subject_id,
+            "verification_reference": payload.verification_reference,
+            "purpose": payload.purpose,
+            "resource_id": payload.resource_id,
+        },
+    )
+    valid = (
+        verified.get("verified") is True
+        and verified.get("active") is True
+        and verified.get("guardian_authority_verified") is True
+        and verified.get("subject_id") == payload.subject_id
+        and verified.get("purpose") == payload.purpose
+        and verified.get("resource_id") == payload.resource_id
+    )
+    if not valid:
+        audit(db, "guardian_authority_rejected", "guardian_authorization", payload.resource_id,
+              "authenticated_subject", {"purpose": payload.purpose, "verified": False})
+        db.commit()
+        raise HTTPException(403, detail={"code": "GUARDIAN_AUTHORITY_NOT_VERIFIED"})
+    digest = hashlib.sha256(payload.verification_reference.encode("utf-8")).hexdigest()
+    audit(db, "guardian_authority_verified", "guardian_authorization", payload.resource_id,
+          "authenticated_subject", {"purpose": payload.purpose, "verification_digest": digest,
+                                     "child_product_discovery_allowed": True})
+    db.commit()
+    return {
+        "verified": True,
+        "active": True,
+        "guardian_authority_verified": True,
+        "child_product_discovery_allowed": True,
+        "subject_id": payload.subject_id,
+        "purpose": payload.purpose,
+        "resource_id": payload.resource_id,
+        "verification_digest": digest,
+    }
+
+
 @app.post("/internal/v1/consents/grant", dependencies=[Depends(require_internal)])
 async def grant_consent(payload: ConsentGrantIn, db: Session = Depends(session_for_request)) -> dict:
     if not payload.consent_image_processing or not payload.consent_click_it:
@@ -543,6 +626,7 @@ async def grant_consent(payload: ConsentGrantIn, db: Session = Depends(session_f
     guardian_verified = False
     verification_digest = None
     if payload.photographed_people_status == "contains_minor":
+        await _require_minor_product_discovery_policy(payload.subject_id, "cirvanna-click-it", db)
         # Minor photographs are not accepted on uploader attestation alone.
         # Require independent, purpose-bound guardian authority before issuing
         # any Click It consent receipt, even if a jurisdiction bundle is absent.

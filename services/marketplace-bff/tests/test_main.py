@@ -887,7 +887,7 @@ def test_wardrobe_recommendations_persist_context_before_cal_discovery(client, m
             "displayable_products": [], "withheld_candidate_ids": [],
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post(
         "/api/wardrobe/recommendations",
         headers={"Authorization": "Bearer signed-session"},
@@ -914,6 +914,7 @@ def test_wardrobe_recommendations_persist_context_before_cal_discovery(client, m
     assert gateway["context"]["location"] == "Subukia"
     assert response.json()["conversation"]["state_version"] == 2
     assert response.json()["conversation"]["raw_transcript_stored"] is False
+    assert all(call[2]["timeout"].connect == 2.0 and call[2]["timeout"].read == 12.0 for call in fake.calls)
 
 
 def test_wardrobe_recommendations_block_revoked_conversation_before_gateway(client, monkeypatch):
@@ -924,7 +925,7 @@ def test_wardrobe_recommendations_block_revoked_conversation_before_gateway(clie
         FakeResponse({"user_id": "signed-user-42", "role": "customer"}),
         FakeResponse({"detail": {"code": "ACTIVE_PNELLY_CONVERSATION_CONSENT_REQUIRED"}}, status_code=403),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post(
         "/api/wardrobe/recommendations",
         headers={"Authorization": "Bearer signed-session"},
@@ -937,6 +938,7 @@ def test_wardrobe_recommendations_block_revoked_conversation_before_gateway(clie
     assert response.status_code == 409
     assert response.json()["detail"]["code"] == "PNELLY_CONVERSATION_EXPIRED_OR_REVOKED"
     assert len(fake.calls) == 2
+    assert all(call[2]["timeout"].connect == 2.0 and call[2]["timeout"].read == 12.0 for call in fake.calls)
 
 
 def test_wardrobe_recommendations_forward_verified_token_to_cal_decision_gateway(client, monkeypatch):
@@ -965,7 +967,7 @@ def test_wardrobe_recommendations_forward_verified_token_to_cal_decision_gateway
             "display_authority": "CaTaCaCi/CAL",
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post(
         "/api/wardrobe/recommendations",
         headers={"Authorization": "Bearer signed-session"},
@@ -993,6 +995,7 @@ def test_wardrobe_recommendations_forward_verified_token_to_cal_decision_gateway
     assert "withheld_candidate_ids" not in response.json()
     assert "blocked-product-secret" not in response.text
     assert "Authorization" not in response.text
+    assert all(call[2]["timeout"].connect == 2.0 and call[2]["timeout"].read == 12.0 for call in fake.calls)
 
 
 def test_sanctuary_and_twin_onboarding_pages_are_served_without_cache(client):
@@ -2676,11 +2679,12 @@ def test_offer_comparison_never_contacts_commerce_without_cal_authorization(clie
     assert calls == []
 
 class LookItLifecycleClient:
-    def __init__(self, *, fail_scope=None, fail_revoke=False):
+    def __init__(self, *, fail_scope=None, fail_revoke=False, omit_guardian_scope=False):
         self.calls = []
         self.receipts = []
         self.fail_scope = fail_scope
         self.fail_revoke = fail_revoke
+        self.omit_guardian_scope = omit_guardian_scope
 
     async def __aenter__(self):
         return self
@@ -2690,6 +2694,14 @@ class LookItLifecycleClient:
 
     async def post(self, url, **kwargs):
         self.calls.append(("POST", url, kwargs))
+        if url == "https://privacy.example.test/internal/v1/guardian-authorizations/verify":
+            body = kwargs["json"]
+            return FakeResponse({
+                "verified": True, "active": True, "guardian_authority_verified": True,
+                "child_product_discovery_allowed": True,
+                "subject_id": body["subject_id"], "purpose": body["purpose"],
+                "resource_id": body["resource_id"], "verification_digest": "a" * 64,
+            })
         if url == "https://identity.example.test/v1/tal/consents":
             body = kwargs["json"]
             if body["scope"] == self.fail_scope:
@@ -2705,7 +2717,8 @@ class LookItLifecycleClient:
         if url == "https://identity.example.test/internal/v1/consents/verify":
             body = kwargs["json"]
             assert body["subject_id"] == "verified-customer-01"
-            assert {item["scope"] for item in self.receipts} == {"image_processing", "look_it"}
+            scopes = {item["scope"] for item in self.receipts}
+            assert {"image_processing", "look_it"}.issubset(scopes)
             return FakeResponse({
                 "verified": True, "active": True,
                 "subject_id": body["subject_id"],
@@ -2713,7 +2726,7 @@ class LookItLifecycleClient:
                 "resource_id": body["resource_id"],
                 "consent_version": body["consent_version"],
                 "expires_at": self.receipts[0]["expires_at"],
-                "granted_scopes": ["image_processing", "look_it"],
+                "granted_scopes": sorted(scopes - {"guardian_authorized"} if self.omit_guardian_scope else scopes),
             })
         if url == "https://pnelly.example.test/v1/marketplace/search/image":
             fields = kwargs["data"]
@@ -2750,6 +2763,9 @@ def _configure_look_it_bff(monkeypatch, fake):
     monkeypatch.setattr(main, "_pnelly_internal_service", lambda: (
         "https://pnelly.example.test", "pnelly-service-token-with-at-least-32-bytes"
     ))
+    monkeypatch.setattr(main, "_internal_service", lambda *_args: (
+        "https://privacy.example.test", "privacy-service-token-with-at-least-32-bytes"
+    ))
     monkeypatch.setattr(main.httpx, "AsyncClient", lambda **_kwargs: fake)
 
 
@@ -2759,7 +2775,7 @@ def test_look_it_records_verifies_and_revokes_request_scoped_consent(client, mon
     response = client.post(
         "/api/vision/look-it",
         headers={"Authorization": "Bearer signed-user-session-token"},
-        data={"consent_image_processing": "true", "consent_look_it": "true"},
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "adults_only"},
         files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
     )
     assert response.status_code == 200, response.text
@@ -2770,14 +2786,21 @@ def test_look_it_records_verifies_and_revokes_request_scoped_consent(client, mon
     assert data["image_persisted"] is False
     assert data["outfit_decomposition"]["status"] == "unavailable"
     assert response.headers["cache-control"] == "no-store, private"
-    assert len(fake.receipts) == 2
-    assert {row["scope"] for row in fake.receipts} == {"image_processing", "look_it"}
+    forwarded = [
+        kwargs["data"]
+        for _method, url, kwargs in fake.calls
+        if url == "https://pnelly.example.test/v1/marketplace/search/image"
+    ]
+    assert len(forwarded) == 1
+    assert forwarded[0]["photographed_people_status"] == "adults_only"
+    assert len(fake.receipts) == 3
+    assert {row["scope"] for row in fake.receipts} == {"image_processing", "look_it", "photographed_people_adult_attestation"}
     assert len({row["consent_id"] for row in fake.receipts}) == 1
     assert len({row["resource_id"] for row in fake.receipts}) == 1
     assert all(row["expires_at"] for row in fake.receipts)
     assert any(url.endswith("/internal/v1/consents/verify") for _method, url, _kwargs in fake.calls)
     revoke_urls = [url for _method, url, _kwargs in fake.calls if url.endswith("/revoke")]
-    assert len(revoke_urls) == 2
+    assert len(revoke_urls) == 3
     assert {url.rsplit("/", 2)[-2] for url in revoke_urls} == {row["receipt_id"] for row in fake.receipts}
     for forbidden in ("variant_id", "product_name", "price_minor", "merchant_id", "image_urls"):
         assert forbidden not in response.text
@@ -2789,7 +2812,7 @@ def test_look_it_revokes_partial_consent_write_before_returning_failure(client, 
     response = client.post(
         "/api/vision/look-it",
         headers={"Authorization": "Bearer signed-user-session-token"},
-        data={"consent_image_processing": "true", "consent_look_it": "true"},
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "adults_only"},
         files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
     )
     assert response.status_code == 503
@@ -2805,7 +2828,7 @@ def test_look_it_suppresses_results_when_consent_revocation_fails(client, monkey
     response = client.post(
         "/api/vision/look-it",
         headers={"Authorization": "Bearer signed-user-session-token"},
-        data={"consent_image_processing": "true", "consent_look_it": "true"},
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "adults_only"},
         files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
     )
     assert response.status_code == 503
@@ -2821,7 +2844,7 @@ def test_look_it_authenticates_before_multipart_parser(client, monkeypatch):
     monkeypatch.setattr(Request, "stream", forbidden)
     response = client.post(
         "/api/vision/look-it",
-        data={"consent_image_processing": "true", "consent_look_it": "true"},
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "adults_only"},
         files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
     )
     assert response.status_code == 401
@@ -2868,7 +2891,7 @@ def test_wardrobe_recommendations_reject_candidate_id_mismatch_before_display(cl
             "withheld_candidate_ids": [],
         }),
     ])
-    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **kwargs: fake)
+    monkeypatch.setattr(main, "_get_pnelly_http_client", lambda: fake)
     response = client.post(
         "/api/wardrobe/recommendations",
         headers={"Authorization": "Bearer signed-session"},
@@ -4859,6 +4882,88 @@ def test_wardrobe_items_use_lifespan_pool_with_original_timeout(client, monkeypa
     assert fake.calls[0][2]["timeout"].read == 8.0
     assert fake.calls[1][2]["timeout"].connect == 2.0
     assert fake.calls[1][2]["timeout"].read == 8.0
+def test_look_it_rejects_unknown_people_status_before_consent_creation(client, monkeypatch):
+    fake = LookItLifecycleClient()
+    _configure_look_it_bff(monkeypatch, fake)
+    response = client.post(
+        "/api/vision/look-it",
+        headers={"Authorization": "Bearer signed-user-session-token"},
+        data={"consent_image_processing": "true", "consent_look_it": "true", "photographed_people_status": "unknown"},
+        files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "CHILD_SAFETY_STATUS_UNCONFIRMED"
+    assert fake.receipts == []
+    assert not any(url == "https://pnelly.example.test/v1/marketplace/search/image" for _m, url, _k in fake.calls)
+
+
+def test_look_it_rejects_minor_without_guardian_verification_before_consent_creation(client, monkeypatch):
+    fake = LookItLifecycleClient()
+    _configure_look_it_bff(monkeypatch, fake)
+    response = client.post(
+        "/api/vision/look-it",
+        headers={"Authorization": "Bearer signed-user-session-token"},
+        data={
+            "consent_image_processing": "true", "consent_look_it": "true",
+            "photographed_people_status": "contains_minor",
+            "photographed_people_consent_confirmed": "true",
+        },
+        files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "GUARDIAN_AUTHORITY_NOT_VERIFIED"
+    assert fake.receipts == []
+    assert not any(url == "https://pnelly.example.test/v1/marketplace/search/image" for _m, url, _k in fake.calls)
+
+
+def test_look_it_rejects_minor_when_verified_bundle_omits_guardian_scope(client, monkeypatch):
+    fake = LookItLifecycleClient(omit_guardian_scope=True)
+    _configure_look_it_bff(monkeypatch, fake)
+    response = client.post(
+        "/api/vision/look-it",
+        headers={"Authorization": "Bearer signed-user-session-token"},
+        data={
+            "consent_image_processing": "true", "consent_look_it": "true",
+            "photographed_people_status": "contains_minor",
+            "photographed_people_consent_confirmed": "true",
+            "guardian_verification_reference": "verified-guardian-case-123",
+        },
+        files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "LOOK_IT_CONSENT_NOT_VERIFIED"
+    assert len(fake.receipts) == 4
+    assert len([url for _m, url, _k in fake.calls if url.endswith("/revoke")]) == 4
+    assert not any(url == "https://pnelly.example.test/v1/marketplace/search/image" for _m, url, _k in fake.calls)
+
+
+def test_look_it_allows_minor_only_after_guardian_verification_and_forwards_masking_gate(client, monkeypatch):
+    fake = LookItLifecycleClient()
+    _configure_look_it_bff(monkeypatch, fake)
+    response = client.post(
+        "/api/vision/look-it",
+        headers={"Authorization": "Bearer signed-user-session-token"},
+        data={
+            "consent_image_processing": "true", "consent_look_it": "true",
+            "photographed_people_status": "contains_minor",
+            "photographed_people_consent_confirmed": "true",
+            "guardian_verification_reference": "verified-guardian-case-123",
+        },
+        files={"reference_image": ("outfit.png", b"private-outfit-reference", "image/png")},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["image_persisted"] is False
+    guardian_calls = [call for call in fake.calls if call[1] == "https://privacy.example.test/internal/v1/guardian-authorizations/verify"]
+    assert len(guardian_calls) == 1
+    assert guardian_calls[0][2]["json"]["purpose"] == "cirvanna_look_it_photographed_minor"
+    forwarded = [kwargs["data"] for _method, url, kwargs in fake.calls if url == "https://pnelly.example.test/v1/marketplace/search/image"]
+    assert len(forwarded) == 1
+    assert forwarded[0]["photographed_people_status"] == "contains_minor"
+    assert forwarded[0]["guardian_authority_verified"] == "true"
+    assert {row["scope"] for row in fake.receipts} == {
+        "image_processing", "look_it", "photographed_people_minor_attestation", "guardian_authorized"
+    }
+    assert len([url for _m, url, _k in fake.calls if url.endswith("/revoke")]) == 4
 
 
 def test_wardrobe_categories_use_lifespan_pool_with_original_timeout(client, monkeypatch):

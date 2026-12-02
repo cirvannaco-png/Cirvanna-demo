@@ -20,6 +20,13 @@ class ReleaseGateValidationTests(unittest.TestCase):
     def test_repository_registry_is_structurally_valid(self):
         self.assertEqual(validate_release_gates(self.document), [])
 
+    def test_fixed_acceptance_denominator_remains_23(self):
+        self.assertEqual(len(self.document["gates"]), 23)
+        self.assertEqual(
+            [gate["id"] for gate in self.document["gates"]],
+            [f"REL-{number:02d}" for number in range(1, 24)],
+        )
+
     def test_rel_01_requires_strict_source_lineage(self):
         rel01 = next(gate for gate in self.document["gates"] if gate["id"] == "REL-01")
         self.assertIn("audit_source_lineage.py", rel01["acceptance"])
