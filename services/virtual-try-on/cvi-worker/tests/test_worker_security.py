@@ -216,8 +216,29 @@ def test_readiness_fails_closed_without_model_bundle(monkeypatch):
     assert client.get("/health").status_code==200
     assert client.get("/ready").status_code==503
 
-def test_request_body_middleware_rejects_declared_and_streamed_oversize():
+def test_request_body_middleware_rejects_unauthorized_before_reading_body(monkeypatch):
     import asyncio
+    monkeypatch.setenv("CVI_VTON_WORKER_TOKEN","w"*48)
+    calls=[]
+    async def fake_app(scope,receive,send):
+        calls.append("downstream")
+    async def receive():
+        calls.append("body_read")
+        return {"type":"http.request","body":b"payload","more_body":False}
+    async def send(message):
+        calls.append(message)
+    middleware=worker.MaxRequestBodyMiddleware(fake_app,max_bytes=4)
+    scope={"type":"http","path":"/v1/render","method":"POST","headers":[]}
+    asyncio.run(middleware(scope,receive,send))
+    assert "body_read" not in calls
+    assert "downstream" not in calls
+    response=next(item for item in calls if isinstance(item,dict) and item.get("type")=="http.response.start")
+    assert response["status"]==401
+
+
+def test_request_body_middleware_rejects_declared_and_streamed_oversize(monkeypatch):
+    import asyncio
+    monkeypatch.setenv("CVI_VTON_WORKER_TOKEN","w"*48)
     async def fake_app(scope,receive,send):
         await receive()
         await send({"type":"http.response.start","status":200,"headers":[]})
@@ -229,10 +250,10 @@ def test_request_body_middleware_rejects_declared_and_streamed_oversize():
         async def send(message): messages.append(message)
         await middleware(scope,receive,send)
         return messages
-    scope={"type":"http","path":"/v1/render","method":"POST","headers":[(b"content-length",b"5")]}
+    scope={"type":"http","path":"/v1/render","method":"POST","headers":[(b"authorization",b"Bearer "+b"w"*48),(b"content-length",b"5")]}
     declared=asyncio.run(run(scope,b"12345"))
     assert declared[0]["status"]==413
-    chunked_scope={"type":"http","path":"/v1/render","method":"POST","headers":[]}
+    chunked_scope={"type":"http","path":"/v1/render","method":"POST","headers":[(b"authorization",b"Bearer "+b"w"*48)]}
     streamed=asyncio.run(run(chunked_scope,b"12345"))
     assert streamed[0]["status"]==413
 
