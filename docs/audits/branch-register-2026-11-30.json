@@ -21,9 +21,9 @@
     "total_branches": 379,
     "main_branches": 1,
     "merged_into_main": 208,
-    "incorporated_into_active_pr": 7,
+    "incorporated_into_active_pr": 9,
     "archived_after_preservation": 14,
-    "pending_disposition": 122,
+    "pending_disposition": 113,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -32,8 +32,8 @@
       "reviewed_superseded_by_mainline": 6,
       "reviewed_incorporated_into_main": 5
     },
-    "incorporated_into_main": 6,
-    "superseded_by_mainline": 21
+    "incorporated_into_main": 10,
+    "superseded_by_mainline": 24
   },
   "reconciliation_notes": [
     "Historical 2026-11-30 inventory snapshot: 353 branch refs. Superseded by the 2026-12-01 complete 374-ref inventory recorded in this register.",
@@ -102,7 +102,11 @@
     "2026-12-02 PR #389 refresh: branch ops/supabase-runtime-login-provisioning-2026-12-02 is 11 ahead / 0 behind main with all 11 unique commit SHAs enumerated across three paths. Added exact app/service role-membership preflight, explicit safe membership options, and disposable-PostgreSQL regressions for unexpected broad memberships. Exact-head CI passed 3/3; Supabase staging remained read-only with no role creation, credentials or service-secret binding.",
     "2026-12-02 PR #388 self-ledger refresh: the prior register heads c37ab1a53494b913fa007e422ce9915982a15e2b and 062a1b88e5faffcea71963306f40aaf770c187d1 are now explicitly SHA-enumerated as unique PR #388 commits. The register records 14 ahead commits through 062a; the next self-updating commit remains the single intentionally unenumerated head. Exact-head Architecture validation passed 1/1.",
     "2026-12-02 PR #389 provider evidence refresh: the staging read-only audit was appended to docs/release/evidence/2026-12-01-supabase-staging-readonly-verification.md, including fresh 23-migration, 16/16 RLS, exact membership-option and absent-LOGIN results. Branch head is 699de0608d711523f676d4f2f1cdfe372c928bcd (13 ahead / 0 behind; four paths); the two new evidence commits are SHA-enumerated. No staging DDL/DML, credential or service-secret change occurred; exact-head CI is in progress.",
-    "2026-12-02 PR #388 register refresh: the prior PR head 3735166afea848b321996c5912c729325d5a7899 is now enumerated as the fifteenth unique commit. The next self-updating register commit remains the single intentionally unenumerated head; branch count remains 379 and the fixed release denominator remains 23."
+    "2026-12-02 PR #388 register refresh: the prior PR head 3735166afea848b321996c5912c729325d5a7899 is now enumerated as the fifteenth unique commit. The next self-updating register commit remains the single intentionally unenumerated head; branch count remains 379 and the fixed release denominator remains 23.",
+    "2026-12-02 midday reconciliation against main 8bf550e4fbd9730cb54b654cb782e337800da3b5: live pagination confirms 379 unique branches and 354 PRs (4 open, 223 merged, 127 closed-unmerged). Nine previously pending branches were individually compared and their unique commit SHAs enumerated: three stale documentation/evidence branches rejected as superseded; four code branches verified functionally present in main (Supabase ES256, API Gateway age evidence, strict CaTaCaCi/TAL validation, Decision Service age evidence); and two visual-security/readiness branches preserved as equivalent work in active PR #365 (pose-model byte pinning and VTON live dependency readiness). Pending dispositions decrease 122→113; pending SHA-enumerated branches 26→17; 96 still require SHA enumeration. No branch deleted or force-pushed.",
+    "2026-12-02 midday: PR #389 moved from draft to ready for independent review after exact-head Architecture, Privacy Governance and PostgreSQL role-provisioning contract CI passed 3/3. Its operator-run Supabase SQL was not executed; no staging DDL/DML, role creation, credentials or secret bindings occurred.",
+    "2026-12-02 midday: PR #390 advanced to 4cf80943f733ce9288a764e1c2520acc18e6f448 with a new wrong-bearer/undersized-secret-before-body regression. The child branch now has five unique commits relative to PR #365 and is 90 ahead / 0 behind main. Exact-head worker-security and privacy-governance passed; build-images remained in progress at the recorded observation.",
+    "2026-12-02 main scheduled Appearance deletion reconciliation run 46776869330 failed closed before provider processing because APPEARANCE_SERVICE_URL and APPEARANCE_SERVICE_TOKEN are absent. The workflow was not weakened; deletion provider execution remains unverified."
   ],
   "orphan_batch": [
     {
@@ -467,9 +471,9 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "3735166afea848b321996c5912c729325d5a7899",
-      "last_activity_at": "2026-12-02T06:16:21Z",
-      "last_activity_source": "verified branch-head commit timestamp; next register refresh is self-referential",
+      "head_sha": "a2213daefb503be51ae32c6bd1ea200fd31f2d55",
+      "last_activity_at": "2026-12-02T10:03:30Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 385,
@@ -495,7 +499,7 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 15,
+      "unique_commits_vs_main": 16,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
@@ -516,9 +520,10 @@
         "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
         "c37ab1a53494b913fa007e422ce9915982a15e2b",
         "062a1b88e5faffcea71963306f40aaf770c187d1",
-        "3735166afea848b321996c5912c729325d5a7899"
+        "3735166afea848b321996c5912c729325d5a7899",
+        "8d4590d15a2fc49c8df66e93e202194aba99e4c9"
       ],
-      "commit_set_status": "all fifteen unique SHAs enumerated through 3735166afea848b321996c5912c729325d5a7899; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "16 prior unique commits enumerated; current self-updating head intentionally excluded."
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -975,8 +980,8 @@
     {
       "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
       "head_sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
-      "last_activity_at": "2026-11-29T06:06:07Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-23T04:05:53Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 328,
@@ -992,10 +997,10 @@
       ],
       "unique_commits_vs_main": 3,
       "changed_files_count": 3,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Three unique commits touch Commerce OIDC/JWKS compatibility. Current main contains ES256/RS256 JWKS verification and server-controlled app_role tests, but exact behavior equivalence has not been established line-by-line. Preserve until the small diff is reviewed against current issuer/audience/key-rotation contracts.",
-      "review_required": true,
+      "disposition_reason": "Current main accepts only ES256/RS256 in production OIDC mode, contains the Supabase app_role/JWKS/issuer configuration, and includes the ES256 signature plus forged-role rejection test. Main README and test coverage are newer than this branch's three-commit implementation.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 3 unique commits / 3 changed paths; 325 commits behind.",
@@ -1003,7 +1008,19 @@
         "Unique changed path: services/commerce-service/app/main.py",
         "Unique changed path: services/commerce-service/tests/test_commerce.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #328 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Real provider-issued browser PKCE/session and key-rotation acceptance remains outstanding under REL-04.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/328"
+      ],
+      "unique_commit_shas": [
+        "0cb8a1b2e1218fc143ee9293c72d963e8858fa9e",
+        "26d5b5082b7f3a845793d4464386dfa984106f77",
+        "3caff705db1e2b7058754a1b16a19efa089649c2"
+      ],
+      "commit_set_status": "3 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "chore/appearance-build-context-evidence",
@@ -1220,8 +1237,8 @@
     {
       "branch": "docs/branch-reconciliation-refresh-2026-11-22-r2",
       "head_sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
-      "last_activity_at": "2026-11-29T06:07:12Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-22T20:51:50Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 316,
@@ -1237,17 +1254,28 @@
       ],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Two unique documentation commits remain in README and the historical branch-reconciliation report. The path-level diff is known, but the historical evidence has not been reconciled line-by-line with the current 374-branch ledger. Preserve pending; do not overwrite current audit evidence.",
-      "review_required": true,
+      "disposition_reason": "The two commits contain a 2026-11-22 README snapshot and branch-graph report based on main 210e9e. Current main and PR #388 contain the newer 2026-12-02 379-branch inventory and current release status; the historical graph counts are stale and the README snapshot is superseded.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 2 unique commits / 2 changed paths; 325 commits behind.",
         "Unique changed path: README.md",
         "Unique changed path: docs/audits/branch-reconciliation-2026-11-22-latest.md",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #316 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref for historical audit only; do not merge stale README or counts. No deletion.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/316"
+      ],
+      "unique_commit_shas": [
+        "d4874d5c3110f000b84d5502a2696fc59de776f3",
+        "698e27c0a6acf558a7118bcc14e66112d7a0d493"
+      ],
+      "commit_set_status": "2 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "docs/cal-cross-surface-evidence-matrix",
@@ -1791,8 +1819,8 @@
     {
       "branch": "docs/release-progress-evidence-2026-11-22",
       "head_sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
-      "last_activity_at": "2026-11-29T06:07:08Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-22T21:04:51Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 319,
@@ -1808,17 +1836,28 @@
       ],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "Two unique commits change the release ledger and validator. Their gate semantics and evidence references must be checked against the fixed 23-gate contract before any port or rejection. Preserve pending.",
-      "review_required": true,
+      "disposition_reason": "The two commits add historical evidence references and a validator-test fixture. Current main has the later 23-gate registry and current release-gate tests; its gate states correctly remain blocked because the older CI evidence is not exact-release provider acceptance.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 2 unique commits / 2 changed paths; 325 commits behind.",
         "Unique changed path: docs/release/release-gates.json",
         "Unique changed path: tests/architecture/test_release_gates.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #319 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref and commit SHAs; do not replay old in_progress gate states. No deletion.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/319"
+      ],
+      "unique_commit_shas": [
+        "5a6408c4effa10ce2497a5badbecbb176aa03c54",
+        "6672fe41c756723322bafb1d1b4bb658c57f4fa4"
+      ],
+      "commit_set_status": "2 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "docs/shopify-prepayment-guard-mainline-status",
@@ -2023,8 +2062,8 @@
     {
       "branch": "docs/verified-release-evidence-2026-11-25",
       "head_sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
-      "last_activity_at": "2026-11-29T06:07:03Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-25T04:23:45Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 336,
@@ -2040,16 +2079,26 @@
       ],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": null,
+      "disposition": "superseded_by_mainline",
       "active_pr": null,
-      "disposition_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending.",
-      "review_required": true,
+      "disposition_reason": "The sole commit records 2026-11-25 CI references and changes REL-03/07/09/13/14 to in_progress while verified_commit remains null. Current main deliberately keeps all 23 gates blocked; its release-gates.json is newer and retains exact-release evidence requirements. Historical evidence is not promoted.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 1 unique commits / 1 changed paths; 325 commits behind.",
         "Unique changed path: docs/release/release-gates.json",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #336 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref and SHA; do not replay stale gate status changes. No merge or deletion.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/336"
+      ],
+      "unique_commit_shas": [
+        "43afefc22d33cb294355b5bf1d72b6d82d15afee"
+      ],
+      "commit_set_status": "1 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "docs/virtual-try-on-model-readiness-2026-10-21",
@@ -5893,8 +5942,8 @@
     {
       "branch": "fix/api-gateway-unverified-age-fail-closed",
       "head_sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
-      "last_activity_at": "2026-11-28T18:13:06Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-23T16:19:17Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 334,
@@ -5910,10 +5959,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 4,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Four unique commits change API Gateway age-evidence fail-closed behavior and tests. The current age-evidence chain was later consolidated through PR #338, but the exact branch-only predicates and negative tests still need content-equivalence verification. Preserve pending; do not reintroduce a parallel age authority.",
-      "review_required": true,
+      "disposition_reason": "Current main drops self-declared age from eligibility and has the newer signed Yoti threshold-attestation orchestration, subject-bound proxy lifecycle and age evidence tests. The source branch's unavailable-only compatibility contract is superseded by the current provider-backed contract; no unverified age is accepted.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 4 changed paths; 325 commits behind.",
@@ -5922,7 +5971,20 @@
         "Unique changed path: services/api-gateway/tests/test_main.py",
         "Unique changed path: services/api-gateway/tests/test_marketplace_discovery.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #334 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Real provider session/redemption/revocation and all-surface age acceptance remain blocked.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/334"
+      ],
+      "unique_commit_shas": [
+        "65afaf1c65aab0183882de28169cc129960efd73",
+        "de04af83e132b34f6894a1e8b7856f7d269a2667",
+        "c761def128f616c9eda8403fd153a5688af4ade2",
+        "f89a57e44e7c39594a1a986db70a16ff90421e4f"
+      ],
+      "commit_set_status": "4 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "fix/appearance-deletion-reconciliation-fail-closed-2026-11-30",
@@ -6102,8 +6164,8 @@
     {
       "branch": "fix/catacaci-strict-evidence-contracts",
       "head_sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
-      "last_activity_at": "2026-11-28T18:12:22Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-23T16:13:21Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 333,
@@ -6119,10 +6181,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 4,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending.",
-      "review_required": true,
+      "disposition_reason": "Current main contains strict boolean/type validation for CAL evidence and TAL consent, plus the regression tests for boolean thresholds, required flags, signal members and non-boolean consent. The canonical implementation and tests are present on main; no second implementation is needed.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 4 changed paths; 325 commits behind.",
@@ -6131,7 +6193,20 @@
         "Unique changed path: tests/architecture/test_catacaci_core.py",
         "Unique changed path: tests/architecture/test_catacaci_extensions.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #333 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Decision-platform owner",
+      "next_action": "Retain source ref; no cherry-pick. Continue exact-release CAL/CIL integration and provider acceptance separately.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/333"
+      ],
+      "unique_commit_shas": [
+        "ce1859be3e5044dbca830f5510e0c5d61c3c7480",
+        "536925f135f8f8416e850a61ce0d92195404a20a",
+        "43d915483e02d550e5d79413578e71d3638d145a",
+        "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24"
+      ],
+      "commit_set_status": "4 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "fix/cfrp-v6-runtime-safety",
@@ -6435,8 +6510,8 @@
     },
     {
       "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
-      "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
-      "last_activity_at": "2026-12-02T05:04:46Z",
+      "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+      "last_activity_at": "2026-12-02T10:14:08Z",
       "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
@@ -6446,28 +6521,31 @@
           "draft": false,
           "base": "feat/visual-privacy-drafts-2026-11-28",
           "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-          "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
-          "updated_at": "2026-12-02T05:05:19Z",
+          "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+          "updated_at": "2026-12-02T10:14:08Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390"
         }
       ],
-      "unique_commits_vs_main": 87,
+      "unique_commits_vs_main": 90,
       "changed_files_count": 136,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 390,
-      "disposition_reason": "PR #390 is a dependent security-hardening PR based on active parent PR #365. Its branch is 87 commits ahead / 0 behind main because it contains the 85-commit parent candidate plus two unique commits; comparison against its actual parent base is 2 ahead / 0 behind with two changed paths. Exact-head CI passed 3/3. Parent PR #365 remains draft; independent review and provider acceptance are outstanding.",
+      "disposition_reason": "Dependent security hardening remains in active PR #390, 90 commits ahead / 0 behind main and five commits ahead of parent #365. New regression covers wrong bearer and undersized configured secrets before request-body reads. Exact-head CI: worker-security and privacy-governance passed; build-images is still running.",
       "review_required": true,
       "unique_commit_shas": [
         "01f6f964fcd2f3830b9eee225bf35db7de2aa578",
-        "af51503a98cf8608516e49677a98cedc1fc91d24"
+        "af51503a98cf8608516e49677a98cedc1fc91d24",
+        "50e5ce8d7b9af005ec84b62d17e1938bea86b36f",
+        "94cb6fe4b23995817d37a173b39ed82b5eddd51e",
+        "4cf80943f733ce9288a764e1c2520acc18e6f448"
       ],
-      "commit_set_status": "two unique commits enumerated relative to parent PR #365; the inherited parent candidate is preserved and tracked under PR #365."
+      "commit_set_status": "Five unique commits relative to parent PR #365 enumerated; branch is 90 commits ahead / 0 behind main because it carries the 85-commit parent candidate plus five child commits."
     },
     {
       "branch": "fix/decision-service-unverified-age-evidence",
       "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
-      "last_activity_at": "2026-11-28T18:13:04Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-23T03:55:26Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 326,
@@ -6483,10 +6561,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 3,
-      "disposition": null,
+      "disposition": "incorporated_into_main",
       "active_pr": null,
-      "disposition_reason": "Four unique commits change Decision Service age-evidence handling and tests. Current main has a server-owned decision and evidence contract, but the branch-only checks need exact semantic comparison with the merged #338 chain before disposition. Preserve pending.",
-      "review_required": true,
+      "disposition_reason": "Current main includes the newer signed age-attestation redemption path, response evidence status, fail-closed EEPL behavior and tests for unverified and verified threshold outcomes. The source branch's age-evidence-unavailable-v1 response is superseded by the provider-backed contract.",
+      "review_required": false,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
         "Compared against main c3f52450306dbd77c5cbdba6687a3a65bbef8f4e: 4 unique commits / 3 changed paths; 325 commits behind.",
@@ -6494,7 +6572,20 @@
         "Unique changed path: services/decision-service/app/main.py",
         "Unique changed path: services/decision-service/tests/test_api.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #326 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Provider-issued evidence and deployed end-to-end verification remain required.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/326"
+      ],
+      "unique_commit_shas": [
+        "6b6028ec20cc13adb485674c17fda67c2094c6ed",
+        "bc2afacb90d97eea892960d062efa4f5620e1083",
+        "1ae4b8f430c3170daa1e25d14b41e0f5a54a0294",
+        "49093909f32d1bdd53fd7f7628ff3ca897275576"
+      ],
+      "commit_set_status": "4 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "fix/eepl-unverified-age-evidence",
@@ -7359,14 +7450,14 @@
     {
       "branch": "fix/vision-pose-model-integrity",
       "head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
-      "last_activity_at": null,
-      "last_activity_source": "branch-head timestamp not yet fetched",
+      "last_activity_at": "2026-10-23T18:38:22Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
-      "active_pr": null,
-      "disposition_reason": "Unique source-pin candidate remains pending provenance review. This branch hard-codes PINNED_POSE_MODEL_SHA256 and tests configuration against that value, but its _pose() still passes model_asset_path after validation and retains a digest TOCTOU window. PR #365 now loads bounded bytes once, verifies the exact bytes and passes model_asset_buffer; it still uses deployment-provided expected SHA. Before adopting this branch's source pin, tie the digest to an approved, licensed, immutable model artifact manifest and then bind that reviewed pin to the exact-byte loader. Do not adopt the orphan hash without provenance.",
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 365,
+      "disposition_reason": "The candidate PR #365 contains the stronger read-once pose-model loader: SHA-256 is verified over the exact bounded bytes passed to MediaPipe via model_asset_buffer. Its test_pose_loader_rejects_replaced_asset_after_readiness_check covers the TOCTOU race that the source branch's path-based readiness check does not close.",
       "review_required": true,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
@@ -7379,7 +7470,13 @@
         "f0d2e22ba765f729b290a2fbdf8a8fa391570fd1",
         "3d9617348de88319cac07ee4f6842e57bb865b33"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "2 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed.",
+      "owner_role": "Vision/model-integrity owner",
+      "next_action": "Keep source branch preserved; review the improved implementation only through PR #365. No standalone cherry-pick.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
+      ]
     },
     {
       "branch": "fix/vton-live-dependency-readiness-2026-12-01",
@@ -8740,11 +8837,11 @@
           "number": 389,
           "title": "Add secure Supabase staging service LOGIN provisioning",
           "state": "open",
-          "draft": true,
+          "draft": false,
           "base": "main",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
           "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
-          "updated_at": "2026-12-02T06:38:32Z",
+          "updated_at": "2026-12-02T06:43:25Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
       ],
@@ -8752,7 +8849,7 @@
       "changed_files_count": 4,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "PR #389 preserves the staging-only operator procedure for three non-owner, non-BYPASSRLS service LOGINs. Thirteen unique commits / four paths are ahead of main. The SQL preflights exact app-to-service membership chains and rejects transitive privilege expansion before creating any LOGIN; disposable PostgreSQL regressions cover unsafe role graphs and fail-closed reruns. A fresh provider-backed read-only audit confirms 23 migrations, 16/16 private tables with RLS, safe group memberships and no dedicated LOGIN principals. Latest exact-head CI is running; independent review remains required.",
+      "disposition_reason": "Active PR #389 is ready for independent review. Exact-head Architecture, Privacy Governance and PostgreSQL role-provisioning contract checks passed 3/3. The operator SQL remains unexecuted; staging has no LOGIN principals or application connections.",
       "review_required": true,
       "unique_commit_shas": [
         "074cc81a275f149359984e249b28cae7bf07a69f",
@@ -8770,7 +8867,9 @@
         "699de0608d711523f676d4f2f1cdfe372c928bcd"
       ],
       "commit_set_status": "all thirteen unique SHAs enumerated; latest exact-head CI is in progress on 699de0608d711523f676d4f2f1cdfe372c928bcd; Supabase staging remains read-only.",
-      "last_activity_at": "2026-12-02T06:38:31Z"
+      "last_activity_at": "2026-12-02T06:38:31Z",
+      "owner_role": "Database/reliability owner",
+      "next_action": "Obtain independent review; then an authorized staging operator may execute the runbook through the approved secret manager and verify service-specific connections/negative access."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -9388,8 +9487,8 @@
     {
       "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
       "head_sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
-      "last_activity_at": "2026-11-28T18:12:18Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "last_activity_at": "2026-11-27T17:38:18Z",
+      "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
           "number": 344,
@@ -9405,9 +9504,9 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 3,
-      "disposition": null,
-      "active_pr": null,
-      "disposition_reason": "Four unique commits alter Virtual Try-On readiness behavior. Compare its fail-closed dependency checks with current #365 and require provider-backed health/readiness before any acceptance. No real GPU inference is evidenced; preserve pending.",
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 365,
+      "disposition_reason": "The VTON orchestration README and app/main.py are byte-identical to the parent candidate PR #365. The candidate tests contain both live dependency readiness regressions plus additional fail-closed capability checks. This work is already preserved in the active visual integration.",
       "review_required": true,
       "comparison_status": "unique_commits_require_review",
       "disposition_evidence": [
@@ -9416,7 +9515,20 @@
         "Changed path: services/virtual-try-on/app/main.py",
         "Changed path: services/virtual-try-on/tests/test_main.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #344 is closed and the source branch remains preserved."
-      ]
+      ],
+      "owner_role": "Virtual Try-On service owner",
+      "next_action": "Keep source branch preserved; review through PR #365 only. Live provider and GPU inference remain unverified.",
+      "reviewed_at": "2026-12-02T10:10:45Z",
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
+      ],
+      "unique_commit_shas": [
+        "a700cfbde1ef6d0600d84e7b8061f5cd5470ca69",
+        "1da2a76388e4815bb3cb8727f0a3b3657063d6af",
+        "dca05440023203ea122231199a4fcaf65b28e8a6",
+        "d99a9318526c09a1517fb83b829df53a8b264e89"
+      ],
+      "commit_set_status": "4 unique commit SHAs enumerated and dispositioned; no source branch deleted or force-pushed."
     },
     {
       "branch": "repair/source-candidate-syntax",
@@ -10383,13 +10495,13 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T06:38:32Z",
+    "observed_at": "2026-12-02T10:10:45Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
       "branches": 379,
       "pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_branch_dispositions": 122
+      "pending_branch_dispositions": 113
     },
     "disposition_totals_reconcile": true,
     "closed_unmerged_prs": 127,
@@ -10428,25 +10540,27 @@
       }
     ],
     "branch_reconciliation": {
-      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_branches_with_exact_commit_sha_sets": 17,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 115,
+      "pending_ahead_commits_enumerated": 839,
+      "pending_distinct_shas_enumerated": 758,
+      "open_pr_unique_commits": 119,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 973,
+      "known_distinct_shas": 977,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
       "remote_branches": 379,
       "total_pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_branch_dispositions": 122,
+      "pending_branch_dispositions": 113,
       "closed_unmerged_prs_total": 127,
       "closed_unmerged_prs_with_commit_sha_enumeration": 24,
       "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
       "open_pr_commits_not_yet_enumerated": 1,
-      "pending_dispositions": 122
+      "pending_dispositions": 113,
+      "resolved_this_run": 9,
+      "resolved_unique_commits": 26
     },
     "main_protection": {
       "protected": false,
@@ -10622,24 +10736,24 @@
       },
       {
         "pr": 388,
-        "head_sha": "3735166afea848b321996c5912c729325d5a7899",
-        "compare": "15 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful on exact head 3735166afea848b321996c5912c729325d5a7899",
+        "head_sha": "a2213daefb503be51ae32c6bd1ea200fd31f2d55",
+        "compare": "16 prior unique commits / 0 behind; 2 paths; latest self-updating commit excluded",
+        "exact_head_ci": "Architecture 1/1 successful on current branch head",
         "classification": "branch/release documentation only; no provider execution and no release-gate promotion"
       },
       {
         "pr": 389,
         "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
         "compare": "13 ahead / 0 behind; 4 paths",
-        "exact_head_ci": "Architecture validation passed; Supabase service LOGIN provisioning contracts and Privacy Governance Service checks in progress on exact head 699de0608d711523f676d4f2f1cdfe372c928bcd",
-        "classification": "disposable PostgreSQL contract tests only; staging remains read-only with no LOGINs, credentials or deployed service connections"
+        "exact_head_ci": "3/3 successful: Architecture, Privacy Governance, PostgreSQL role-provisioning contracts",
+        "classification": "ready for independent review; operator SQL not executed; staging remains read-only"
       },
       {
         "pr": 390,
-        "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
-        "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
-        "exact_head_ci": "3/3 successful",
-        "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
+        "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+        "compare": "5 ahead / 0 behind parent PR #365; 90 ahead / 0 behind main; 2 paths",
+        "exact_head_ci": "2/3 successful (worker-security, privacy-governance); build-images in progress",
+        "classification": "auth-before-multipart security hardening with wrong/short bearer regression; no GPU inference or provider deployment"
       },
       {
         "pr": 391,
@@ -10684,7 +10798,36 @@
       "PR #389 exact-head CI completed 3/3 successfully after the atomic preflight and missing-group regression were added; no staging database mutation or credential configuration was performed.",
       "PR #391 closed as duplicate after exact source/parent comparison: the authenticated live readiness helper and all five readiness test functions are already byte-for-byte present in PR #365, and the parent README already covers the same semantics. The original branch and three commit SHAs are preserved; no code was discarded.",
       "The branch register now records PR #391 as closed and its source branch as archived after preservation; all three source commits remain SHA-enumerated and the equivalent readiness code/tests are already in PR #365."
-    ]
+    ],
+    "current_run": {
+      "observed_at": "2026-12-02T10:10:45Z",
+      "timezone": "Africa/Nairobi",
+      "main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "branch_count": 379,
+      "pull_request_count": 354,
+      "open_pr_count": 4,
+      "pr389": {
+        "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
+        "draft": false,
+        "ci": "3/3 passed",
+        "independent_review": "none"
+      },
+      "pr390": {
+        "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+        "ci": "2/3 passed; build-images in progress",
+        "unique_child_commits": 5
+      },
+      "scheduled_appearance_deletion_workflow": {
+        "run_id": 46776869330,
+        "conclusion": "failure",
+        "reason": "APPEARANCE_SERVICE_URL and APPEARANCE_SERVICE_TOKEN are not configured; workflow exited before provider processing"
+      },
+      "release_gates": {
+        "denominator": 23,
+        "passed": 0,
+        "blocked": 23
+      }
+    }
   },
   "open_pr_commit_ledger": [
     {
@@ -11129,9 +11272,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "3735166afea848b321996c5912c729325d5a7899",
+      "head_sha": "a2213daefb503be51ae32c6bd1ea200fd31f2d55",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 15,
+      "ahead_by": 16,
       "behind_by": 0,
       "changed_paths": 2,
       "disposition": "active_draft_audit_register_and_fixed_gate_snapshot; exact-head Architecture validation 1/1 successful",
@@ -11211,9 +11354,14 @@
           "sha": "3735166afea848b321996c5912c729325d5a7899",
           "message": "docs(audit): enumerate prior self-ledger commits and refresh audit head",
           "authored_at": "2026-12-02T06:16:21Z"
+        },
+        {
+          "sha": "8d4590d15a2fc49c8df66e93e202194aba99e4c9",
+          "message": "docs(audit): reconcile latest Supabase evidence and active PR heads",
+          "authored_at": "2026-12-02T06:41:56Z"
         }
       ],
-      "commit_set_status": "all fifteen unique SHAs enumerated through 3735166afea848b321996c5912c729325d5a7899; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "16 prior unique commits enumerated; latest self-updating register commit a2213daefb503be51ae32c6bd1ea200fd31f2d55 intentionally excluded from its own ledger."
     },
     {
       "pr_number": 389,
@@ -11294,9 +11442,9 @@
     {
       "pr_number": 390,
       "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
-      "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+      "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
       "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-      "ahead_by": 2,
+      "ahead_by": 5,
       "behind_by": 0,
       "changed_paths": 2,
       "disposition": "active_dependent_security_hardening_pr; based on parent PR #365",
@@ -11311,9 +11459,24 @@
           "sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
           "message": "Test CVI worker auth precedes multipart body reads",
           "authored_at": "2026-12-02T05:04:46Z"
+        },
+        {
+          "sha": "50e5ce8d7b9af005ec84b62d17e1938bea86b36f",
+          "message": "fix(cvi): compare bearer credentials as validated ASCII bytes",
+          "authored_at": "2026-12-02T09:50:45Z"
+        },
+        {
+          "sha": "94cb6fe4b23995817d37a173b39ed82b5eddd51e",
+          "message": "test(cvi): reject malformed and duplicate bearer credentials before body",
+          "authored_at": "2026-12-02T09:50:47Z"
+        },
+        {
+          "sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+          "message": "test(cvi): reject wrong and undersized bearer credentials before body",
+          "authored_at": "2026-12-02T10:14:08Z"
         }
       ],
-      "commit_set_status": "two unique SHAs enumerated relative to parent PR #365; inherited parent commits are tracked under #365."
+      "commit_set_status": "Five unique child commits enumerated relative to parent PR #365; inherited visual candidate commits remain tracked under #365. Exact-head CI is 2/3 successful with image build in progress."
     }
   ],
   "closed_pr_commit_ledger": [
@@ -12118,27 +12281,6 @@
       "review_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence."
     },
     {
-      "branch": "fix/vision-pose-model-integrity",
-      "head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
-      "ahead_by": 2,
-      "behind_by": 544,
-      "changed_paths": 2,
-      "disposition": "pending_review_source_branch_preserved",
-      "unique_commits": [
-        {
-          "sha": "f0d2e22ba765f729b290a2fbdf8a8fa391570fd1",
-          "message": "Pin reviewed MediaPipe Pose Landmarker asset checksum",
-          "authored_at": "2026-10-23T18:37:37Z"
-        },
-        {
-          "sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
-          "message": "Test reviewed MediaPipe checksum enforcement",
-          "authored_at": "2026-10-23T18:38:22Z"
-        }
-      ],
-      "review_reason": "Unique source-pin candidate remains pending provenance review. This branch hard-codes PINNED_POSE_MODEL_SHA256 and tests configuration against that value, but its _pose() still passes model_asset_path after validation and retains a digest TOCTOU window. PR #365 now loads bounded bytes once, verifies the exact bytes and passes model_asset_buffer; it still uses deployment-provided expected SHA. Before adopting this branch's source pin, tie the digest to an approved, licensed, immutable model artifact manifest and then bind that reviewed pin to the exact-byte loader. Do not adopt the orphan hash without provenance."
-    },
-    {
       "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
       "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
       "ahead_by": 8,
@@ -12188,67 +12330,6 @@
         }
       ],
       "review_reason": "Unique work and downstream integration not yet fully audited."
-    },
-    {
-      "branch": "docs/branch-reconciliation-refresh-2026-11-22-r2",
-      "head_sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
-      "ahead_by": 2,
-      "behind_by": 325,
-      "changed_paths": 2,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/316",
-      "unique_commits": [
-        {
-          "sha": "d4874d5c3110f000b84d5502a2696fc59de776f3",
-          "message": "docs: add reconciled branch audit after PR 315",
-          "authored_at": "2026-11-22T20:51:27Z"
-        },
-        {
-          "sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
-          "message": "docs: refresh README release and branch status",
-          "authored_at": "2026-11-22T20:51:50Z"
-        }
-      ],
-      "review_reason": "Two unique documentation commits remain in README and the historical branch-reconciliation report. The path-level diff is known, but the historical evidence has not been reconciled line-by-line with the current 374-branch ledger. Preserve pending; do not overwrite current audit evidence."
-    },
-    {
-      "branch": "docs/release-progress-evidence-2026-11-22",
-      "head_sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
-      "ahead_by": 2,
-      "behind_by": 325,
-      "changed_paths": 2,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/319",
-      "unique_commits": [
-        {
-          "sha": "5a6408c4effa10ce2497a5badbecbb176aa03c54",
-          "message": "docs(release): record active gate evidence without claiming pass",
-          "authored_at": "2026-11-22T21:03:59Z"
-        },
-        {
-          "sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
-          "message": "test(release): isolate missing evidence validation fixture",
-          "authored_at": "2026-11-22T21:04:51Z"
-        }
-      ],
-      "review_reason": "Two unique commits change the release ledger and validator. Their gate semantics and evidence references must be checked against the fixed 23-gate contract before any port or rejection. Preserve pending."
-    },
-    {
-      "branch": "docs/verified-release-evidence-2026-11-25",
-      "head_sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
-      "ahead_by": 1,
-      "behind_by": 325,
-      "changed_paths": 1,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/336",
-      "unique_commits": [
-        {
-          "sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
-          "message": "docs(release): record exact-head CI evidence without passing gates",
-          "authored_at": "2026-11-25T04:23:45Z"
-        }
-      ],
-      "review_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending."
     },
     {
       "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
@@ -12668,97 +12749,6 @@
       "review_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale."
     },
     {
-      "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
-      "head_sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
-      "ahead_by": 3,
-      "behind_by": 325,
-      "changed_paths": 3,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/328",
-      "unique_commits": [
-        {
-          "sha": "0cb8a1b2e1218fc143ee9293c72d963e8858fa9e",
-          "message": "Accept Supabase asymmetric ES256 JWTs",
-          "authored_at": "2026-11-23T04:05:33Z"
-        },
-        {
-          "sha": "26d5b5082b7f3a845793d4464386dfa984106f77",
-          "message": "Test Supabase ES256 JWT and app role validation",
-          "authored_at": "2026-11-23T04:05:39Z"
-        },
-        {
-          "sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
-          "message": "Document Supabase OIDC issuer and app-role contract",
-          "authored_at": "2026-11-23T04:05:53Z"
-        }
-      ],
-      "review_reason": "Three unique commits touch Commerce OIDC/JWKS compatibility. Current main contains ES256/RS256 JWKS verification and server-controlled app_role tests, but exact behavior equivalence has not been established line-by-line. Preserve until the small diff is reviewed against current issuer/audience/key-rotation contracts."
-    },
-    {
-      "branch": "fix/api-gateway-unverified-age-fail-closed",
-      "head_sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
-      "ahead_by": 4,
-      "behind_by": 325,
-      "changed_paths": 4,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/334",
-      "unique_commits": [
-        {
-          "sha": "65afaf1c65aab0183882de28169cc129960efd73",
-          "message": "Fail closed on unverified shopper age in API gateway",
-          "authored_at": "2026-11-23T16:17:38Z"
-        },
-        {
-          "sha": "de04af83e132b34f6894a1e8b7856f7d269a2667",
-          "message": "Test that self-declared age cannot pass eligibility gates",
-          "authored_at": "2026-11-23T16:17:53Z"
-        },
-        {
-          "sha": "c761def128f616c9eda8403fd153a5688af4ade2",
-          "message": "Document fail-closed age evidence behavior",
-          "authored_at": "2026-11-23T16:18:10Z"
-        },
-        {
-          "sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
-          "message": "Update EEPL context test for explicit unverified-age evidence",
-          "authored_at": "2026-11-23T16:19:17Z"
-        }
-      ],
-      "review_reason": "Four unique commits change API Gateway age-evidence fail-closed behavior and tests. The current age-evidence chain was later consolidated through PR #338, but the exact branch-only predicates and negative tests still need content-equivalence verification. Preserve pending; do not reintroduce a parallel age authority."
-    },
-    {
-      "branch": "fix/decision-service-unverified-age-evidence",
-      "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
-      "ahead_by": 4,
-      "behind_by": 325,
-      "changed_paths": 3,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/326",
-      "unique_commits": [
-        {
-          "sha": "6b6028ec20cc13adb485674c17fda67c2094c6ed",
-          "message": "fix(decision-service): suppress unverified age assertions",
-          "authored_at": "2026-11-23T03:55:06Z"
-        },
-        {
-          "sha": "bc2afacb90d97eea892960d062efa4f5620e1083",
-          "message": "test(decision-service): cover unverified age review behavior",
-          "authored_at": "2026-11-23T03:55:09Z"
-        },
-        {
-          "sha": "1ae4b8f430c3170daa1e25d14b41e0f5a54a0294",
-          "message": "docs(decision-service): document age evidence fail-closed boundary",
-          "authored_at": "2026-11-23T03:55:12Z"
-        },
-        {
-          "sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
-          "message": "docs(decision-service): expose unavailable age evidence capability",
-          "authored_at": "2026-11-23T03:55:26Z"
-        }
-      ],
-      "review_reason": "Four unique commits change Decision Service age-evidence handling and tests. Current main has a server-owned decision and evidence contract, but the branch-only checks need exact semantic comparison with the merged #338 chain before disposition. Preserve pending."
-    },
-    {
       "branch": "perf/bff-pool-pnelly-discovery",
       "head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
       "ahead_by": 5,
@@ -12794,38 +12784,6 @@
         }
       ],
       "review_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending."
-    },
-    {
-      "branch": "fix/catacaci-strict-evidence-contracts",
-      "head_sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
-      "ahead_by": 4,
-      "behind_by": 325,
-      "changed_paths": 4,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/333",
-      "unique_commits": [
-        {
-          "sha": "ce1859be3e5044dbca830f5510e0c5d61c3c7480",
-          "message": "Reject ambiguous boolean values in CAL evidence contracts",
-          "authored_at": "2026-11-23T16:13:13Z"
-        },
-        {
-          "sha": "536925f135f8f8416e850a61ce0d92195404a20a",
-          "message": "Require explicit boolean consent for temporal learning events",
-          "authored_at": "2026-11-23T16:13:16Z"
-        },
-        {
-          "sha": "43d915483e02d550e5d79413578e71d3638d145a",
-          "message": "Test strict CAL confidence and evidence types",
-          "authored_at": "2026-11-23T16:13:19Z"
-        },
-        {
-          "sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
-          "message": "Test strict explicit-consent validation for TAL",
-          "authored_at": "2026-11-23T16:13:21Z"
-        }
-      ],
-      "review_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending."
     },
     {
       "branch": "feat/cal-cross-surface-release-harness",
@@ -14658,39 +14616,6 @@
       "review_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed."
     },
     {
-      "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
-      "head_sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
-      "base_branch": "main",
-      "ahead_by": 4,
-      "behind_by": 324,
-      "changed_paths": 3,
-      "disposition": "pending_review_source_branch_preserved",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/344",
-      "unique_commits": [
-        {
-          "sha": "a700cfbde1ef6d0600d84e7b8061f5cd5470ca69",
-          "message": "fix(vton): probe live consent asset and twin dependencies",
-          "authored_at": "2026-11-27T17:29:06Z"
-        },
-        {
-          "sha": "1da2a76388e4815bb3cb8727f0a3b3657063d6af",
-          "message": "test(vton): fail readiness on unavailable upstream services",
-          "authored_at": "2026-11-27T17:29:19Z"
-        },
-        {
-          "sha": "dca05440023203ea122231199a4fcaf65b28e8a6",
-          "message": "docs(vton): clarify live dependency readiness contract",
-          "authored_at": "2026-11-27T17:29:31Z"
-        },
-        {
-          "sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
-          "message": "fix(vton): normalize dependency readiness flags",
-          "authored_at": "2026-11-27T17:38:18Z"
-        }
-      ],
-      "review_reason": "Four unique commits alter Virtual Try-On readiness behavior. Compare its fail-closed dependency checks with current #365 and require provider-backed health/readiness before any acceptance. No real GPU inference is evidenced; preserve pending."
-    },
-    {
       "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
       "head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
       "base_branch": "main",
@@ -16093,17 +16018,17 @@
   "commit_ledger_summary": {
     "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "open_prs": 4,
-    "open_pr_ahead_commits": 115,
-    "open_pr_unique_commits": 115,
+    "open_pr_ahead_commits": 119,
+    "open_pr_unique_commits": 119,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 26,
-    "pending_branch_ahead_commits": 865,
-    "pending_branch_unique_commits": 784,
+    "pending_branches_with_sha_enumeration": 17,
+    "pending_branch_ahead_commits": 839,
+    "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 973,
-    "pending_branch_dispositions_total": 122,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 977,
+    "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
     "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 26 of 122 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and the equivalent code/tests are in PR #365. PR #388's fifteen prior-head commits are enumerated; the latest self-updating register commit is intentionally not embedded in its own ledger.",
     "closed_pr_371_unique_commits": 1,
@@ -16118,7 +16043,9 @@
     "closed_pr_387_content_preserved_in_pr_388": true,
     "open_pr_commits_not_yet_enumerated": 1,
     "closed_pr_391_unique_commits": 3,
-    "closed_pr_391_content_preserved_in_pr_365": true
+    "closed_pr_391_content_preserved_in_pr_365": true,
+    "resolved_branch_commit_sets": 9,
+    "resolved_branch_unique_commits": 26
   },
   "merged_pr_commit_ledger": [
     {
@@ -16470,6 +16397,282 @@
       ],
       "merge_commit_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
       "merged_at": "2026-12-01T17:45:34Z"
+    }
+  ],
+  "resolved_branch_commit_ledger": [
+    {
+      "branch": "docs/verified-release-evidence-2026-11-25",
+      "head_sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
+      "ahead_by": 1,
+      "behind_by": null,
+      "changed_paths": 1,
+      "disposition": "superseded_by_mainline",
+      "active_pr": null,
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref and SHA; do not replay stale gate status changes. No merge or deletion.",
+      "review_reason": "The sole commit records 2026-11-25 CI references and changes REL-03/07/09/13/14 to in_progress while verified_commit remains null. Current main deliberately keeps all 23 gates blocked; its release-gates.json is newer and retains exact-release evidence requirements. Historical evidence is not promoted.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/336",
+      "unique_commits": [
+        {
+          "sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
+          "message": "docs(release): record exact-head CI evidence without passing gates",
+          "authored_at": "2026-11-25T04:23:45Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "docs/branch-reconciliation-refresh-2026-11-22-r2",
+      "head_sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
+      "ahead_by": 2,
+      "behind_by": null,
+      "changed_paths": 2,
+      "disposition": "superseded_by_mainline",
+      "active_pr": null,
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref for historical audit only; do not merge stale README or counts. No deletion.",
+      "review_reason": "The two commits contain a 2026-11-22 README snapshot and branch-graph report based on main 210e9e. Current main and PR #388 contain the newer 2026-12-02 379-branch inventory and current release status; the historical graph counts are stale and the README snapshot is superseded.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/316",
+      "unique_commits": [
+        {
+          "sha": "d4874d5c3110f000b84d5502a2696fc59de776f3",
+          "message": "docs: add reconciled branch audit after PR 315",
+          "authored_at": "2026-11-22T20:51:27Z"
+        },
+        {
+          "sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
+          "message": "docs: refresh README release and branch status",
+          "authored_at": "2026-11-22T20:51:50Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "docs/release-progress-evidence-2026-11-22",
+      "head_sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
+      "ahead_by": 2,
+      "behind_by": null,
+      "changed_paths": 2,
+      "disposition": "superseded_by_mainline",
+      "active_pr": null,
+      "owner_role": "Release engineering",
+      "next_action": "Retain source ref and commit SHAs; do not replay old in_progress gate states. No deletion.",
+      "review_reason": "The two commits add historical evidence references and a validator-test fixture. Current main has the later 23-gate registry and current release-gate tests; its gate states correctly remain blocked because the older CI evidence is not exact-release provider acceptance.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/319",
+      "unique_commits": [
+        {
+          "sha": "5a6408c4effa10ce2497a5badbecbb176aa03c54",
+          "message": "docs(release): record active gate evidence without claiming pass",
+          "authored_at": "2026-11-22T21:03:59Z"
+        },
+        {
+          "sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
+          "message": "test(release): isolate missing evidence validation fixture",
+          "authored_at": "2026-11-22T21:04:51Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "fix/vision-pose-model-integrity",
+      "head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
+      "ahead_by": 2,
+      "behind_by": null,
+      "changed_paths": 2,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 365,
+      "owner_role": "Vision/model-integrity owner",
+      "next_action": "Keep source branch preserved; review the improved implementation only through PR #365. No standalone cherry-pick.",
+      "review_reason": "The candidate PR #365 contains the stronger read-once pose-model loader: SHA-256 is verified over the exact bounded bytes passed to MediaPipe via model_asset_buffer. Its test_pose_loader_rejects_replaced_asset_after_readiness_check covers the TOCTOU race that the source branch's path-based readiness check does not close.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+      "unique_commits": [
+        {
+          "sha": "f0d2e22ba765f729b290a2fbdf8a8fa391570fd1",
+          "message": "Pin reviewed MediaPipe Pose Landmarker asset checksum",
+          "authored_at": "2026-10-23T18:37:37Z"
+        },
+        {
+          "sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
+          "message": "Test reviewed MediaPipe checksum enforcement",
+          "authored_at": "2026-10-23T18:38:22Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
+      "head_sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
+      "ahead_by": 3,
+      "behind_by": null,
+      "changed_paths": 3,
+      "disposition": "incorporated_into_main",
+      "active_pr": null,
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Real provider-issued browser PKCE/session and key-rotation acceptance remains outstanding under REL-04.",
+      "review_reason": "Current main accepts only ES256/RS256 in production OIDC mode, contains the Supabase app_role/JWKS/issuer configuration, and includes the ES256 signature plus forged-role rejection test. Main README and test coverage are newer than this branch's three-commit implementation.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/328",
+      "unique_commits": [
+        {
+          "sha": "0cb8a1b2e1218fc143ee9293c72d963e8858fa9e",
+          "message": "Accept Supabase asymmetric ES256 JWTs",
+          "authored_at": "2026-11-23T04:05:33Z"
+        },
+        {
+          "sha": "26d5b5082b7f3a845793d4464386dfa984106f77",
+          "message": "Test Supabase ES256 JWT and app role validation",
+          "authored_at": "2026-11-23T04:05:39Z"
+        },
+        {
+          "sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
+          "message": "Document Supabase OIDC issuer and app-role contract",
+          "authored_at": "2026-11-23T04:05:53Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "fix/api-gateway-unverified-age-fail-closed",
+      "head_sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
+      "ahead_by": 4,
+      "behind_by": null,
+      "changed_paths": 4,
+      "disposition": "incorporated_into_main",
+      "active_pr": null,
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Real provider session/redemption/revocation and all-surface age acceptance remain blocked.",
+      "review_reason": "Current main drops self-declared age from eligibility and has the newer signed Yoti threshold-attestation orchestration, subject-bound proxy lifecycle and age evidence tests. The source branch's unavailable-only compatibility contract is superseded by the current provider-backed contract; no unverified age is accepted.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/334",
+      "unique_commits": [
+        {
+          "sha": "65afaf1c65aab0183882de28169cc129960efd73",
+          "message": "Fail closed on unverified shopper age in API gateway",
+          "authored_at": "2026-11-23T16:17:38Z"
+        },
+        {
+          "sha": "de04af83e132b34f6894a1e8b7856f7d269a2667",
+          "message": "Test that self-declared age cannot pass eligibility gates",
+          "authored_at": "2026-11-23T16:17:53Z"
+        },
+        {
+          "sha": "c761def128f616c9eda8403fd153a5688af4ade2",
+          "message": "Document fail-closed age evidence behavior",
+          "authored_at": "2026-11-23T16:18:10Z"
+        },
+        {
+          "sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
+          "message": "Update EEPL context test for explicit unverified-age evidence",
+          "authored_at": "2026-11-23T16:19:17Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "fix/catacaci-strict-evidence-contracts",
+      "head_sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
+      "ahead_by": 4,
+      "behind_by": null,
+      "changed_paths": 4,
+      "disposition": "incorporated_into_main",
+      "active_pr": null,
+      "owner_role": "Decision-platform owner",
+      "next_action": "Retain source ref; no cherry-pick. Continue exact-release CAL/CIL integration and provider acceptance separately.",
+      "review_reason": "Current main contains strict boolean/type validation for CAL evidence and TAL consent, plus the regression tests for boolean thresholds, required flags, signal members and non-boolean consent. The canonical implementation and tests are present on main; no second implementation is needed.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/333",
+      "unique_commits": [
+        {
+          "sha": "ce1859be3e5044dbca830f5510e0c5d61c3c7480",
+          "message": "Reject ambiguous boolean values in CAL evidence contracts",
+          "authored_at": "2026-11-23T16:13:13Z"
+        },
+        {
+          "sha": "536925f135f8f8416e850a61ce0d92195404a20a",
+          "message": "Require explicit boolean consent for temporal learning events",
+          "authored_at": "2026-11-23T16:13:16Z"
+        },
+        {
+          "sha": "43d915483e02d550e5d79413578e71d3638d145a",
+          "message": "Test strict CAL confidence and evidence types",
+          "authored_at": "2026-11-23T16:13:19Z"
+        },
+        {
+          "sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
+          "message": "Test strict explicit-consent validation for TAL",
+          "authored_at": "2026-11-23T16:13:21Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "fix/decision-service-unverified-age-evidence",
+      "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
+      "ahead_by": 4,
+      "behind_by": null,
+      "changed_paths": 3,
+      "disposition": "incorporated_into_main",
+      "active_pr": null,
+      "owner_role": "Identity/security owner",
+      "next_action": "Retain source ref; no cherry-pick. Provider-issued evidence and deployed end-to-end verification remain required.",
+      "review_reason": "Current main includes the newer signed age-attestation redemption path, response evidence status, fail-closed EEPL behavior and tests for unverified and verified threshold outcomes. The source branch's age-evidence-unavailable-v1 response is superseded by the provider-backed contract.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/326",
+      "unique_commits": [
+        {
+          "sha": "6b6028ec20cc13adb485674c17fda67c2094c6ed",
+          "message": "fix(decision-service): suppress unverified age assertions",
+          "authored_at": "2026-11-23T03:55:06Z"
+        },
+        {
+          "sha": "bc2afacb90d97eea892960d062efa4f5620e1083",
+          "message": "test(decision-service): cover unverified age review behavior",
+          "authored_at": "2026-11-23T03:55:09Z"
+        },
+        {
+          "sha": "1ae4b8f430c3170daa1e25d14b41e0f5a54a0294",
+          "message": "docs(decision-service): document age evidence fail-closed boundary",
+          "authored_at": "2026-11-23T03:55:12Z"
+        },
+        {
+          "sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
+          "message": "docs(decision-service): expose unavailable age evidence capability",
+          "authored_at": "2026-11-23T03:55:26Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
+    },
+    {
+      "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
+      "head_sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
+      "ahead_by": 4,
+      "behind_by": null,
+      "changed_paths": 3,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 365,
+      "owner_role": "Virtual Try-On service owner",
+      "next_action": "Keep source branch preserved; review through PR #365 only. Live provider and GPU inference remain unverified.",
+      "review_reason": "The VTON orchestration README and app/main.py are byte-identical to the parent candidate PR #365. The candidate tests contain both live dependency readiness regressions plus additional fail-closed capability checks. This work is already preserved in the active visual integration.",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+      "unique_commits": [
+        {
+          "sha": "a700cfbde1ef6d0600d84e7b8061f5cd5470ca69",
+          "message": "fix(vton): probe live consent asset and twin dependencies",
+          "authored_at": "2026-11-27T17:29:06Z"
+        },
+        {
+          "sha": "1da2a76388e4815bb3cb8727f0a3b3657063d6af",
+          "message": "test(vton): fail readiness on unavailable upstream services",
+          "authored_at": "2026-11-27T17:29:19Z"
+        },
+        {
+          "sha": "dca05440023203ea122231199a4fcaf65b28e8a6",
+          "message": "docs(vton): clarify live dependency readiness contract",
+          "authored_at": "2026-11-27T17:29:31Z"
+        },
+        {
+          "sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
+          "message": "fix(vton): normalize dependency readiness flags",
+          "authored_at": "2026-11-27T17:38:18Z"
+        }
+      ],
+      "reviewed_at": "2026-12-02T10:10:45Z"
     }
   ]
 }
