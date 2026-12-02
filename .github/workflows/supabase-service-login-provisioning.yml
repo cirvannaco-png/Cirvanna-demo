@@ -81,6 +81,38 @@ jobs:
           CREATE ROLE cirvanna_bff_auth_app NOLOGIN;
           GRANT cirvanna_bff_auth TO cirvanna_bff_auth_app;
           SQL
+      - name: Prove interruption before password completion leaves all principals NOLOGIN
+        run: |
+          awk '/^-- Only after all three interactive password prompts succeed, enable LOGIN atomically\\./ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
+            | sed '/^\\\\password /d' \
+            | psql -X --set=ON_ERROR_STOP=1
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF (SELECT count(*) FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )) <> 3 THEN
+                  RAISE EXCEPTION 'Interrupted setup did not create all expected principals';
+              END IF;
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  ) AND rolcanlogin
+              ) THEN
+                  RAISE EXCEPTION 'Interrupted password setup left a LOGIN-enabled principal';
+              END IF;
+          END
+          $assert$;
+          DROP ROLE cirvanna_identity_learning_login;
+          DROP ROLE cirvanna_twin_registry_login;
+          DROP ROLE cirvanna_bff_auth_login;
+          SQL
       - name: Reject unexpected application-group membership before provisioning
         run: |
           psql -X --set=ON_ERROR_STOP=1 <<'SQL'
