@@ -83,7 +83,7 @@ jobs:
           SQL
       - name: Prove interruption before password completion leaves all principals NOLOGIN
         run: |
-          awk '/^-- Only after all three interactive password prompts succeed, enable LOGIN atomically\\./ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
+          awk '/^-- Only after all three interactive password prompts succeed/ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
             | sed '/^\\\\password /d' \
             | psql -X --set=ON_ERROR_STOP=1
           psql -X --set=ON_ERROR_STOP=1 <<'SQL'
