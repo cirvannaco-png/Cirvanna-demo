@@ -576,10 +576,10 @@
           "state": "open",
           "draft": false,
           "head_sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
-          "exact_head_workflows": "pending on latest self-updating head",
+          "exact_head_workflows": "pending on that observed head; current register self-update is not yet checked",
           "independent_review": false,
           "decision": "do not merge until exact-head CI and independent review",
-          "compare": "38 ahead / 0 behind"
+          "compare": "37 ahead / 0 behind"
         },
         {
           "number": 389,

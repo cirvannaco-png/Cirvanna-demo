@@ -10582,9 +10582,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 147,
+      "open_pr_unique_commits": 148,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1005,
+      "known_distinct_shas": 1006,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10794,8 +10794,8 @@
       {
         "pr": 388,
         "head_sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
-        "compare": "38 ahead / 0 behind; 3 documentation paths",
-        "exact_head_ci": "pending on latest self-updating head",
+        "compare": "37 ahead / 0 behind; 3 documentation paths",
+        "exact_head_ci": "pending on observed pre-final head",
         "classification": "380-branch register, current mainline, active PR heads and unique commit ledgers reconciled; independent review pending."
       },
       {
@@ -10863,7 +10863,8 @@
       "Final self-ledger closure: the prior #388 self-update head c971dddf6b6892f09c63ca0616b51b9334f0d690 is now SHA-enumerated. Thirty-three prior unique #388 commits are enumerated through c971; the current self-updating commit is intentionally excluded. Total enumerated unique commit SHAs across the four open PRs: 143; one current #388 head remains the documented self-update exception.",
       "Commit-ledger final correction: prior #388 self-update head 4cc0733bebe10df817d707a303a39e2bfa76328c is enumerated. Thirty-four prior unique #388 SHAs are enumerated through 4cc0733; the current self-updating head is intentionally excluded. Across four open PRs, 144 unique commit SHAs are enumerated; one current #388 self-update SHA is the only intentional exception.",
       "Final REST pagination correction: GitHub REST returned 380 unique branches, 355 unique pull requests (4 open, 224 merged, 127 closed-unmerged), and 18 non-PR issues (17 open, 1 closed). Earlier 354-PR / 37-issue totals in previous snapshots were stale/mixed search counts and are superseded. The complete paginated REST inventory was deduplicated by branch name and PR number.",
-      "Exact SHA reconciliation of all open PR compare ranges: #365 86/86 SHA matches, #389 18/18, #390 6/6. #388's compare range exposed two prior self-update commits (9d32ba4 and eef5b59) absent from the earlier register; both are now enumerated. The #388 ledger records 37 prior unique SHAs through eef5; its current self-updating commit is the single excluded SHA. Total enumerated open-PR SHAs: 147."
+      "Exact SHA reconciliation of all open PR compare ranges: #365 86/86 SHA matches, #389 18/18, #390 6/6. #388's compare range exposed two prior self-update commits (9d32ba4 and eef5b59) absent from the earlier register; both are now enumerated. The #388 ledger records 37 prior unique SHAs through eef5; its current self-updating commit is the single excluded SHA. Total enumerated open-PR SHAs: 147.",
+      "Commit-ledger final exactness: #388 compare range through fd0cce712421cf4d22e5f68b7bce6eba07f3350c has 38 prior unique SHAs enumerated; current self-updating head is the one intentional unenumerated exception. All four active PRs now have exact SHA-set reconciliation against GitHub compare ranges; the other three have zero missing/extra SHAs."
     ],
     "current_run": {
       "observed_at": "2026-12-02T10:10:45Z",
@@ -10926,10 +10927,10 @@
           "state": "open",
           "draft": false,
           "head_sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
-          "exact_head_workflows": "pending on latest self-updating head",
+          "exact_head_workflows": "pending on that observed head; current register self-update is not yet checked",
           "independent_review": false,
           "decision": "do not merge until exact-head CI and independent review",
-          "compare": "38 ahead / 0 behind"
+          "compare": "37 ahead / 0 behind"
         },
         {
           "number": 389,
@@ -11413,9 +11414,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
+      "head_sha": "fd0cce712421cf4d22e5f68b7bce6eba07f3350c",
       "base_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
-      "ahead_by": 37,
+      "ahead_by": 38,
       "behind_by": 0,
       "changed_paths": 3,
       "disposition": "active_pr_branch_reconciliation; 380 unique branch refs registered; exact-head Architecture CI pending after latest reconciliation",
@@ -11595,9 +11596,13 @@
         {
           "sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
           "message": "docs(audit): correct complete PR and issue inventory counts"
+        },
+        {
+          "sha": "fd0cce712421cf4d22e5f68b7bce6eba07f3350c",
+          "message": "docs(audit): reconcile all open PR commit SHA sets"
         }
       ],
-      "commit_set_status": "37 prior unique commit SHAs enumerated through eef5b59e8a8a0e345deb19924a92c8bdfc2077d4; current self-updating head intentionally excluded. Main b8674216 is an ancestor."
+      "commit_set_status": "38 prior unique commit SHAs enumerated through fd0cce712421cf4d22e5f68b7bce6eba07f3350c; current self-updating head intentionally excluded. Main b8674216 is an ancestor."
     },
     {
       "pr_number": 389,
