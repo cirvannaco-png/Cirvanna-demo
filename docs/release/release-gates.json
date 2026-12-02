@@ -270,7 +270,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T05:52:30Z",
+    "observed_at": "2026-12-02T09:43:02Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -308,30 +308,30 @@
       {
         "pr": 365,
         "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-        "compare": "85 ahead / 0 behind; 136 paths",
-        "exact_head_ci": "24/24 successful",
-        "classification": "contract, security and container-build CI only; no licensed provider or real visual inference"
+        "compare": "85 ahead / 0 behind main; 136 changed paths",
+        "exact_head_ci": "30/30 successful",
+        "classification": "Contract, privacy/security and container-build CI only; no licensed provider qualification, real GPU inference, anatomical reconstruction or independent deletion verification."
       },
       {
         "pr": 388,
-        "head_sha": "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
-        "compare": "11 ahead / 0 behind; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful",
-        "classification": "branch/release documentation only; no provider execution"
+        "head_sha": "8d4590d15a2fc49c8df66e93e202194aba99e4c9",
+        "compare": "16 ahead / 0 behind main; two documentation paths",
+        "exact_head_ci": "Architecture validation 1/1 successful on this head before the current ledger refresh; fresh exact-head CI is required after this run's documentation update.",
+        "classification": "Branch and release-ledger reconciliation only; no provider execution and no gate promotion."
       },
       {
         "pr": 389,
-        "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
-        "compare": "8 ahead / 0 behind; 3 paths",
-        "exact_head_ci": "3/3 successful: Architecture, Supabase service LOGIN provisioning contracts, Privacy Governance",
-        "classification": "disposable PostgreSQL contract tests only; no Supabase staging DDL, credentials or deployed service connections"
+        "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
+        "compare": "13 ahead / 0 behind main; four paths",
+        "exact_head_ci": "3/3 successful: Architecture, Privacy Governance, Supabase service LOGIN provisioning contracts",
+        "classification": "Disposable PostgreSQL role-provisioning contract tests only; no Supabase staging DDL, credential creation or deployed service connection."
       },
       {
         "pr": 390,
-        "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
-        "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
-        "exact_head_ci": "3/3 successful: CVI worker security contracts, Privacy Governance, Container image builds",
-        "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
+        "head_sha": "94cb6fe4b23995817d37a173b39ed82b5eddd51e",
+        "compare": "4 ahead / 0 behind parent PR #365; 89 ahead / 0 behind main; two paths",
+        "exact_head_ci": "2/3 successful; worker-security and privacy-governance passed; build-images remains in progress.",
+        "classification": "ASGI bearer authentication now rejects unauthenticated, malformed configured-token and duplicate-Authorization requests before multipart/body reads; no live GPU inference, model licensing or deployment."
       },
       {
         "pr": 391,
@@ -339,27 +339,38 @@
         "compare": "3 ahead / 142 behind parent PR #365; 3 paths",
         "exact_head_ci": "not run; closed as duplicate after exact source/parent equivalence review",
         "classification": "readiness helper and all five readiness test functions already present byte-for-byte in PR #365; source branch and SHAs preserved"
+      },
+      {
+        "pr": 322,
+        "head_sha": "8e51f37e44d1f515619c4207bf01fb84c8c29aa8",
+        "compare": "12 unique commits / 4 workflow paths; 382 behind main",
+        "exact_head_ci": "Historical exact-head CI passed 5/5; PR closed unmerged.",
+        "classification": "All four workflow restore changes are superseded by current main's PostgreSQL 17 restore tests. Main verifies Catalog migration 20261104_0002, Commerce 20261130_0017 plus CAL/manual-review audit immutability and role ownership, privacy consent/audit records, and Asset publication provenance/private defaults. This does not prove managed-provider PITR or production restore."
       }
     ],
     "branch_reconciliation": {
       "remote_branches": 379,
       "total_pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_dispositions": 122,
+      "pending_dispositions": 121,
       "pending_branches_with_exact_commit_sha_sets": 26,
-      "pending_branches_remaining_for_sha_enumeration": 96,
+      "pending_branches_remaining_for_sha_enumeration": 95,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 105,
+      "open_pr_unique_commits": 118,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 963,
+      "known_distinct_shas": 990,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
       "closed_unmerged_prs_total": 127,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
-      "open_pr_commits_not_yet_enumerated": 1
+      "closed_unmerged_prs_with_commit_sha_enumeration": 25,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 102,
+      "open_pr_commits_not_yet_enumerated": 1,
+      "pending_branch_commits_also_in_open_prs": 2,
+      "closed_unmerged_prs_missing_branch_association": 0,
+      "newly_dispositioned_branches": 1,
+      "superseded_by_active_pr": 1
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -459,7 +470,19 @@
           "FORCE ROW LEVEL SECURITY is false for all 16 private tables; postgres owns the tables and bypasses RLS. Runtime must use dedicated non-owner, non-BYPASSRLS LOGINs.",
           "No Supabase backup/restore drill or application-level service connection test was run.",
           "No DDL, DML, role creation, credential change, migration application or service-secret binding occurred."
-        ]
+        ],
+        "latest_status_migration_recheck": {
+          "observed_at": "2026-12-02T09:43:02Z",
+          "project": "cirvanna-staging",
+          "region": "eu-central-1",
+          "status": "ACTIVE_HEALTHY",
+          "postgres_version": "17.12",
+          "applied_migrations": 23,
+          "latest_version": "20261125170001",
+          "latest_name": "bff_0001_auth_private_sessions",
+          "verification": "read-only Supabase project and migration listing",
+          "mutations": "none"
+        }
       }
     },
     "provider_execution": {
@@ -469,7 +492,7 @@
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
       "paid_provisioning": "not authorized",
-      "supabase_staging": "read-only project, migration, role and RLS audit only; no DDL, DML, role creation, credentials or service-secret changes",
+      "supabase_staging": "Read-only Supabase project and migration recheck at 2026-12-02T09:43:02Z confirmed ACTIVE_HEALTHY, PostgreSQL 17.12 and 23 applied migrations. Earlier same-day read-only catalog evidence still shows 16/16 private tables with RLS, 0/16 FORCE RLS, and no dedicated LOGIN principals. No DDL, DML, role creation, credential change or service-secret binding.",
       "render": "read-only service, deployment and metrics inspection; no deployment or configuration mutation"
     },
     "main_protection": {
@@ -494,7 +517,13 @@
       "Main branch protection could not be verified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration.",
       "2026-12-02 inventory update: 379 branches, 354 PRs (4 open; 127 closed-unmerged), 122 pending branch dispositions, 26 pending branch SHA sets enumerated and 96 remaining. 24 of 127 closed-unmerged PR commit sets are SHA-enumerated; 103 remain.",
       "PR #388 exact-head Architecture validation passed 1/1 on 1da3cff0f68d70fadf19bdfde0facd7eab9148e2. PR #389 and #390 exact-head CI each passed 3/3; PR #365 passed 24/24. These are code/contract checks, not provider acceptance.",
-      "PR #391 was closed as a duplicate after confirming its readiness helper and five readiness tests are already present byte-for-byte in PR #365; its source branch and three commit SHAs remain preserved."
+      "PR #391 was closed as a duplicate after confirming its readiness helper and five readiness tests are already present byte-for-byte in PR #365; its source branch and three commit SHAs remain preserved.",
+      "2026-12-02 midday execution: the complete live branch inventory returned 379 refs and exactly matched the 379 branch names in the register. GitHub returned 354 pull requests (4 open, 223 merged, 127 closed-unmerged). Canonical main remained 8bf550e4fbd9730cb54b654cb782e337800da3b5. Open PRs #365/#388/#389/#390 remain based on main or the declared #365 parent; no merge or rebase was performed.",
+      "PR #390 was hardened on its dependent branch: bearer credentials are validated as ASCII bytes, malformed non-ASCII configuration and duplicate Authorization headers fail closed before request-body reads. Latest head 94cb6fe4b23995817d37a173b39ed82b5eddd51e has 2/3 hosted checks passed and build-images in progress. The previous head passed 3/3; neither result is provider or GPU-inference acceptance.",
+      "Branch disposition review: infra/postgres-restore-drill-ci-2026-11-23 (PR #322; 12 unique commits, 4 workflow paths, 382 behind main) is superseded by current main's PostgreSQL 17 dump/restore checks across Catalog, Commerce, Privacy Governance and Asset. Main has newer migration heads and stronger CAL/manual-review immutability, role-ownership and private-default assertions. All 12 source SHAs are recorded; branch and PR remain preserved, no cherry-pick or deletion.",
+      "Branch disposition review: audit/acceptance-ledger-23gate-2026-12-01-evening has four commits / two documentation paths. Its two post-PR #387 commits retain a stale 376-branch / 350-PR / 2-open snapshot; newer PR #388 carries 379 branches / 354 PRs / 4 open and the same fixed 23 blocked gates. The source branch is preserved and classified as superseded by active PR #388; its two post-close SHAs are separately enumerated.",
+      "Supabase status and migration listing were rechecked read-only at 2026-12-02T09:43:02Z: cirvanna-staging remains ACTIVE_HEALTHY in Frankfurt on PostgreSQL 17.12 with 23 migrations, latest 20261125170001. No staging or production mutation, credential creation, service-secret binding, paid provisioning, deployment, live payment or GPU inference occurred.",
+      "All 23 release gates remain blocked. CI and disposable PostgreSQL restore tests are code validation only. Main protection remains unverified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration; independent approved reviews remain zero."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
