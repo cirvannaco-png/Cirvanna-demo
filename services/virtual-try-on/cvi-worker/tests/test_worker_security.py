@@ -236,6 +236,35 @@ def test_request_body_middleware_rejects_unauthorized_before_reading_body(monkey
     assert response["status"]==401
 
 
+def test_request_body_middleware_rejects_non_ascii_secret_and_duplicate_authorization_before_body(monkeypatch):
+    import asyncio
+    calls=[]
+    async def fake_app(scope,receive,send):
+        calls.append("downstream")
+    async def receive():
+        calls.append("body_read")
+        return {"type":"http.request","body":b"payload","more_body":False}
+    async def send(message):
+        calls.append(message)
+    middleware=worker.MaxRequestBodyMiddleware(fake_app,max_bytes=4)
+    scenarios=(
+        ("é"*48,[(b"authorization",b"Bearer "+b"w"*48)]),
+        ("w"*48,[
+            (b"authorization",b"Bearer "+b"w"*48),
+            (b"authorization",b"Bearer "+b"w"*48),
+        ]),
+    )
+    for configured_secret,headers in scenarios:
+        monkeypatch.setenv("CVI_VTON_WORKER_TOKEN",configured_secret)
+        calls.clear()
+        scope={"type":"http","path":"/v1/render","method":"POST","headers":headers}
+        asyncio.run(middleware(scope,receive,send))
+        assert "body_read" not in calls
+        assert "downstream" not in calls
+        response=next(item for item in calls if isinstance(item,dict) and item.get("type")=="http.response.start")
+        assert response["status"]==401
+
+
 def test_request_body_middleware_rejects_declared_and_streamed_oversize(monkeypatch):
     import asyncio
     monkeypatch.setenv("CVI_VTON_WORKER_TOKEN","w"*48)
