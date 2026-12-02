@@ -32,7 +32,7 @@ psql -X --set=ON_ERROR_STOP=1 "$STAGING_DATABASE_URL" \
   --file services/supabase-operations/provision-staging-service-logins.sql
 ```
 
-The SQL creates three non-superuser, non-BYPASSRLS LOGIN principals and grants each membership in its matching existing app group. The `\\password` psql commands prompt interactively; use a unique randomly generated password for each role. Do not provide passwords through `-v`, environment-expanded SQL, or command-line arguments.
+The SQL first verifies that all six existing app/service group roles are present, inherited, non-login and non-privileged, and that each app group belongs to its service group. It completes this preflight before creating any LOGIN principal, then creates all three principals and grants their app-group memberships in one transaction. A missing or unsafe group therefore fails before any LOGIN role is created. The `\\password` psql commands prompt interactively; use a unique randomly generated password for each role. Do not provide passwords through `-v`, environment-expanded SQL, or command-line arguments.
 
 If the script aborts after creating the roles or during password entry, do not rerun it blindly. Inspect each role's attributes and memberships, then have the database owner complete or remove the incomplete identity under a separately reviewed recovery procedure.
 
