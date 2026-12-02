@@ -98,7 +98,8 @@
     "PR #389 exact-head CI completed 3/3 successfully on 784960a52ea48d93d255d207d8a8ca18f3d4a3d1. This verifies the disposable PostgreSQL role-provisioning contracts only; Supabase staging remains read-only and the dedicated LOGIN roles are still absent.",
     "PR #391 was closed as a duplicate after verifying the readiness helper and all five readiness test functions are already present byte-for-byte in parent PR #365; the parent README already documents equivalent readiness behavior. The original source branch and all three commit SHAs remain preserved, and the branch is now archived after preservation.",
     "PR #388 advanced to 3cc11de6e961b4e4e858e664e5027b9884830bca (10 ahead / 0 behind; two documentation paths) after closing PR #391 as a preserved duplicate and refreshing the closed-PR ledger. Exact-head Architecture validation is in progress.",
-    "PR #388 advanced to a843b0fcd1f93e64c04b2ba45588544bfcad2b53 (12 ahead / 0 behind; two documentation paths) after refreshing the closed-PR reconciliation and fixed 23-gate provider snapshot. Exact-head Architecture validation is in progress."
+    "PR #388 advanced to a843b0fcd1f93e64c04b2ba45588544bfcad2b53 (12 ahead / 0 behind; two documentation paths) after refreshing the closed-PR reconciliation and fixed 23-gate provider snapshot. Exact-head Architecture validation is in progress.",
+    "2026-12-02 PR #389 refresh: branch ops/supabase-runtime-login-provisioning-2026-12-02 is 11 ahead / 0 behind main with all 11 unique commit SHAs enumerated across three paths. Added exact app/service role-membership preflight, explicit safe membership options, and disposable-PostgreSQL regressions for unexpected broad memberships. Exact-head CI passed 3/3; Supabase staging remained read-only with no role creation, credentials or service-secret binding."
   ],
   "orphan_batch": [
     {
@@ -8737,8 +8738,7 @@
     },
     {
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
-      "last_activity_at": "2026-12-02T05:38:40Z",
+      "head_sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
       "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
@@ -8748,16 +8748,16 @@
           "draft": true,
           "base": "main",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-          "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
-          "updated_at": "2026-12-02T05:43:20Z",
+          "head_sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
+          "updated_at": "2026-12-02T06:12:09Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
       ],
-      "unique_commits_vs_main": 8,
+      "unique_commits_vs_main": 11,
       "changed_files_count": 3,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "PR #389 preserves the staging-only operator procedure for three non-owner, non-BYPASSRLS service LOGINs. Eight commits / three paths are ahead of main. Atomic group-role preflight, transactionally grouped CREATE/GRANT and a missing-group no-partial-creation regression are included. Exact-head CI passed 3/3. No Supabase DDL, credentials or service configuration were changed.",
+      "disposition_reason": "PR #389 preserves the staging-only operator procedure for three non-owner, non-BYPASSRLS service LOGINs. Eleven unique commits / three paths are ahead of main. The SQL preflights exact app-to-service membership chains and rejects transitive privilege expansion before creating any LOGIN; the disposable PostgreSQL suite covers missing groups, unexpected app/service group membership, no partial creation, membership options and fail-closed reruns. Exact-head CI passed 3/3. Supabase staging remains read-only and no service LOGINs or secrets were created.",
       "review_required": true,
       "unique_commit_shas": [
         "074cc81a275f149359984e249b28cae7bf07a69f",
@@ -8767,9 +8767,12 @@
         "a4223164d69f77eec9f3a88ac673e32a4c6ee4e0",
         "c973c5534e0079fa00698962562ee359ac754b25",
         "58e570f9e52303949d847e181e566ec9427b5fbf",
-        "784960a52ea48d93d255d207d8a8ca18f3d4a3d1"
+        "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+        "4033ba1d6e76d885bf3764ff30b296dce73fbc4b",
+        "390807d21d7aa784f8a8df93e39bfc8c181c3424",
+        "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c"
       ],
-      "commit_set_status": "all eight unique commits enumerated; exact-head hosted CI 3/3 successful."
+      "commit_set_status": "all eleven unique SHAs enumerated; exact-head hosted CI 3/3 successful on 4087bf14ae4c1baa334104ca2d3fa46a931a9c5c."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -10354,16 +10357,16 @@
       "number": 389,
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
       "owner": "cirvanna-co-png",
-      "status": "open draft; 8 ahead / 0 behind main; atomic staging-role preflight and regression coverage added; exact-head CI 3/3 successful",
-      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+      "status": "open draft; 11 ahead / 0 behind main; exact service-role membership chain preflight and regression coverage; exact-head CI 3/3 successful; independent review pending",
+      "head_sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
       "base_branch": "main",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 8,
+      "ahead_by": 11,
       "behind_by": 0,
       "net_changed_paths": 3,
-      "tests": "Exact-head hosted CI 3/3 successful: Architecture, Supabase service LOGIN provisioning contracts, Privacy Governance.",
-      "provider_validation": "Supabase cirvanna-staging is ACTIVE_HEALTHY in Frankfurt with 23 applied migrations and 16 private tables under RLS; all three service group roles remain NOLOGIN and no dedicated LOGIN principals exist. No DDL, password or service-secret change was performed.",
-      "next_action": "Obtain independent review; then an authorized staging operator executes the runbook via the approved secret manager and verifies real service connections plus negative cross-schema access."
+      "tests": "Exact-head hosted CI 3/3 successful: Architecture validation, Supabase service LOGIN provisioning contracts, Privacy Governance Service checks. Disposable PostgreSQL tests cover missing groups, broad app/service group memberships, no partial LOGIN creation, membership options and fail-closed reruns.",
+      "provider_validation": "Supabase cirvanna-staging is ACTIVE_HEALTHY in Frankfurt with 23 applied migrations and 16 private tables under RLS; all three service group roles remain NOLOGIN and no dedicated LOGIN principals or deployed service connections exist. Read-only audit only; no staging DDL, credentials or service-secret changes.",
+      "next_action": "Obtain independent review; then an authorized staging operator executes the runbook through the approved secret manager, verifies positive and negative access as each principal, binds each URL only to its matching service, and runs actual service readiness/connection tests."
     },
     {
       "number": 390,
@@ -10382,7 +10385,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T05:54:07Z",
+    "observed_at": "2026-12-02T06:12:09Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
       "branches": 379,
@@ -10431,16 +10434,16 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 107,
+      "open_pr_unique_commits": 110,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 965,
+      "known_distinct_shas": 968,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
       "remote_branches": 379,
-      "total_pull_requests": 353,
+      "total_pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_branch_dispositions": 123,
+      "pending_branch_dispositions": 122,
       "closed_unmerged_prs_total": 127,
       "closed_unmerged_prs_with_commit_sha_enumeration": 24,
       "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
@@ -10628,10 +10631,10 @@
       },
       {
         "pr": 389,
-        "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
-        "compare": "8 ahead / 0 behind; 3 paths",
-        "exact_head_ci": "3/3 successful: Architecture, Supabase service LOGIN provisioning contracts, Privacy Governance",
-        "classification": "disposable PostgreSQL contract tests only; no Supabase staging DDL, credentials or deployed service connections"
+        "head_sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
+        "compare": "11 ahead / 0 behind; 3 paths",
+        "exact_head_ci": "3/3 successful: Architecture validation, Supabase service LOGIN provisioning contracts, Privacy Governance Service checks",
+        "classification": "disposable PostgreSQL contract tests only; staging remains read-only with no LOGINs, credentials or deployed service connections"
       },
       {
         "pr": 390,
@@ -11202,12 +11205,12 @@
     {
       "pr_number": 389,
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+      "head_sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 8,
+      "ahead_by": 11,
       "behind_by": 0,
       "changed_paths": 3,
-      "disposition": "active_draft_staging_service_login_provisioning; exact-head CI 3/3 successful",
+      "disposition": "active_draft_staging_service_login_provisioning; exact-head CI 3/3 successful; independent review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
       "unique_commits": [
         {
@@ -11249,6 +11252,18 @@
           "sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
           "message": "docs(ops): document atomic service role preflight",
           "authored_at": "2026-12-02T05:38:40Z"
+        },
+        {
+          "sha": "4033ba1d6e76d885bf3764ff30b296dce73fbc4b",
+          "message": "security(supabase): enforce exact service role membership chains"
+        },
+        {
+          "sha": "390807d21d7aa784f8a8df93e39bfc8c181c3424",
+          "message": "test(supabase): reject transitive privilege expansion"
+        },
+        {
+          "sha": "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
+          "message": "docs(supabase): document exact runtime role membership boundary"
         }
       ],
       "commit_set_status": "all eight unique SHAs enumerated; exact-head CI 3/3 successful; staging provider remains unmodified."
@@ -16055,8 +16070,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "open_prs": 4,
-    "open_pr_ahead_commits": 107,
-    "open_pr_unique_commits": 107,
+    "open_pr_ahead_commits": 110,
+    "open_pr_unique_commits": 110,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16064,7 +16079,7 @@
     "pending_branch_ahead_commits": 865,
     "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 965,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 968,
     "pending_branch_dispositions_total": 122,
     "pending_branches_with_no_compare_count": 96,
     "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 26 of 122 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and the equivalent code/tests are in PR #365. The current PR #388 register-refresh commit is self-referential and is not embedded in its own ledger.",
