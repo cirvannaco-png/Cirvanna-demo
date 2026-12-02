@@ -4,6 +4,10 @@
 \set ON_ERROR_STOP on
 
 DO $provision$
+DECLARE
+    expected record;
+    app_role record;
+    service_role record;
 BEGIN
     IF EXISTS (
         SELECT 1 FROM pg_roles
@@ -17,15 +21,62 @@ BEGIN
             'At least one Cirvanna LOGIN role already exists; stop and audit it instead of rotating credentials implicitly';
     END IF;
 
-    EXECUTE 'CREATE ROLE cirvanna_identity_learning_login LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS';
-    EXECUTE 'CREATE ROLE cirvanna_twin_registry_login LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS';
-    EXECUTE 'CREATE ROLE cirvanna_bff_auth_login LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS';
+    -- Preflight every target group before creating any LOGIN principal. This
+    -- keeps a missing or unsafe group from leaving a partially provisioned set.
+    FOR expected IN
+        SELECT * FROM (VALUES
+            ('cirvanna_identity_learning_login', 'identity_learning_app', 'identity_learning_service'),
+            ('cirvanna_twin_registry_login', 'twin_registry_app', 'twin_registry_service'),
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app', 'cirvanna_bff_auth')
+        ) AS v(login_role, app_role, service_role)
+    LOOP
+        SELECT * INTO app_role FROM pg_roles WHERE rolname = expected.app_role;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Required application group role is missing: %', expected.app_role;
+        END IF;
+
+        SELECT * INTO service_role FROM pg_roles WHERE rolname = expected.service_role;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Required service privilege role is missing: %', expected.service_role;
+        END IF;
+
+        IF app_role.rolcanlogin OR app_role.rolsuper OR app_role.rolcreatedb
+           OR app_role.rolcreaterole OR app_role.rolreplication
+           OR app_role.rolbypassrls OR NOT app_role.rolinherit THEN
+            RAISE EXCEPTION 'Application group role is not a safe inherited NOLOGIN role: %',
+                expected.app_role;
+        END IF;
+
+        IF service_role.rolcanlogin OR service_role.rolsuper OR service_role.rolcreatedb
+           OR service_role.rolcreaterole OR service_role.rolreplication
+           OR service_role.rolbypassrls OR NOT service_role.rolinherit THEN
+            RAISE EXCEPTION 'Service privilege role is not a safe inherited NOLOGIN role: %',
+                expected.service_role;
+        END IF;
+
+        IF NOT pg_has_role(expected.app_role, expected.service_role, 'MEMBER') THEN
+            RAISE EXCEPTION 'Application group % is not a member of service group %',
+                expected.app_role, expected.service_role;
+        END IF;
+    END LOOP;
+
+    -- Create principals and memberships in this same transaction. A failed
+    -- CREATE/GRANT rolls back the entire set rather than leaving partial roles.
+    FOR expected IN
+        SELECT * FROM (VALUES
+            ('cirvanna_identity_learning_login', 'identity_learning_app'),
+            ('cirvanna_twin_registry_login', 'twin_registry_app'),
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+        ) AS v(login_role, app_role)
+    LOOP
+        EXECUTE format(
+            'CREATE ROLE %I LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
+            expected.login_role
+        );
+        EXECUTE format('GRANT %I TO %I', expected.app_role, expected.login_role);
+    END LOOP;
 END
 $provision$;
-
-GRANT identity_learning_app TO cirvanna_identity_learning_login;
-GRANT twin_registry_app TO cirvanna_twin_registry_login;
-GRANT cirvanna_bff_auth_app TO cirvanna_bff_auth_login;
 
 -- psql prompts for each password without placing it in command history or SQL text.
 \password cirvanna_identity_learning_login
