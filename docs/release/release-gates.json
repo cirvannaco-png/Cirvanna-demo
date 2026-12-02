@@ -456,6 +456,56 @@
       "unique_commits": 1,
       "head_sha": "707804975e320118666683819e2400bf2ea8ca02",
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
+    },
+    "latest_verification": {
+      "observed_at": "2026-12-02T17:27:00Z",
+      "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "fixed_denominator": 23,
+      "passed_count": 0,
+      "blocked_count": 23,
+      "gate_movement": "none",
+      "pull_requests": [
+        {
+          "number": 365,
+          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+          "state": "open",
+          "draft": true,
+          "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "compare": "85 ahead / 0 behind",
+          "exact_head_workflows": "24/24 successful",
+          "independent_security_privacy_review": false,
+          "provider_qualification": false,
+          "decision": "do not merge"
+        },
+        {
+          "number": 390,
+          "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
+          "state": "open",
+          "draft": false,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
+          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+          "exact_head_workflows": "3/3 successful",
+          "independent_security_review": false,
+          "decision": "dependent hardening; do not merge separately"
+        }
+      ],
+      "reviewed_hardening": {
+        "scope": "CVI Try-On worker bearer authentication before multipart body parsing",
+        "evidence": "outer ASGI middleware rejects missing, wrong, non-ASCII configured, undersized, or duplicate authorization credentials before downstream app/body reads; route-level validation remains",
+        "exact_head_tests": "wrong bearer and short secret return 401 before body read; duplicate authorization and non-ASCII secret regressions also present",
+        "limitation": "contract tests do not prove deployed network isolation, real GPU inference, model qualification, or production readiness"
+      },
+      "production_constraints": {
+        "click_it": "disabled",
+        "visual_models": "no qualified production checkpoint or real GPU inference",
+        "independent_approved_reviews": 0,
+        "external_provider_workstreams_blocked": 10,
+        "no_production_deployment": true,
+        "no_paid_provisioning": true,
+        "no_live_provider_mutation": true
+      },
+      "evidence_scope": "GitHub PR metadata, exact-head workflow runs, compare API, review submissions, and source inspection. This is a code-validation refresh only; no provider or production state was changed."
     }
   }
 }
