@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-01",
+  "snapshot_date": "2026-12-02",
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
-    "head_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e"
+    "head_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
   },
   "inventory": {
-    "branch_count": 376,
-    "pull_request_count": 351,
-    "open_pull_requests": 2,
+    "branch_count": 379,
+    "pull_request_count": 353,
+    "open_pull_requests": 4,
     "closed_pull_requests": 349,
     "merged_pull_requests": 223,
     "closed_unmerged_pull_requests": 126,
@@ -18,10 +18,10 @@
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 376,
+    "total_branches": 379,
     "main_branches": 1,
-    "merged_into_main": 207,
-    "incorporated_into_active_pr": 5,
+    "merged_into_main": 208,
+    "incorporated_into_active_pr": 7,
     "archived_after_preservation": 13,
     "pending_disposition": 123,
     "first_orphan_batch": {
@@ -87,7 +87,13 @@
     "2026-12-01 evening branch audit: exact commit SHA sets are now enumerated for 26/122 pending branches; 96 remain. The ledger covers 865 pending-branch ahead commits and 784 distinct SHAs, with 2 overlaps into open PRs. All 374 branch names are represented and all 122 pending branches remain preserved.",
     "2026-12-01 exact-head audit validation: PR #385 head 62261cb5d854a78f9bf85566f957671c0ff1fee5 passed Architecture validation 1/1; the branch register now records its 18 pre-refresh commits and exact current head. The following self-ledger commit is intentionally tracked as the next head and must pass fresh CI.",
     "2026-12-01 closed-PR reconciliation: found PR #371 as the one closed-unmerged PR not previously attached to a branch row. Its one unique documentation commit and exact SHA are now recorded. The 356-entry historical register is fully represented in the newer 374-branch PR #385 register, so #371 is explicitly superseded rather than silently omitted. All 125 closed-unmerged PRs now have branch associations; 22 have commit-set SHA enumeration and 103 remain.",
-    "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence."
+    "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence.",
+    "2026-12-02 paginated refresh: GitHub returned 379 unique remote branches across five pages, 353 pull requests across four pages (4 open, 349 closed, 223 merged, 126 closed-unmerged), and 37 non-PR issues (34 open, 3 closed).",
+    "Added three newly observed branch refs: fix/cvi-worker-auth-before-multipart-2026-12-02b (dependent PR #390), ops/supabase-runtime-login-provisioning-2026-12-02 (PR #389), and fix/cvi-worker-auth-before-multipart-2026-12-02 (exactly equal to main, zero unique work). No branch was deleted or force-pushed.",
+    "PR #365 current head 8da3b177f8f1a7515ef10722d5b8327c28669466 is 85 ahead / 0 behind main across 136 paths; exact-head hosted CI is 24/24 successful. It remains a draft pending independent review and real provider/model/privacy evidence.",
+    "PR #390 current head af51503a98cf8608516e49677a98cedc1fc91d24 is 2 ahead / 0 behind its parent PR #365 (87 ahead / 0 behind main; two changed paths); exact-head CI is 3/3 successful. It remains a dependent active PR.",
+    "PR #389 current head 784960a52ea48d93d255d207d8a8ca18f3d4a3d1 is 8 ahead / 0 behind main across three paths. Atomic group-role preflight and a missing-group no-partial-creation regression were added; exact-head CI was in progress at the last poll. Supabase staging remains unmodified.",
+    "The current branch register refresh is on PR #388; the live PR head is authoritative for its self-referential register commit, which cannot be embedded in the same commit's own SHA ledger."
   ],
   "orphan_batch": [
     {
@@ -421,10 +427,40 @@
       "review_required": false
     },
     {
+      "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
+      "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+      "last_activity_at": "2026-12-01T17:53:25Z",
+      "last_activity_source": "verified latest commit timestamp",
+      "associated_prs": [
+        {
+          "number": 387,
+          "title": "docs(release): preserve latest 23-gate evidence snapshot",
+          "state": "closed",
+          "draft": true,
+          "base": "main",
+          "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+          "closed_at": "2026-12-01T17:55:00Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387"
+        }
+      ],
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 1,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 388,
+      "preserved_by_pr": 388,
+      "disposition_reason": "PR #387 was closed as a duplicate only after confirming its sole changed release-gates blob (941366d193a43f31b3d54c76af1e6d27e6f4a801) is byte-identical in active PR #388. Both unique commit SHAs are preserved in closed_pr_commit_ledger; the source branch is retained and not deleted.",
+      "review_required": false,
+      "unique_commit_shas": [
+        "dea0c712b77481b179317599223f24de801da552",
+        "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc"
+      ],
+      "commit_set_status": "enumerated_content_equivalent_in_active_pr_388"
+    },
+    {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "07d257026e177ea22904372aa5e63b8a170816c8",
-      "last_activity_at": "2026-12-01T17:57:51Z",
-      "last_activity_source": "verified current branch head before this self-referential register refresh",
+      "head_sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
+      "last_activity_at": "2026-12-01T17:58:28Z",
+      "last_activity_source": "verified branch-head commit timestamp; next register refresh is self-referential",
       "associated_prs": [
         {
           "number": 385,
@@ -443,16 +479,17 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
-          "updated_at": "2026-12-01T17:54:43Z",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388"
+          "head_sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
+          "updated_at": "2026-12-02T05:06:54Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
+          "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
       "unique_commits_vs_main": 6,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "PR #385 merged at main SHA 8bf550e4. Follow-up PR #388 preserves the two post-merge release-criteria commits and refreshed 376-branch inventory; branch is synced to main (3 ahead/0 behind before this register refresh). The current register-refresh commit is self-referential; live PR head is authoritative.",
+      "disposition_reason": "PR #388 is 6 commits ahead / 0 behind main with two documentation paths. Its exact current head passed Architecture validation 1/1 before this register refresh. The refreshed register records the current 379-branch and 353-PR inventory; this self-updating register commit is intentionally not embedded in its own SHA ledger. Draft remains pending independent review.",
       "review_required": true,
       "unique_commit_shas": [
         "14d856d0724de167963d293d910b752d9f3fb124",
@@ -471,9 +508,10 @@
         "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
         "105efd562abcd7388e32952d3c42d96c7c1cba17",
         "00c4cd91a7739ef7aef0f064ffb57c59eb82cecb",
-        "07d257026e177ea22904372aa5e63b8a170816c8"
+        "07d257026e177ea22904372aa5e63b8a170816c8",
+        "7cc881634ec34af44c34b92f84c1959f183412f1"
       ],
-      "commit_set_status": "five preceding unique SHAs enumerated; current register-refresh commit is the sixth live head and self-referential"
+      "commit_set_status": "Six unique commits ahead of main are enumerated through the pre-refresh live head; the next self-referential register commit is not embedded in its own ledger."
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -3582,8 +3620,8 @@
     },
     {
       "branch": "feat/visual-privacy-drafts-2026-11-28",
-      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
-      "last_activity_at": "2026-12-01T17:49:31Z",
+      "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+      "last_activity_at": "2026-12-01T17:52:44Z",
       "last_activity_source": "verified branch-head commit timestamp",
       "associated_prs": [
         {
@@ -3593,16 +3631,16 @@
           "draft": true,
           "base": "main",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-          "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
-          "updated_at": "2026-12-01T17:49:35Z",
+          "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "updated_at": "2026-12-02T05:05:17Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
         }
       ],
-      "unique_commits_vs_main": 84,
+      "unique_commits_vs_main": 85,
       "changed_files_count": 136,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 365,
-      "disposition_reason": "PR #365 is updated onto current main (84 ahead/0 behind; 136 changed paths). The missing _readiness_configs test fixture was added in commit f37a9ce; the previous exact-head run's 10 NameErrors are being revalidated by fresh CI. Draft remains: independent privacy/security review, licensed model/provider qualification, real GPU inference, quality and deletion evidence are outstanding.",
+      "disposition_reason": "PR #365 is 85 commits ahead / 0 behind main with 136 changed paths. Exact-head hosted CI completed 24/24 successfully. It remains a large draft; independent privacy/security review, licensed detector/model qualification, real GPU inference, anatomical and retrieval quality evidence, deployed consent/revocation, and end-to-end deletion evidence remain outstanding.",
       "review_required": true,
       "unique_commit_shas": [
         "4a9d4ec3a855f3ac4c717be00028629998663337",
@@ -3688,9 +3726,10 @@
         "70a75f7faf1fa249f34bd804f1651a186b6748e9",
         "8f54356506be5008bdb04e85707149c291cf3460",
         "f37a9ce6ea78ad5fa378cba81e5c470fb86ade58",
-        "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d"
+        "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+        "8da3b177f8f1a7515ef10722d5b8327c28669466"
       ],
-      "commit_set_status": "84_ahead_shas_enumerated; latest_exact_head_ci_pending"
+      "commit_set_status": "85 unique commit SHAs enumerated through the current head; exact-head CI 24/24 successful; provider acceptance remains blocked."
     },
     {
       "branch": "feat/vton-maskless-flat-lay-2026-11-21",
@@ -6373,6 +6412,51 @@
       "review_required": false
     },
     {
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02",
+      "head_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "last_activity_at": "2026-12-01T17:45:33Z",
+      "last_activity_source": "branch head is byte-for-byte the current main commit",
+      "associated_prs": [],
+      "unique_commits_vs_main": 0,
+      "changed_files_count": 0,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "Branch head exactly equals canonical main 8bf550e4fbd9730cb54b654cb782e337800da3b5; compare is 0 ahead / 0 behind with zero changed paths. No unique work exists outside main.",
+      "review_required": false,
+      "unique_commit_shas": [],
+      "commit_set_status": "zero commits ahead and zero changed paths; exact head match with main."
+    },
+    {
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+      "last_activity_at": "2026-12-02T05:04:46Z",
+      "last_activity_source": "verified branch-head commit timestamp",
+      "associated_prs": [
+        {
+          "number": 390,
+          "title": "Authenticate CVI Try-On uploads before multipart parsing",
+          "state": "open",
+          "draft": false,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
+          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+          "updated_at": "2026-12-02T05:05:19Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390"
+        }
+      ],
+      "unique_commits_vs_main": 87,
+      "changed_files_count": 136,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 390,
+      "disposition_reason": "PR #390 is a dependent security-hardening PR based on active parent PR #365. Its branch is 87 commits ahead / 0 behind main because it contains the 85-commit parent candidate plus two unique commits; comparison against its actual parent base is 2 ahead / 0 behind with two changed paths. Exact-head CI passed 3/3. Parent PR #365 remains draft; independent review and provider acceptance are outstanding.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "01f6f964fcd2f3830b9eee225bf35db7de2aa578",
+        "af51503a98cf8608516e49677a98cedc1fc91d24"
+      ],
+      "commit_set_status": "two unique commits enumerated relative to parent PR #365; the inherited parent candidate is preserved and tracked under PR #365."
+    },
+    {
       "branch": "fix/decision-service-unverified-age-evidence",
       "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
       "last_activity_at": "2026-11-28T18:13:04Z",
@@ -6941,6 +7025,20 @@
       "review_required": false
     },
     {
+      "branch": "fix/shopify-redaction-preserve-compensation-state-2026-12-01",
+      "head_sha": "c4b45e81bfee857114eaf4b9b5a3787dfb1b7875",
+      "last_activity_at": "2026-12-01T05:49:48Z",
+      "last_activity_source": "branch-head commit timestamp from GitHub API",
+      "associated_prs": [],
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 0,
+      "disposition": "archived_after_preservation",
+      "active_pr": null,
+      "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
+      "review_required": false,
+      "comparison_status": "no_unique_diff_after_revert"
+    },
+    {
       "branch": "fix/shopify-reservation-expiry-verification",
       "head_sha": "c85814ba63279094613825b3fc6e896bf205e855",
       "last_activity_at": "2026-11-22T18:30:53Z",
@@ -7275,6 +7373,25 @@
         "3d9617348de88319cac07ee4f6842e57bb865b33"
       ],
       "commit_set_status": "enumerated_vs_main_pending_review"
+    },
+    {
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+      "last_activity_at": "2026-12-01T17:39:24Z",
+      "last_activity_source": "verified latest commit timestamp",
+      "associated_prs": [],
+      "unique_commits_vs_main": 3,
+      "changed_files_count": 3,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Three unique commits implement authenticated live readiness probes for Consent, Asset Service, Twin Registry and the pinned worker, add fail-closed response/error tests, and document readiness semantics. Branch is 3 ahead/57 behind main. Similar readiness code exists in PR #365 and the missing test fixture was ported there in f37a9ce; exact code/test/doc equivalence is not yet proven. Preserve this branch pending focused review; do not merge wholesale or delete.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "1b5cdbef917fbb715d85c8f2518e3c566325a393",
+        "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
+        "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3"
+      ],
+      "commit_set_status": "enumerated_vs_main_pending_equivalence_review"
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
@@ -8593,6 +8710,42 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
+    },
+    {
+      "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
+      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+      "last_activity_at": "2026-12-02T05:38:40Z",
+      "last_activity_source": "verified branch-head commit timestamp",
+      "associated_prs": [
+        {
+          "number": 389,
+          "title": "Add secure Supabase staging service LOGIN provisioning",
+          "state": "open",
+          "draft": true,
+          "base": "main",
+          "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+          "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+          "updated_at": "2026-12-02T05:38:41Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
+        }
+      ],
+      "unique_commits_vs_main": 8,
+      "changed_files_count": 3,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 389,
+      "disposition_reason": "PR #389 preserves the staging-only operator procedure for three non-owner, non-BYPASSRLS service LOGINs. Eight commits / three paths are ahead of main. The provisioning script now preflights all app/service groups before creating any LOGIN and creates roles plus grants atomically; disposable-PostgreSQL CI is pending on the exact current head. No Supabase DDL, credentials or service configuration were changed.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "074cc81a275f149359984e249b28cae7bf07a69f",
+        "922bf708ca66af6711d32bf65ea63741199bf83e",
+        "1b7b2079d56f96755b6dc91347581c157cb3104d",
+        "805609f744c9fbc43dc9af2a3febaf419f7ce701",
+        "a4223164d69f77eec9f3a88ac673e32a4c6ee4e0",
+        "c973c5534e0079fa00698962562ee359ac754b25",
+        "58e570f9e52303949d847e181e566ec9427b5fbf",
+        "784960a52ea48d93d255d207d8a8ca18f3d4a3d1"
+      ],
+      "commit_set_status": "all eight unique commits enumerated; exact-head CI pending after atomic preflight and missing-group regression coverage."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -9997,69 +10150,6 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
-    },
-    {
-      "branch": "fix/shopify-redaction-preserve-compensation-state-2026-12-01",
-      "head_sha": "c4b45e81bfee857114eaf4b9b5a3787dfb1b7875",
-      "last_activity_at": "2026-12-01T05:49:48Z",
-      "last_activity_source": "branch-head commit timestamp from GitHub API",
-      "associated_prs": [],
-      "unique_commits_vs_main": 4,
-      "changed_files_count": 0,
-      "disposition": "archived_after_preservation",
-      "active_pr": null,
-      "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
-      "review_required": false,
-      "comparison_status": "no_unique_diff_after_revert"
-    },
-    {
-      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
-      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
-      "last_activity_at": "2026-12-01T17:39:24Z",
-      "last_activity_source": "verified latest commit timestamp",
-      "associated_prs": [],
-      "unique_commits_vs_main": 3,
-      "changed_files_count": 3,
-      "disposition": "pending_disposition",
-      "active_pr": null,
-      "disposition_reason": "Three unique commits implement authenticated live readiness probes for Consent, Asset Service, Twin Registry and the pinned worker, add fail-closed response/error tests, and document readiness semantics. Branch is 3 ahead/57 behind main. Similar readiness code exists in PR #365 and the missing test fixture was ported there in f37a9ce; exact code/test/doc equivalence is not yet proven. Preserve this branch pending focused review; do not merge wholesale or delete.",
-      "review_required": true,
-      "unique_commit_shas": [
-        "1b5cdbef917fbb715d85c8f2518e3c566325a393",
-        "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
-        "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3"
-      ],
-      "commit_set_status": "enumerated_vs_main_pending_equivalence_review"
-    },
-    {
-      "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
-      "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
-      "last_activity_at": "2026-12-01T17:53:25Z",
-      "last_activity_source": "verified latest commit timestamp",
-      "associated_prs": [
-        {
-          "number": 387,
-          "title": "docs(release): preserve latest 23-gate evidence snapshot",
-          "state": "closed",
-          "draft": true,
-          "base": "main",
-          "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
-          "closed_at": "2026-12-01T17:55:00Z",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387"
-        }
-      ],
-      "unique_commits_vs_main": 2,
-      "changed_files_count": 1,
-      "disposition": "incorporated_into_active_pr",
-      "active_pr": 388,
-      "preserved_by_pr": 388,
-      "disposition_reason": "PR #387 was closed as a duplicate only after confirming its sole changed release-gates blob (941366d193a43f31b3d54c76af1e6d27e6f4a801) is byte-identical in active PR #388. Both unique commit SHAs are preserved in closed_pr_commit_ledger; the source branch is retained and not deleted.",
-      "review_required": false,
-      "unique_commit_shas": [
-        "dea0c712b77481b179317599223f24de801da552",
-        "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc"
-      ],
-      "commit_set_status": "enumerated_content_equivalent_in_active_pr_388"
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -10199,44 +10289,74 @@
       "number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
       "owner": "cirvannaco-png",
-      "status": "open draft; refreshed onto current main; exact-head CI in progress after readiness fixture fix",
-      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+      "status": "open draft; 85 ahead / 0 behind main; 136 changed paths; oversized visual/privacy integration",
+      "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
       "base_branch": "main",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 84,
+      "ahead_by": 85,
       "behind_by": 0,
       "net_changed_paths": 136,
-      "tests": "23/24 exact-head workflow jobs completed successfully; container image builds remain in progress. Private Asset and Virtual Try-On checks passed after helper fix.",
-      "provider_validation": "no licensed model approval, real GPU inference, quality validation or independent deletion evidence",
-      "next_action": "Wait for final image build, then independent privacy/security review and decompose the oversized PR into focused integrations."
+      "tests": "Exact-head hosted CI 24/24 successful across Architecture, container builds, Commerce, Privacy Governance, VTON/CVI/Twin/Look It/Click It contract workflows.",
+      "provider_validation": "No licensed detector qualification, real GPU inference, anatomical reconstruction/measurement validation, held-out retrieval quality, deployed consent/revocation or independent source/derivative/cache/CDN deletion evidence.",
+      "next_action": "Independent privacy/security review; decompose into focused integrations only after review; retain all visual capabilities fail-closed."
     },
     {
       "number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "owner": "cirvannaco-png",
-      "status": "open draft; branch synced to current main; register refresh being validated",
-      "head_sha": "07d257026e177ea22904372aa5e63b8a170816c8",
+      "owner": "cirvanna-co-png",
+      "status": "open draft; branch-register refresh against 379 branches and fixed 23-gate evidence",
+      "head_sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
       "base_branch": "main",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
       "ahead_by": 6,
       "behind_by": 0,
       "net_changed_paths": 2,
-      "tests": "Architecture validation 1/1 passed on prior head; latest register refresh has a new exact-head workflow pending.",
-      "provider_validation": "documentation only; no provider execution",
-      "next_action": "Obtain independent review of branch/commit accounting and fixed-gate acceptance wording."
+      "tests": "Architecture validation 1/1 successful on the exact pre-refresh head; the new register commit requires a fresh exact-head run.",
+      "provider_validation": "Documentation/reconciliation only; no provider execution and no release-gate promotion.",
+      "next_action": "Run exact-head architecture CI and obtain independent review of branch/commit accounting and release-gate wording."
+    },
+    {
+      "number": 389,
+      "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
+      "owner": "cirvanna-co-png",
+      "status": "open draft; 8 ahead / 0 behind main; atomic staging-role preflight and regression coverage added; exact-head CI in progress at last poll",
+      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+      "base_branch": "main",
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "net_changed_paths": 3,
+      "tests": "Previous head 3/3 passed; current exact head 784960a52ea48d93d255d207d8a8ca18f3d4a3d1 had Architecture, Supabase service LOGIN provisioning contracts and Privacy Governance checks in progress at last poll.",
+      "provider_validation": "Supabase cirvanna-staging is ACTIVE_HEALTHY in Frankfurt with 23 applied migrations and 16 private tables under RLS; all three service group roles remain NOLOGIN and no dedicated LOGIN principals exist. No DDL, password or service-secret change was performed.",
+      "next_action": "Wait for exact-head CI and independent review; then an authorized staging operator must execute the runbook using the approved secret manager and verify real service connections plus negative cross-schema access."
+    },
+    {
+      "number": 390,
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "owner": "cirvanna-co-png",
+      "status": "open dependent PR; 2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; two changed paths",
+      "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+      "base_branch": "feat/visual-privacy-drafts-2026-11-28",
+      "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "tests": "Exact-head hosted CI 3/3 successful: CVI Try-On GPU worker security contracts, Privacy Governance Service checks and Container image builds.",
+      "provider_validation": "ASGI authentication now rejects unauthenticated /v1/render before downstream multipart parsing/body reads; no live GPU inference, model licensing or production deployment is evidenced.",
+      "next_action": "Obtain independent security review, then integrate this dependent change into parent PR #365 without bypassing its broader review and acceptance requirements."
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:58:25.674Z",
+    "observed_at": "2026-12-02T05:32:20Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
-      "branches": 376,
-      "pull_requests": 351,
-      "open_pull_requests": 2,
+      "branches": 379,
+      "pull_requests": 353,
+      "open_pull_requests": 4,
       "pending_branch_dispositions": 123
     },
     "disposition_totals_reconcile": true,
-    "closed_unmerged_prs": 125,
+    "closed_unmerged_prs": 126,
     "closed_pr_367": {
       "unique_commits": 9,
       "changed_paths": 1,
@@ -10276,15 +10396,15 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 868,
       "pending_distinct_shas_enumerated": 787,
-      "open_pr_unique_commits": 89,
+      "open_pr_unique_commits": 101,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 947,
+      "known_distinct_shas": 959,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
-      "remote_branches": 376,
-      "total_pull_requests": 351,
-      "open_pull_requests": 2,
+      "remote_branches": 379,
+      "total_pull_requests": 353,
+      "open_pull_requests": 4,
       "pending_branch_dispositions": 123,
       "closed_unmerged_prs_total": 126,
       "closed_unmerged_prs_with_commit_sha_enumeration": 23,
@@ -10294,7 +10414,7 @@
     "main_protection": {
       "protected": false,
       "rulesets": 0,
-      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
+      "verification_note": "GitHub rulesets endpoint returned zero. Main branch-protection endpoint returned 403 Resource not accessible by integration; repository administrator must independently confirm and enable required reviews/checks."
     },
     "independent_approved_reviews": 0,
     "release_gates": {
@@ -10319,13 +10439,15 @@
           "auto_deploy": false,
           "branch": "integration/private-identity-age-evidence-2026-11-25",
           "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
-          "main_ahead_of_deployed_commit": 25,
+          "main_ahead_of_deployed_commit": 82,
           "network_allowlist": "0.0.0.0/0",
-          "metrics_window_utc": "2026-11-30T17:10:00Z to 2026-12-01T17:10:00Z",
+          "health_check_path": "/ready",
+          "url": "https://cirvanna-catalog-staging-bpqz.onrender.com",
+          "metrics_window_utc": "2026-12-01T05:00:00Z to 2026-12-02T05:00:00Z",
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
         }
       ],
-      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused",
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Supabase is the managed staging database",
       "supabase_staging": {
         "project": "cirvanna-staging",
         "project_id": "opmfudcofezmatqqsfho",
@@ -10342,7 +10464,7 @@
           "twin_registry": 5,
           "marketplace_bff": 1,
           "total": 23,
-          "main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+          "main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
           "count_matches_staging": true
         },
         "private_schema_audit": {
@@ -10396,13 +10518,13 @@
           "info": 30,
           "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
         },
-        "verification": "read-only SQL metadata, role-membership, schema-privilege and RLS-policy inspection; no data rows queried",
+        "verification": "2026-12-02 read-only Supabase project, migration, role-membership and RLS recheck; no data rows queried and no database mutation performed",
         "limitations": [
-          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles are NOLOGIN.",
-          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified. The only inspected Render service is Catalog staging.",
-          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; the owner postgres can bypass RLS. Dedicated service LOGINs must be non-owner and non-BYPASSRLS.",
+          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles remain NOLOGIN.",
+          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified; the inspected Cirvanna Render workspace has only the Catalog staging service.",
+          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; postgres owns the tables and bypasses RLS. Runtime must use dedicated non-owner, non-BYPASSRLS LOGINs.",
           "No Supabase backup/restore drill or application-level service connection test was run.",
-          "No DDL, DML, role creation, credential changes or migration application occurred."
+          "No DDL, DML, role creation, credential change, migration application or service-secret binding occurred."
         ]
       }
     },
@@ -10413,13 +10535,15 @@
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
       "paid_provisioning": "not authorized",
-      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
+      "supabase_staging": "read-only project, migration, role and RLS audit only; no DDL, DML, role creation, credentials or service-secret changes",
+      "render": "read-only service, deployment and metrics inspection; no deployment or configuration mutation"
     },
     "limitations": [
-      "The only Render service is a free Catalog staging deployment on an old branch, 25 commits behind main; auto-deploy is off and this is not current-main staging evidence.",
-      "No Cirvanna-owned managed PostgreSQL instance is present in the inspected Render workspace.",
+      "No independent approved review is recorded for any open PR.",
+      "The only Cirvanna Render service is a free Catalog staging deployment on an old branch, 82 commits behind main; auto-deploy is off and the service is not current-main staging evidence.",
       "The Catalog staging network allowlist is open to 0.0.0.0/0; intended exposure and endpoint authorization require a separate review.",
       "The 24-hour Render metrics query returned no request, latency, CPU, memory or instance datapoints.",
+      "Supabase staging is healthy with 23 migrations and 16 RLS-enabled private tables, but the three service LOGINs and real application connections are absent; FORCE RLS is false and postgres owns/bypasses the tables.",
       "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
       "The remaining 96 pending branch dispositions retain exact branch heads and reasons but still need unique-commit SHA enumeration; no branch was discarded."
     ],
@@ -10448,23 +10572,37 @@
         "classification": "merged into main; follow-up audit/acceptance updates are preserved in PR #388"
       },
       {
-        "pr": 365,
-        "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
-        "compare": "84 ahead / 0 behind; 136 paths",
-        "exact_head_ci": "fresh workflow set in progress after VTON fixture fix",
-        "classification": "draft; CI/contract evidence only, no licensed provider execution, real GPU inference, privacy assessor or deletion drill"
-      },
-      {
         "pr": 387,
         "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
         "classification": "closed unmerged as duplicate; sole release-gates blob preserved byte-for-byte in PR #388; 2 commit SHAs preserved"
       },
       {
+        "pr": 365,
+        "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+        "compare": "85 ahead / 0 behind; 136 paths",
+        "exact_head_ci": "24/24 successful",
+        "classification": "contract, security and container-build CI only; no licensed provider or real visual inference"
+      },
+      {
         "pr": 388,
-        "head_sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
-        "compare": "3 ahead / 0 behind before register refresh; 2 paths",
-        "exact_head_ci": "Architecture validation 1/1 successful before register refresh; new run pending",
-        "classification": "draft documentation/audit PR; no provider acceptance"
+        "head_sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
+        "compare": "6 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "Architecture validation 1/1 successful on pre-refresh head; refresh commit requires new CI",
+        "classification": "branch/release documentation only; no provider execution"
+      },
+      {
+        "pr": 389,
+        "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+        "compare": "8 ahead / 0 behind; 3 paths",
+        "exact_head_ci": "in progress at last poll (Architecture, Supabase service LOGIN provisioning contracts, Privacy Governance)",
+        "classification": "disposable PostgreSQL contract tests only; no Supabase staging DDL, credentials or deployed service connections"
+      },
+      {
+        "pr": 390,
+        "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+        "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
+        "exact_head_ci": "3/3 successful",
+        "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
       }
     ],
     "closed_unmerged_pr_reconciliation": {
@@ -10489,16 +10627,20 @@
       "Follow-up audit PR #388 carries the updated branch register and stricter acceptance text; no release gate was promoted.",
       "Final branch pagination returned 376 unique refs with no duplicate pages; the only branch absent from the 375-row register was audit/acceptance-ledger-23gate-2026-12-01-evening.",
       "PR #387 was closed as a duplicate after its release-gates blob was verified byte-identical in PR #388; both original commits and the source branch are preserved.",
-      "PR #388 is synchronized to main and mergeable; current register refresh triggers a new architecture check."
+      "PR #388 is synchronized to main and mergeable; current register refresh triggers a new architecture check.",
+      "2026-12-02 live Supabase recheck confirms cirvanna-staging remains ACTIVE_HEALTHY (PostgreSQL 17.12), 23 migrations, 16/16 private tables with RLS and 0 FORCE RLS. The three app/service groups remain NOLOGIN; no dedicated service LOGINs exist. Read-only only.",
+      "2026-12-02 Render recheck: the only Cirvanna service is cirvanna-catalog-staging-bpqz on the 2026-11-25 integration branch, deployed at 955c7d563144af2c40783992ae55d32221cc0606; main is 82 commits ahead, auto-deploy is off, allowlist is 0.0.0.0/0 and 24-hour metrics are empty.",
+      "Main protection recheck: rulesets endpoint returned zero; branch protection endpoint returned 403 to the connected integration. Independent repository-admin verification is still required.",
+      "All 23 release gates remain blocked (0 passed / 23 blocked); code CI is not provider-backed acceptance."
     ]
   },
   "open_pr_commit_ledger": [
     {
       "pr_number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
-      "head_sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+      "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 84,
+      "ahead_by": 85,
       "behind_by": 0,
       "changed_paths": 136,
       "disposition": "active_draft_visual_privacy_integration; exact-head CI pending after readiness fixture fix",
@@ -10923,13 +11065,19 @@
           "sha": "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
           "message": "Merge latest main into feat/visual-privacy-drafts-2026-11-28",
           "authored_at": "2026-12-01T17:49:31Z"
+        },
+        {
+          "sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "message": "docs(vton): document authenticated live dependency readiness",
+          "authored_at": "2026-12-01T17:52:44Z"
         }
-      ]
+      ],
+      "commit_set_status": "85 unique commits enumerated through current head; exact-head CI 24/24 successful."
     },
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "07d257026e177ea22904372aa5e63b8a170816c8",
+      "head_sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
       "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
       "ahead_by": 6,
       "behind_by": 0,
@@ -10961,9 +11109,92 @@
           "sha": "07d257026e177ea22904372aa5e63b8a170816c8",
           "message": "docs(audit): reconcile final PR commit ledger and live branch head",
           "authored_at": "2026-12-01T17:57:51Z"
+        },
+        {
+          "sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
+          "message": "docs(audit): close branch register commit ledger against live PR head",
+          "authored_at": "2026-12-01T17:58:28Z"
         }
       ],
-      "commit_set_status": "five prior unique SHAs enumerated; the current register-refresh commit is the live self-referential head and is not embedded in its own ledger"
+      "commit_set_status": "Six unique SHAs enumerated through the current pre-refresh head; the next self-referential register commit is not embedded in its own ledger."
+    },
+    {
+      "pr_number": 389,
+      "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
+      "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "changed_paths": 3,
+      "disposition": "active_draft_staging_service_login_provisioning; exact-head CI pending after atomic preflight fix",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
+      "unique_commits": [
+        {
+          "sha": "074cc81a275f149359984e249b28cae7bf07a69f",
+          "message": "Add secure Supabase staging service login provisioning script",
+          "authored_at": "2026-12-02T05:00:13Z"
+        },
+        {
+          "sha": "922bf708ca66af6711d32bf65ea63741199bf83e",
+          "message": "Document least-privilege Supabase staging login setup",
+          "authored_at": "2026-12-02T05:00:16Z"
+        },
+        {
+          "sha": "1b7b2079d56f96755b6dc91347581c157cb3104d",
+          "message": "Use dynamic CREATE ROLE in provisioning guard",
+          "authored_at": "2026-12-02T05:00:26Z"
+        },
+        {
+          "sha": "805609f744c9fbc43dc9af2a3febaf419f7ce701",
+          "message": "Test Supabase service login provisioning against disposable PostgreSQL",
+          "authored_at": "2026-12-02T05:00:56Z"
+        },
+        {
+          "sha": "a4223164d69f77eec9f3a88ac673e32a4c6ee4e0",
+          "message": "Make provisioning contract assertion explicit for missing roles",
+          "authored_at": "2026-12-02T05:01:14Z"
+        },
+        {
+          "sha": "c973c5534e0079fa00698962562ee359ac754b25",
+          "message": "fix(ops): preflight Supabase service roles atomically",
+          "authored_at": "2026-12-02T05:38:13Z"
+        },
+        {
+          "sha": "58e570f9e52303949d847e181e566ec9427b5fbf",
+          "message": "test(ops): reject incomplete Supabase role groups atomically",
+          "authored_at": "2026-12-02T05:38:32Z"
+        },
+        {
+          "sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+          "message": "docs(ops): document atomic service role preflight",
+          "authored_at": "2026-12-02T05:38:40Z"
+        }
+      ],
+      "commit_set_status": "all eight unique SHAs enumerated; exact-head CI pending."
+    },
+    {
+      "pr_number": 390,
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+      "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "active_dependent_security_hardening_pr; based on parent PR #365",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
+      "unique_commits": [
+        {
+          "sha": "01f6f964fcd2f3830b9eee225bf35db7de2aa578",
+          "message": "Reject unauthenticated CVI uploads before multipart parsing",
+          "authored_at": "2026-12-02T05:04:43Z"
+        },
+        {
+          "sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+          "message": "Test CVI worker auth precedes multipart body reads",
+          "authored_at": "2026-12-02T05:04:46Z"
+        }
+      ],
+      "commit_set_status": "two unique SHAs enumerated relative to parent PR #365; inherited parent commits are tracked under #365."
     }
   ],
   "closed_pr_commit_ledger": [
@@ -15737,9 +15968,9 @@
   ],
   "commit_ledger_summary": {
     "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-    "open_prs": 2,
-    "open_pr_ahead_commits": 90,
-    "open_pr_unique_commits": 89,
+    "open_prs": 4,
+    "open_pr_ahead_commits": 101,
+    "open_pr_unique_commits": 101,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -15750,7 +15981,7 @@
     "known_distinct_commits_across_open_closed_and_selected_pending": 947,
     "pending_branch_dispositions_total": 123,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current SHA ledgers cover open PRs #365/#388, merged PRs #381/#385/#386, closed PRs #367/#371/#387, and 27 of 123 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 126 closed-unmerged PRs remain for commit-set reconciliation. PR #387 is content-equivalent in #388; its branch and two commit SHAs are preserved.",
+    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387, and 27 of 123 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 126 closed-unmerged PRs remain for commit-set reconciliation. PR #387's two commits are content-equivalent in #388 and preserved. The current PR #388 register-refresh commit is self-referential and is not embedded in its own ledger.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 126,
     "closed_unmerged_prs_with_commit_sha_enumeration": 23,
@@ -15761,7 +15992,8 @@
     "merged_pr_385_unique_commits": 20,
     "closed_pr_387_unique_commits": 2,
     "closed_pr_387_content_preserved_in_pr_388": true,
-    "open_pr_commits_not_yet_enumerated": 1
+    "open_pr_commits_not_yet_enumerated": 1,
+    "known_distinct_commits": 959
   },
   "merged_pr_commit_ledger": [
     {
