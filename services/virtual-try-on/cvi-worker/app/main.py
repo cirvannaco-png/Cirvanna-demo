@@ -66,7 +66,21 @@ class MaxRequestBodyMiddleware:
         if scope.get("type")!="http" or scope.get("path")!="/v1/render":
             await self.app(scope,receive,send)
             return
-        headers=dict(scope.get("headers",[]))
+        header_items=scope.get("headers",[])
+        headers=dict(header_items)
+        token=os.getenv("CVI_VTON_WORKER_TOKEN","")
+        try:
+            token_bytes=token.encode("ascii")
+        except UnicodeEncodeError:
+            token_bytes=b""
+        authorization_values=[value for name,value in header_items if name.lower()==b"authorization"]
+        if (
+            len(token_bytes)<32 or len(authorization_values)!=1
+            or not authorization_values[0].startswith(b"Bearer ")
+            or not hmac.compare_digest(authorization_values[0][7:],token_bytes)
+        ):
+            await self._reject(send,401,"unauthorized")
+            return
         raw_length=headers.get(b"content-length")
         if raw_length is not None:
             try: content_length=int(raw_length)
@@ -86,9 +100,9 @@ class MaxRequestBodyMiddleware:
             await self.app(scope,limited_receive,send)
         except _RequestTooLarge:
             await self._reject(send)
-    async def _reject(self,send):
-        body=b'{"detail":"request body exceeds configured size limit"}'
-        await send({"type":"http.response.start","status":413,"headers":[(b"content-type",b"application/json"),(b"content-length",str(len(body)).encode())]})
+    async def _reject(self,send,status:int=413,detail:str="request body exceeds configured size limit"):
+        body=json.dumps({"detail":detail},separators=(",",":")).encode("utf-8")
+        await send({"type":"http.response.start","status":status,"headers":[(b"content-type",b"application/json"),(b"content-length",str(len(body)).encode())]})
         await send({"type":"http.response.body","body":body})
 
 app=FastAPI(title="Cirvanna CVI Try-On GPU Worker",docs_url=None,redoc_url=None,openapi_url=None)
