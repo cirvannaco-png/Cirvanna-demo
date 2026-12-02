@@ -575,10 +575,11 @@
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "state": "open",
           "draft": false,
-          "head_sha": "480d8478acdbad1ea4db00cd65d38876efc6e4f8",
-          "exact_head_workflows": "Architecture 1/1 successful on pre-reconciliation head; updated head pending",
+          "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+          "exact_head_workflows": "pending on latest reconciliation head",
           "independent_review": false,
-          "decision": "do not merge until updated exact-head CI and independent review"
+          "decision": "do not merge until exact-head CI and independent review",
+          "compare": "31 ahead / 0 behind"
         },
         {
           "number": 389,

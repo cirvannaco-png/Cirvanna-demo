@@ -10582,9 +10582,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 135,
+      "open_pr_unique_commits": 138,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 993,
+      "known_distinct_shas": 996,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10793,17 +10793,17 @@
       },
       {
         "pr": 388,
-        "head_sha": "480d8478acdbad1ea4db00cd65d38876efc6e4f8",
-        "compare": "28 commits plus mainline reconciliation; 3 documentation paths",
-        "exact_head_ci": "Architecture validation 1/1 on pre-update head; updated inventory/merge head requires fresh exact-head validation",
-        "classification": "Branch register reconciliation; current branch inventory refreshed to 380 and latest main commit incorporated; no gate promotion."
+        "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+        "compare": "31 ahead / 0 behind; 3 documentation paths",
+        "exact_head_ci": "Architecture validation pending on latest reconciliation head",
+        "classification": "Branch register updated to 380 unique refs; current main commit included as merge parent; exact-head CI and independent review still required."
       },
       {
         "pr": 389,
         "head_sha": "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
         "compare": "18 ahead / 0 behind; 4 paths",
-        "exact_head_ci": "pending; no exact-head run visible through connected Actions interface",
-        "classification": "NOLOGIN-first, atomic post-password LOGIN activation and interruption regression; no staging mutation; independent review pending"
+        "exact_head_ci": "pending; no exact-head workflow run visible",
+        "classification": "NOLOGIN-first, atomic post-password LOGIN activation and interruption regression; no staging mutation; independent review pending."
       },
       {
         "pr": 390,
@@ -10856,7 +10856,8 @@
       "PR #391 closed as duplicate after exact source/parent comparison: the authenticated live readiness helper and all five readiness test functions are already byte-for-byte present in PR #365, and the parent README already covers the same semantics. The original branch and three commit SHAs are preserved; no code was discarded.",
       "The branch register now records PR #391 as closed and its source branch as archived after preservation; all three source commits remain SHA-enumerated and the equivalent readiness code/tests are already in PR #365.",
       "2026-12-02 evening refresh: complete paginated branch inventory returned 380 unique refs (100+100+100+80) and 354 PRs (4 open; 223 merged; 127 closed-unmerged). The only branch absent from the prior 379-entry register is docs/release-ledger-refresh-2026-12-02; its sole commit 4f7ae61c76f2381cc1c92d396ce0d3d13b9628d9 has the exact same full tree SHA as main commit b8674216abe1c8ba8e16deed295e9f5d1d78aa32, so it is incorporated by full-tree equivalence; source branch retained. Branch dispositions now reconcile to 380; pending dispositions remain 113.",
-      "PR #389 security correction: create all three runtime principals NOLOGIN, collect all passwords interactively, then enable LOGIN for all three in one transaction. Added a disposable-PostgreSQL interruption regression. Exact-head hosted CI for 1b5abdea2f7bc5b0abc476e704c97813cc53c274 is not yet visible; no staging SQL or credential mutation was performed."
+      "PR #389 security correction: create all three runtime principals NOLOGIN, collect all passwords interactively, then enable LOGIN for all three in one transaction. Added a disposable-PostgreSQL interruption regression. Exact-head hosted CI for 1b5abdea2f7bc5b0abc476e704c97813cc53c274 is not yet visible; no staging SQL or credential mutation was performed.",
+      "Final evening reconciliation refresh: 380 unique remote branch refs match the register. The newly discovered docs/release-ledger-refresh-2026-12-02 branch has one commit whose full tree SHA exactly matches current main; classified incorporated_into_main by exact-tree equivalence and source retained. PR #388 now includes main b8674216 as an ancestor and records 31 ahead / 0 behind; exact-head CI is pending. PR #389 records 18 ahead / 0 behind with its NOLOGIN-first password interruption correction; exact-head CI and independent review remain pending."
     ],
     "current_run": {
       "observed_at": "2026-12-02T10:10:45Z",
@@ -10918,10 +10919,11 @@
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "state": "open",
           "draft": false,
-          "head_sha": "480d8478acdbad1ea4db00cd65d38876efc6e4f8",
-          "exact_head_workflows": "Architecture 1/1 successful on pre-reconciliation head; updated head pending",
+          "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+          "exact_head_workflows": "pending on latest reconciliation head",
           "independent_review": false,
-          "decision": "do not merge until updated exact-head CI and independent review"
+          "decision": "do not merge until exact-head CI and independent review",
+          "compare": "31 ahead / 0 behind"
         },
         {
           "number": 389,
@@ -11400,12 +11402,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "d0c7203844fb342e98668412e9801e3c6eea2472",
-      "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-      "ahead_by": 27,
+      "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+      "base_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
+      "ahead_by": 31,
       "behind_by": 0,
       "changed_paths": 3,
-      "disposition": "active_draft_audit_register_and_fixed_gate_snapshot; exact-head Architecture validation 1/1 successful",
+      "disposition": "active_pr_branch_reconciliation; 380 unique branch refs registered; exact-head Architecture CI pending after latest reconciliation",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
@@ -11542,9 +11544,21 @@
           "sha": "d0c7203844fb342e98668412e9801e3c6eea2472",
           "message": "docs(audit): finalize evening commit ledger and handoff",
           "authored_at": "2026-12-02T17:01:15Z"
+        },
+        {
+          "sha": "d81e2ceb4577a844b86aff0c060be9c03e7be263",
+          "message": "docs(audit): reconcile 380th branch and current Supabase PR head"
+        },
+        {
+          "sha": "104f30cb1b2033e36f447b9f3571ae7b7e1126c2",
+          "message": "docs(release): reconcile latest main and current provider evidence"
+        },
+        {
+          "sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+          "message": "merge latest main into branch reconciliation ledger"
         }
       ],
-      "commit_set_status": "27 exact unique commit SHAs enumerated through pre-update head d0c7203844fb342e98668412e9801e3c6eea2472; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "30 prior unique commit SHAs enumerated through d9a33b00c9497f7adb8ee4a357019d4f07dc874c; the next self-updating register commit is intentionally excluded. Main b8674216 is an ancestor through a non-force-pushed merge commit."
     },
     {
       "pr_number": 389,
