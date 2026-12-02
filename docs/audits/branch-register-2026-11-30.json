@@ -8852,8 +8852,8 @@
     },
     {
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
-      "last_activity_source": "verified branch-head commit timestamp",
+      "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+      "last_activity_source": "verified PR update timestamp and exact current branch head",
       "associated_prs": [
         {
           "number": 389,
@@ -8862,16 +8862,16 @@
           "draft": false,
           "base": "main",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-          "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
-          "updated_at": "2026-12-02T06:43:25Z",
+          "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+          "updated_at": "2026-12-02T17:59:26Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
       ],
-      "unique_commits_vs_main": 13,
+      "unique_commits_vs_main": 19,
       "changed_files_count": 4,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "Active PR #389 is ready for independent review. Exact-head Architecture, Privacy Governance and PostgreSQL role-provisioning contract checks passed 3/3. The operator SQL remains unexecuted; staging has no LOGIN principals or application connections.",
+      "disposition_reason": "Active PR #389 preserves the staging-only least-privilege provisioning procedure. The interruption test's psql password-command filter was corrected at the current head. Exact-head hosted CI and independent security review remain required before operator execution.",
       "review_required": true,
       "unique_commit_shas": [
         "074cc81a275f149359984e249b28cae7bf07a69f",
@@ -8886,12 +8886,18 @@
         "390807d21d7aa784f8a8df93e39bfc8c181c3424",
         "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
         "1a9fd45891bbcb4acf93140463cb39ae165854f5",
-        "699de0608d711523f676d4f2f1cdfe372c928bcd"
+        "699de0608d711523f676d4f2f1cdfe372c928bcd",
+        "be90e1b9eb49963e82448c88e700bd16d5bcb888",
+        "a8c46b93475d0b35670e2fc1ca12414e94b2fa64",
+        "e3e53ae7961ec02494689bcb36d348d9cec54856",
+        "f79755045b0d8a238606f0847efabb8393f89a48",
+        "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
+        "1c4158010f600bd77c3bddcd84a655d454a92368"
       ],
-      "commit_set_status": "all thirteen unique SHAs enumerated; latest exact-head CI is in progress on 699de0608d711523f676d4f2f1cdfe372c928bcd; Supabase staging remains read-only.",
-      "last_activity_at": "2026-12-02T06:38:31Z",
+      "commit_set_status": "all nineteen unique SHAs enumerated in the active PR ledger; exact-head hosted CI not yet visible; independent review pending; staging remains read-only.",
+      "last_activity_at": "2026-12-02T17:59:26Z",
       "owner_role": "Database/reliability owner",
-      "next_action": "Obtain independent review; then an authorized staging operator may execute the runbook through the approved secret manager and verify service-specific connections/negative access."
+      "next_action": "Obtain exact-head hosted CI and independent security review; only then may an authorized operator execute staging provisioning through the approved secret manager and verify service-specific connections and negative access."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -11607,9 +11613,9 @@
     {
       "pr_number": 389,
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
+      "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
       "base_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
-      "ahead_by": 18,
+      "ahead_by": 19,
       "behind_by": 0,
       "changed_paths": 4,
       "disposition": "active_pr_ready_for_independent_review; interruption-safe NOLOGIN provisioning correction; exact-head hosted CI pending; staging procedure not executed",
@@ -11696,9 +11702,13 @@
         {
           "sha": "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
           "message": "merge main into Supabase service identity provisioning"
+        },
+        {
+          "sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+          "message": "test(db): fix password-prompt filtering in interruption regression"
         }
       ],
-      "commit_set_status": "all eighteen unique PR SHAs enumerated; current exact-head CI not yet visible; independent review pending; Supabase evidence remains read-only."
+      "commit_set_status": "all nineteen unique PR SHAs enumerated; exact-head hosted CI not yet visible; independent security review pending; staging procedure not executed."
     },
     {
       "pr_number": 390,
@@ -16281,10 +16291,10 @@
     }
   ],
   "commit_ledger_summary": {
-    "observed_against_main": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+    "observed_against_main": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
     "open_prs": 4,
-    "open_pr_ahead_commits": 130,
-    "open_pr_unique_commits": 130,
+    "open_pr_ahead_commits": 149,
+    "open_pr_unique_commits": 149,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16292,10 +16302,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 988,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 989,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 17 of 113 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. Open PR commits enumerated: 130, including 27 on #388 and five child commits on dependent #390; one final #388 self-updating commit is intentionally excluded from its own register. The acceptance-ledger source branch's four commits are all enumerated and superseded by #388's newer 379-branch snapshot; no source branch was deleted.",
+    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390 and the selected merged/closed PRs recorded above. Open PR commit sets enumerate 149 distinct SHAs with no duplicates; the single unenumerated open-PR SHA is the current self-updating #388 head. 17/113 pending branches have SHA enumeration; 96 pending branch commit sets remain. 24/127 closed-unmerged PR commit sets are enumerated; 103 remain. No branch is deleted or force-pushed; unresolved work remains explicitly preserved.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
