@@ -81,6 +81,60 @@ jobs:
           CREATE ROLE cirvanna_bff_auth_app NOLOGIN;
           GRANT cirvanna_bff_auth TO cirvanna_bff_auth_app;
           SQL
+      - name: Reject unexpected application-group membership before provisioning
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          GRANT pg_read_all_data TO identity_learning_app;
+          SQL
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted a broad application-group membership" >&2
+            exit 1
+          fi
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )
+              ) THEN
+                  RAISE EXCEPTION 'Unsafe app-group membership left LOGIN roles behind';
+              END IF;
+          END
+          $assert$;
+          REVOKE pg_read_all_data FROM identity_learning_app;
+          SQL
+      - name: Reject unexpected service-group membership before provisioning
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          GRANT pg_monitor TO twin_registry_service;
+          SQL
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted a broad service-group membership" >&2
+            exit 1
+          fi
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )
+              ) THEN
+                  RAISE EXCEPTION 'Unsafe service-group membership left LOGIN roles behind';
+              END IF;
+          END
+          $assert$;
+          REVOKE pg_monitor FROM twin_registry_service;
+          SQL
       - name: Execute provisioning DDL without interactive password prompts
         run: |
           sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
@@ -108,7 +162,14 @@ jobs:
                      OR actual.rolcreatedb OR actual.rolcreaterole
                      OR actual.rolreplication OR actual.rolbypassrls
                      OR NOT actual.rolinherit
-                     OR NOT pg_has_role(expected.login_role, expected.group_role, 'MEMBER') THEN
+                     OR NOT pg_has_role(expected.login_role, expected.group_role, 'MEMBER')
+                     OR (SELECT count(*) FROM pg_auth_members m WHERE m.member = actual.oid) <> 1
+                     OR NOT EXISTS (
+                         SELECT 1 FROM pg_auth_members m
+                         WHERE m.member = actual.oid
+                           AND m.roleid = (SELECT oid FROM pg_roles WHERE rolname = expected.group_role)
+                           AND NOT m.admin_option AND m.inherit_option AND m.set_option
+                     ) THEN
                       RAISE EXCEPTION 'Least-privilege contract failed for %', expected.login_role;
                   END IF;
               END LOOP;
