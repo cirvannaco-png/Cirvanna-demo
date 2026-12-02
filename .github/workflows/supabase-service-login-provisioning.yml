@@ -74,7 +74,10 @@ jobs:
                   ) AS v(login_role, group_role)
               LOOP
                   SELECT * INTO actual FROM pg_roles WHERE rolname = expected.login_role;
-                  IF NOT FOUND OR NOT actual.rolcanlogin OR actual.rolsuper
+                  IF NOT FOUND THEN
+                      RAISE EXCEPTION 'Expected LOGIN role is missing: %', expected.login_role;
+                  END IF;
+                  IF NOT actual.rolcanlogin OR actual.rolsuper
                      OR actual.rolcreatedb OR actual.rolcreaterole
                      OR actual.rolreplication OR actual.rolbypassrls
                      OR NOT pg_has_role(expected.login_role, expected.group_role, 'MEMBER') THEN
