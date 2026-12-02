@@ -270,7 +270,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:49:25.916Z",
+    "observed_at": "2026-12-02T05:32:20Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "fixed_denominator": 23,
     "passed_count": 0,
@@ -307,30 +307,52 @@
       },
       {
         "pr": 365,
-        "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-        "compare": "77 ahead / 0 behind; 136 paths",
+        "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+        "compare": "85 ahead / 0 behind; 136 paths",
         "exact_head_ci": "24/24 successful",
-        "classification": "code/contract CI only; no licensed provider or real inference"
+        "classification": "contract, security and container-build CI only; no licensed provider or real visual inference"
+      },
+      {
+        "pr": 388,
+        "head_sha": "a77c5457fba8da423bdbfa548e6bb63bed3fa370",
+        "compare": "7 ahead / 0 behind; 2 paths",
+        "exact_head_ci": "Architecture validation in progress on this head",
+        "classification": "branch/release documentation only; no provider execution"
+      },
+      {
+        "pr": 389,
+        "head_sha": "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+        "compare": "8 ahead / 0 behind; 3 paths",
+        "exact_head_ci": "3/3 successful: Architecture, Supabase service LOGIN provisioning contracts, Privacy Governance",
+        "classification": "disposable PostgreSQL contract tests only; no Supabase staging DDL, credentials or deployed service connections"
+      },
+      {
+        "pr": 390,
+        "head_sha": "af51503a98cf8608516e49677a98cedc1fc91d24",
+        "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
+        "exact_head_ci": "3/3 successful: CVI worker security contracts, Privacy Governance, Container image builds",
+        "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 374,
-      "total_pull_requests": 349,
+      "remote_branches": 379,
+      "total_pull_requests": 353,
       "open_pull_requests": 4,
-      "pending_dispositions": 122,
-      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_dispositions": 123,
+      "pending_branches_with_exact_commit_sha_sets": 27,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 138,
+      "pending_ahead_commits_enumerated": 868,
+      "pending_distinct_shas_enumerated": 787,
+      "open_pr_unique_commits": 101,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 930,
+      "known_distinct_shas": 959,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
-      "closed_unmerged_prs_total": 125,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103
+      "closed_unmerged_prs_total": 126,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 23,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
+      "open_pr_commits_not_yet_enumerated": 1
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -344,13 +366,15 @@
           "auto_deploy": false,
           "branch": "integration/private-identity-age-evidence-2026-11-25",
           "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
-          "main_ahead_of_deployed_commit": 25,
+          "main_ahead_of_deployed_commit": 82,
           "network_allowlist": "0.0.0.0/0",
-          "metrics_window_utc": "2026-11-30T17:10:00Z to 2026-12-01T17:10:00Z",
+          "health_check_path": "/ready",
+          "url": "https://cirvanna-catalog-staging-bpqz.onrender.com",
+          "metrics_window_utc": "2026-12-01T05:00:00Z to 2026-12-02T05:00:00Z",
           "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
         }
       ],
-      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused",
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Supabase is the managed staging database",
       "supabase_staging": {
         "project": "cirvanna-staging",
         "project_id": "opmfudcofezmatqqsfho",
@@ -367,7 +391,7 @@
           "twin_registry": 5,
           "marketplace_bff": 1,
           "total": 23,
-          "main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+          "main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
           "count_matches_staging": true
         },
         "private_schema_audit": {
@@ -421,13 +445,13 @@
           "info": 30,
           "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
         },
-        "verification": "read-only SQL metadata, role-membership, schema-privilege and RLS-policy inspection; no data rows queried",
+        "verification": "2026-12-02 read-only Supabase project, migration, role-membership and RLS recheck; no data rows queried and no database mutation performed",
         "limitations": [
-          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles are NOLOGIN.",
-          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified. The only inspected Render service is Catalog staging.",
-          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; the owner postgres can bypass RLS. Dedicated service LOGINs must be non-owner and non-BYPASSRLS.",
+          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles remain NOLOGIN.",
+          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified; the inspected Cirvanna Render workspace has only the Catalog staging service.",
+          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; postgres owns the tables and bypasses RLS. Runtime must use dedicated non-owner, non-BYPASSRLS LOGINs.",
           "No Supabase backup/restore drill or application-level service connection test was run.",
-          "No DDL, DML, role creation, credential changes or migration application occurred."
+          "No DDL, DML, role creation, credential change, migration application or service-secret binding occurred."
         ]
       }
     },
@@ -438,12 +462,13 @@
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
       "paid_provisioning": "not authorized",
-      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
+      "supabase_staging": "read-only project, migration, role and RLS audit only; no DDL, DML, role creation, credentials or service-secret changes",
+      "render": "read-only service, deployment and metrics inspection; no deployment or configuration mutation"
     },
     "main_protection": {
       "protected": false,
       "rulesets": 0,
-      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
+      "verification_note": "GitHub rulesets endpoint returned zero. Main branch-protection endpoint returned 403 Resource not accessible by integration; repository administrator must independently confirm and enable required reviews/checks."
     },
     "independent_approved_reviews": 0,
     "external_provider_workstreams": {
@@ -456,7 +481,10 @@
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
-      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
+      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
+      "2026-12-02 live provider recheck: Supabase staging remains ACTIVE_HEALTHY with 23 migrations, 16/16 private tables under RLS and no dedicated LOGIN roles; no DDL or credentials changed. Render Catalog staging remains on an old integration branch 82 commits behind main, auto-deploy off, allowlist 0.0.0.0/0 and no 24-hour metrics datapoints.",
+      "All 23 gates remain blocked. Exact-head CI for PR #389 is 3/3 and for PR #390 is 3/3; these are code/contract checks only and do not satisfy provider acceptance.",
+      "Main branch protection could not be verified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
