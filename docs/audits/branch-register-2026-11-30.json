@@ -8,11 +8,11 @@
   },
   "inventory": {
     "branch_count": 379,
-    "pull_request_count": 353,
+    "pull_request_count": 354,
     "open_pull_requests": 4,
-    "closed_pull_requests": 349,
+    "closed_pull_requests": 350,
     "merged_pull_requests": 223,
-    "closed_unmerged_pull_requests": 126,
+    "closed_unmerged_pull_requests": 127,
     "issue_count": 37,
     "open_issues": 34,
     "closed_issues": 3
@@ -22,8 +22,8 @@
     "main_branches": 1,
     "merged_into_main": 208,
     "incorporated_into_active_pr": 7,
-    "archived_after_preservation": 13,
-    "pending_disposition": 123,
+    "archived_after_preservation": 14,
+    "pending_disposition": 122,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -95,7 +95,8 @@
     "PR #389 current head 784960a52ea48d93d255d207d8a8ca18f3d4a3d1 is 8 ahead / 0 behind main across three paths. Atomic group-role preflight and a missing-group no-partial-creation regression were added; exact-head CI was in progress at the last poll. Supabase staging remains unmodified.",
     "The current branch register refresh is on PR #388; the live PR head is authoritative for its self-referential register commit, which cannot be embedded in the same commit's own SHA ledger.",
     "PR #388 advanced to 5ecc12906592f2b2cd397783bc35d187eb41027c (8 ahead / 0 behind; 2 paths) after refreshing the release-gate evidence snapshot. Exact-head Architecture validation is in progress; the next register commit is self-referential and is tracked through live PR metadata.",
-    "PR #389 exact-head CI completed 3/3 successfully on 784960a52ea48d93d255d207d8a8ca18f3d4a3d1. This verifies the disposable PostgreSQL role-provisioning contracts only; Supabase staging remains read-only and the dedicated LOGIN roles are still absent."
+    "PR #389 exact-head CI completed 3/3 successfully on 784960a52ea48d93d255d207d8a8ca18f3d4a3d1. This verifies the disposable PostgreSQL role-provisioning contracts only; Supabase staging remains read-only and the dedicated LOGIN roles are still absent.",
+    "PR #391 was closed as a duplicate after verifying the readiness helper and all five readiness test functions are already present byte-for-byte in parent PR #365; the parent README already documents equivalent readiness behavior. The original source branch and all three commit SHAs remain preserved, and the branch is now archived after preservation."
   ],
   "orphan_batch": [
     {
@@ -7383,19 +7384,32 @@
       "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
       "last_activity_at": "2026-12-01T17:39:24Z",
       "last_activity_source": "verified latest commit timestamp",
-      "associated_prs": [],
+      "associated_prs": [
+        {
+          "number": 391,
+          "title": "fix(vton): require authenticated live dependency readiness",
+          "state": "closed",
+          "draft": true,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
+          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+          "closed_at": "2026-12-02T05:50:26Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/391"
+        }
+      ],
       "unique_commits_vs_main": 3,
       "changed_files_count": 3,
-      "disposition": "pending_disposition",
+      "disposition": "archived_after_preservation",
       "active_pr": null,
-      "disposition_reason": "Three unique commits implement authenticated live readiness probes for Consent, Asset Service, Twin Registry and the pinned worker, add fail-closed response/error tests, and document readiness semantics. Branch is 3 ahead/57 behind main. Similar readiness code exists in PR #365 and the missing test fixture was ported there in f37a9ce; exact code/test/doc equivalence is not yet proven. Preserve this branch pending focused review; do not merge wholesale or delete.",
-      "review_required": true,
+      "disposition_reason": "PR #391 was closed as a duplicate after exact comparison with parent PR #365. The authenticated _dependency_ready behavior and all five readiness test functions are already present byte-for-byte in #365; the parent README documents semantically equivalent readiness behavior. Original branch and all three unique commit SHAs remain preserved; no branch deletion or force-push occurred.",
+      "review_required": false,
       "unique_commit_shas": [
         "1b5cdbef917fbb715d85c8f2518e3c566325a393",
         "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
         "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_equivalence_review"
+      "commit_set_status": "three unique commit SHAs enumerated and preserved; functional code/tests are already in active parent PR #365; duplicate PR #391 closed.",
+      "preserved_by_pr": 365
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
@@ -10286,6 +10300,17 @@
       "files_in_active_pr": true,
       "disposition": "incorporated_into_active_pr",
       "reason": "PR #367 closed unmerged; all 356 branch rows from its one-file snapshot are present in the newer PR #385 register, and 13 dispositions were refined with newer compare evidence. Source branch remains preserved."
+    },
+    {
+      "pr": 391,
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "active_pr": 365,
+      "active_ahead": 85,
+      "branch_ahead": 3,
+      "changed_files": 3,
+      "files_in_active_pr": true,
+      "disposition": "archived_after_preservation",
+      "reason": "PR #391 closed as duplicate after exact comparison: the readiness helper and all five readiness test functions are already present byte-for-byte in PR #365; the parent README contains semantically equivalent readiness documentation. Original branch and three unique commit SHAs are preserved."
     }
   ],
   "open_pull_request_reconciliation": [
@@ -10351,16 +10376,16 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T05:43:52Z",
+    "observed_at": "2026-12-02T05:50:26Z",
     "canonical_main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
     "inventory": {
       "branches": 379,
-      "pull_requests": 353,
+      "pull_requests": 354,
       "open_pull_requests": 4,
-      "pending_branch_dispositions": 123
+      "pending_branch_dispositions": 122
     },
     "disposition_totals_reconcile": true,
-    "closed_unmerged_prs": 126,
+    "closed_unmerged_prs": 127,
     "closed_pr_367": {
       "unique_commits": 9,
       "changed_paths": 1,
@@ -10396,10 +10421,10 @@
       }
     ],
     "branch_reconciliation": {
-      "pending_branches_with_exact_commit_sha_sets": 27,
+      "pending_branches_with_exact_commit_sha_sets": 26,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 868,
-      "pending_distinct_shas_enumerated": 787,
+      "pending_ahead_commits_enumerated": 865,
+      "pending_distinct_shas_enumerated": 784,
       "open_pr_unique_commits": 103,
       "closed_pr_367_unique_commits": 9,
       "known_distinct_shas": 961,
@@ -10410,10 +10435,11 @@
       "total_pull_requests": 353,
       "open_pull_requests": 4,
       "pending_branch_dispositions": 123,
-      "closed_unmerged_prs_total": 126,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 23,
+      "closed_unmerged_prs_total": 127,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
       "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
-      "open_pr_commits_not_yet_enumerated": 1
+      "open_pr_commits_not_yet_enumerated": 1,
+      "pending_dispositions": 122
     },
     "main_protection": {
       "protected": false,
@@ -10607,17 +10633,29 @@
         "compare": "2 ahead / 0 behind parent PR #365; 87 ahead / 0 behind main; 2 paths",
         "exact_head_ci": "3/3 successful",
         "classification": "ASGI auth-before-multipart security contract and container build; no GPU inference or provider deployment"
+      },
+      {
+        "pr": 391,
+        "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+        "compare": "3 ahead / 142 behind parent PR #365; 3 paths",
+        "exact_head_ci": "not run; closed as duplicate after source/parent code and test equivalence review",
+        "classification": "all readiness tests already byte-identical in PR #365; README semantics already present; no unique behavior or provider execution"
       }
     ],
     "closed_unmerged_pr_reconciliation": {
-      "total": 125,
-      "commit_sets_enumerated": 22,
+      "total": 127,
+      "commit_sets_enumerated": 24,
       "commit_sets_remaining": 103,
       "missing_branch_association": 0,
       "pr_371": {
         "unique_commits": 1,
         "changed_paths": 1,
         "disposition": "superseded_by_mainline; historical register content represented in PR #385"
+      },
+      "pr_391": {
+        "unique_commits": 3,
+        "changed_paths": 3,
+        "disposition": "closed_as_duplicate; code/tests preserved byte-for-byte in active parent PR #365; source branch retained"
       }
     },
     "closed_pr_371": {
@@ -10636,7 +10674,8 @@
       "2026-12-02 Render recheck: the only Cirvanna service is cirvanna-catalog-staging-bpqz on the 2026-11-25 integration branch, deployed at 955c7d563144af2c40783992ae55d32221cc0606; main is 82 commits ahead, auto-deploy is off, allowlist is 0.0.0.0/0 and 24-hour metrics are empty.",
       "Main protection recheck: rulesets endpoint returned zero; branch protection endpoint returned 403 to the connected integration. Independent repository-admin verification is still required.",
       "All 23 release gates remain blocked (0 passed / 23 blocked); code CI is not provider-backed acceptance.",
-      "PR #389 exact-head CI completed 3/3 successfully after the atomic preflight and missing-group regression were added; no staging database mutation or credential configuration was performed."
+      "PR #389 exact-head CI completed 3/3 successfully after the atomic preflight and missing-group regression were added; no staging database mutation or credential configuration was performed.",
+      "PR #391 closed as duplicate after exact source/parent comparison: the authenticated live readiness helper and all five readiness test functions are already byte-for-byte present in PR #365, and the parent README already covers the same semantics. The original branch and three commit SHAs are preserved; no code was discarded."
     ]
   },
   "open_pr_commit_ledger": [
@@ -11310,6 +11349,37 @@
         }
       ],
       "review_reason": "Closed as duplicate only after byte-identical release-gates blob verification against active PR #388. Both commits' content is preserved in #388; no branch deletion."
+    },
+    {
+      "pr_number": 391,
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+      "ahead_by": 3,
+      "behind_by": 57,
+      "changed_paths": 3,
+      "pr_base_branch": "feat/visual-privacy-drafts-2026-11-28",
+      "pr_base_ahead_by": 3,
+      "pr_base_behind_by": 142,
+      "disposition": "closed_as_duplicate; functional content already preserved in active parent PR #365; source branch retained",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/391",
+      "unique_commits": [
+        {
+          "sha": "1b5cdbef917fbb715d85c8f2518e3c566325a393",
+          "message": "fix(vton): probe live authenticated upstream readiness",
+          "authored_at": "2026-12-01T17:38:59Z"
+        },
+        {
+          "sha": "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
+          "message": "test(vton): verify authenticated live dependency readiness",
+          "authored_at": "2026-12-01T17:39:22Z"
+        },
+        {
+          "sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+          "message": "docs(vton): define live dependency readiness semantics",
+          "authored_at": "2026-12-01T17:39:24Z"
+        }
+      ],
+      "review_reason": "The exact parent branch already contains the authenticated live dependency readiness helper and all five new readiness tests byte-for-byte; its README covers the same semantics. The source branch and original commit SHAs are retained; no unique runtime/test behavior was lost."
     }
   ],
   "pending_branch_commit_ledger": [
@@ -15953,32 +16023,6 @@
         }
       ],
       "review_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence."
-    },
-    {
-      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
-      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
-      "ahead_by": 3,
-      "behind_by": 57,
-      "changed_paths": 3,
-      "disposition": "pending_review_source_branch_preserved",
-      "unique_commits": [
-        {
-          "sha": "1b5cdbef917fbb715d85c8f2518e3c566325a393",
-          "message": "fix(vton): probe live authenticated upstream readiness",
-          "authored_at": "2026-12-01T17:38:59Z"
-        },
-        {
-          "sha": "bfcf4f7a397cfcc71b7c1068a18099b9e1fc0dc6",
-          "message": "test(vton): verify authenticated live dependency readiness",
-          "authored_at": "2026-12-01T17:39:22Z"
-        },
-        {
-          "sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
-          "message": "docs(vton): define live dependency readiness semantics",
-          "authored_at": "2026-12-01T17:39:24Z"
-        }
-      ],
-      "review_reason": "Readiness code is partially present in PR #365; its missing test fixture helper was ported in f37a9ce. Exact app/test/doc equivalence is still pending; keep this branch and do not merge wholesale."
     }
   ],
   "commit_ledger_summary": {
@@ -15989,17 +16033,17 @@
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
-    "pending_branches_with_sha_enumeration": 27,
-    "pending_branch_ahead_commits": 868,
-    "pending_branch_unique_commits": 787,
+    "pending_branches_with_sha_enumeration": 26,
+    "pending_branch_ahead_commits": 865,
+    "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
     "known_distinct_commits_across_open_closed_and_selected_pending": 961,
-    "pending_branch_dispositions_total": 123,
+    "pending_branch_dispositions_total": 122,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387, and 27 of 123 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 126 closed-unmerged PRs remain for commit-set reconciliation. PR #387's two commits are content-equivalent in #388 and preserved. The current PR #388 register-refresh commit is self-referential and is not embedded in its own ledger.",
+    "note": "Current SHA ledgers cover open PRs #365/#388/#389/#390, merged PRs #381/#385/#386, closed PRs #367/#371/#387/#391, and 26 of 122 pending branches. 96 pending branch commit sets remain for SHA enumeration; 103 of 127 closed-unmerged PRs remain for commit-set reconciliation. PR #391's three commits are preserved on its source branch and the equivalent code/tests are in PR #365.",
     "closed_pr_371_unique_commits": 1,
-    "closed_unmerged_prs_total": 126,
-    "closed_unmerged_prs_with_commit_sha_enumeration": 23,
+    "closed_unmerged_prs_total": 127,
+    "closed_unmerged_prs_with_commit_sha_enumeration": 24,
     "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
     "closed_unmerged_prs_missing_branch_association": 0,
     "merged_pr_381_unique_commits": 32,
@@ -16007,7 +16051,9 @@
     "merged_pr_385_unique_commits": 20,
     "closed_pr_387_unique_commits": 2,
     "closed_pr_387_content_preserved_in_pr_388": true,
-    "open_pr_commits_not_yet_enumerated": 1
+    "open_pr_commits_not_yet_enumerated": 1,
+    "closed_pr_391_unique_commits": 3,
+    "closed_pr_391_content_preserved_in_pr_365": true
   },
   "merged_pr_commit_ledger": [
     {
