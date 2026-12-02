@@ -64,7 +64,7 @@ The managed-PostgreSQL acceptance gate remains **BLOCKED**. The active staging p
 
 ## 2026-12-02 read-only refresh
 
-**Observed:** 2026-12-02 09:29 Africa/Nairobi.  
+**Observed:** during the 2026-12-02 morning execution block (Africa/Nairobi; exact minute not recorded).  
 **Canonical main at refresh:** `8bf550e4fbd9730cb54b654cb782e337800da3b5`.
 
 The connected provider was queried again directly; no credentials were requested or exposed.
