@@ -69,11 +69,15 @@ class MaxRequestBodyMiddleware:
         header_items=scope.get("headers",[])
         headers=dict(header_items)
         token=os.getenv("CVI_VTON_WORKER_TOKEN","")
+        try:
+            token_bytes=token.encode("ascii")
+        except UnicodeEncodeError:
+            token_bytes=b""
         authorization_values=[value for name,value in header_items if name.lower()==b"authorization"]
         if (
-            len(token)<32 or len(authorization_values)!=1
+            len(token_bytes)<32 or len(authorization_values)!=1
             or not authorization_values[0].startswith(b"Bearer ")
-            or not hmac.compare_digest(authorization_values[0][7:].decode("latin-1"),token)
+            or not hmac.compare_digest(authorization_values[0][7:],token_bytes)
         ):
             await self._reject(send,401,"unauthorized")
             return
