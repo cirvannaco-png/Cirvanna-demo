@@ -101,7 +101,7 @@ BEGIN
         ) AS v(login_role, app_role)
     LOOP
         EXECUTE format(
-            'CREATE ROLE %I LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
+            'CREATE ROLE %I NOLOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
             expected.login_role
         );
         EXECUTE format('GRANT %I TO %I WITH ADMIN FALSE, INHERIT TRUE, SET TRUE', expected.app_role, expected.login_role);
@@ -113,6 +113,14 @@ $provision$;
 \password cirvanna_identity_learning_login
 \password cirvanna_twin_registry_login
 \password cirvanna_bff_auth_login
+
+-- Only after all three interactive password prompts succeed, enable LOGIN atomically.
+-- If the operator is interrupted above, every created principal remains NOLOGIN.
+BEGIN;
+ALTER ROLE cirvanna_identity_learning_login LOGIN;
+ALTER ROLE cirvanna_twin_registry_login LOGIN;
+ALTER ROLE cirvanna_bff_auth_login LOGIN;
+COMMIT;
 
 -- Verify the resulting role attributes and inherited membership before exiting.
 SELECT r.rolname, r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
