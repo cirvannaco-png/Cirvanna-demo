@@ -58,6 +58,37 @@ BEGIN
             RAISE EXCEPTION 'Application group % is not a member of service group %',
                 expected.app_role, expected.service_role;
         END IF;
+
+        -- The app group must inherit exactly its named service group, and the
+        -- service group must not inherit any broader role. Otherwise a new
+        -- LOGIN could inherit privileges outside the reviewed service boundary.
+        IF (
+            SELECT count(*)
+            FROM pg_auth_members membership
+            WHERE membership.member = app_role.oid
+        ) <> 1 OR NOT EXISTS (
+            SELECT 1
+            FROM pg_auth_members membership
+            WHERE membership.member = app_role.oid
+              AND membership.roleid = service_role.oid
+              AND membership.inherit_option
+              AND membership.set_option
+              AND NOT membership.admin_option
+        ) THEN
+            RAISE EXCEPTION
+                'Application group % must inherit only its expected service group %',
+                expected.app_role, expected.service_role;
+        END IF;
+
+        IF EXISTS (
+            SELECT 1
+            FROM pg_auth_members membership
+            WHERE membership.member = service_role.oid
+        ) THEN
+            RAISE EXCEPTION
+                'Service privilege group % must not inherit another role',
+                expected.service_role;
+        END IF;
     END LOOP;
 
     -- Create principals and memberships in this same transaction. A failed
@@ -73,7 +104,7 @@ BEGIN
             'CREATE ROLE %I LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
             expected.login_role
         );
-        EXECUTE format('GRANT %I TO %I', expected.app_role, expected.login_role);
+        EXECUTE format('GRANT %I TO %I WITH ADMIN FALSE, INHERIT TRUE, SET TRUE', expected.app_role, expected.login_role);
     END LOOP;
 END
 $provision$;
@@ -86,7 +117,14 @@ $provision$;
 -- Verify the resulting role attributes and inherited membership before exiting.
 SELECT r.rolname, r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
        r.rolreplication, r.rolbypassrls,
-       pg_has_role(r.rolname, g.rolname, 'MEMBER') AS member_of_expected_group
+       pg_has_role(r.rolname, g.rolname, 'MEMBER') AS member_of_expected_group,
+       (SELECT count(*) FROM pg_auth_members membership
+        WHERE membership.member = r.oid) AS direct_membership_count,
+       (SELECT bool_and(NOT membership.admin_option
+                        AND membership.inherit_option
+                        AND membership.set_option)
+        FROM pg_auth_members membership
+        WHERE membership.member = r.oid) AS membership_options_safe
 FROM (VALUES
     ('cirvanna_identity_learning_login', 'identity_learning_app'),
     ('cirvanna_twin_registry_login', 'twin_registry_app'),
