@@ -563,23 +563,23 @@
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
           "state": "open",
           "draft": true,
-          "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-          "compare": "85 ahead / 0 behind",
-          "exact_head_workflows": "30/30 successful (code/contract only)",
+          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+          "compare": "86 ahead / 0 behind",
+          "exact_head_workflows": "pending on updated merge head",
           "independent_security_privacy_review": false,
           "provider_qualification": false,
-          "decision": "do not merge"
+          "decision": "keep draft; require exact-head CI, independent review and provider qualification"
         },
         {
           "number": 388,
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "state": "open",
           "draft": false,
-          "head_sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
-          "exact_head_workflows": "pending on latest reconciliation head",
+          "head_sha": "2d1fe6de1ef2db5e9f6d89fd2859dcd4daa24e5d",
+          "exact_head_workflows": "pending on latest self-updating head",
           "independent_review": false,
           "decision": "do not merge until exact-head CI and independent review",
-          "compare": "31 ahead / 0 behind"
+          "compare": "32 ahead / 0 behind"
         },
         {
           "number": 389,
@@ -597,11 +597,12 @@
           "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
           "state": "open",
           "draft": false,
-          "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
           "base": "feat/visual-privacy-drafts-2026-11-28",
-          "exact_head_workflows": "3/3 successful",
+          "exact_head_workflows": "pending on child merge head; prior 3/3 is not current",
           "independent_security_review": false,
-          "decision": "dependent hardening; do not merge separately"
+          "decision": "dependent child PR; do not merge separately",
+          "base_sha": "f7630bb8c23c82699cef0052561802fed95047c6"
         }
       ],
       "production_constraints": {
