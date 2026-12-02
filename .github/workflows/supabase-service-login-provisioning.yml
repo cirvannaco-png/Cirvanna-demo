@@ -1,0 +1,93 @@
+name: Supabase service LOGIN provisioning contracts
+
+on:
+  pull_request:
+    paths:
+      - "services/supabase-operations/**"
+      - "docs/operations/supabase-staging-service-login-provisioning.md"
+      - ".github/workflows/supabase-service-login-provisioning.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/supabase-operations/**"
+      - "docs/operations/supabase-staging-service-login-provisioning.md"
+      - ".github/workflows/supabase-service-login-provisioning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-role-provisioning:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: cirvanna_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cirvanna_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGPASSWORD: test-only
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGDATABASE: cirvanna_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the existing NOLOGIN privilege groups
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE identity_learning_service NOLOGIN;
+          CREATE ROLE identity_learning_app NOLOGIN;
+          GRANT identity_learning_service TO identity_learning_app;
+          CREATE ROLE twin_registry_service NOLOGIN;
+          CREATE ROLE twin_registry_app NOLOGIN;
+          GRANT twin_registry_service TO twin_registry_app;
+          CREATE ROLE cirvanna_bff_auth NOLOGIN;
+          CREATE ROLE cirvanna_bff_auth_app NOLOGIN;
+          GRANT cirvanna_bff_auth TO cirvanna_bff_auth_app;
+          SQL
+      - name: Execute provisioning DDL without interactive password prompts
+        run: |
+          sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1
+      - name: Assert least-privilege attributes and group memberships
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          DECLARE
+              expected record;
+              actual record;
+          BEGIN
+              FOR expected IN
+                  SELECT * FROM (VALUES
+                      ('cirvanna_identity_learning_login', 'identity_learning_app'),
+                      ('cirvanna_twin_registry_login', 'twin_registry_app'),
+                      ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+                  ) AS v(login_role, group_role)
+              LOOP
+                  SELECT * INTO actual FROM pg_roles WHERE rolname = expected.login_role;
+                  IF NOT FOUND OR NOT actual.rolcanlogin OR actual.rolsuper
+                     OR actual.rolcreatedb OR actual.rolcreaterole
+                     OR actual.rolreplication OR actual.rolbypassrls
+                     OR NOT pg_has_role(expected.login_role, expected.group_role, 'MEMBER') THEN
+                      RAISE EXCEPTION 'Least-privilege contract failed for %', expected.login_role;
+                  END IF;
+              END LOOP;
+          END
+          $assert$;
+          SQL
+      - name: Assert reruns fail closed instead of rotating credentials
+        run: |
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted pre-existing LOGIN roles" >&2
+            exit 1
+          fi
