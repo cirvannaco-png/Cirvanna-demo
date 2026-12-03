@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "services/supabase-operations/**"
+      - "scripts/ops/**"
+      - "tests/ops/**"
       - "docs/operations/supabase-staging-service-login-provisioning.md"
       - ".github/workflows/supabase-service-login-provisioning.yml"
   push:
