@@ -38,7 +38,8 @@
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
-        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
+        "docs/release/evidence/2026-12-02-midday-provider-blockers.md"
       ],
       "verified_commit": null
     },
@@ -104,7 +105,8 @@
       "owner_role": "Security/privacy owner",
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-staging-database-security-verification.md"
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-12-02-midday-provider-blockers.md"
       ],
       "verified_commit": null
     },
@@ -138,8 +140,10 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Product owner / risk approver",
-      "acceptance": "Each capability is labelled live, limited, unavailable, or deferred from actual evidence. Product owner signs off launch scope for FCI, safety, NPL/USI, CAL, DermalSight, Virtual Twin, Virtual Try-On, PNELLY, and all unresolved modules; no unsupported accuracy or production claims remain.",
-      "evidence_refs": [],
+      "acceptance": "Each capability is labelled live, limited, unavailable, or deferred from actual evidence. Product owner signs off launch scope for FCI, safety, NPL/USI, CAL, DermalSight, Virtual Twin, Virtual Try-On, PNELLY, and all unresolved modules; no unsupported accuracy or production claims remain.\n\nVirtual Try-On qualification (same fixed release ledger; no additional gate): The exact FASHN VTON 1.5 source, model revision, weight-file digests, runtime/dependency lock and complete transitive licence/provenance are recorded and approved for commercial use. The upstream FASHN Human Parser dependency inherits NVIDIA SegFormer Source Code License §3.3 (non-commercial research/evaluation only); the upstream pipeline imports and initializes it unconditionally and calls it on person and garment images even in flat-lay + segmentation_free mode. Flat-lay scope alone is therefore not commercially cleared. Obtain an explicit commercial grant or remove/replace the parser with a commercially cleared implementation and prove no parser package, weights or inference is loaded in the supported production path before enabling VTON. The intended initial scope is flat-lay garments only; no model-worn mode is enabled, and no VTON inference path is enabled until parser licensing is cleared or the parser is removed from the production runtime. A pinned GPU worker passes real inference, resource/load/latency/timeout and recovery tests on the production target. A rights-cleared, consented, participant-disjoint and blinded human evaluation measures garment identity/texture preservation, body/pose preservation, occlusion and artefact rates, category/device/skin-tone/body-shape subgroup failures, repeatability and abstention; synthetic/mock output and vendor claims do not count. Consent, Twin ownership, private source-asset authorization, output asset ownership, no-store behavior, short retention, deletion/revocation and CDN/cache non-publication are exercised end-to-end. Try-On remains a visual preview only: no fit, size or purchase recommendation is inferred without separately calibrated FCI evidence. The product contract must explicitly distinguish this 2D source-photo image-to-image preview from a true 3D Twin/mesh-based try-on; it must not be advertised as mesh-based or physically accurate. If the intended launch claim is Twin-mesh try-on, the renderer must consume an authorized, versioned Twin mesh plus a compatible garment representation and independently validate drape, occlusion and geometry. The current flat-lay FASHN pipeline alone cannot satisfy that 3D requirement.",
+      "evidence_refs": [
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+      ],
       "verified_commit": null
     },
     {
@@ -158,9 +162,10 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Security / privacy owner",
-      "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.",
+      "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.\n\nClick It visual matching qualification: Click It is evaluated as image-to-catalog-image product matching using rights-cleared, immutable catalog product/variant images and a frozen candidate snapshot; the current image-to-catalog-text FashionCLIP path is reported only as a separate baseline and is not called exact visual matching. The evaluation is preregistered and human-judged with product/source-cluster separation, duplicate/near-duplicate controls and representative market/category/device/lighting/capture subgroups. Report Recall@k, Precision@k, nDCG@k, MRR, top-1 exact-variant hit rate, no-match/abstention, false-positive cost and subgroup confidence intervals. Model, processor, image assets, runtime, catalog snapshot and qrels are digest-bound. Similarity scores are not probabilities until calibrated on a separate calibration split. Product details and merchant comparisons remain candidate-only until exact-variant CAL SHOW and current Commerce landed-cost checks succeed.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md"
+        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
       ],
       "verified_commit": null
     },
@@ -194,8 +199,10 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Twin / privacy / platform owner",
-      "acceptance": "Twin Registry is the sole persistent Twin metadata authority and is integrated with Identity Consent and Asset Service. Every create and authorization verifies exact subject, Twin resource, consent bundle/version/expiry, mesh asset and source-image assets. Asset bytes remain only in private Asset Service. A pinned licensed full-body mesh model and independently reviewed validation pipeline produce a signed release/report attestation. Managed PostgreSQL, Asset Service private object storage, consent expiry/revocation, asset deletion, restore/failure drills and exact-head integration tests are complete. No pose skeleton, mock attestation or registry metadata alone is described as a persistent or validated Twin.",
-      "evidence_refs": [],
+      "acceptance": "Twin Registry is the sole persistent Twin metadata authority and is integrated with Identity Consent and Asset Service. Every create and authorization verifies exact subject, Twin resource, consent bundle/version/expiry, mesh asset and source-image assets. Asset bytes remain only in private Asset Service. A pinned licensed full-body mesh model and independently reviewed validation pipeline produce a signed release/report attestation. Managed PostgreSQL, Asset Service private object storage, consent expiry/revocation, asset deletion, restore/failure drills and exact-head integration tests are complete. No pose skeleton, mock attestation or registry metadata alone is described as a persistent or validated Twin. The pilot also reports per-measurement error against trained anthropometrist/reference-scan ground truth, per-body-region surface error, scale and pose repeatability, coverage/rejection rates and subgroup confidence intervals across launch-market body shapes, skin tones, capture devices, lighting, occlusion and clothing. Appearance/likeness fidelity is evaluated separately from body geometry and measurement accuracy. The target measurement error (including any proposed 4% claim) is preregistered and cannot be asserted from pose landmarks, vendor claims or aggregate-only averages. Source-photo pixel leakage and deletion of every source/derived asset are independently tested.",
+      "evidence_refs": [
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+      ],
       "verified_commit": null
     },
     {
@@ -204,9 +211,10 @@
       "required": true,
       "status": "blocked",
       "owner_role": "Marketplace / Identity / Privacy / Decision owner",
-      "acceptance": "The same-origin BFF derives the subject from a verified Commerce session, records a short-lived resource-bound image_processing + look_it bundle in the canonical Identity Consent authority, verifies exact subject/bundle/resource/scopes/version/expiry, invokes PNELLY which independently re-verifies, and revokes the bundle after processing. If revocation fails, no search result is returned. Image bytes are not persisted in BFF/Xari/Vision. Look It returns only aggregate candidate counts and validated outfit-component descriptions; no product, merchant, price, stock or image details leave the retrieval path until CAL SHOW. Optional external outfit decomposition requires separately reviewed provider privacy/retention approval, pinned model/revision/report, and real staging verification. Click It remains independently disabled.",
+      "acceptance": "The same-origin BFF derives the subject from a verified Commerce session, records a short-lived resource-bound image_processing + look_it bundle in the canonical Identity Consent authority, verifies exact subject/bundle/resource/scopes/version/expiry, invokes PNELLY which independently re-verifies, and revokes every receipt after processing. The Vision processor requires a digest-pinned face detector and masks every detected face before quality analysis, embedding, retrieval or optional external outfit decomposition; unmasked buffers are destroyed before downstream processing. A photographed minor may be present only when an independent, resource-bound guardian-authority provider verifies the guardian, the applicable child product-discovery policy explicitly allows the purpose, and the photographed-person consent attestation is present. Missing, mismatched, expired or unavailable guardian/policy evidence rejects before image decoding. Every detected face, including a minor face, must be masked; detector uncertainty or mask failure fails closed. No face recognition, identity search, face embeddings, age estimation, identity matching, child Twin, or child behavioural personalization is permitted. Minor images are never publicly published or shared, even with guardian authorization. Look It remains distinct from Click It. If revocation fails, no search result is returned. Image bytes are not persisted in BFF/Xari/Vision. Look It returns only aggregate candidate counts and validated outfit-component descriptions; no product, merchant, price, stock or image details leave the retrieval path until CAL SHOW. Optional external outfit decomposition requires separately reviewed provider privacy/retention approval, pinned model/revision/report, and real staging verification. Click It remains independently disabled.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md"
+        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
       ],
       "verified_commit": null
     },
@@ -264,8 +272,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:28:03Z",
-    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "observed_at": "2026-12-02T20:33:00+03:00",
+    "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
     "fixed_denominator": 23,
     "passed_count": 0,
     "blocked_count": 23,
@@ -301,30 +309,71 @@
       },
       {
         "pr": 365,
-        "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-        "compare": "77 ahead / 0 behind; 136 paths",
-        "exact_head_ci": "24/24 successful",
-        "classification": "code/contract CI only; no licensed provider or real inference"
+        "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+        "compare": "85 ahead / 0 behind main; 136 changed paths",
+        "exact_head_ci": "24/24 GitHub Actions workflows successful",
+        "classification": "Code/contract, privacy/security and container-build CI only; no licensed provider qualification, real GPU inference, anatomical reconstruction or independent deletion verification."
+      },
+      {
+        "pr": 388,
+        "head_sha": "335f935d3ff17c2daee31a503a7a54616a85c7ec",
+        "compare": "23 ahead / 0 behind main; 3 documentation paths",
+        "exact_head_ci": "Architecture validation 1/1 successful on pre-update head; current ledger self-update requires fresh exact-head CI.",
+        "classification": "Branch/commit reconciliation and fixed-gate evidence only; no provider execution and no gate promotion."
+      },
+      {
+        "pr": 389,
+        "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
+        "compare": "13 ahead / 0 behind main; 4 paths",
+        "exact_head_ci": "3/3 successful: Architecture, Privacy Governance, Supabase service LOGIN provisioning contracts",
+        "classification": "Disposable PostgreSQL role-provisioning contract tests only; no Supabase staging DDL, credential creation or deployed service connection."
+      },
+      {
+        "pr": 390,
+        "head_sha": "4cf80943f733ce9288a764e1c2520acc18e6f448",
+        "compare": "5 ahead / 0 behind parent PR #365; 90 ahead / 0 behind main; 2 paths",
+        "exact_head_ci": "3/3 successful: worker-security, privacy-governance, build-images",
+        "classification": "ASGI bearer authentication rejects wrong, undersized, non-ASCII and duplicate Authorization credentials before multipart/body reads; no live GPU inference, model licensing or deployment."
+      },
+      {
+        "pr": 391,
+        "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+        "compare": "3 ahead / 142 behind parent PR #365; 3 paths",
+        "exact_head_ci": "not run; closed as duplicate after exact source/parent equivalence review",
+        "classification": "readiness helper and all five readiness test functions already present byte-for-byte in PR #365; source branch and SHAs preserved"
+      },
+      {
+        "pr": 322,
+        "head_sha": "8e51f37e44d1f515619c4207bf01fb84c8c29aa8",
+        "compare": "12 unique commits / 4 workflow paths; 382 behind main",
+        "exact_head_ci": "Historical exact-head CI passed 5/5; PR closed unmerged.",
+        "classification": "All four workflow restore changes are superseded by current main's PostgreSQL 17 restore tests. Main verifies Catalog migration 20261104_0002, Commerce 20261130_0017 plus CAL/manual-review audit immutability and role ownership, privacy consent/audit records, and Asset publication provenance/private defaults. This does not prove managed-provider PITR or production restore."
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 374,
-      "total_pull_requests": 349,
+      "remote_branches": 381,
+      "total_pull_requests": 356,
       "open_pull_requests": 4,
-      "pending_dispositions": 122,
-      "pending_branches_with_exact_commit_sha_sets": 26,
+      "pending_dispositions": 113,
+      "pending_branches_with_exact_commit_sha_sets": 17,
       "pending_branches_remaining_for_sha_enumeration": 96,
-      "pending_ahead_commits_enumerated": 865,
-      "pending_distinct_shas_enumerated": 784,
-      "open_pr_unique_commits": 138,
+      "pending_ahead_commits_enumerated": 839,
+      "pending_distinct_shas_enumerated": 758,
+      "open_pr_unique_commits": 126,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 930,
+      "known_distinct_shas": 984,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
-      "closed_unmerged_prs_total": 125,
-      "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103
+      "closed_unmerged_prs_total": 127,
+      "closed_unmerged_prs_with_commit_sha_enumeration": 24,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
+      "open_pr_commits_not_yet_enumerated": 1,
+      "pending_branch_commits_also_in_open_prs": 2,
+      "closed_unmerged_prs_missing_branch_association": 0,
+      "newly_dispositioned_branches": 1,
+      "superseded_by_active_pr": 1,
+      "pending_branch_dispositions": 113
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -338,13 +387,15 @@
           "auto_deploy": false,
           "branch": "integration/private-identity-age-evidence-2026-11-25",
           "latest_live_deploy_commit": "955c7d563144af2c40783992ae55d32221cc0606",
-          "main_ahead_of_deployed_commit": 25,
+          "main_ahead_of_deployed_commit": 82,
           "network_allowlist": "0.0.0.0/0",
-          "metrics_window_utc": "2026-11-30T17:10:00Z to 2026-12-01T17:10:00Z",
-          "metrics_24h": "no datapoints returned for http_request_count, http_latency, cpu_usage, memory_usage or instance_count"
+          "health_check_path": "/ready",
+          "url": "https://cirvanna-catalog-staging-bpqz.onrender.com",
+          "metrics_window_utc": "2026-12-01T16:50:00Z to 2026-12-02T16:50:00Z",
+          "metrics_24h": "live Render metrics query returned no datapoints for http_request_count, http_latency (p95), cpu_usage, memory_usage or instance_count."
         }
       ],
-      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Midas databases were not reused",
+      "cirvanna_managed_postgres": "none present in the inspected Cirvanna Render workspace; Supabase is the managed staging database",
       "supabase_staging": {
         "project": "cirvanna-staging",
         "project_id": "opmfudcofezmatqqsfho",
@@ -361,7 +412,7 @@
           "twin_registry": 5,
           "marketplace_bff": 1,
           "total": 23,
-          "main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+          "main_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
           "count_matches_staging": true
         },
         "private_schema_audit": {
@@ -413,16 +464,36 @@
           "critical": 0,
           "warning": 0,
           "info": 30,
-          "info_note": "unused-index advisories are not a reason to drop indexes without workload evidence"
+          "checks_complete": true,
+          "info_note": "30 informational unused-index notices; no warning or critical findings in the returned result."
         },
-        "verification": "read-only SQL metadata, role-membership, schema-privilege and RLS-policy inspection; no data rows queried",
+        "verification": "Live read-only Supabase project and PostgreSQL catalog query at 2026-12-02T16:50:45Z; no row data queried and no database mutation.",
         "limitations": [
-          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles are NOLOGIN.",
-          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified. The only inspected Render service is Catalog staging.",
-          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; the owner postgres can bypass RLS. Dedicated service LOGINs must be non-owner and non-BYPASSRLS.",
+          "No dedicated LOGIN principal exists for Identity Learning, Twin Registry or BFF Auth; all Cirvanna runtime group roles remain NOLOGIN.",
+          "No deployed Identity Learning, Twin Registry or BFF Auth service connection was verified; the inspected Cirvanna Render workspace has only the Catalog staging service.",
+          "FORCE ROW LEVEL SECURITY is false for all 16 private tables; postgres owns the tables and bypasses RLS. Runtime must use dedicated non-owner, non-BYPASSRLS LOGINs.",
           "No Supabase backup/restore drill or application-level service connection test was run.",
-          "No DDL, DML, role creation, credential changes or migration application occurred."
-        ]
+          "No DDL, DML, role creation, credential change, migration application or service-secret binding occurred."
+        ],
+        "latest_status_migration_recheck": {
+          "observed_at": "2026-12-02T16:50:45Z",
+          "project": "cirvanna-staging",
+          "region": "eu-central-1",
+          "status": "ACTIVE_HEALTHY",
+          "postgres_version": "17.12",
+          "applied_migrations": 23,
+          "latest_version": "20261125170001",
+          "latest_name": "bff_0001_auth_private_sessions",
+          "verification": "live read-only Supabase connector project and PostgreSQL catalog query",
+          "role_probe": {
+            "dedicated_login_count": 0,
+            "safe_nologin_group_count": 6,
+            "rls_tables": 16,
+            "force_rls_tables": 0,
+            "policies": 16
+          },
+          "mutations": "none"
+        }
       }
     },
     "provider_execution": {
@@ -432,12 +503,13 @@
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
       "paid_provisioning": "not authorized",
-      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
+      "supabase_staging": "Live read-only Supabase recheck at 2026-12-02T16:50:45Z: ACTIVE_HEALTHY, PostgreSQL 17.12, 23 migrations, six safe NOLOGIN group roles, zero dedicated LOGIN principals, 16/16 RLS-enabled private tables, 0 FORCE RLS and 16 policies. No DDL, DML, role creation, credentials, secret binding or service connection test.",
+      "render": "Live read-only Render inspection: one Cirvanna Catalog staging service on the 2026-11-25 integration branch, 82 commits behind main, auto-deploy off, 0.0.0.0/0 allowlist; 24-hour request/latency/CPU/memory/instance metrics returned no datapoints. No deployment or configuration mutation."
     },
     "main_protection": {
       "protected": false,
       "rulesets": 0,
-      "verification_note": "Rulesets API returned zero. Branch-protection endpoint returned 403 to the connected integration; prior audit recorded main as unprotected. Repository admin should reconfirm and enable required reviews/checks."
+      "verification_note": "GitHub rulesets endpoint returned zero. Main branch-protection endpoint returned 403 Resource not accessible by integration; repository administrator must independently confirm and enable required reviews/checks."
     },
     "independent_approved_reviews": 0,
     "external_provider_workstreams": {
@@ -450,7 +522,23 @@
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
-      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
+      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
+      "2026-12-02 live provider recheck: Supabase staging remains ACTIVE_HEALTHY with 23 migrations, 16/16 private tables under RLS and no dedicated LOGIN roles; no DDL or credentials changed. Render Catalog staging remains on an old integration branch 82 commits behind main, auto-deploy off, allowlist 0.0.0.0/0 and no 24-hour metrics datapoints.",
+      "All 23 gates remain blocked. Exact-head CI for PR #389 is 3/3 and for PR #390 is 3/3; these are code/contract checks only and do not satisfy provider acceptance.",
+      "Main branch protection could not be verified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration.",
+      "2026-12-02 inventory update: 379 branches, 354 PRs (4 open; 127 closed-unmerged), 122 pending branch dispositions, 26 pending branch SHA sets enumerated and 96 remaining. 24 of 127 closed-unmerged PR commit sets are SHA-enumerated; 103 remain.",
+      "PR #388 exact-head Architecture validation passed 1/1 on 1da3cff0f68d70fadf19bdfde0facd7eab9148e2. PR #389 and #390 exact-head CI each passed 3/3; PR #365 passed 24/24. These are code/contract checks, not provider acceptance.",
+      "PR #391 was closed as a duplicate after confirming its readiness helper and five readiness tests are already present byte-for-byte in PR #365; its source branch and three commit SHAs remain preserved.",
+      "2026-12-02 midday execution: the complete live branch inventory returned 379 refs and exactly matched the 379 branch names in the register. GitHub returned 354 pull requests (4 open, 223 merged, 127 closed-unmerged). Canonical main remained 8bf550e4fbd9730cb54b654cb782e337800da3b5. Open PRs #365/#388/#389/#390 remain based on main or the declared #365 parent; no merge or rebase was performed.",
+      "PR #390 was hardened on its dependent branch: bearer credentials are validated as ASCII bytes, malformed non-ASCII configuration and duplicate Authorization headers fail closed before request-body reads. Latest head 94cb6fe4b23995817d37a173b39ed82b5eddd51e has 2/3 hosted checks passed and build-images in progress. The previous head passed 3/3; neither result is provider or GPU-inference acceptance.",
+      "Branch disposition review: infra/postgres-restore-drill-ci-2026-11-23 (PR #322; 12 unique commits, 4 workflow paths, 382 behind main) is superseded by current main's PostgreSQL 17 dump/restore checks across Catalog, Commerce, Privacy Governance and Asset. Main has newer migration heads and stronger CAL/manual-review immutability, role-ownership and private-default assertions. All 12 source SHAs are recorded; branch and PR remain preserved, no cherry-pick or deletion.",
+      "Branch disposition review: audit/acceptance-ledger-23gate-2026-12-01-evening has four commits / two documentation paths. Its two post-PR #387 commits retain a stale 376-branch / 350-PR / 2-open snapshot; newer PR #388 carries 379 branches / 354 PRs / 4 open and the same fixed 23 blocked gates. The source branch is preserved and classified as superseded by active PR #388; its two post-close SHAs are separately enumerated.",
+      "Supabase status and migration listing were rechecked read-only at 2026-12-02T09:43:02Z: cirvanna-staging remains ACTIVE_HEALTHY in Frankfurt on PostgreSQL 17.12 with 23 migrations, latest 20261125170001. No staging or production mutation, credential creation, service-secret binding, paid provisioning, deployment, live payment or GPU inference occurred.",
+      "All 23 release gates remain blocked. CI and disposable PostgreSQL restore tests are code validation only. Main protection remains unverified: rulesets returned zero and the branch-protection endpoint returned 403 to the connected integration; independent approved reviews remain zero.",
+      "2026-12-02 evening: exact branch inventory 379/379 names matches register; PR inventory 354 (4 open, 223 merged, 127 closed-unmerged). Corrected three stale branch-head records and enumerated all four commits on the superseded acceptance-ledger branch; its post-close audit snapshots are superseded by PR #388's newer inventory while all 23 gate acceptance criteria remain unchanged.",
+      "2026-12-02 evening exact-head CI: #365 24/24 GitHub Actions workflows, #388 pre-update head Architecture 1/1, #389 3/3, #390 3/3. These are code/contract checks only; no release gate moved.",
+      "2026-12-02 evening live provider evidence: Supabase staging ACTIVE_HEALTHY with 23 migrations, 6 safe NOLOGIN groups, 0 dedicated LOGINs, 16/16 RLS tables, 0 FORCE RLS, 16 policies; 30 info-only advisor notices. Render Catalog staging is 82 commits behind main with auto-deploy off, public 0.0.0.0/0 allowlist and no 24-hour metrics datapoints. No provider mutation, deployment, GPU inference, or payment.",
+      "No independent approved review exists on open PRs #365, #388, #389 or #390. #390 remains dependent on #365. All 23 gates remain blocked."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -527,6 +615,44 @@
       },
       "independent_approved_reviews": 0,
       "release_boundary": "CI and documentation are not production acceptance; do not promote any release gate"
+    },
+    "closed_unmerged_pr_reconciliation": {
+      "total": 127,
+      "commit_sets_enumerated": 24,
+      "commit_sets_remaining": 103,
+      "missing_branch_association": 0
+    },
+    "repository_inventory_refresh": {
+      "observed_at": "2026-12-03T07:12:00+03:00",
+      "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "branches": 381,
+      "pull_requests": 356,
+      "open_pull_requests": 4,
+      "merged_pull_requests": 225,
+      "closed_unmerged_pull_requests": 127,
+      "non_pr_issues": {
+        "total": 18,
+        "open": 17,
+        "closed": 1
+      },
+      "new_branch": {
+        "name": "docs/release-ledger-refresh-2026-12-02-evening",
+        "head_sha": "c2b87979dcbd51871623044c7429fef6baecc613",
+        "disposition": "incorporated_into_main",
+        "tree_sha": "4d22a4ca5c9fb217b623c574daf3c3c278401106",
+        "reason": "Exact full-tree equivalence with current main; source branch retained."
+      },
+      "acceptance": {
+        "fixed_denominator": 23,
+        "passed": 0,
+        "blocked": 23,
+        "gate_movement": "none"
+      },
+      "notes": [
+        "Live branch pagination completed: 381 unique refs; the prior 380-row register omitted docs/release-ledger-refresh-2026-12-02-evening.",
+        "The missing branch head has the same full tree SHA as current main; no unique content is missing from main.",
+        "Provider observations are historical and were not refreshed in this repository-only inventory run."
+      ]
     }
   }
 }
