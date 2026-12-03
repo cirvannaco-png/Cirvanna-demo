@@ -359,9 +359,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 126,
+      "open_pr_unique_commits": 154,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 984,
+      "known_distinct_shas": 1016,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -546,8 +546,8 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-02T22:15:00+03:00",
-      "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
+      "observed_at": "2026-12-03T07:12:00+03:00",
+      "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
       "fixed_denominator": 23,
       "passed_count": 0,
       "blocked_count": 23,
@@ -558,31 +558,29 @@
           "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
           "state": "open",
           "draft": true,
-          "compare": "86 ahead / 0 behind main",
-          "exact_head_workflows": "24/24 successful",
+          "compare": "86 ahead / 2 behind main",
+          "exact_head_workflows": "30/30 successful check runs",
           "independent_review": false,
           "provider_qualification": false,
-          "decision": "hold; Click It remains disabled"
+          "decision": "keep draft; independent privacy/security review and real provider qualification required"
         },
         {
           "number": 388,
-          "head_sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3",
+          "head_sha": "e441ac0c95af907dc3069fdaa06a7c28bd84ff26",
           "state": "open",
           "draft": false,
-          "compare": "40 ahead / 0 behind main",
-          "changed_paths": 3,
-          "exact_head_workflows": "Architecture 1/1 successful",
+          "compare": "42 ahead / 0 behind main",
+          "exact_head_workflows": "Architecture validation in progress on exact merge head",
           "independent_review": false,
-          "decision": "hold; audit evidence needs independent verification"
+          "decision": "hold; exact-head Architecture CI and independent review required"
         },
         {
           "number": 389,
-          "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+          "head_sha": "9bd2d795ba5e5ab6c1f2892bcd4481c730aed1c3",
           "state": "open",
           "draft": false,
-          "compare": "19 ahead / 0 behind main",
-          "changed_paths": 4,
-          "exact_head_workflows": "3/3 successful: PostgreSQL provisioning contracts, Privacy Governance, Architecture",
+          "compare": "20 ahead / 0 behind main",
+          "exact_head_workflows": "3/3 successful: PostgreSQL role provisioning, Architecture, Privacy Governance",
           "independent_review": false,
           "decision": "hold pending independent security review and authorized staging execution"
         },
@@ -591,30 +589,21 @@
           "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
           "state": "open",
           "draft": false,
-          "base_pr": 365,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
           "compare": "6 ahead / 0 behind parent #365",
           "exact_head_workflows": "3/3 successful: worker security, Privacy Governance, container build",
           "independent_review": false,
           "decision": "dependent on #365; do not merge independently"
         }
       ],
-      "merged_documentation": {
-        "pr": 392,
-        "merge_commit": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
-        "scope": "release evidence ledger refresh only",
-        "exact_head_check_runs": "none visible before merge; no code or runtime behavior changed"
-      },
-      "provider_state": {
-        "supabase_staging": "Previously read-only verified ACTIVE_HEALTHY, PostgreSQL 17.12, 23 migrations; no dedicated service LOGINs or service connections",
-        "staging_mutation": "none",
-        "credentials_or_secrets_created": "none",
-        "gpu_inference": "none",
-        "production_deployment": "none",
-        "paid_provisioning": "none",
-        "live_payment_or_shopify_mutation": "none"
-      },
       "independent_approved_reviews": 0,
-      "release_boundary": "CI and documentation are not production acceptance; do not promote any release gate"
+      "production_constraints": {
+        "click_it": "disabled",
+        "visual_models": "no qualified production checkpoint or real GPU inference",
+        "no_production_deployment": true,
+        "no_paid_provisioning": true,
+        "no_live_provider_mutation": true
+      }
     },
     "closed_unmerged_pr_reconciliation": {
       "total": 127,
@@ -652,7 +641,14 @@
         "Live branch pagination completed: 381 unique refs; the prior 380-row register omitted docs/release-ledger-refresh-2026-12-02-evening.",
         "The missing branch head has the same full tree SHA as current main; no unique content is missing from main.",
         "Provider observations are historical and were not refreshed in this repository-only inventory run."
-      ]
+      ],
+      "open_pr_commit_reconciliation": {
+        "open_pr_ahead_commits": 155,
+        "open_pr_unique_commits": 154,
+        "duplicates": 0,
+        "current_self_updating_head_excluded": 1,
+        "known_distinct_commits_across_open_closed_and_selected_pending": 1016
+      }
     }
   }
 }
