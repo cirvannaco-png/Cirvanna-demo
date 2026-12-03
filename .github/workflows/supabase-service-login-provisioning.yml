@@ -1,0 +1,217 @@
+name: Supabase service LOGIN provisioning contracts
+
+on:
+  pull_request:
+    paths:
+      - "services/supabase-operations/**"
+      - "docs/operations/supabase-staging-service-login-provisioning.md"
+      - ".github/workflows/supabase-service-login-provisioning.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/supabase-operations/**"
+      - "docs/operations/supabase-staging-service-login-provisioning.md"
+      - ".github/workflows/supabase-service-login-provisioning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-role-provisioning:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: cirvanna_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cirvanna_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGPASSWORD: test-only
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGDATABASE: cirvanna_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create an intentionally incomplete NOLOGIN group set
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE identity_learning_service NOLOGIN;
+          CREATE ROLE identity_learning_app NOLOGIN;
+          GRANT identity_learning_service TO identity_learning_app;
+          CREATE ROLE twin_registry_service NOLOGIN;
+          CREATE ROLE twin_registry_app NOLOGIN;
+          GRANT twin_registry_service TO twin_registry_app;
+          SQL
+      - name: Assert missing application group fails before any LOGIN role is created
+        run: |
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted a missing application group" >&2
+            exit 1
+          fi
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )
+              ) THEN
+                  RAISE EXCEPTION 'Incomplete group preflight left LOGIN roles behind';
+              END IF;
+          END
+          $assert$;
+          SQL
+      - name: Complete the NOLOGIN privilege group set
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE cirvanna_bff_auth NOLOGIN;
+          CREATE ROLE cirvanna_bff_auth_app NOLOGIN;
+          GRANT cirvanna_bff_auth TO cirvanna_bff_auth_app;
+          SQL
+      - name: Prove interruption before password completion leaves all principals NOLOGIN
+        run: |
+          awk '/^-- Only after all three interactive password prompts succeed/ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
+            | sed '/^\\password /d' \
+            | psql -X --set=ON_ERROR_STOP=1
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF (SELECT count(*) FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )) <> 3 THEN
+                  RAISE EXCEPTION 'Interrupted setup did not create all expected principals';
+              END IF;
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  ) AND rolcanlogin
+              ) THEN
+                  RAISE EXCEPTION 'Interrupted password setup left a LOGIN-enabled principal';
+              END IF;
+          END
+          $assert$;
+          DROP ROLE cirvanna_identity_learning_login;
+          DROP ROLE cirvanna_twin_registry_login;
+          DROP ROLE cirvanna_bff_auth_login;
+          SQL
+      - name: Reject unexpected application-group membership before provisioning
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          GRANT pg_read_all_data TO identity_learning_app;
+          SQL
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted a broad application-group membership" >&2
+            exit 1
+          fi
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )
+              ) THEN
+                  RAISE EXCEPTION 'Unsafe app-group membership left LOGIN roles behind';
+              END IF;
+          END
+          $assert$;
+          REVOKE pg_read_all_data FROM identity_learning_app;
+          SQL
+      - name: Reject unexpected service-group membership before provisioning
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          GRANT pg_monitor TO twin_registry_service;
+          SQL
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted a broad service-group membership" >&2
+            exit 1
+          fi
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          BEGIN
+              IF EXISTS (
+                  SELECT 1 FROM pg_roles
+                  WHERE rolname IN (
+                      'cirvanna_identity_learning_login',
+                      'cirvanna_twin_registry_login',
+                      'cirvanna_bff_auth_login'
+                  )
+              ) THEN
+                  RAISE EXCEPTION 'Unsafe service-group membership left LOGIN roles behind';
+              END IF;
+          END
+          $assert$;
+          REVOKE pg_monitor FROM twin_registry_service;
+          SQL
+      - name: Execute provisioning DDL without interactive password prompts
+        run: |
+          sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1
+      - name: Assert least-privilege attributes and group memberships
+        run: |
+          psql -X --set=ON_ERROR_STOP=1 <<'SQL'
+          DO $assert$
+          DECLARE
+              expected record;
+              actual record;
+          BEGIN
+              FOR expected IN
+                  SELECT * FROM (VALUES
+                      ('cirvanna_identity_learning_login', 'identity_learning_app'),
+                      ('cirvanna_twin_registry_login', 'twin_registry_app'),
+                      ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+                  ) AS v(login_role, group_role)
+              LOOP
+                  SELECT * INTO actual FROM pg_roles WHERE rolname = expected.login_role;
+                  IF NOT FOUND THEN
+                      RAISE EXCEPTION 'Expected LOGIN role is missing: %', expected.login_role;
+                  END IF;
+                  IF NOT actual.rolcanlogin OR actual.rolsuper
+                     OR actual.rolcreatedb OR actual.rolcreaterole
+                     OR actual.rolreplication OR actual.rolbypassrls
+                     OR NOT actual.rolinherit
+                     OR NOT pg_has_role(expected.login_role, expected.group_role, 'MEMBER')
+                     OR (SELECT count(*) FROM pg_auth_members m WHERE m.member = actual.oid) <> 1
+                     OR NOT EXISTS (
+                         SELECT 1 FROM pg_auth_members m
+                         WHERE m.member = actual.oid
+                           AND m.roleid = (SELECT oid FROM pg_roles WHERE rolname = expected.group_role)
+                           AND NOT m.admin_option AND m.inherit_option AND m.set_option
+                     ) THEN
+                      RAISE EXCEPTION 'Least-privilege contract failed for %', expected.login_role;
+                  END IF;
+              END LOOP;
+          END
+          $assert$;
+          SQL
+      - name: Assert reruns fail closed instead of rotating credentials
+        run: |
+          if sed '/^\\password /d' services/supabase-operations/provision-staging-service-logins.sql \
+            | psql -X --set=ON_ERROR_STOP=1; then
+            echo "Provisioning unexpectedly accepted pre-existing LOGIN roles" >&2
+            exit 1
+          fi
