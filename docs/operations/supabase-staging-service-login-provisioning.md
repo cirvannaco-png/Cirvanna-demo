@@ -48,3 +48,13 @@ If the script is interrupted after role creation or during password entry, all n
 ## Security and acceptance boundary
 
 This runbook is not evidence that provisioning has occurred. No credential is created by CI, and no provider mutation is performed by this change. The database gate remains blocked until an authorized operator executes the procedure, verifies positive and negative access as each principal, binds secrets to deployed services, and records exact deployment and restore evidence. RLS enabled on tables does not make an owner or BYPASSRLS connection safe; the runtime must use these dedicated non-owner, non-BYPASSRLS principals.
+
+## Executable target identity guard
+
+Before any database mutation, retrieve the connection URI from the approved secret manager into `STAGING_DATABASE_URL` without echoing it. Set `CIRVANNA_EXPECTED_SUPABASE_PROJECT_REF=opmfudcofezmatqqsfho` explicitly and run:
+
+```sh
+python3 scripts/ops/provision_supabase_staging_logins.py
+```
+
+The wrapper is hard-bound to the Cirvanna staging project. It rejects a missing or incorrect expected project ref, any host other than `db.opmfudcofezmatqqsfho.supabase.co`, a database other than `postgres`, missing credentials, and connections without `sslmode=require` or `verify-full`. It removes the URI variable before starting `psql`, supplies libpq connection fields through the child environment, and never prints the URI or password. Do not reuse this wrapper for another environment. This executable check supplements, and does not replace, independent review and operator authorization.
