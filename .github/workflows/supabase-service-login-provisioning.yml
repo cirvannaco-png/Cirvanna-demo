@@ -215,3 +215,6 @@ jobs:
             echo "Provisioning unexpectedly accepted pre-existing LOGIN roles" >&2
             exit 1
           fi
+
+      - name: Verify guarded Supabase target selection fails closed
+        run: python3 -m unittest discover -s tests/ops -p 'test_supabase_target_guard.py' -v
