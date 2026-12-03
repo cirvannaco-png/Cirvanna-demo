@@ -54,5 +54,37 @@ class SupabaseTargetGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected database"):
             MODULE.connection_environment(env)
 
+    def test_rejects_nonstandard_port(self):
+        env = self.valid_env()
+        env["STAGING_DATABASE_URL"] = env["STAGING_DATABASE_URL"].replace(
+            ":5432/", ":6543/"
+        )
+        with self.assertRaisesRegex(ValueError, "port 5432"):
+            MODULE.connection_environment(env)
+
+    def test_rejects_duplicate_tls_parameters(self):
+        env = self.valid_env()
+        env["STAGING_DATABASE_URL"] += "&sslmode=require"
+        with self.assertRaisesRegex(ValueError, "exactly one explicit TLS mode"):
+            MODULE.connection_environment(env)
+
+    def test_rejects_unreviewed_connection_options(self):
+        env = self.valid_env()
+        env["STAGING_DATABASE_URL"] += "&hostaddr=192.0.2.10"
+        with self.assertRaisesRegex(ValueError, "exactly one explicit TLS mode"):
+            MODULE.connection_environment(env)
+
+    def test_removes_libpq_host_and_service_overrides(self):
+        env = self.valid_env()
+        env.update({
+            "PGHOSTADDR": "192.0.2.10",
+            "PGSERVICE": "production",
+            "PGSERVICEFILE": "/tmp/production-service.conf",
+        })
+        guarded = MODULE.connection_environment(env)
+        for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE"):
+            self.assertNotIn(key, guarded)
+        self.assertEqual(guarded["PGHOST"], MODULE.EXPECTED_DATABASE_HOST)
+
 if __name__ == "__main__":
     unittest.main()

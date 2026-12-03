@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 EXPECTED_PROJECT_REF = "opmfudcofezmatqqsfho"
 EXPECTED_DATABASE_HOST = f"db.{EXPECTED_PROJECT_REF}.supabase.co"
@@ -22,18 +22,27 @@ def connection_environment(environ: dict[str, str]) -> dict[str, str]:
         raise ValueError("database URL host does not match the approved staging project")
     if parsed.path != "/postgres" or not parsed.username or not parsed.password or parsed.fragment:
         raise ValueError("database URL must contain the expected database and operator credentials")
-    options = dict(item.split("=", 1) for item in parsed.query.split("&") if "=" in item)
-    if options.get("sslmode") not in ("require", "verify-full"):
-        raise ValueError("database connection must explicitly require TLS")
+    if parsed.port not in (None, 5432):
+        raise ValueError("database connection must use the direct PostgreSQL port 5432")
+    try:
+        options = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
+    except ValueError as exc:
+        raise ValueError("database URL contains malformed connection options") from exc
+    if len(options) != 1 or options[0][0] != "sslmode" or options[0][1] not in ("require", "verify-full"):
+        raise ValueError("database connection must contain exactly one explicit TLS mode")
     env = dict(environ)
     env.pop("STAGING_DATABASE_URL", None)
+    # libpq's PGHOSTADDR bypasses DNS resolution of the pinned PGHOST. Service
+    # files can also inject alternate connection parameters. Never inherit either.
+    for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE"):
+        env.pop(key, None)
     env.update({
         "PGHOST": EXPECTED_DATABASE_HOST,
         "PGPORT": str(parsed.port or 5432),
         "PGDATABASE": "postgres",
         "PGUSER": unquote(parsed.username),
         "PGPASSWORD": unquote(parsed.password),
-        "PGSSLMODE": options["sslmode"],
+        "PGSSLMODE": options[0][1],
     })
     return env
 
