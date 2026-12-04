@@ -33,7 +33,7 @@
       "id": "REL-03",
       "name": "Managed database migrations and restore",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Database/reliability owner",
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
       "evidence_refs": [
@@ -41,7 +41,8 @@
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
         "docs/release/evidence/2026-12-02-midday-provider-blockers.md",
         "docs/release/evidence/2026-12-03-evening-staging-target-guard.md",
-        "docs/release/evidence/2026-12-04-evening-supabase-readonly-verification.md"
+        "docs/release/evidence/2026-12-04-evening-supabase-readonly-verification.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
       ],
       "verified_commit": null
     },
@@ -93,24 +94,27 @@
       "id": "REL-08",
       "name": "Independent safety and calibrated FCI providers",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Model/evidence validation owner",
       "acceptance": "Real safety and FCI providers are independently validated with representative evaluation corpora, signed reports, pinned model/report hashes, scope/freshness checks, calibration and subgroup analysis, drift policy, and provider failure tests. Mocked PASS fixtures do not count.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394"
+      ],
       "verified_commit": null
     },
     {
       "id": "REL-09",
       "name": "Security, privacy, consent, and deletion",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Security/privacy owner",
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-12-02-midday-provider-blockers.md",
         "docs/release/evidence/2026-12-03-evening-staging-target-guard.md",
-        "docs/release/evidence/2026-12-04-evening-supabase-readonly-verification.md"
+        "docs/release/evidence/2026-12-04-evening-supabase-readonly-verification.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
       ],
       "verified_commit": null
     },
@@ -164,12 +168,13 @@
       "id": "REL-14",
       "name": "Click It privacy, rights and child safeguards",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Security / privacy owner",
       "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.\n\nClick It visual matching qualification: Click It is evaluated as image-to-catalog-image product matching using rights-cleared, immutable catalog product/variant images and a frozen candidate snapshot; the current image-to-catalog-text FashionCLIP path is reported only as a separate baseline and is not called exact visual matching. The evaluation is preregistered and human-judged with product/source-cluster separation, duplicate/near-duplicate controls and representative market/category/device/lighting/capture subgroups. Report Recall@k, Precision@k, nDCG@k, MRR, top-1 exact-variant hit rate, no-match/abstention, false-positive cost and subgroup confidence intervals. Model, processor, image assets, runtime, catalog snapshot and qrels are digest-bound. Similarity scores are not probabilities until calibrated on a separate calibration split. Product details and merchant comparisons remain candidate-only until exact-variant CAL SHOW and current Commerce landed-cost checks succeed.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
-        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
       ],
       "verified_commit": null
     },
@@ -201,11 +206,12 @@
       "id": "REL-17",
       "name": "Persistent Twin identity, consent, assets and validated representation",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Twin / privacy / platform owner",
       "acceptance": "Twin Registry is the sole persistent Twin metadata authority and is integrated with Identity Consent and Asset Service. Every create and authorization verifies exact subject, Twin resource, consent bundle/version/expiry, mesh asset and source-image assets. Asset bytes remain only in private Asset Service. A pinned licensed full-body mesh model and independently reviewed validation pipeline produce a signed release/report attestation. Managed PostgreSQL, Asset Service private object storage, consent expiry/revocation, asset deletion, restore/failure drills and exact-head integration tests are complete. No pose skeleton, mock attestation or registry metadata alone is described as a persistent or validated Twin. The pilot also reports per-measurement error against trained anthropometrist/reference-scan ground truth, per-body-region surface error, scale and pose repeatability, coverage/rejection rates and subgroup confidence intervals across launch-market body shapes, skin tones, capture devices, lighting, occlusion and clothing. Appearance/likeness fidelity is evaluated separately from body geometry and measurement accuracy. The target measurement error (including any proposed 4% claim) is preregistered and cannot be asserted from pose landmarks, vendor claims or aggregate-only averages. Source-photo pixel leakage and deletion of every source/derived asset are independently tested.",
       "evidence_refs": [
-        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
       ],
       "verified_commit": null
     },
@@ -213,12 +219,13 @@
       "id": "REL-18",
       "name": "PNELLY Look It consent-bound image search",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Marketplace / Identity / Privacy / Decision owner",
       "acceptance": "The same-origin BFF derives the subject from a verified Commerce session, records a short-lived resource-bound image_processing + look_it bundle in the canonical Identity Consent authority, verifies exact subject/bundle/resource/scopes/version/expiry, invokes PNELLY which independently re-verifies, and revokes every receipt after processing. The Vision processor requires a digest-pinned face detector and masks every detected face before quality analysis, embedding, retrieval or optional external outfit decomposition; unmasked buffers are destroyed before downstream processing. A photographed minor may be present only when an independent, resource-bound guardian-authority provider verifies the guardian, the applicable child product-discovery policy explicitly allows the purpose, and the photographed-person consent attestation is present. Missing, mismatched, expired or unavailable guardian/policy evidence rejects before image decoding. Every detected face, including a minor face, must be masked; detector uncertainty or mask failure fails closed. No face recognition, identity search, face embeddings, age estimation, identity matching, child Twin, or child behavioural personalization is permitted. Minor images are never publicly published or shared, even with guardian authorization. Look It remains distinct from Click It. If revocation fails, no search result is returned. Image bytes are not persisted in BFF/Xari/Vision. Look It returns only aggregate candidate counts and validated outfit-component descriptions; no product, merchant, price, stock or image details leave the retrieval path until CAL SHOW. Optional external outfit decomposition requires separately reviewed provider privacy/retention approval, pinned model/revision/report, and real staging verification. Click It remains independently disabled.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
-        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md"
+        "docs/release/visual-capabilities-qualification-plan-2026-11-27.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
       ],
       "verified_commit": null
     },
@@ -246,11 +253,12 @@
       "id": "REL-21",
       "name": "PNELLY conversational discovery and integrated wardrobe loop",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Product / recommendation / identity owner",
       "acceptance": "Authenticated conversational discovery uses the active subject's wardrobe and only consented style-learning/profile signals, with current user-provided or trusted context, bounded conversation state, explicit reset/export/deletion and no cross-user memory. PNELLY's three daily looks are sourced from active wardrobe items and persistent rotation state; Complementer remains a separately authenticated advisory and cannot grant product authority. Catalog/Commerce candidates are surfaced only after CAL SHOW and CIL rights/evidence approval. Explicit look/item feedback reaches the appropriate consented Identity Learning/NPL path, and only explicit, receipt-bound suitability reports enter the CIL cohort pipeline.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-pnelly-wardrobe-code-integration.md"
+        "docs/release/evidence/2026-11-26-pnelly-wardrobe-code-integration.md",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
       ],
       "verified_commit": null
     },
@@ -276,15 +284,16 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-04T06:30:00+03:00",
+    "observed_at": "2026-12-04T18:54:38.990Z",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "fixed_denominator": 23,
     "passed_count": 0,
-    "blocked_count": 23,
+    "blocked_count": 16,
     "gate_status_counts": {
-      "blocked": 23
+      "blocked": 16,
+      "in_progress": 7
     },
-    "gate_movement": "none",
+    "gate_movement": "Seven gates moved from blocked to in_progress to reflect active, reviewable engineering work; no acceptance gate passed and release remains blocked.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -312,25 +321,11 @@
         "classification": "audit documentation only; the next Supabase evidence commit will require fresh CI"
       },
       {
-        "pr": 365,
-        "head_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
-        "compare": "85 ahead / 0 behind main; 136 changed paths",
-        "exact_head_ci": "24/24 GitHub Actions workflows successful",
-        "classification": "Code/contract, privacy/security and container-build CI only; no licensed provider qualification, real GPU inference, anatomical reconstruction or independent deletion verification."
-      },
-      {
         "pr": 388,
         "head_sha": "335f935d3ff17c2daee31a503a7a54616a85c7ec",
         "compare": "23 ahead / 0 behind main; 3 documentation paths",
         "exact_head_ci": "Architecture validation 1/1 successful on pre-update head; current ledger self-update requires fresh exact-head CI.",
         "classification": "Branch/commit reconciliation and fixed-gate evidence only; no provider execution and no gate promotion."
-      },
-      {
-        "pr": 389,
-        "head_sha": "699de0608d711523f676d4f2f1cdfe372c928bcd",
-        "compare": "13 ahead / 0 behind main; 4 paths",
-        "exact_head_ci": "3/3 successful: Architecture, Privacy Governance, Supabase service LOGIN provisioning contracts",
-        "classification": "Disposable PostgreSQL role-provisioning contract tests only; no Supabase staging DDL, credential creation or deployed service connection."
       },
       {
         "pr": 390,
@@ -355,11 +350,25 @@
       },
       {
         "pr": 389,
-        "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
-        "compare": "28 ahead / 0 behind main; six changed paths in main comparison",
-        "local_tests": "10/10 target-guard unittest cases passed",
-        "exact_head_ci": "3/3 successful: Architecture run 47258415430; Supabase service LOGIN provisioning contracts run 47258415549; Privacy Governance run 47258415563",
-        "classification": "verified TLS hostname validation and libpq environment sanitization only; no Supabase staging DDL, role creation, credential generation, secret binding, deployed service connection or database mutation"
+        "head_sha": "14d4f920276715649e00a71094f0a41c7cddf010",
+        "compare": "30 ahead / 0 behind main",
+        "exact_head_ci": "Architecture and PostgreSQL provisioning contracts 2/2 successful; Privacy Governance in progress",
+        "local_tests": "10/10 Supabase target-guard unit tests; compileall and diff check passed",
+        "classification": "guard hardening only; no managed staging mutation, role creation, secret binding, deployed service connection or restore evidence"
+      },
+      {
+        "pr": 365,
+        "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+        "compare": "86 ahead / 2 behind main",
+        "exact_head_ci": "24/24 successful",
+        "classification": "visual privacy, Click It, Look It and Twin code/contract evidence only; draft and not independently approved; no real provider qualification"
+      },
+      {
+        "pr": 394,
+        "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+        "compare": "1 ahead / 0 behind main",
+        "exact_head_ci": "2/2 successful",
+        "classification": "research dossier only; no model/provider selected or promoted"
       }
     ],
     "branch_reconciliation": {
