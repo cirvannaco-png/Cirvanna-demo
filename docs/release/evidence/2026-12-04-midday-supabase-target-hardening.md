@@ -32,7 +32,7 @@ Exact-head hosted CI for `58470d97072aa639a367b54f5af1bdb0bdba0dd2`:
 ## Current repository reconciliation
 
 - Remote branch pages: 100 + 100 + 100 + 82 = **382** unique branches.
-- Pull requests: **356** total; **5 open**, **225 merged**, **126 closed unmerged**.
+- Pull requests: **357** total; **5 open**, **225 merged**, **127 closed unmerged**.
 - Open PRs:
   - #365 — `f7630bb8c23c82699cef0052561802fed95047c6`; 86 ahead / 2 behind main; draft; merge conflict/divergence remains.
   - #388 — `c1bada3d1c2f2e8803cd29cb877707c22831e022`; 49 ahead / 0 behind main; reconciliation PR.
