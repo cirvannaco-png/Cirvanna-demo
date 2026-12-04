@@ -121,7 +121,8 @@
     "2026-12-03 midday refresh against main 39cf322024b649ee370eadf064a5e6270a018332: 381 branches and 356 PRs (4 open, 225 merged, 127 closed-unmerged). Refreshed open PR SHA sets: #365 86, #388 43, #389 25, #390 six child-only commits; 160 distinct open-PR commits. #389 target-identity guard remediation is present on head 41a771adfd6f0690ef0c093e9a764107d4e6c1fe and exact-head CI passes 3/3. #365 remains dirty and two commits behind; #390 remains a dependent child two commits behind main. 23/23 release gates remain blocked. No provider mutation or deployment occurred.",
     "2026-12-04 evening execution: freshly compared all 17 previously SHA-enumerated pending high-impact branches against canonical main 39cf322024b649ee370eadf064a5e6270a018332. All 17 comparisons returned successfully and each recorded head SHA matched the live remote ref. Sixteen compare commit lists were complete; feat/cal-cross-surface-release-harness reports 351 ahead commits but GitHub returned the 250-commit compare page cap, so its complete SHA list remains unverified. No branch was promoted, rejected, force-pushed or deleted. All 17 remain pending review because graph comparison alone does not establish functional equivalence or safety; the CAL harness branch requires full commit pagination/independent review.",
     "2026-12-04 evening self-ledger closure: enumerated prior PR #388 register heads 56b7303bf81ff4a42ceb265414d3eb2d9fcfa1fa and d229527e6a2f0ff2599864e47de9c28b8b4e273f. PR #388 now records 57 prior unique SHAs through d229527e6a2f0ff2599864e47de9c28b8b4e273f; the commit created by this register refresh is the sole intentional self-update exception. Five open PRs contain 179 enumerated unique commits with zero overlap; current compare-ahead total is 180 including the self-update.",
-    "2026-12-04 evening Supabase read-only verification: cirvanna-staging (opmfudcofezmatqqsfho), Frankfurt eu-central-1, ACTIVE_HEALTHY on PostgreSQL 17.12; 23 migrations through 20261125170001; six application/service group roles are NOLOGIN and non-privileged; zero dedicated service LOGIN roles; app-to-service memberships have admin=false, inherit=true, set=true; postgres is LOGIN/BYPASSRLS and a member of the three service groups with admin=true, inherit=false, set=false; 16/16 private tables have RLS, 0 FORCE RLS, and 16 policies. All checks were read-only. No role, password, secret, DDL/DML, deployment or service connection was created. REL-03 and REL-09 remain blocked."
+    "2026-12-04 evening Supabase read-only verification: cirvanna-staging (opmfudcofezmatqqsfho), Frankfurt eu-central-1, ACTIVE_HEALTHY on PostgreSQL 17.12; 23 migrations through 20261125170001; six application/service group roles are NOLOGIN and non-privileged; zero dedicated service LOGIN roles; app-to-service memberships have admin=false, inherit=true, set=true; postgres is LOGIN/BYPASSRLS and a member of the three service groups with admin=true, inherit=false, set=false; 16/16 private tables have RLS, 0 FORCE RLS, and 16 policies. All checks were read-only. No role, password, secret, DDL/DML, deployment or service connection was created. REL-03 and REL-09 remain blocked.",
+    "2026-12-04 evening register self-ledger closure: PR #388's prior head 13f8974da29eadb19c9894bef75b9052854ce100 is now included in the exact SHA set. The new self-updating commit is the sole intentional unenumerated open-PR commit. Five open PRs now have 181 enumerated unique commits, zero overlap; current compare-ahead total is 182 including the self-update. Known distinct commits across the selected open/closed/pending histories is refreshed to 1043; repository-wide reconciliation remains incomplete."
   ],
   "orphan_batch": [
     {
@@ -488,7 +489,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
+      "head_sha": "13f8974da29eadb19c9894bef75b9052854ce100",
       "last_activity_at": "2026-12-04T17:15:00Z",
       "last_activity_source": "verified exact-head commit and compare; self-updating register commit is excluded",
       "associated_prs": [
@@ -517,11 +518,11 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 55,
-      "changed_files_count": 5,
+      "unique_commits_vs_main": 59,
+      "changed_files_count": 6,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "Open audit/evidence PR #388; 55 ahead / 0 behind main; 382 branch names reconciled; current self-updating register commit is intentionally excluded; exact-head Architecture validation on previous head passed, new head requires fresh CI; independent audit review pending.",
+      "disposition_reason": "Open audit/evidence PR #388; 59 ahead / 0 behind main; 382 branch names reconciled; current self-updating register commit intentionally excluded; exact-head Architecture validation on previous head passed; independent audit review pending.",
       "review_required": true,
       "unique_commit_shas": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -11463,12 +11464,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "0ff5945f876c9dae695e3a8d2c61e82ec9864b5c",
+      "head_sha": "13f8974da29eadb19c9894bef75b9052854ce100",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 58,
+      "ahead_by": 59,
       "behind_by": 0,
       "changed_paths": 6,
-      "disposition": "open; exact branch compare 58 ahead / 0 behind main before current evidence update; 58 prior unique SHAs enumerated; 17 pending-branch compare batch recorded; exact-head Architecture validation passed 1/1 on 0ff5945f876c9dae695e3a8d2c61e82ec9864b5c; independent audit review pending",
+      "disposition": "open; exact branch compare 59 ahead / 0 behind main before current register self-update; 59 prior unique SHAs enumerated; pending-branch compare batch and live Supabase read-only evidence included; exact-head Architecture validation passed 1/1 on 13f8974da29eadb19c9894bef75b9052854ce100; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -11540,9 +11541,14 @@
           "sha": "0ff5945f876c9dae695e3a8d2c61e82ec9864b5c",
           "message": "docs(audit): close prior register self-update SHA ledger",
           "authored_at": "2026-12-04T17:25:56Z"
+        },
+        {
+          "sha": "13f8974da29eadb19c9894bef75b9052854ce100",
+          "message": "docs(release): record read-only staging verification and reconcile ledger",
+          "authored_at": "2026-12-04T17:29:14Z"
         }
       ],
-      "commit_set_status": "58 prior unique SHAs enumerated through 0ff5945f876c9dae695e3a8d2c61e82ec9864b5c; the current register/evidence self-update commit is intentionally excluded; no overlap with other open PR commit sets."
+      "commit_set_status": "59 prior unique SHAs enumerated through 13f8974da29eadb19c9894bef75b9052854ce100; the current register self-update commit is intentionally excluded; no overlap with other open PR commit sets."
     },
     {
       "pr_number": 389,
@@ -16417,8 +16423,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 5,
-    "open_pr_ahead_commits": 181,
-    "open_pr_unique_commits": 180,
+    "open_pr_ahead_commits": 182,
+    "open_pr_unique_commits": 181,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16426,10 +16432,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1039,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1043,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Exact current compare counts before this self-updating register write: #365 86 ahead / 2 behind; #388 58 ahead / 0 behind; #389 29 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one / 0. The #388 ledger enumerates 58 prior unique SHAs through 0ff5945f876c9dae695e3a8d2c61e82ec9864b5c; the new current self-update commit is the single intentional exception. Open-PR ledger enumerates 180 unique SHAs with no overlap. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
+    "note": "Exact current compare counts before this self-updating register write: #365 86 ahead / 2 behind; #388 59 ahead / 0 behind; #389 29 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one / 0. The #388 ledger enumerates 59 prior unique SHAs through 13f8974da29eadb19c9894bef75b9052854ce100; the new current self-update commit is the single intentional exception. Open-PR ledger enumerates 181 unique SHAs with no overlap. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17075,8 +17081,8 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 180,
-    "known_distinct_shas": 1016,
+    "open_pr_unique_commits": 181,
+    "known_distinct_shas": 1019,
     "open_pr_commits_not_yet_enumerated": 1,
     "remote_branches": 382,
     "total_pull_requests": 357,
@@ -17377,12 +17383,12 @@
       "gate_movement": "none"
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 181,
-      "open_pr_unique_commits": 180,
+      "open_pr_ahead_commits": 182,
+      "open_pr_unique_commits": 181,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1036,
-      "known_distinct_commits_across_open_closed_and_selected_pending": 1039
+      "known_distinct_commits": 1040,
+      "known_distinct_commits_across_open_closed_and_selected_pending": 1043
     }
   }
 }
