@@ -274,8 +274,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-02T20:33:00+03:00",
-    "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
+    "observed_at": "2026-12-04T06:30:00+03:00",
+    "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "fixed_denominator": 23,
     "passed_count": 0,
     "blocked_count": 23,
@@ -350,20 +350,28 @@
         "compare": "12 unique commits / 4 workflow paths; 382 behind main",
         "exact_head_ci": "Historical exact-head CI passed 5/5; PR closed unmerged.",
         "classification": "All four workflow restore changes are superseded by current main's PostgreSQL 17 restore tests. Main verifies Catalog migration 20261104_0002, Commerce 20261130_0017 plus CAL/manual-review audit immutability and role ownership, privacy consent/audit records, and Asset publication provenance/private defaults. This does not prove managed-provider PITR or production restore."
+      },
+      {
+        "pr": 389,
+        "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+        "compare": "28 ahead / 0 behind main; six changed paths in main comparison",
+        "local_tests": "10/10 target-guard unittest cases passed",
+        "exact_head_ci": "3/3 successful: Architecture run 47258415430; Supabase service LOGIN provisioning contracts run 47258415549; Privacy Governance run 47258415563",
+        "classification": "verified TLS hostname validation and libpq environment sanitization only; no Supabase staging DDL, role creation, credential generation, secret binding, deployed service connection or database mutation"
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 381,
-      "total_pull_requests": 356,
-      "open_pull_requests": 4,
+      "remote_branches": 382,
+      "total_pull_requests": 357,
+      "open_pull_requests": 5,
       "pending_dispositions": 113,
       "pending_branches_with_exact_commit_sha_sets": 17,
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 154,
+      "open_pr_unique_commits": 170,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1016,
+      "known_distinct_shas": 1032,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -651,6 +659,98 @@
         "current_self_updating_head_excluded": 1,
         "known_distinct_commits_across_open_closed_and_selected_pending": 1016
       }
+    },
+    "latest_run": {
+      "id": "2026-12-04-midday",
+      "timezone": "Africa/Nairobi",
+      "scope": "Supabase staging LOGIN target guard hardening and branch/PR reconciliation",
+      "implementation": {
+        "pr": 389,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
+        "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+        "commits": [
+          "4abc01c655d8298627ffc91f990cb129f1809bb0",
+          "58470d97072aa639a367b54f5af1bdb0bdba0dd2"
+        ],
+        "local_tests": "10/10 unittest cases passed",
+        "hosted_ci": {
+          "architecture": {
+            "run_id": 47258415430,
+            "conclusion": "success"
+          },
+          "supabase_provisioning": {
+            "run_id": 47258415549,
+            "conclusion": "success"
+          },
+          "privacy_governance": {
+            "run_id": 47258415563,
+            "conclusion": "success"
+          }
+        }
+      },
+      "inventory": {
+        "branches": 382,
+        "pull_requests": 357,
+        "open_pull_requests": 5,
+        "merged_pull_requests": 225,
+        "closed_unmerged_pull_requests": 127
+      },
+      "open_prs": [
+        {
+          "number": 365,
+          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+          "ahead": 86,
+          "behind": 2,
+          "draft": true,
+          "decision": "hold; resolve divergence and obtain independent privacy/security review"
+        },
+        {
+          "number": 388,
+          "head_sha": "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
+          "ahead": "51 including current self-updates",
+          "behind": 0,
+          "decision": "hold; refresh exact-head Architecture CI and independent audit review"
+        },
+        {
+          "number": 389,
+          "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+          "ahead": 28,
+          "behind": 0,
+          "decision": "hold pending independent security review and authorized staging execution"
+        },
+        {
+          "number": 390,
+          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+          "child_commits": 6,
+          "parent_pr": 365,
+          "decision": "keep dependent on #365"
+        },
+        {
+          "number": 394,
+          "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+          "ahead": 1,
+          "behind": 0,
+          "decision": "documentation-only; no model promotion"
+        }
+      ],
+      "branch_reconciliation": {
+        "open_pr_unique_shas_enumerated": 170,
+        "self_updating_audit_head_excluded": 1,
+        "pending_branch_sha_sets_enumerated": 17,
+        "pending_branch_sha_sets_remaining": 96,
+        "closed_unmerged_pr_sha_sets_enumerated": 24,
+        "closed_unmerged_pr_sha_sets_remaining": 103
+      },
+      "provider_execution": {
+        "supabase_staging_mutation": "not performed",
+        "service_logins_created": 0,
+        "secret_binding": "not performed",
+        "production_deployment": "not performed",
+        "gpu_inference": "not performed",
+        "live_payments": "none",
+        "shopify_mutation": "none"
+      },
+      "independent_approved_reviews": 0
     }
   }
 }
