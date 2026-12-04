@@ -485,9 +485,9 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "8af349a2dc9502d822e0256eac85df019ed62631",
-      "last_activity_at": "2026-12-02T17:01:15Z",
-      "last_activity_source": "verified latest branch-head commit timestamp",
+      "head_sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
+      "last_activity_at": "2026-12-04T17:15:00Z",
+      "last_activity_source": "verified exact-head commit and compare; self-updating register commit is excluded",
       "associated_prs": [
         {
           "number": 385,
@@ -495,11 +495,12 @@
           "state": "merged",
           "draft": true,
           "base": "main",
-          "head_sha": "062a1b88e5faffcea71963306f40aaf770c187d1",
+          "head_sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
           "merge_commit_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
           "merged_at": "2026-12-01T17:45:34Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
-          "updated_at": "2026-12-02T06:13:51Z"
+          "updated_at": "2026-12-04T17:15:00Z",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
         },
         {
           "number": 388,
@@ -513,11 +514,11 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 53,
+      "unique_commits_vs_main": 55,
       "changed_files_count": 5,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "open ready for independent review; 49 ahead / 0 behind main; four audit/evidence paths; latest evidence update awaiting exact-head Architecture CI",
+      "disposition_reason": "Open audit/evidence PR #388; 55 ahead / 0 behind main; 382 branch names reconciled; current self-updating register commit is intentionally excluded; exact-head Architecture validation on previous head passed, new head requires fresh CI; independent audit review pending.",
       "review_required": true,
       "unique_commit_shas": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -550,9 +551,12 @@
         "8664d4fd124f50c4fa56285b56945fff82c5b129",
         "aab6d771bdaa8ef58d071d6ed794baf6fcfe5988",
         "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
-        "8af349a2dc9502d822e0256eac85df019ed62631"
+        "8af349a2dc9502d822e0256eac85df019ed62631",
+        "e3adc95c2495d68e62df4414e11670d45af789e1",
+        "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127"
       ],
-      "commit_set_status": "53 prior unique commit SHAs enumerated against main; current self-updating register commit is intentionally excluded."
+      "commit_set_status": "55 prior unique commits enumerated through fc7c48dfc189fcf630ba13a59214a1ef1ed1a127; next self-updating register commit is intentionally excluded.",
+      "next_action": "Verify exact-head Architecture CI for current branch head and obtain independent audit review; do not merge until review, current checks and acceptance evidence are satisfied."
     },
     {
       "branch": "audit/branch-register-current-main-2026-11-30",
@@ -10614,7 +10618,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-04T17:15:00Z",
+    "observed_at": "2026-12-04T17:16:00Z",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "inventory": {
       "branches": 382,
@@ -10663,9 +10667,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 175,
+      "open_pr_unique_commits": 177,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1037,
+      "known_distinct_shas": 1039,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10680,7 +10684,7 @@
       "pending_dispositions": 113,
       "resolved_this_run": 9,
       "resolved_unique_commits": 26,
-      "open_pr_ahead_commits": 176
+      "open_pr_ahead_commits": 178
     },
     "main_protection": {
       "protected": false,
@@ -11007,13 +11011,13 @@
         },
         {
           "number": 388,
-          "head_sha": "e3adc95c2495d68e62df4414e11670d45af789e1",
+          "head_sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
           "state": "open",
           "draft": false,
-          "compare": "54 ahead / 0 behind main",
-          "exact_head_workflows": "Architecture validation 1/1 successful",
+          "compare": "55 ahead / 0 behind main",
+          "exact_head_workflows": "Architecture validation queued on this refreshed register head; previous head's success is not substituted",
           "independent_review": false,
-          "decision": "hold pending independent audit review; current self-updating register commit intentionally excluded"
+          "decision": "hold pending current-head CI and independent audit review"
         },
         {
           "number": 389,
@@ -11089,11 +11093,11 @@
         "2026-12-04 evening: live branch pages returned 382 refs and exact branch-name comparison against this register shows zero missing/extra names. PR #389 advanced to 7ea063893f3324b79a9311e9690607c4964af248 (29 ahead / 0 behind); row and 29-SHA ledger refreshed. Exact-head hosted CI passed 3/3. The only stale branch head is the self-updating #388 register branch, intentionally excluded from its own ledger."
       ],
       "open_pr_commit_reconciliation": {
-        "open_pr_ahead_commits": 176,
-        "open_pr_unique_commits": 175,
+        "open_pr_ahead_commits": 178,
+        "open_pr_unique_commits": 177,
         "duplicates": 0,
         "current_self_updating_head_excluded": 1,
-        "known_distinct_commits_across_open_closed_and_selected_pending": 1037
+        "known_distinct_commits_across_open_closed_and_selected_pending": 1039
       }
     }
   },
@@ -11201,9 +11205,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "8af349a2dc9502d822e0256eac85df019ed62631",
+      "head_sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 53,
+      "ahead_by": 55,
       "behind_by": 0,
       "changed_paths": 5,
       "disposition": "open ready for independent review; 49 ahead / 0 behind main; four audit/evidence paths; latest evidence update awaiting exact-head Architecture CI",
@@ -11261,9 +11265,11 @@
         "8664d4fd124f50c4fa56285b56945fff82c5b129",
         "aab6d771bdaa8ef58d071d6ed794baf6fcfe5988",
         "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
-        "8af349a2dc9502d822e0256eac85df019ed62631"
+        "8af349a2dc9502d822e0256eac85df019ed62631",
+        "e3adc95c2495d68e62df4414e11670d45af789e1",
+        "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127"
       ],
-      "commit_set_status": "53 unique commit SHAs enumerated through 8af349a; the next self-updating register commit is intentionally excluded."
+      "commit_set_status": "55 prior unique SHAs enumerated through fc7c48dfc189fcf630ba13a59214a1ef1ed1a127; current self-updating register commit intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -15883,8 +15889,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 5,
-    "open_pr_ahead_commits": 176,
-    "open_pr_unique_commits": 175,
+    "open_pr_ahead_commits": 178,
+    "open_pr_unique_commits": 177,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -15892,10 +15898,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1037,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1039,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Exact current compare counts: #365 86 ahead / 2 behind; #388 54 ahead / 0 behind; #389 29 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one / 0. Open-PR ledger enumerates 175 unique SHAs with no overlap; the current self-updating #388 head is the one intentional exception. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
+    "note": "Exact current compare counts before the latest self-updating register write: #365 86 ahead / 2 behind; #388 55 ahead / 0 behind; #389 29 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one / 0. The #388 ledger enumerates 55 prior unique SHAs through fc7c48dfc189fcf630ba13a59214a1ef1ed1a127; the new current self-update commit is the single intentional exception. Open-PR ledger enumerates 177 unique SHAs with no overlap. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -16574,12 +16580,12 @@
       "gate_movement": "none"
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 176,
-      "open_pr_unique_commits": 175,
+      "open_pr_ahead_commits": 178,
+      "open_pr_unique_commits": 177,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
       "known_distinct_commits": 1036,
-      "known_distinct_commits_across_open_closed_and_selected_pending": 1037
+      "known_distinct_commits_across_open_closed_and_selected_pending": 1039
     }
   }
 }
