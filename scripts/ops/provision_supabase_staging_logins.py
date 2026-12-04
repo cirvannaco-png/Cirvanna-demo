@@ -11,6 +11,7 @@ EXPECTED_PROJECT_REF = "opmfudcofezmatqqsfho"
 EXPECTED_DATABASE_HOST = f"db.{EXPECTED_PROJECT_REF}.supabase.co"
 SQL_FILE = Path(__file__).resolve().parents[2] / "services/supabase-operations/provision-staging-service-logins.sql"
 
+
 def connection_environment(environ: dict[str, str]) -> dict[str, str]:
     if environ.get("CIRVANNA_EXPECTED_SUPABASE_PROJECT_REF") != EXPECTED_PROJECT_REF:
         raise ValueError("expected project ref does not identify the approved staging project")
@@ -28,13 +29,18 @@ def connection_environment(environ: dict[str, str]) -> dict[str, str]:
         options = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
     except ValueError as exc:
         raise ValueError("database URL contains malformed connection options") from exc
-    if len(options) != 1 or options[0][0] != "sslmode" or options[0][1] not in ("require", "verify-full"):
-        raise ValueError("database connection must contain exactly one explicit TLS mode")
+    if len(options) != 1 or options[0] != ("sslmode", "verify-full"):
+        raise ValueError("database connection must contain exactly sslmode=verify-full")
     env = dict(environ)
     env.pop("STAGING_DATABASE_URL", None)
-    # libpq's PGHOSTADDR bypasses DNS resolution of the pinned PGHOST. Service
-    # files can also inject alternate connection parameters. Never inherit either.
-    for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE"):
+    # libpq environment variables can override TLS trust roots, client identity,
+    # session options, service-file routing, or the pinned hostname. Do not inherit
+    # them into an operator provisioning connection.
+    for key in (
+        "PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGSSLROOTCERT",
+        "PGSSLCRL", "PGSSLCRLDIR", "PGSSLCERT", "PGSSLKEY",
+        "PGOPTIONS", "PGCHANNELBINDING", "PGTARGETSESSIONATTRS",
+    ):
         env.pop(key, None)
     env.update({
         "PGHOST": EXPECTED_DATABASE_HOST,
@@ -42,9 +48,10 @@ def connection_environment(environ: dict[str, str]) -> dict[str, str]:
         "PGDATABASE": "postgres",
         "PGUSER": unquote(parsed.username),
         "PGPASSWORD": unquote(parsed.password),
-        "PGSSLMODE": options[0][1],
+        "PGSSLMODE": "verify-full",
     })
     return env
+
 
 def main() -> int:
     try:
@@ -59,6 +66,7 @@ def main() -> int:
         ["psql", "-X", "--set=ON_ERROR_STOP=1", "--file", str(SQL_FILE)],
         env=env, check=False,
     ).returncode
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
