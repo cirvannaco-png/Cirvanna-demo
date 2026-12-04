@@ -31,3 +31,11 @@ The failed workflows stop before invoking deletion/retention providers. Do not d
 ## Safety and approval boundary
 
 No production deployment, paid provisioning, database DDL/DML, staging LOGIN creation, secret binding, live payment, Click It enablement or destructive branch operation was performed. PR #365 remains a draft and is two commits behind main; PR #389 has no independent APPROVED security review; PR #394 is research only. All seven workstreams remain subject to their full acceptance criteria.
+
+## Additional Privacy Governance CI blocker and focused correction
+
+After the GSS/TLS guard commit, PR #389's exact-head Privacy Governance workflow failed 40/50 tests. The full traceback isolated a dependency API incompatibility: FastAPI 0.165.1 called OpenTelemetry API 1.46.0's `get_logger` with positional parameters that had become keyword-only.
+
+A focused correction is now isolated in [PR #395](https://github.com/cirvannaco-png/Cirvanna-demo/pull/395), head `96e38afbf0319fc5449a14a5028a72d822bbd40e`, constraining `opentelemetry-api>=1.44,<1.46`. With version 1.45.3, the full Privacy Governance suite passed **50/50** locally. Hosted Architecture and Privacy Governance workflows passed; the container image build remains pending. PR #395 is not merged and still requires independent review.
+
+This dependency correction is necessary to restore deterministic CI; it does not prove production privacy providers, consent revocation, deletion propagation or deployment. REL-09 remains in progress, not passed.

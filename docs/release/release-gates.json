@@ -114,7 +114,8 @@
         "docs/release/evidence/2026-12-02-midday-provider-blockers.md",
         "docs/release/evidence/2026-12-03-evening-staging-target-guard.md",
         "docs/release/evidence/2026-12-04-evening-supabase-readonly-verification.md",
-        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395"
       ],
       "verified_commit": null
     },
