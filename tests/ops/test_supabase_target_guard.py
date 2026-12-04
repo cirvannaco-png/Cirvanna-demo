@@ -97,13 +97,16 @@ class SupabaseTargetGuardTests(unittest.TestCase):
             "PGOPTIONS": "-c role=postgres -c search_path=public",
             "PGCHANNELBINDING": "disable",
             "PGTARGETSESSIONATTRS": "any",
+            "PGGSSENCMODE": "prefer",
         }
         env.update(inherited)
         guarded = MODULE.connection_environment(env)
         for key in inherited:
-            self.assertNotIn(key, guarded, key)
+            if key != "PGGSSENCMODE":
+                self.assertNotIn(key, guarded, key)
         self.assertEqual(guarded["PGHOST"], MODULE.EXPECTED_DATABASE_HOST)
         self.assertEqual(guarded["PGSSLMODE"], "verify-full")
+        self.assertEqual(guarded["PGGSSENCMODE"], "disable")
 
 
 if __name__ == "__main__":

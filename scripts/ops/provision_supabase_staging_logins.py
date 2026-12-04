@@ -40,6 +40,7 @@ def connection_environment(environ: dict[str, str]) -> dict[str, str]:
         "PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGSSLROOTCERT",
         "PGSSLCRL", "PGSSLCRLDIR", "PGSSLCERT", "PGSSLKEY",
         "PGOPTIONS", "PGCHANNELBINDING", "PGTARGETSESSIONATTRS",
+        "PGGSSENCMODE",
     ):
         env.pop(key, None)
     env.update({
@@ -49,6 +50,9 @@ def connection_environment(environ: dict[str, str]) -> dict[str, str]:
         "PGUSER": unquote(parsed.username),
         "PGPASSWORD": unquote(parsed.password),
         "PGSSLMODE": "verify-full",
+        # Prevent libpq from preferring GSS encryption over the explicitly
+        # required hostname-verified TLS connection.
+        "PGGSSENCMODE": "disable",
     })
     return env
 
