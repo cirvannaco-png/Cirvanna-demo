@@ -8893,8 +8893,8 @@
     },
     {
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
-      "last_activity_source": "verified exact-head hosted CI completion and PR metadata update",
+      "head_sha": "7ea063893f3324b79a9311e9690607c4964af248",
+      "last_activity_source": "verified GitHub commit timestamp; exact-head hosted CI 3/3 completed",
       "associated_prs": [
         {
           "number": 389,
@@ -8902,19 +8902,20 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
-          "head_sha": "41a771adfd6f0690ef0c093e9a764107d4e6c1fe",
-          "updated_at": "2026-12-02T19:11:56Z",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+          "head_sha": "7ea063893f3324b79a9311e9690607c4964af248",
+          "updated_at": "2026-12-04T17:14:00Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
       ],
-      "unique_commits_vs_main": 28,
-      "changed_files_count": 6,
+      "unique_commits_vs_main": 29,
+      "changed_files_count": 7,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "open ready for independent security review; 28 ahead / 0 behind main; exact-head Architecture, PostgreSQL provisioning and Privacy Governance CI 3/3; 10/10 local target-guard tests passed",
+      "disposition_reason": "Open PR #389; 29 ahead / 0 behind current main; exact-head hosted CI 3/3 successful; 10/10 local target-guard tests were previously verified on unchanged guard code; latest doc-only runbook correction closes direct-psql bypass and TLS prose mismatch. No independent security approval.",
       "review_required": true,
       "unique_commit_shas": [
+        "7ea063893f3324b79a9311e9690607c4964af248",
         "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
         "4abc01c655d8298627ffc91f990cb129f1809bb0",
         "f3c288010b8fac91dbf0bcdd9fa6411f8e43fb34",
@@ -8944,10 +8945,10 @@
         "922bf708ca66af6711d32bf65ea63741199bf83e",
         "074cc81a275f149359984e249b28cae7bf07a69f"
       ],
-      "commit_set_status": "Exact 28-SHA set enumerated; latest two security-hardening commits included; exact-head hosted CI 3/3 and local target-guard tests 10/10.",
-      "last_activity_at": "2026-12-02T19:11:56Z",
+      "commit_set_status": "Exact 29 unique commit SHAs enumerated; runbook bypass and TLS prose corrected in 7ea063893f3324b79a9311e9690607c4964af248; exact-head Architecture, Privacy Governance and PostgreSQL provisioning workflows all passed 3/3. Independent security approval and staging execution remain outstanding.",
+      "last_activity_at": "2026-12-04T17:13:55Z",
       "owner_role": "Database/reliability owner",
-      "next_action": "Obtain independent security review and explicit operator authorization; then execute only against verified staging through the approved secret manager, verify each dedicated connection and negative cross-service access, and capture restore evidence."
+      "next_action": "Obtain independent security review of exact head 7ea063893f3324b79a9311e9690607c4964af248; only then obtain explicit staging-operator authorization, execute through the guarded wrapper and approved secret manager, verify positive/negative service access and deployed connections, and capture restore evidence."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -10613,7 +10614,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-04T03:30:00Z",
+    "observed_at": "2026-12-04T17:15:00Z",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "inventory": {
       "branches": 382,
@@ -10662,9 +10663,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 174,
+      "open_pr_unique_commits": 175,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1036,
+      "known_distinct_shas": 1037,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -10678,7 +10679,8 @@
       "open_pr_commits_not_yet_enumerated": 1,
       "pending_dispositions": 113,
       "resolved_this_run": 9,
-      "resolved_unique_commits": 26
+      "resolved_unique_commits": 26,
+      "open_pr_ahead_commits": 176
     },
     "main_protection": {
       "protected": false,
@@ -10946,7 +10948,8 @@
       "Exact SHA reconciliation of all open PR compare ranges: #365 86/86 SHA matches, #389 18/18, #390 6/6. #388's compare range exposed two prior self-update commits (9d32ba4 and eef5b59) absent from the earlier register; both are now enumerated. The #388 ledger records 37 prior unique SHAs through eef5; its current self-updating commit is the single excluded SHA. Total enumerated open-PR SHAs: 147.",
       "Commit-ledger final exactness: #388 compare range through fd0cce712421cf4d22e5f68b7bce6eba07f3350c has 38 prior unique SHAs enumerated; current self-updating head is the one intentional unenumerated exception. All four active PRs now have exact SHA-set reconciliation against GitHub compare ranges; the other three have zero missing/extra SHAs.",
       "2026-12-04 midday: pinned Supabase operator connection now requires sslmode=verify-full and scrubs inherited libpq routing, TLS trust/client identity and session-option overrides. Exact-head #389 CI passed 3/3; local target-guard tests passed 10/10. No staging mutation or credentials were performed. Latest exact branch inventory: 382; PR inventory: 356 (5 open, 225 merged, 126 closed-unmerged).",
-      "2026-12-04 midday: Supabase staging operator target guard now mandates sslmode=verify-full and removes inherited libpq host/service, TLS trust/client identity and session-option overrides. Exact-head #389 CI 3/3 and local target-guard tests 10/10 passed. No provider mutation, credential generation, secret binding or deployment."
+      "2026-12-04 midday: Supabase staging operator target guard now mandates sslmode=verify-full and removes inherited libpq host/service, TLS trust/client identity and session-option overrides. Exact-head #389 CI 3/3 and local target-guard tests 10/10 passed. No provider mutation, credential generation, secret binding or deployment.",
+      "2026-12-04 evening: #389 runbook corrected to require guarded wrapper exclusively and exact sslmode=verify-full; commit 7ea063893f3324b79a9311e9690607c4964af248; exact-head CI 3/3 passed. No staging mutation; independent security review remains absent."
     ],
     "current_run": {
       "observed_at": "2026-12-02T10:10:45Z",
@@ -10984,7 +10987,7 @@
       }
     },
     "latest_verification": {
-      "observed_at": "2026-12-04T06:30:00+03:00",
+      "observed_at": "2026-12-04T20:05:00+03:00",
       "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
       "fixed_denominator": 23,
       "passed_count": 0,
@@ -11004,21 +11007,21 @@
         },
         {
           "number": 388,
-          "head_sha": "8af349a2dc9502d822e0256eac85df019ed62631",
+          "head_sha": "e3adc95c2495d68e62df4414e11670d45af789e1",
           "state": "open",
           "draft": false,
-          "compare": "53 ahead / 0 behind main",
-          "exact_head_workflows": "Architecture validation 1/1 successful on exact head",
+          "compare": "54 ahead / 0 behind main",
+          "exact_head_workflows": "Architecture validation 1/1 successful",
           "independent_review": false,
-          "decision": "hold pending independent audit review; current self-updating register commit is intentionally excluded"
+          "decision": "hold pending independent audit review; current self-updating register commit intentionally excluded"
         },
         {
           "number": 389,
-          "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+          "head_sha": "7ea063893f3324b79a9311e9690607c4964af248",
           "state": "open",
           "draft": false,
-          "compare": "28 ahead / 0 behind main",
-          "exact_head_workflows": "3/3 successful: Architecture, Privacy Governance, Supabase provisioning contracts; local target-guard tests 10/10",
+          "compare": "29 ahead / 0 behind main",
+          "exact_head_workflows": "3/3 successful: Architecture, Privacy Governance, Supabase provisioning contracts",
           "independent_review": false,
           "decision": "hold pending independent security approval and explicit staging-operator authorization"
         },
@@ -11054,11 +11057,11 @@
       }
     },
     "repository_inventory_refresh": {
-      "observed_at": "2026-12-03T07:12:00+03:00",
+      "observed_at": "2026-12-04T20:05:00+03:00",
       "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "branches": 381,
-      "pull_requests": 356,
-      "open_pull_requests": 4,
+      "branches": 382,
+      "pull_requests": 357,
+      "open_pull_requests": 5,
       "merged_pull_requests": 225,
       "closed_unmerged_pull_requests": 127,
       "non_pr_issues": {
@@ -11082,14 +11085,15 @@
       "notes": [
         "Live branch pagination completed: 381 unique refs; the prior 380-row register omitted docs/release-ledger-refresh-2026-12-02-evening.",
         "The missing branch head has the same full tree SHA as current main; no unique content is missing from main.",
-        "Provider observations are historical and were not refreshed in this repository-only inventory run."
+        "Provider observations are historical and were not refreshed in this repository-only inventory run.",
+        "2026-12-04 evening: live branch pages returned 382 refs and exact branch-name comparison against this register shows zero missing/extra names. PR #389 advanced to 7ea063893f3324b79a9311e9690607c4964af248 (29 ahead / 0 behind); row and 29-SHA ledger refreshed. Exact-head hosted CI passed 3/3. The only stale branch head is the self-updating #388 register branch, intentionally excluded from its own ledger."
       ],
       "open_pr_commit_reconciliation": {
-        "open_pr_ahead_commits": 155,
-        "open_pr_unique_commits": 154,
+        "open_pr_ahead_commits": 176,
+        "open_pr_unique_commits": 175,
         "duplicates": 0,
         "current_self_updating_head_excluded": 1,
-        "known_distinct_commits_across_open_closed_and_selected_pending": 1016
+        "known_distinct_commits_across_open_closed_and_selected_pending": 1037
       }
     }
   },
@@ -11264,14 +11268,15 @@
     {
       "pr_number": 389,
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+      "head_sha": "7ea063893f3324b79a9311e9690607c4964af248",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 28,
+      "ahead_by": 29,
       "behind_by": 0,
-      "changed_paths": 6,
+      "changed_paths": 7,
       "disposition": "open ready for independent security review; 28 ahead / 0 behind main; exact-head Architecture, PostgreSQL provisioning and Privacy Governance CI 3/3; 10/10 local target-guard tests passed",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
       "unique_commits": [
+        "7ea063893f3324b79a9311e9690607c4964af248",
         "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
         "4abc01c655d8298627ffc91f990cb129f1809bb0",
         "f3c288010b8fac91dbf0bcdd9fa6411f8e43fb34",
@@ -11301,7 +11306,7 @@
         "922bf708ca66af6711d32bf65ea63741199bf83e",
         "074cc81a275f149359984e249b28cae7bf07a69f"
       ],
-      "commit_set_status": "Exact 28 unique SHAs enumerated; latest target-guard hardening included; exact-head CI 3/3 and local tests 10/10."
+      "commit_set_status": "Exact 29 unique SHAs enumerated; latest head 7ea063893f3324b79a9311e9690607c4964af248; exact-head hosted CI 3/3 successful; no overlap with other open PR commit sets."
     },
     {
       "pr_number": 390,
@@ -15878,8 +15883,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 5,
-    "open_pr_ahead_commits": 175,
-    "open_pr_unique_commits": 174,
+    "open_pr_ahead_commits": 176,
+    "open_pr_unique_commits": 175,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -15887,10 +15892,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1036,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1037,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Exact current compare counts: #365 86 ahead / 2 behind; #388 53 ahead / 0 behind; #389 28 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one/0. Open-PR ledger enumerates 174 unique SHAs with no overlap; the current self-updating #388 register commit is the one intentional exception. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
+    "note": "Exact current compare counts: #365 86 ahead / 2 behind; #388 54 ahead / 0 behind; #389 29 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one / 0. Open-PR ledger enumerates 175 unique SHAs with no overlap; the current self-updating #388 head is the one intentional exception. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -16555,7 +16560,7 @@
     "force_pushes": 0
   },
   "repository_inventory_refresh": {
-    "observed_at": "2026-12-04T03:30:00Z",
+    "observed_at": "2026-12-04T20:05:00+03:00",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "branches": 382,
     "pull_requests": 357,
@@ -16569,11 +16574,12 @@
       "gate_movement": "none"
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 175,
-      "open_pr_unique_commits": 174,
+      "open_pr_ahead_commits": 176,
+      "open_pr_unique_commits": 175,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1036
+      "known_distinct_commits": 1036,
+      "known_distinct_commits_across_open_closed_and_selected_pending": 1037
     }
   }
 }
