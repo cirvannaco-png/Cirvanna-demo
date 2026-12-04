@@ -25,12 +25,14 @@ The intended membership chain is LOGIN → app group → service privilege group
 
 ## Provision
 
-From a trusted operator shell, connect to the staging database using the owner/admin connection obtained through the approved secret manager, then run:
+From a trusted operator shell, retrieve the owner/admin connection URI from the approved secret manager into `STAGING_DATABASE_URL` without echoing it. Set the expected project ref explicitly, then invoke **only** the guarded wrapper:
 
 ```sh
-psql -X --set=ON_ERROR_STOP=1 "$STAGING_DATABASE_URL" \
-  --file services/supabase-operations/provision-staging-service-logins.sql
+export CIRVANNA_EXPECTED_SUPABASE_PROJECT_REF=opmfudcofezmatqqsfho
+python3 scripts/ops/provision_supabase_staging_logins.py
 ```
+
+Do not invoke the SQL file directly with `psql`: that bypasses the executable project-host and TLS guard. The wrapper validates the exact project ref, database hostname, database name, credentials, port and TLS mode before starting `psql`.
 
 The SQL first verifies that all six existing app/service group roles are present, inherited, non-login and non-privileged, and that each app group belongs only to its expected service group. It also rejects service groups that inherit any additional role, preventing hidden transitive privilege expansion. The LOGIN membership is granted with explicit non-admin, inherited, settable options. All checks complete before any principal is created. The three principals and memberships are created in one transaction with `NOLOGIN`; therefore, interruption during password entry cannot leave a passwordless network-login role. The `\\password` psql commands prompt interactively; use a unique randomly generated password for each role. Only after all three prompts complete does a separate transaction enable `LOGIN` on all three principals atomically. Do not provide passwords through `-v`, environment-expanded SQL, or command-line arguments.
 
@@ -57,4 +59,4 @@ Before any database mutation, retrieve the connection URI from the approved secr
 python3 scripts/ops/provision_supabase_staging_logins.py
 ```
 
-The wrapper is hard-bound to the Cirvanna staging project. It rejects a missing or incorrect expected project ref, any host other than `db.opmfudcofezmatqqsfho.supabase.co`, a database other than `postgres`, missing credentials, and connections without `sslmode=require` or `verify-full`. It removes the URI variable before starting `psql`, supplies libpq connection fields through the child environment, and never prints the URI or password. Do not reuse this wrapper for another environment. This executable check supplements, and does not replace, independent review and operator authorization.
+The wrapper is hard-bound to the Cirvanna staging project. It rejects a missing or incorrect expected project ref, any host other than `db.opmfudcofezmatqqsfho.supabase.co`, a database other than `postgres`, missing credentials, nonstandard ports, malformed or extra connection parameters, and any TLS mode other than exactly `sslmode=verify-full`. It removes the URI variable and inherited libpq routing/TLS/session overrides before starting `psql`, supplies the pinned connection fields through the child environment, and never prints the URI or password. The SQL file must not be run directly because doing so bypasses this target guard. Do not reuse this wrapper for another environment. This executable check supplements, and does not replace, independent review and operator authorization.
