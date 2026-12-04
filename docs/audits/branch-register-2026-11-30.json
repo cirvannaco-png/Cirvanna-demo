@@ -118,7 +118,8 @@
     "2026-12-02 evening PR #388 marked ready for independent review. Current pre-update head d0c7203844fb342e98668412e9801e3c6eea2472 is 27 ahead / 0 behind main; all 27 prior unique SHAs are enumerated. No exact-head workflow run is visible for d0c720, so Architecture validation remains pending/unverified; the next self-update commit is excluded from the register.",
     "2026-12-03 live inventory refresh: 381 unique branch refs, 356 pull requests (4 open, 225 merged, 127 closed-unmerged), and 18 non-PR issues (17 open, 1 closed). Added docs/release-ledger-refresh-2026-12-02-evening as incorporated_into_main after verifying its full tree SHA exactly matches current main; source branch retained. Fixed denominator remains 23; 0 passed / 23 blocked.",
     "2026-12-03 exact open-PR commit refresh against main 39cf322024b649ee370eadf064a5e6270a018332: #365 86, #388 42 prior SHAs (next self-updating register commit excluded), #389 20, #390 6; 154 unique open-PR SHAs, zero overlap. One current #388 self-update head remains intentionally excluded. 17/113 pending branch commit sets and 24/127 closed-unmerged PR commit sets remain enumerated; 96 pending branches and 103 closed-unmerged PR commit sets still require enumeration.",
-    "2026-12-03 midday refresh against main 39cf322024b649ee370eadf064a5e6270a018332: 381 branches and 356 PRs (4 open, 225 merged, 127 closed-unmerged). Refreshed open PR SHA sets: #365 86, #388 43, #389 25, #390 six child-only commits; 160 distinct open-PR commits. #389 target-identity guard remediation is present on head 41a771adfd6f0690ef0c093e9a764107d4e6c1fe and exact-head CI passes 3/3. #365 remains dirty and two commits behind; #390 remains a dependent child two commits behind main. 23/23 release gates remain blocked. No provider mutation or deployment occurred."
+    "2026-12-03 midday refresh against main 39cf322024b649ee370eadf064a5e6270a018332: 381 branches and 356 PRs (4 open, 225 merged, 127 closed-unmerged). Refreshed open PR SHA sets: #365 86, #388 43, #389 25, #390 six child-only commits; 160 distinct open-PR commits. #389 target-identity guard remediation is present on head 41a771adfd6f0690ef0c093e9a764107d4e6c1fe and exact-head CI passes 3/3. #365 remains dirty and two commits behind; #390 remains a dependent child two commits behind main. 23/23 release gates remain blocked. No provider mutation or deployment occurred.",
+    "2026-12-04 evening execution: freshly compared all 17 previously SHA-enumerated pending high-impact branches against canonical main 39cf322024b649ee370eadf064a5e6270a018332. All 17 comparisons returned successfully and each recorded head SHA matched the live remote ref. Sixteen compare commit lists were complete; feat/cal-cross-surface-release-harness reports 351 ahead commits but GitHub returned the 250-commit compare page cap, so its complete SHA list remains unverified. No branch was promoted, rejected, force-pushed or deleted. All 17 remain pending review because graph comparison alone does not establish functional equivalence or safety; the CAL harness branch requires full commit pagination/independent review."
   ],
   "orphan_batch": [
     {
@@ -994,7 +995,22 @@
         "Unique changed path: services/marketplace-bff/tests/test_auth_sessions.py",
         "Unique changed path: services/marketplace-bff/tests/test_main.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #332 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
+        "head_sha": "884dc26854b5888dcff8435854866e8f4de1076c",
+        "status": "diverged",
+        "ahead_by": 81,
+        "behind_by": 385,
+        "total_commits": 81,
+        "returned_commit_shas": 81,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 81,
+        "changed_paths": 11,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...884dc26854b5888dcff8435854866e8f4de1076c",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "auth/browser-pkce-server-sessions-2026-11-23",
@@ -1115,7 +1131,22 @@
         "Changed path: .devcontainer/scripts/test-service.sh",
         "Changed path: .github/workflows/codespaces-config.yml",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #335 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "chore/codespaces-dev-environment",
+        "head_sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+        "status": "diverged",
+        "ahead_by": 10,
+        "behind_by": 385,
+        "total_commits": 10,
+        "returned_commit_shas": 10,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 10,
+        "changed_paths": 7,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "chore/codespaces-workspace-bootstrap",
@@ -2348,7 +2379,22 @@
         "62 unique changed paths include age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation.",
         "PR #331 is closed and its source branch remains preserved.",
         "Later mainline work overlaps several contracts, but a file/function/test-level equivalence review remains required before porting or rejecting any portion."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/cal-cross-surface-release-harness",
+        "head_sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+        "status": "diverged",
+        "ahead_by": 351,
+        "behind_by": 385,
+        "total_commits": 351,
+        "returned_commit_shas": 250,
+        "commit_list_complete": false,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 250,
+        "changed_paths": 62,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/catalog-evidence-backed-garment-fit-specs-2026-11-20",
@@ -2467,7 +2513,22 @@
         "Changed path: tools/model_training/click_it/train_retrieval.py",
         "Changed path: tools/model_training/click_it/validate_dataset.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #351 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/clickit-training-foundation-2026-11-27",
+        "head_sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+        "status": "diverged",
+        "ahead_by": 19,
+        "behind_by": 380,
+        "total_commits": 19,
+        "returned_commit_shas": 19,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 19,
+        "changed_paths": 17,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/commerce-wardrobe-sync-worker",
@@ -2531,7 +2592,22 @@
         "Changed path: tools/model_evaluation/look_it_decomposition/README.md",
         "Changed path: tools/model_evaluation/look_it_decomposition/evaluate.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #349 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/cvi-foundation-2026-11-27",
+        "head_sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+        "status": "diverged",
+        "ahead_by": 11,
+        "behind_by": 380,
+        "total_commits": 11,
+        "returned_commit_shas": 11,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 11,
+        "changed_paths": 9,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/cvi-proprietary-models-2026-11-28",
@@ -2599,7 +2675,22 @@
         "Changed path: tools/model_training/virtual_try_on/model.py",
         "Changed path: tools/model_training/virtual_try-on/validate_dataset.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #354 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
+        "head_sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
+        "status": "diverged",
+        "ahead_by": 52,
+        "behind_by": 380,
+        "total_commits": 52,
+        "returned_commit_shas": 52,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 52,
+        "changed_paths": 33,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...a1e75a2dfb23e959457465ff8b63c1d51136c834",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/daily-look-retention-experiments",
@@ -2718,7 +2809,22 @@
         "98986a0bd5319a898833bf9e1f164c3ff3003e3b",
         "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "enumerated_vs_main_pending_review",
+      "latest_main_compare": {
+        "branch": "feat/dsi-android-server-verification",
+        "head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+        "status": "diverged",
+        "ahead_by": 46,
+        "behind_by": 477,
+        "total_commits": 46,
+        "returned_commit_shas": 46,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 46,
+        "changed_paths": 26,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/dsi-calibrated-color-measurement",
@@ -2857,7 +2963,22 @@
         "a03d7f1fe277281de54e7921679dca132f453fd0",
         "509eca0f43595e16c95fb04c20781f9fc4fcd3e2"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "enumerated_vs_main_pending_review",
+      "latest_main_compare": {
+        "branch": "feat/dsi-p0-verified-capture-pipeline",
+        "head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+        "status": "diverged",
+        "ahead_by": 41,
+        "behind_by": 477,
+        "total_commits": 41,
+        "returned_commit_shas": 41,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 41,
+        "changed_paths": 27,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/dsi-perception-and-consent-integration",
@@ -2979,7 +3100,22 @@
         "Changed path: tools/model_training/look_it/train_detector.py",
         "Changed path: tools/model_training/look_it/validate_dataset.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #350 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/lookit-training-foundation-2026-11-27",
+        "head_sha": "960e3b6dd367830fc86848bc4456a05484599298",
+        "status": "diverged",
+        "ahead_by": 22,
+        "behind_by": 380,
+        "total_commits": 22,
+        "returned_commit_shas": 22,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 22,
+        "changed_paths": 17,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...960e3b6dd367830fc86848bc4456a05484599298",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/multi-market-commerce-current-main",
@@ -3230,7 +3366,22 @@
         "Changed path: services/virtual-try-on/cvi-worker/deploy/gpu-worker.yaml",
         "Changed path: tools/model_training/virtual_try_on/model.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #361 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/proprietary-visual-models-2026-11-28",
+        "head_sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+        "status": "diverged",
+        "ahead_by": 5,
+        "behind_by": 378,
+        "total_commits": 5,
+        "returned_commit_shas": 5,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 2,
+        "not_in_open_pr_shas": 3,
+        "changed_paths": 82,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/proprietary-visual-models-ci-fix-2026-11-29",
@@ -3662,7 +3813,22 @@
         "Changed path: tools/model_training/twin_geometry/train_shape_model.py",
         "Changed path: tools/model_training/twin_geometry/validate_dataset.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #352 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/twin-geometry-shape-basis-2026-11-27",
+        "head_sha": "40f647318d9630932294d42228ae5b349018bbb4",
+        "status": "diverged",
+        "ahead_by": 60,
+        "behind_by": 380,
+        "total_commits": 60,
+        "returned_commit_shas": 60,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 60,
+        "changed_paths": 23,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...40f647318d9630932294d42228ae5b349018bbb4",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/verified-purchase-wardrobe-outbox",
@@ -3919,7 +4085,22 @@
         "Changed path: tools/model_training/virtual_try_on/train_warp_net.py",
         "Changed path: tools/model_training/virtual_try_on/validate_dataset.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #353 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "feat/vton-warp-refine-training-2026-11-27",
+        "head_sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+        "status": "diverged",
+        "ahead_by": 27,
+        "behind_by": 380,
+        "total_commits": 27,
+        "returned_commit_shas": 27,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 27,
+        "changed_paths": 21,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...9c7f84553fe1c1aff755158ff01960bc17c22028",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/vton-worker-artifact-integrity",
@@ -4884,7 +5065,22 @@
         "151caa8dca4e632cd1ec775501707d3b3cac9825",
         "16aab548ed9dc4dd5a42542cc195dba007f58297"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "enumerated_vs_main_pending_review",
+      "latest_main_compare": {
+        "branch": "feature/complementer-personal-aesthetic-intelligence",
+        "head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+        "status": "diverged",
+        "ahead_by": 23,
+        "behind_by": 602,
+        "total_commits": 23,
+        "returned_commit_shas": 23,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 23,
+        "changed_paths": 20,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...16aab548ed9dc4dd5a42542cc195dba007f58297",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feature/complete-appearance-transformation",
@@ -7162,7 +7358,22 @@
         "100df589f9e3c5792aad0644aa06264076ce9956",
         "69ffde53c173f2a80f595b56cad029c639ebcb08"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "enumerated_vs_main_pending_review",
+      "latest_main_compare": {
+        "branch": "fix/shopify-compensation-review-2026-11-21",
+        "head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+        "status": "diverged",
+        "ahead_by": 15,
+        "behind_by": 446,
+        "total_commits": 15,
+        "returned_commit_shas": 15,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 15,
+        "changed_paths": 6,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...69ffde53c173f2a80f595b56cad029c639ebcb08",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "fix/shopify-prepayment-hold-revalidation",
@@ -9009,7 +9220,22 @@
         "Unique changed path: services/marketplace-bff/app/main.py",
         "Unique changed path: services/marketplace-bff/tests/test_main.py",
         "Exact commit SHA/message/date set stored in pending_branch_commit_ledger; associated PR #364 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "perf/bff-pool-pnelly-discovery",
+        "head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
+        "status": "diverged",
+        "ahead_by": 5,
+        "behind_by": 378,
+        "total_commits": 5,
+        "returned_commit_shas": 5,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 5,
+        "changed_paths": 2,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e92b83585c13bb60eb817d952c0ab25b62b8f087",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "perf/bff-pool-wardrobe-read",
@@ -9565,7 +9791,22 @@
         "a40ecabf626159b00c015b7f06198f027a72db4b",
         "fd554fc0def8e36641006466127b2b87c48e8348"
       ],
-      "commit_set_status": "enumerated_vs_main_pending_review"
+      "commit_set_status": "enumerated_vs_main_pending_review",
+      "latest_main_compare": {
+        "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
+        "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
+        "status": "diverged",
+        "ahead_by": 8,
+        "behind_by": 456,
+        "total_commits": 8,
+        "returned_commit_shas": 8,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 8,
+        "changed_paths": 8,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...fd554fc0def8e36641006466127b2b87c48e8348",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "reliability/vton-live-dependency-readiness-2026-11-27",
@@ -10056,7 +10297,22 @@
         "Changed path: services/xari/app/main.py",
         "Changed path: services/xari/tests/test_api.py",
         "Exact full commit SHA/message/date set, including stacked base commits where applicable, stored in pending_branch_commit_ledger; PR #345 is closed and the source branch remains preserved."
-      ]
+      ],
+      "latest_main_compare": {
+        "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
+        "head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+        "status": "diverged",
+        "ahead_by": 63,
+        "behind_by": 384,
+        "total_commits": 63,
+        "returned_commit_shas": 63,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 63,
+        "changed_paths": 16,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "security/media-delivery-inventory-2026-11-20",
@@ -11721,7 +11977,22 @@
           "authored_at": "2026-11-16T10:33:01Z"
         }
       ],
-      "review_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass."
+      "review_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass.",
+      "latest_main_compare": {
+        "branch": "feat/dsi-android-server-verification",
+        "head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+        "status": "diverged",
+        "ahead_by": 46,
+        "behind_by": 477,
+        "total_commits": 46,
+        "returned_commit_shas": 46,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 46,
+        "changed_paths": 26,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/dsi-p0-verified-capture-pipeline",
@@ -11937,7 +12208,22 @@
           "authored_at": "2026-11-16T09:36:23Z"
         }
       ],
-      "review_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete."
+      "review_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete.",
+      "latest_main_compare": {
+        "branch": "feat/dsi-p0-verified-capture-pipeline",
+        "head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+        "status": "diverged",
+        "ahead_by": 41,
+        "behind_by": 477,
+        "total_commits": 41,
+        "returned_commit_shas": 41,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 41,
+        "changed_paths": 27,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feature/complementer-personal-aesthetic-intelligence",
@@ -12063,7 +12349,22 @@
           "authored_at": "2026-11-02T07:52:35Z"
         }
       ],
-      "review_reason": "Unique candidate work remains pending review: the branch adds personal_aesthetic, preference_feedback, product_intelligence and skin_scenario modules that are not present in current main. Main's recommendation-service is still explicitly an implementation scaffold, and the master product checklist leaves Complementer suggestions and Upgrade my look mode in Twin/Try-On unchecked. Do not merge wholesale: review scoring provenance, user-consent and preference-learning boundaries, advisory-only authority, non-diagnostic skin language, product evidence rights, and per-item acceptance. Selectively port only tested modules into the current recommendation-service contract; retain this branch pending."
+      "review_reason": "Unique candidate work remains pending review: the branch adds personal_aesthetic, preference_feedback, product_intelligence and skin_scenario modules that are not present in current main. Main's recommendation-service is still explicitly an implementation scaffold, and the master product checklist leaves Complementer suggestions and Upgrade my look mode in Twin/Try-On unchecked. Do not merge wholesale: review scoring provenance, user-consent and preference-learning boundaries, advisory-only authority, non-diagnostic skin language, product evidence rights, and per-item acceptance. Selectively port only tested modules into the current recommendation-service contract; retain this branch pending.",
+      "latest_main_compare": {
+        "branch": "feature/complementer-personal-aesthetic-intelligence",
+        "head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+        "status": "diverged",
+        "ahead_by": 23,
+        "behind_by": 602,
+        "total_commits": 23,
+        "returned_commit_shas": 23,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 23,
+        "changed_paths": 20,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...16aab548ed9dc4dd5a42542cc195dba007f58297",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "fix/shopify-compensation-review-2026-11-21",
@@ -12149,7 +12450,22 @@
           "authored_at": "2026-11-21T17:23:12Z"
         }
       ],
-      "review_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence."
+      "review_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence.",
+      "latest_main_compare": {
+        "branch": "fix/shopify-compensation-review-2026-11-21",
+        "head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+        "status": "diverged",
+        "ahead_by": 15,
+        "behind_by": 446,
+        "total_commits": 15,
+        "returned_commit_shas": 15,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 15,
+        "changed_paths": 6,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...69ffde53c173f2a80f595b56cad029c639ebcb08",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
@@ -12200,7 +12516,22 @@
           "authored_at": "2026-11-19T10:46:41Z"
         }
       ],
-      "review_reason": "Unique work and downstream integration not yet fully audited."
+      "review_reason": "Unique work and downstream integration not yet fully audited.",
+      "latest_main_compare": {
+        "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
+        "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
+        "status": "diverged",
+        "ahead_by": 8,
+        "behind_by": 456,
+        "total_commits": 8,
+        "returned_commit_shas": 8,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 8,
+        "changed_paths": 8,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...fd554fc0def8e36641006466127b2b87c48e8348",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
@@ -12617,7 +12948,22 @@
           "authored_at": "2026-11-23T10:01:33Z"
         }
       ],
-      "review_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale."
+      "review_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale.",
+      "latest_main_compare": {
+        "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
+        "head_sha": "884dc26854b5888dcff8435854866e8f4de1076c",
+        "status": "diverged",
+        "ahead_by": 81,
+        "behind_by": 385,
+        "total_commits": 81,
+        "returned_commit_shas": 81,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 81,
+        "changed_paths": 11,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...884dc26854b5888dcff8435854866e8f4de1076c",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "perf/bff-pool-pnelly-discovery",
@@ -12654,7 +13000,22 @@
           "authored_at": "2026-11-28T17:58:19Z"
         }
       ],
-      "review_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending."
+      "review_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending.",
+      "latest_main_compare": {
+        "branch": "perf/bff-pool-pnelly-discovery",
+        "head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
+        "status": "diverged",
+        "ahead_by": 5,
+        "behind_by": 378,
+        "total_commits": 5,
+        "returned_commit_shas": 5,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 5,
+        "changed_paths": 2,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e92b83585c13bb60eb817d952c0ab25b62b8f087",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/cal-cross-surface-release-harness",
@@ -14421,7 +14782,22 @@
           "authored_at": "2026-11-23T19:12:26Z"
         }
       ],
-      "review_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths."
+      "review_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths.",
+      "latest_main_compare": {
+        "branch": "feat/cal-cross-surface-release-harness",
+        "head_sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+        "status": "diverged",
+        "ahead_by": 351,
+        "behind_by": 385,
+        "total_commits": 351,
+        "returned_commit_shas": 250,
+        "commit_list_complete": false,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 250,
+        "changed_paths": 62,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "chore/codespaces-dev-environment",
@@ -14484,7 +14860,22 @@
           "authored_at": "2026-11-24T04:55:01Z"
         }
       ],
-      "review_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed."
+      "review_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed.",
+      "latest_main_compare": {
+        "branch": "chore/codespaces-dev-environment",
+        "head_sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+        "status": "diverged",
+        "ahead_by": 10,
+        "behind_by": 385,
+        "total_commits": 10,
+        "returned_commit_shas": 10,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 10,
+        "changed_paths": 7,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
@@ -14812,7 +15203,22 @@
           "authored_at": "2026-11-28T04:12:21Z"
         }
       ],
-      "review_reason": "Sixty-three unique commits change photographed-person declarations, identity/guardian flow, Look It/CVI service contracts and privacy/release evidence across 16 paths. Security-sensitive and overlapping #365: preserve pending until every consent receipt, guardian authority, masking, photographed-person and provider-failure path is compared and independently reviewed."
+      "review_reason": "Sixty-three unique commits change photographed-person declarations, identity/guardian flow, Look It/CVI service contracts and privacy/release evidence across 16 paths. Security-sensitive and overlapping #365: preserve pending until every consent receipt, guardian authority, masking, photographed-person and provider-failure path is compared and independently reviewed.",
+      "latest_main_compare": {
+        "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
+        "head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+        "status": "diverged",
+        "ahead_by": 63,
+        "behind_by": 384,
+        "total_commits": 63,
+        "returned_commit_shas": 63,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 63,
+        "changed_paths": 16,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/cvi-foundation-2026-11-27",
@@ -14880,7 +15286,22 @@
           "authored_at": "2026-11-27T20:10:45Z"
         }
       ],
-      "review_reason": "Eleven unique commits introduce the CVI contract/evaluation foundation across nine paths. Contracts and evaluation tooling overlap later #365 work; preserve until exact functional equivalence and data-rights requirements are reviewed."
+      "review_reason": "Eleven unique commits introduce the CVI contract/evaluation foundation across nine paths. Contracts and evaluation tooling overlap later #365 work; preserve until exact functional equivalence and data-rights requirements are reviewed.",
+      "latest_main_compare": {
+        "branch": "feat/cvi-foundation-2026-11-27",
+        "head_sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+        "status": "diverged",
+        "ahead_by": 11,
+        "behind_by": 380,
+        "total_commits": 11,
+        "returned_commit_shas": 11,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 11,
+        "changed_paths": 9,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/lookit-training-foundation-2026-11-27",
@@ -15003,7 +15424,22 @@
           "authored_at": "2026-11-27T20:19:15Z"
         }
       ],
-      "review_reason": "Twenty-two unique commits include the 11-commit CVI foundation plus 11 Look It-specific commits. The branch adds dataset/training contracts but no rights-cleared held-out benchmark or real retrieval acceptance. Preserve pending; do not enable Look It."
+      "review_reason": "Twenty-two unique commits include the 11-commit CVI foundation plus 11 Look It-specific commits. The branch adds dataset/training contracts but no rights-cleared held-out benchmark or real retrieval acceptance. Preserve pending; do not enable Look It.",
+      "latest_main_compare": {
+        "branch": "feat/lookit-training-foundation-2026-11-27",
+        "head_sha": "960e3b6dd367830fc86848bc4456a05484599298",
+        "status": "diverged",
+        "ahead_by": 22,
+        "behind_by": 380,
+        "total_commits": 22,
+        "returned_commit_shas": 22,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 22,
+        "changed_paths": 17,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...960e3b6dd367830fc86848bc4456a05484599298",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/proprietary-visual-models-2026-11-28",
@@ -15041,7 +15477,22 @@
           "authored_at": "2026-11-28T18:06:30Z"
         }
       ],
-      "review_reason": "Five unique commits carry an 82-path visual-model bundle, mostly overlapping later #365 work. Preserve pending until commit overlap and exact implementation equivalence are checked; do not merge the broad diff wholesale."
+      "review_reason": "Five unique commits carry an 82-path visual-model bundle, mostly overlapping later #365 work. Preserve pending until commit overlap and exact implementation equivalence are checked; do not merge the broad diff wholesale.",
+      "latest_main_compare": {
+        "branch": "feat/proprietary-visual-models-2026-11-28",
+        "head_sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+        "status": "diverged",
+        "ahead_by": 5,
+        "behind_by": 378,
+        "total_commits": 5,
+        "returned_commit_shas": 5,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 2,
+        "not_in_open_pr_shas": 3,
+        "changed_paths": 82,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/clickit-training-foundation-2026-11-27",
@@ -15149,7 +15600,22 @@
           "authored_at": "2026-11-27T20:25:58Z"
         }
       ],
-      "review_reason": "Nineteen unique commits include the 11-commit CVI foundation plus eight Click It-specific commits. Rights-cleared datasets, child-masking benchmark, independent privacy review and real retrieval quality are absent. Preserve pending; keep Click It disabled."
+      "review_reason": "Nineteen unique commits include the 11-commit CVI foundation plus eight Click It-specific commits. Rights-cleared datasets, child-masking benchmark, independent privacy review and real retrieval quality are absent. Preserve pending; keep Click It disabled.",
+      "latest_main_compare": {
+        "branch": "feat/clickit-training-foundation-2026-11-27",
+        "head_sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+        "status": "diverged",
+        "ahead_by": 19,
+        "behind_by": 380,
+        "total_commits": 19,
+        "returned_commit_shas": 19,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 19,
+        "changed_paths": 17,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/twin-geometry-shape-basis-2026-11-27",
@@ -15462,7 +15928,22 @@
           "authored_at": "2026-11-28T17:39:54Z"
         }
       ],
-      "review_reason": "Sixty unique commits include the 11-commit CVI foundation plus 49 Twin geometry commits. No validated full-body reconstruction, calibrated held-out measurement accuracy or licensed production dataset is evidenced. Preserve pending; require independent anatomical/measurement validation."
+      "review_reason": "Sixty unique commits include the 11-commit CVI foundation plus 49 Twin geometry commits. No validated full-body reconstruction, calibrated held-out measurement accuracy or licensed production dataset is evidenced. Preserve pending; require independent anatomical/measurement validation.",
+      "latest_main_compare": {
+        "branch": "feat/twin-geometry-shape-basis-2026-11-27",
+        "head_sha": "40f647318d9630932294d42228ae5b349018bbb4",
+        "status": "diverged",
+        "ahead_by": 60,
+        "behind_by": 380,
+        "total_commits": 60,
+        "returned_commit_shas": 60,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 60,
+        "changed_paths": 23,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...40f647318d9630932294d42228ae5b349018bbb4",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/vton-warp-refine-training-2026-11-27",
@@ -15610,7 +16091,22 @@
           "authored_at": "2026-11-27T21:19:10Z"
         }
       ],
-      "review_reason": "Twenty-seven unique commits include the 11-commit CVI foundation plus 16 VTON warp-refinement commits. No licensed held-out data, GPU inference or independently measured try-on quality is evidenced. Preserve pending."
+      "review_reason": "Twenty-seven unique commits include the 11-commit CVI foundation plus 16 VTON warp-refinement commits. No licensed held-out data, GPU inference or independently measured try-on quality is evidenced. Preserve pending.",
+      "latest_main_compare": {
+        "branch": "feat/vton-warp-refine-training-2026-11-27",
+        "head_sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+        "status": "diverged",
+        "ahead_by": 27,
+        "behind_by": 380,
+        "total_commits": 27,
+        "returned_commit_shas": 27,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 27,
+        "changed_paths": 21,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...9c7f84553fe1c1aff755158ff01960bc17c22028",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     },
     {
       "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
@@ -15883,7 +16379,22 @@
           "authored_at": "2026-11-28T04:17:43Z"
         }
       ],
-      "review_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence."
+      "review_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence.",
+      "latest_main_compare": {
+        "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
+        "head_sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
+        "status": "diverged",
+        "ahead_by": 52,
+        "behind_by": 380,
+        "total_commits": 52,
+        "returned_commit_shas": 52,
+        "commit_list_complete": true,
+        "overlap_open_pr_shas": 0,
+        "not_in_open_pr_shas": 52,
+        "changed_paths": 33,
+        "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...a1e75a2dfb23e959457465ff8b63c1d51136c834",
+        "observed_at": "2026-12-04T20:19:00+03:00"
+      }
     }
   ],
   "commit_ledger_summary": {
@@ -16563,7 +17074,276 @@
     "pending_distinct_shas_enumerated": 758,
     "pending_commits_overlapping_open_prs": 2,
     "branches_deleted": 0,
-    "force_pushes": 0
+    "force_pushes": 0,
+    "latest_pending_branch_compare_batch": {
+      "observed_at": "2026-12-04T20:19:00+03:00",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "branches_compared": 17,
+      "successful": 17,
+      "complete_commit_lists": 16,
+      "truncated_commit_lists": 1,
+      "branches_remain_pending": 17,
+      "dispositions_changed": 0,
+      "branches_deleted": 0,
+      "force_pushes": 0,
+      "results": [
+        {
+          "branch": "feat/dsi-android-server-verification",
+          "head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+          "status": "diverged",
+          "ahead_by": 46,
+          "behind_by": 477,
+          "total_commits": 46,
+          "returned_commit_shas": 46,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 46,
+          "changed_paths": 26,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/dsi-p0-verified-capture-pipeline",
+          "head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+          "status": "diverged",
+          "ahead_by": 41,
+          "behind_by": 477,
+          "total_commits": 41,
+          "returned_commit_shas": 41,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 41,
+          "changed_paths": 27,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feature/complementer-personal-aesthetic-intelligence",
+          "head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
+          "status": "diverged",
+          "ahead_by": 23,
+          "behind_by": 602,
+          "total_commits": 23,
+          "returned_commit_shas": 23,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 23,
+          "changed_paths": 20,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...16aab548ed9dc4dd5a42542cc195dba007f58297",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "fix/shopify-compensation-review-2026-11-21",
+          "head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
+          "status": "diverged",
+          "ahead_by": 15,
+          "behind_by": 446,
+          "total_commits": 15,
+          "returned_commit_shas": 15,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 15,
+          "changed_paths": 6,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...69ffde53c173f2a80f595b56cad029c639ebcb08",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "release/rollback-evidence-and-pr-reconciliation-2026-11-19",
+          "head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
+          "status": "diverged",
+          "ahead_by": 8,
+          "behind_by": 456,
+          "total_commits": 8,
+          "returned_commit_shas": 8,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 8,
+          "changed_paths": 8,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...fd554fc0def8e36641006466127b2b87c48e8348",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
+          "head_sha": "884dc26854b5888dcff8435854866e8f4de1076c",
+          "status": "diverged",
+          "ahead_by": 81,
+          "behind_by": 385,
+          "total_commits": 81,
+          "returned_commit_shas": 81,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 81,
+          "changed_paths": 11,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...884dc26854b5888dcff8435854866e8f4de1076c",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "perf/bff-pool-pnelly-discovery",
+          "head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
+          "status": "diverged",
+          "ahead_by": 5,
+          "behind_by": 378,
+          "total_commits": 5,
+          "returned_commit_shas": 5,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 5,
+          "changed_paths": 2,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...e92b83585c13bb60eb817d952c0ab25b62b8f087",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/cal-cross-surface-release-harness",
+          "head_sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+          "status": "diverged",
+          "ahead_by": 351,
+          "behind_by": 385,
+          "total_commits": 351,
+          "returned_commit_shas": 250,
+          "commit_list_complete": false,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 250,
+          "changed_paths": 62,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "chore/codespaces-dev-environment",
+          "head_sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+          "status": "diverged",
+          "ahead_by": 10,
+          "behind_by": 385,
+          "total_commits": 10,
+          "returned_commit_shas": 10,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 10,
+          "changed_paths": 7,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...54ecb2293c8124ceb63284aea2bb17384df0c2ae",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
+          "head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+          "status": "diverged",
+          "ahead_by": 63,
+          "behind_by": 384,
+          "total_commits": 63,
+          "returned_commit_shas": 63,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 63,
+          "changed_paths": 16,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...5c394140656e6c5996fcb1f7936e7ec2cd848b46",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/cvi-foundation-2026-11-27",
+          "head_sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "status": "diverged",
+          "ahead_by": 11,
+          "behind_by": 380,
+          "total_commits": 11,
+          "returned_commit_shas": 11,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 11,
+          "changed_paths": 9,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...1aa43bf58004f330b4ecfb95c5f803d6497eb648",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/lookit-training-foundation-2026-11-27",
+          "head_sha": "960e3b6dd367830fc86848bc4456a05484599298",
+          "status": "diverged",
+          "ahead_by": 22,
+          "behind_by": 380,
+          "total_commits": 22,
+          "returned_commit_shas": 22,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 22,
+          "changed_paths": 17,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...960e3b6dd367830fc86848bc4456a05484599298",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/proprietary-visual-models-2026-11-28",
+          "head_sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+          "status": "diverged",
+          "ahead_by": 5,
+          "behind_by": 378,
+          "total_commits": 5,
+          "returned_commit_shas": 5,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 2,
+          "not_in_open_pr_shas": 3,
+          "changed_paths": 82,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...89bec8749c219ae8d78d3851d7839fadd1e8c39b",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/clickit-training-foundation-2026-11-27",
+          "head_sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+          "status": "diverged",
+          "ahead_by": 19,
+          "behind_by": 380,
+          "total_commits": 19,
+          "returned_commit_shas": 19,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 19,
+          "changed_paths": 17,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/twin-geometry-shape-basis-2026-11-27",
+          "head_sha": "40f647318d9630932294d42228ae5b349018bbb4",
+          "status": "diverged",
+          "ahead_by": 60,
+          "behind_by": 380,
+          "total_commits": 60,
+          "returned_commit_shas": 60,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 60,
+          "changed_paths": 23,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...40f647318d9630932294d42228ae5b349018bbb4",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/vton-warp-refine-training-2026-11-27",
+          "head_sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
+          "status": "diverged",
+          "ahead_by": 27,
+          "behind_by": 380,
+          "total_commits": 27,
+          "returned_commit_shas": 27,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 27,
+          "changed_paths": 21,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...9c7f84553fe1c1aff755158ff01960bc17c22028",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        },
+        {
+          "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
+          "head_sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
+          "status": "diverged",
+          "ahead_by": 52,
+          "behind_by": 380,
+          "total_commits": 52,
+          "returned_commit_shas": 52,
+          "commit_list_complete": true,
+          "overlap_open_pr_shas": 0,
+          "not_in_open_pr_shas": 52,
+          "changed_paths": 33,
+          "compare_url": "https://api.github.com/repos/cirvannaco-png/Cirvanna-demo/compare/39cf322024b649ee370eadf064a5e6270a018332...a1e75a2dfb23e959457465ff8b63c1d51136c834",
+          "observed_at": "2026-12-04T20:19:00+03:00"
+        }
+      ]
+    }
   },
   "repository_inventory_refresh": {
     "observed_at": "2026-12-04T20:05:00+03:00",
