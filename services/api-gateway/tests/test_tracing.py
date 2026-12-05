@@ -43,7 +43,14 @@ def test_tracing_remains_off_without_a_private_collector(monkeypatch):
     assert configure_tracing("cirvanna-test-service") is None
 
 
-def test_configured_exporter_timeout_is_bounded(monkeypatch):
+def test_invalid_configured_endpoint_fails_closed(monkeypatch):
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://collector.internal/v1/traces")
+    with pytest.raises(ValueError):
+        configure_tracing("cirvanna-test-service")
+
+
+def test_exporter_timeout_is_bounded_before_provider_initialization(monkeypatch):
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "https://collector.internal/v1/traces")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TIMEOUT", "31")
     with pytest.raises(ValueError):
         configure_tracing("cirvanna-test-service")
