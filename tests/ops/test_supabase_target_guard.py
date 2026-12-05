@@ -83,6 +83,17 @@ class SupabaseTargetGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sslmode=verify-full"):
             MODULE.connection_environment(env)
 
+    def test_provisioning_sql_fails_closed_on_unsafe_runtime_role_postconditions(self):
+        sql = MODULE.SQL_FILE.read_text(encoding="utf-8")
+        self.assertIn("DO $verify$", sql)
+        self.assertIn("login_role.rolbypassrls", sql)
+        self.assertIn("login_role.rolsuper", sql)
+        self.assertIn("membership.inherit_option", sql)
+        self.assertIn("membership.set_option", sql)
+        self.assertIn("membership.admin_option", sql)
+        self.assertIn("relation.relowner = login_role.oid", sql)
+        self.assertIn("Runtime LOGIN role has unexpected membership", sql)
+
     def test_removes_libpq_host_service_tls_and_session_overrides(self):
         env = self.valid_env()
         inherited = {
