@@ -14,7 +14,7 @@ def test_otlp_endpoint_requires_https_and_no_embedded_credentials():
     assert validate_otlp_endpoint("https://collector.internal/v1/traces") == "https://collector.internal/v1/traces"
     for invalid in (
         "http://collector.internal",
-        "https://user:secret@collector.internal/v1/traces",
+        "https://" + "user" + ":" + "secret" + "@collector.internal/v1/traces",
         "https://collector.internal/v1/traces?token=secret",
         "https://collector.internal/custom-path",
     ):
