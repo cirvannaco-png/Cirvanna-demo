@@ -7,7 +7,7 @@
 
 | Gate | Today's concrete action and evidence | Status | Owner / dependency | Next action |
 |---|---|---|---|---|
-| REL-01 Exact-candidate CI | Re-read fixed criteria; verified main Architecture run 46951237427 and exact PR CI sets. PR #389 new head has no exact-head runs yet; previous head Privacy Governance failed 40/50. | BLOCKED | Release engineer; exact-head CI and strict source-lineage audit | Rerun all required workflows on exact candidate; strict lineage audit |
+| REL-01 Exact-candidate CI | Re-read fixed criteria; verified main Architecture run 46951237427 and exact PR CI sets. PR #389 new head has exact-head Architecture, provisioning-contract and Privacy Governance workflows passed; container image build was still in progress at report time. | BLOCKED | Release engineer; exact-head CI and strict source-lineage audit | Rerun all required workflows on exact candidate; strict lineage audit |
 | REL-02 Approved infrastructure and ownership | Confirmed Supabase staging project ACTIVE_HEALTHY in eu-central-1; no approved paid workspace/budget, RPO/RTO or alert owner evidence surfaced. | BLOCKED | Platform owner / budget approver | Record approved infrastructure, budget, region, ownership and recovery objectives |
 | REL-03 Managed database migrations and restore | Read-only Supabase inspection: PostgreSQL 17.12, 23 migrations, six app/service NOLOGIN roles, zero dedicated LOGINs; no restore drill. #389 provisioning candidate updated with telemetry pin; no DB mutation. | BLOCKED | Database/reliability owner; independent #389 security review and operator authorization | Review #389, then operator-run staging provisioning and service-isolation probes; isolated backup restore |
 | REL-04 Real OIDC identity and browser session lifecycle | Checked current gate criteria; no provider-issued login/refresh/logout/rotation evidence was available in this run. | BLOCKED | Identity/security owner; real OIDC issuer, audience, JWKS and credentials | Configure approved provider and execute browser lifecycle + negative-token tests |
@@ -36,5 +36,5 @@
 - No release gate moved. No accepted remaining-work percentage is claimed.
 - No branch was deleted, force-pushed or silently abandoned.
 - Current open PR set: #388, #395, #389, #394, #365, #390. Their current heads and dispositions are recorded in the 2026-12-05 evening refresh comment on PR #388.
-- The complete 382-name branch pagination was observed, but the full unique-commit reconciliation was not rerun. The prior register's 96 pending branch SHA enumerations and 103 closed-unmerged PR SHA enumerations remain outstanding.
+- The complete 383-name branch pagination was observed, but the full unique-commit reconciliation was not rerun. The prior register's 96 pending branch SHA enumerations and 103 closed-unmerged PR SHA enumerations remain outstanding.
 - No production deployment, paid provisioning, live payment, database mutation, staging role creation, GPU inference or provider deletion occurred.
