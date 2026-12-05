@@ -122,6 +122,55 @@ ALTER ROLE cirvanna_twin_registry_login LOGIN;
 ALTER ROLE cirvanna_bff_auth_login LOGIN;
 COMMIT;
 
+-- Fail closed if the resulting principals do not match the intended least-privilege
+-- boundary. This runs against PostgreSQL catalogs after LOGIN activation.
+DO $verify$
+DECLARE
+    expected record;
+    login_role record;
+    app_group record;
+BEGIN
+    FOR expected IN
+        SELECT * FROM (VALUES
+            ('cirvanna_identity_learning_login', 'identity_learning_app'),
+            ('cirvanna_twin_registry_login', 'twin_registry_app'),
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+        ) AS v(login_role, app_role)
+    LOOP
+        SELECT * INTO login_role FROM pg_roles WHERE rolname = expected.login_role;
+        SELECT * INTO app_group FROM pg_roles WHERE rolname = expected.app_role;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Expected application group disappeared: %', expected.app_role;
+        END IF;
+        IF NOT login_role.rolcanlogin OR login_role.rolsuper OR login_role.rolcreatedb
+           OR login_role.rolcreaterole OR login_role.rolreplication
+           OR login_role.rolbypassrls OR NOT login_role.rolinherit THEN
+            RAISE EXCEPTION 'Runtime LOGIN role has unsafe attributes: %', expected.login_role;
+        END IF;
+        IF (
+            SELECT count(*) FROM pg_auth_members membership
+            WHERE membership.member = login_role.oid
+        ) <> 1 OR NOT EXISTS (
+            SELECT 1 FROM pg_auth_members membership
+            WHERE membership.member = login_role.oid
+              AND membership.roleid = app_group.oid
+              AND membership.inherit_option
+              AND membership.set_option
+              AND NOT membership.admin_option
+        ) THEN
+            RAISE EXCEPTION 'Runtime LOGIN role has unexpected membership: %', expected.login_role;
+        END IF;
+        IF EXISTS (
+            SELECT 1 FROM pg_class relation
+            WHERE relation.relowner = login_role.oid
+              AND relation.relkind IN ('r', 'p', 'v', 'm', 'S', 'f')
+        ) THEN
+            RAISE EXCEPTION 'Runtime LOGIN role owns database objects: %', expected.login_role;
+        END IF;
+    END LOOP;
+END
+$verify$;
+
 -- Verify the resulting role attributes and inherited membership before exiting.
 SELECT r.rolname, r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
        r.rolreplication, r.rolbypassrls,
