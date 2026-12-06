@@ -119,3 +119,8 @@ This child branch provides a fresh isolated copy-on-write restore target without
 The isolated child contains the least-privilege `cirvanna_catalog_runtime` LOGIN role (LOGIN enabled; SUPERUSER, CREATEDB, CREATEROLE, REPLICATION and BYPASSRLS disabled). Main and isolated branches both expose that role.
 
 An attempt to inject the branch-specific runtime connection URI into the existing Render Catalog staging service was blocked by the platform's safety checks before any environment update or deployment was accepted. No secret was changed and no deployment was started. Application recovery against the isolated branch therefore remains unverified. The existing Render service still tracks the November integration branch with auto-deploy disabled.
+
+
+### Live PR inventory cross-check
+
+The current GitHub API open-PR inventory contains 9 PRs: #365, #388, #389, #390, #394, #395, #396, #397 and #403. The mainline release-gates snapshot observed at `2026-12-06T20:27:13Z` records 4 open PRs and 374 remote branches. The live inventory now has 390 unique remote branches and 9 open PRs. The release snapshot/register therefore requires a refresh before it can be treated as the current complete branch/PR inventory. The existing 96 pending branch commit-set and 103 closed-unmerged PR commit-set enumerations remain incomplete.
