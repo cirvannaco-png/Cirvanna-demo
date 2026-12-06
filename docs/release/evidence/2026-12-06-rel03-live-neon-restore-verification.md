@@ -86,3 +86,22 @@ Not accepted / still blocking:
 5. This is staging evidence, not production backup/restore certification or measured production RPO/RTO.
 
 No release gate is passed by this report. Keep REL-03 `in_progress`, retain `verified_commit: null`, and do not merge or mark the gate passed until the remaining evidence and accountable review are complete.
+
+
+## Additional isolated schema-invariant tests — 2026-12-06
+
+After the initial source/restore comparison, additional transactions were executed only against restored branch `br-late-sun-bhwzoy9y`, using the actual `cirvanna_catalog_runtime` and `cirvanna_commerce_runtime` LOGIN roles.
+
+**Positive fixture transaction (explicit savepoint and rollback):**
+- Catalog: inserted one product and one product variant; both were visible inside the transaction; both returned to zero after rollback.
+- Commerce: inserted one synthetic merchant, listing, variant, order, order item, stock reservation, inventory movement, payment webhook event and refund attempt. Each count was one inside the transaction; all nine counts returned to zero after rollback.
+
+**Negative database invariant tests (each transaction rolled back):**
+- Variant `reserved_qty > on_hand`: rejected by `ck_commerce_variant_reservation_bounds`.
+- Order item `quantity=0`: rejected by `ck_commerce_order_item_quantity_positive`.
+- Duplicate payment webhook `event_id`: rejected by primary-key uniqueness, SQLSTATE `23505`.
+- Duplicate order idempotency key for the same buyer: rejected by `uq_commerce_order_idempotency`, SQLSTATE `23505`.
+- CAL audit UPDATE and DELETE: rejected by immutable trigger, SQLSTATE `55000`; follow-up queries confirmed zero sentinel rows remained.
+- Catalog runtime could not TRUNCATE catalog products; Commerce runtime could not TRUNCATE CAL purchase audits.
+
+These tests prove the restored PostgreSQL schema and the tested runtime-role ACL/trigger boundaries for the exercised cases. They are synthetic database-level fixtures, not real service/API transactions, not a Stripe payment, not a Shopify inventory reservation, and not evidence of production order/payment/inventory reconciliation. No fixture rows remain in the restored branch.
