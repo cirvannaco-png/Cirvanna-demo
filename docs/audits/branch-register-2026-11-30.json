@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-04",
+  "snapshot_date": "2026-12-06",
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
@@ -124,7 +124,9 @@
     "2026-12-04 evening Supabase read-only verification: cirvanna-staging (opmfudcofezmatqqsfho), Frankfurt eu-central-1, ACTIVE_HEALTHY on PostgreSQL 17.12; 23 migrations through 20261125170001; six application/service group roles are NOLOGIN and non-privileged; zero dedicated service LOGIN roles; app-to-service memberships have admin=false, inherit=true, set=true; postgres is LOGIN/BYPASSRLS and a member of the three service groups with admin=true, inherit=false, set=false; 16/16 private tables have RLS, 0 FORCE RLS, and 16 policies. All checks were read-only. No role, password, secret, DDL/DML, deployment or service connection was created. REL-03 and REL-09 remain blocked.",
     "2026-12-04 evening register self-ledger closure: PR #388's prior head 13f8974da29eadb19c9894bef75b9052854ce100 is now included in the exact SHA set. The new self-updating commit is the sole intentional unenumerated open-PR commit. Five open PRs now have 181 enumerated unique commits, zero overlap; current compare-ahead total is 182 including the self-update. Known distinct commits across the selected open/closed/pending histories is refreshed to 1043; repository-wide reconciliation remains incomplete.",
     "2026-12-06 evening: complete branch pagination returned 385 refs (100+100+100+85; no fifth page). PR inventory is 360 total: 8 open, 352 closed (225 merged, 127 closed-unmerged). Added exact active-PR branch records for #396 (2 commits) and #397 (8 commits); both branches are preserved in named open PRs. Open PR compare sets total 207 unique SHAs with zero overlap; #388's self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 (103 outstanding). No branch deleted or force-pushed.",
-    "2026-12-06 issue inventory refresh: GitHub search returned 37 non-PR issues, 34 open and 3 closed. PR inventory remains 360 total (8 open, 352 closed)."
+    "2026-12-06 issue inventory refresh: GitHub search returned 37 non-PR issues, 34 open and 3 closed. PR inventory remains 360 total (8 open, 352 closed).",
+    "2026-12-06 22:04 Africa/Nairobi session: paginated GitHub inventory verified 385 remote branches (100+100+100+85), 360 PRs (8 open, 352 closed; 225 merged, 127 closed-unmerged), and 37 non-PR issues (34 open, 3 closed). All 385 branch names are represented in this register. Eight open PR compare ranges were checked against current main (PR #390 against parent #365): 240 ahead commits including the current self-updating #388 head; 239 prior unique SHAs are enumerated with zero overlap and the #388 self-update head is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). No branch was deleted or force-pushed.",
+    "2026-12-06 REL-03 live staging execution: created Neon snapshot snap-sweet-silence-bhx5udex from br-empty-unit-bhpa7igy and restored to isolated ready branch br-late-sun-bhwzoy9y with finalize=false. All 11 databases and 82 table row counts matched; 257 indexes, 301 constraints, 10 triggers and 46 validated foreign keys were compared; Catalog/Commerce/CIL revisions matched. Supabase staging reports 23 migrations, 16/16 private app tables with RLS and 16 policies, but six app/service group roles remain NOLOGIN and no deployed service connections exist. Order/payment/inventory tables are empty; REL-03 remains in_progress, no gate passed."
   ],
   "orphan_batch": [
     {
@@ -459,9 +461,9 @@
     },
     {
       "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
-      "head_sha": "1217625f6d872b3f385a4f69bccba37ef4801523",
-      "last_activity_at": "2026-12-01T17:57:18Z",
-      "last_activity_source": "verified latest commit timestamp",
+      "head_sha": "815107be6ce6646536a85f50bdc90b3a3edba86c",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 387,
@@ -474,20 +476,110 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387"
         }
       ],
-      "unique_commits_vs_main": 4,
+      "unique_commits_vs_main": 95,
       "changed_files_count": 2,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
       "preserved_by_pr": 388,
-      "disposition_reason": "The branch has four commits / two documentation paths against main: PR #387's two commits plus post-close snapshot commits a9580802c8bfa2fd72547ba65367ce6cc6e3ef33 and 1217625f6d872b3f385a4f69bccba37ef4801523. The two post-close commits retain an older 376-branch / 350-PR snapshot and are superseded by active PR #388's 379-branch / 354-PR inventory. A content-level comparison of all 23 gate definitions confirms identical IDs, required flags and acceptance criteria; PR #388 only adds current evidence references to REL-03 and REL-09. All four SHAs are enumerated and the source branch is preserved; no deletion or force-push.",
+      "disposition_reason": "Open audit/evidence PR #388; 95 ahead / 0 behind main; 94 prior unique SHAs enumerated and current self-updating head excluded; complete 385-branch, 360-PR and 37-issue inventory represented; independent audit review pending.",
       "review_required": false,
       "unique_commit_shas": [
-        "dea0c712b77481b179317599223f24de801da552",
-        "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
-        "a9580802c8bfa2fd72547ba65367ce6cc6e3ef33",
-        "1217625f6d872b3f385a4f69bccba37ef4801523"
+        "96002e5cecbcd70623dc9ef406a1c8641551354f",
+        "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+        "105efd562abcd7388e32952d3c42d96c7c1cba17",
+        "00c4cd91a7739ef7aef0f064ffb57c59eb82cecb",
+        "07d257026e177ea22904372aa5e63b8a170816c8",
+        "7cc881634ec34af44c34b92f84c1959f183412f1",
+        "a77c5457fba8da423bdbfa548e6bb63bed3fa370",
+        "5ecc12906592f2b2cd397783bc35d187eb41027c",
+        "d636ef5a5b6dc1535d04f64f9c110cf1b7f7339d",
+        "3cc11de6e961b4e4e858e664e5027b9884830bca",
+        "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
+        "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+        "c37ab1a53494b913fa007e422ce9915982a15e2b",
+        "062a1b88e5faffcea71963306f40aaf770c187d1",
+        "3735166afea848b321996c5912c729325d5a7899",
+        "8d4590d15a2fc49c8df66e93e202194aba99e4c9",
+        "a2213daefb503be51ae32c6bd1ea200fd31f2d55",
+        "ba5619c24d3aa99b15b8bc8069f2a82aaf649f79",
+        "739245e8b46e09d63158b9ebf8842af4bfd40834",
+        "94951311deac48536a02130967a057ffe660d8f7",
+        "4f099da603d39be8eb829ced2b5607dfcfd4559e",
+        "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+        "335f935d3ff17c2daee31a503a7a54616a85c7ec",
+        "032393b15f40c63586948998ba1b26e48dde2b76",
+        "c073172f4f24889e6c809506aacdd6479e9a5612",
+        "7498c7118846f7a493de6af3cb77e2f75e527755",
+        "d0c7203844fb342e98668412e9801e3c6eea2472",
+        "480d8478acdbad1ea4db00cd65d38876efc6e4f8",
+        "d81e2ceb4577a844b86aff0c060be9c03e7be263",
+        "104f30cb1b2033e36f447b9f3571ae7b7e1126c2",
+        "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+        "2d1fe6de1ef2db5e9f6d89fd2859dcd4daa24e5d",
+        "c971dddf6b6892f09c63ca0616b51b9334f0d690",
+        "4cc0733bebe10df817d707a303a39e2bfa76328c",
+        "9d32ba4ff7988cf0433e2033b4098c1e3743757a",
+        "00d8b8d9fea43af8dc2e6c63fd4c8903f854af6c",
+        "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
+        "fd0cce712421cf4d22e5f68b7bce6eba07f3350c",
+        "d97cdec5c3d48c10b898ebcce0beeb9bf53c93be",
+        "3962dddda462fb93d85e46e5e45e28d5afb904f3",
+        "b4ce1835464d690bacf98d7c9c57880624123a5a",
+        "e441ac0c95af907dc3069fdaa06a7c28bd84ff26",
+        "3cd24352377bb64ecacd7d8a3b7bf1b7fddbaa79",
+        "41cd4229a9b1f44eab508064adc0dbe407c7b984",
+        "b4f1896b5a51b1e07e83a09d0ac36e7cdcd36098",
+        "a10db9d4ca37764ec6a9431594c2ae1168420b21",
+        "41008a09697a7b001b7b40a8a7773e4b0bb56bfd",
+        "2669516c252dfc258ee7e0f77a5b10a2d5504fe8",
+        "c1bada3d1c2f2e8803cd29cb877707c22831e022",
+        "8664d4fd124f50c4fa56285b56945fff82c5b129",
+        "aab6d771bdaa8ef58d071d6ed794baf6fcfe5988",
+        "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
+        "8af349a2dc9502d822e0256eac85df019ed62631",
+        "e3adc95c2495d68e62df4414e11670d45af789e1",
+        "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
+        "56b7303bf81ff4a42ceb265414d3eb2d9fcfa1fa",
+        "d229527e6a2f0ff2599864e47de9c28b8b4e273f",
+        "0ff5945f876c9dae695e3a8d2c61e82ec9864b5c",
+        "13f8974da29eadb19c9894bef75b9052854ce100",
+        "290b8791fca7aaf7e26f8b81ef788d6741988018",
+        "9f053430073ab04dc84deea06223d48ddfc1c011",
+        "201dcae2f46da3bdd38d82f67a47fd44133108f1",
+        "229f3cef73e681974067313ab766114b5280b658",
+        "9c34668cf95abeb28cd46c1807d2fe16728309c1",
+        "e16b847a2b85de07f4015d20e7e36d09b2aff23e",
+        "81414fb4296f555d160b7a40982ae5dc1ef55038",
+        "4e6032c376d4625581169472c570a058d47e6420",
+        "66e0c2dbea3f1ae89d46441a8cc12bddc96e5cee",
+        "b3c70863a0f612da501f0f28e885d78325db96c9",
+        "2cf6ff20cabcc6c67e69452a4ef953374aaa335b",
+        "e62df8167b2f6e2df136a6cd667540fbd682d8cc",
+        "9030ad9ccdd942d2ffd0ead685b99b7fe9e6515f",
+        "de4b2a7b3d9d9233c0f3bcf69bc41299d36ff3c4",
+        "43f999d4acc42f82147a7144f96c9ebdb69422aa",
+        "60b1d512902219ce499532127c40de4c7bfe159f",
+        "ac6f29b9b0bde11163982e4a15160c955f5c6879",
+        "f774361343e9e10ea83331d15472e0deecc2902f",
+        "7c5278db4f4ff3820d6ce24bbb66d8bcea7e7081",
+        "8621dcf7fc82bbeef950883014f360b4bcfd6d15",
+        "c88bf425dd250f5888d96b8bbc4ae03bf7cc453c",
+        "59807ed5a98c5cef35a4b9e90d0c26b03c4ab1db",
+        "0a2c37bb03bdf1ba3e637034516b4f2b4ea74249",
+        "2c6381439d843ca69d63433d10c4f5123742e4b3",
+        "44d04a0d1dfd0062c7a04337f5a0a88c055f6d85",
+        "5f05aa2727d1370623aa569385f0b954190cabc9",
+        "782444290913a1ddb48afbb5fb25cf9f6226889a",
+        "e713b3755bb2c41e791fc05b1a3205eac6a096ab",
+        "f45fc5a40047cc0248dafea522362ec9c320a554",
+        "812990c35057d576407a6799a06a63040940b2e1",
+        "5308287e3656249c3654166e0e775ef67ec35335",
+        "5757c41024ded5abc39bf3f3613fd5b0e1b665c2",
+        "745597b9bc049417f1f3e316ab15a356fb92d495",
+        "861af5be7aca534ca2cee9bb66c6877d7a642b4b",
+        "f92ccab3034e7df64f04004789d5242e3bfc41ef"
       ],
-      "commit_set_status": "all_four_unique_commits_vs_main_enumerated; stale audit snapshots superseded by active PR #388; source branch preserved."
+      "commit_set_status": "94/95 exact compare commits enumerated; current self-updating head intentionally excluded."
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
@@ -3451,9 +3543,9 @@
     },
     {
       "branch": "feat/proprietary-visual-models-ci-fix-2026-11-29",
-      "head_sha": "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
-      "last_activity_at": "2026-11-30T05:36:09Z",
-      "last_activity_source": "latest associated PR updated_at; branch-head timestamp not separately verified",
+      "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 366,
@@ -3467,12 +3559,101 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/366"
         }
       ],
-      "unique_commits_vs_main": null,
+      "unique_commits_vs_main": 86,
       "changed_files_count": 0,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 365,
       "disposition_reason": "PR #366 closed after confirming its head is an ancestor of PR #365 and all 79 changed files are present in #365.",
-      "review_required": false
+      "review_required": false,
+      "unique_commit_shas": [
+        "4a9d4ec3a855f3ac4c717be00028629998663337",
+        "55e651e45a09adc82bc38de451785628694354ed",
+        "3586c5801975290592675c10d4c12e3461b66cc2",
+        "22b49ff35080663de3ee12b7c14e24887f6efe12",
+        "3030f46734791fd386dfab384a09628e3e833155",
+        "454c26223962a4f4dc12107b3da75b7220974390",
+        "5548217199272b68f7e2f2b42c04e222fe33b7f1",
+        "e8e3aeb8e9d5d80a3111c8216907b56791bec1b0",
+        "d8dc9ccafa6ebf0ae57a63d44ebc8449b83be684",
+        "4378e7ac85af6f06974872382b1aa68b65f62121",
+        "50b42bbe770e785c579d855295a2eebd62af27d1",
+        "607ffdfb58f4936cbda1301b9fa564a697a2479c",
+        "db20961601f0a7c8a8547e624a3ebb20b1aafaa9",
+        "f564727d847f4786b0ffd111ba162e800876bb69",
+        "6ef134bd931e4c5aa56333518709b40cf42ef40a",
+        "c553ac663d9d528a0e152aa3440db8eab97a1bca",
+        "0cb570a725a523ed342130411a88739bbd236fb1",
+        "5e0da9a79cdbefe0a23c718876f5f06034c4a0dd",
+        "9d248fc7c06e524452d5715406316a55f49d3e2d",
+        "7d82ada845b06f43c8c34f582c4817da2962af27",
+        "d5a2d780172bc14806e9f0cd06af36d316edb25e",
+        "4dee11061353a2ad2fe47da8286b57674c3b2758",
+        "a27f4b4d5c9c8e04ea67c91664e63cbe057ca79d",
+        "05c7b41f91ce9d5dd024c9b2b07a3022d4900f07",
+        "a202360ee8ccbfcac809e4f07da5fe2f9220126d",
+        "fc6ae63916cee0b0a2bb638fd4025e0d37e50fac",
+        "f643b4cb9fc3fc40ed77d415163316fa58dd645e",
+        "c04f6e9ef9c6959cbd2546859c19cf27c227b3b7",
+        "7ccdc477b088f284d421e37dff8708ee75ecd1ec",
+        "7ab8f42837c38083c02b4c039a38bad7657b4887",
+        "fdc91e51af6373778ac54c8f25f9b67ec0503b73",
+        "e903c2445aab6692ee3e55bc87737b10bcb6d5c3",
+        "daba80b53e1f4b6824009a84f1b2ce19562397aa",
+        "a9616a764f027d58cffb298535ae07a2655c7243",
+        "c083f8069d973f6ffe06d9fd6570d219a235b95e",
+        "2b2258384daade12d64d271e291f66b507e2575e",
+        "74e76d9ab19972c801e932b5da24ddfde5516b2f",
+        "d7924da17b4ac2996e91351765ba0490ab6574f4",
+        "c32ce629a8486f0e9508b298d05892d783382793",
+        "407c7e19c601a2c7c523b90d2ae545cec58989dc",
+        "fac727634c98b56879364b0747f82ea06ca34257",
+        "c57a8dd2cb8dee42b141067904c9655f3800855b",
+        "0461afed2df84ddb438c63676d87f2b3bec8c479",
+        "d037f6e099befdd0db100f749c0fae90fad6c9b5",
+        "33a54c1b32cdd97ccc3201ab221dbd2db4fca956",
+        "91c6a7eb5c8fb9b8f0e5bf5adb118255332f02f9",
+        "97b403f57878d0fee93b70a3c789d8a63e6d90e3",
+        "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
+        "c7b5c5aa1b3863195231f42d7a92d323dfaf484a",
+        "c614b0fa3dd27b9a997a3e96187f9e640f302e75",
+        "d2e7dc678b9d15a9b94e14a6ce6ac17412a1c3b0",
+        "3e5209f9189fec89bd4c4370c382e6442c9b9870",
+        "6bcec79bce15a939999deabc91ae037cc0029d41",
+        "a3697480f3d64a3c5c48987244159241646c1549",
+        "f405766af4194391a8d92f9dbe4e4b63ef7c2a5f",
+        "f90a2f50bc73bb66ffac17c240f79066a5be8d41",
+        "500afe59d6104c727b1e415983b85eff86b8b286",
+        "d0d72da94ae7344a46b1b51622803ef55011cd7c",
+        "0f329e598c529771882da334c7d99e268ee7ebb4",
+        "4e99d0689d78bd207b98f9aed6392e472eeb41c2",
+        "8b791ab1fb40b2f9b7572dbc5805858a9f85024b",
+        "d833e04a31f93b07b4d1548ebddd84286c51c188",
+        "58c1500a60392adecff585534fde81c7bc0104f8",
+        "a9a04ea09b81a6b2106e40bceb29e96023c6361d",
+        "fa56ba398168968d565577a383e736b2a8470a65",
+        "e151a59e5a6adffa4832a61f8b3496e8c3936248",
+        "8a0950ff121743827ea66bf6a803e5ed949eb768",
+        "f2522ef4d862816686f10cf1ba35d3ae79e24dda",
+        "d5c01b67f35347752f3168985ab9c7f28c2badda",
+        "c4b8b5fe710f0011f5b1bf6ef4ddff3ce6109100",
+        "591685992bff52f858f2629f23f1ec06c0b2070c",
+        "a3aaf96991831dfe9826a939c1b029721ca8038e",
+        "b413381d3d1ef1216e0f501dbed3e1116048c32e",
+        "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
+        "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
+        "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
+        "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+        "dfbd6ec089c2d89aabb05b758936b7f23966c442",
+        "c339e15d870fd5e81da0e4ef4387806e613e4795",
+        "78d13ecfb6ea4ce9ce05f54fdb6a50acab2090be",
+        "70a75f7faf1fa249f34bd804f1651a186b6748e9",
+        "8f54356506be5008bdb04e85707149c291cf3460",
+        "f37a9ce6ea78ad5fa378cba81e5c470fb86ade58",
+        "eaef8fdc6b2c778b7ec882ec7179ae6f8603b12d",
+        "8da3b177f8f1a7515ef10722d5b8327c28669466",
+        "f7630bb8c23c82699cef0052561802fed95047c6"
+      ],
+      "commit_set_status": "86/86 exact compare commits enumerated; zero overlap with other open PR sets."
     },
     {
       "branch": "feat/refund-reconciliation-current-main",
@@ -6839,8 +7020,8 @@
     {
       "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
       "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
-      "last_activity_source": "verified branch-head commit timestamp",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 390,
@@ -6848,7 +7029,7 @@
           "state": "open",
           "draft": false,
           "base": "feat/visual-privacy-drafts-2026-11-28",
-          "base_sha": "8da3b177f8f1a7515ef10722d5b8327c28669466",
+          "base_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
           "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
           "updated_at": "2026-12-02T10:14:08Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390"
@@ -6868,7 +7049,7 @@
         "4cf80943f733ce9288a764e1c2520acc18e6f448",
         "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec"
       ],
-      "commit_set_status": "Five unique commits relative to parent PR #365 enumerated; branch is 90 commits ahead / 0 behind main because it carries the 85-commit parent candidate plus five child commits."
+      "commit_set_status": "6/6 exact compare commits enumerated; zero overlap with other open PR sets."
     },
     {
       "branch": "fix/decision-service-unverified-age-evidence",
@@ -7169,8 +7350,8 @@
     {
       "branch": "fix/privacy-governance-otel-api-compat-2026-12-04",
       "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
-      "last_activity_source": "verified GitHub commit; exact-head Architecture and Privacy Governance workflows passed, container image build pending",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 395,
@@ -7180,7 +7361,8 @@
           "base": "main",
           "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
           "updated_at": "2026-12-04T18:58:38Z",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395"
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
         }
       ],
       "unique_commits_vs_main": 1,
@@ -7192,7 +7374,7 @@
       "unique_commit_shas": [
         "96e38afbf0319fc5449a14a5028a72d822bbd40e"
       ],
-      "commit_set_status": "Exact one unique commit SHA enumerated; exact-head Architecture and Privacy Governance passed; container image build pending; independent review and full hosted CI required.",
+      "commit_set_status": "1/1 exact compare commits enumerated; zero overlap with other open PR sets.",
       "next_action": "Wait for exact-head container image build, obtain independent review, then rerun PR #389 Privacy Governance CI after the compatible dependency reaches its base."
     },
     {
@@ -9204,7 +9386,7 @@
     {
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
       "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
-      "last_activity_source": "verified GitHub commit timestamp; exact-head Architecture and provisioning contract CI passed, Privacy Governance pending",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 389,
@@ -9213,7 +9395,7 @@
           "draft": false,
           "base": "main",
           "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-          "head_sha": "14d4f920276715649e00a71094f0a41c7cddf010",
+          "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
           "updated_at": "2026-12-04T18:48:44Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
@@ -9222,42 +9404,46 @@
       "changed_files_count": 8,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "Open PR #389; 30 ahead / 0 behind current main; exact-head Architecture and PostgreSQL provisioning contract workflows passed; Privacy Governance remains in progress; GSS-encryption override is explicitly disabled to preserve hostname-verified TLS. No independent security approval or staging execution.",
+      "disposition_reason": "Open staging LOGIN provisioning PR #389; 34 ahead / 0 behind main; 34/34 unique commit SHAs enumerated; exact-head hosted CI is current evidence only; independent security approval and staging operator authorization remain outstanding.",
       "review_required": true,
       "unique_commit_shas": [
-        "14d4f920276715649e00a71094f0a41c7cddf010",
-        "7ea063893f3324b79a9311e9690607c4964af248",
-        "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
-        "4abc01c655d8298627ffc91f990cb129f1809bb0",
-        "f3c288010b8fac91dbf0bcdd9fa6411f8e43fb34",
-        "41a771adfd6f0690ef0c093e9a764107d4e6c1fe",
-        "5c5c8c3359ed0a35a14050d554bb960c6bdb276d",
-        "31d0d52712bddb6eac98faa6f69ff0e1aeec7d78",
-        "f6929950a6fa8e942ae2d5d0f2016f10bf605f4b",
-        "08f4e5c9b8cbfcb895e7907d8f0328a8aeddd7a6",
-        "9bd2d795ba5e5ab6c1f2892bcd4481c730aed1c3",
-        "1c4158010f600bd77c3bddcd84a655d454a92368",
-        "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
-        "f79755045b0d8a238606f0847efabb8393f89a48",
-        "e3e53ae7961ec02494689bcb36d348d9cec54856",
-        "a8c46b93475d0b35670e2fc1ca12414e94b2fa64",
-        "be90e1b9eb49963e82448c88e700bd16d5bcb888",
-        "699de0608d711523f676d4f2f1cdfe372c928bcd",
-        "1a9fd45891bbcb4acf93140463cb39ae165854f5",
-        "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
-        "390807d21d7aa784f8a8df93e39bfc8c181c3424",
-        "4033ba1d6e76d885bf3764ff30b296dce73fbc4b",
-        "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
-        "58e570f9e52303949d847e181e566ec9427b5fbf",
-        "c973c5534e0079fa00698962562ee359ac754b25",
-        "a4223164d69f77eec9f3a88ac673e32a4c6ee4e0",
-        "805609f744c9fbc43dc9af2a3febaf419f7ce701",
-        "1b7b2079d56f96755b6dc91347581c157cb3104d",
+        "074cc81a275f149359984e249b28cae7bf07a69f",
         "922bf708ca66af6711d32bf65ea63741199bf83e",
-        "074cc81a275f149359984e249b28cae7bf07a69f"
+        "1b7b2079d56f96755b6dc91347581c157cb3104d",
+        "805609f744c9fbc43dc9af2a3febaf419f7ce701",
+        "a4223164d69f77eec9f3a88ac673e32a4c6ee4e0",
+        "c973c5534e0079fa00698962562ee359ac754b25",
+        "58e570f9e52303949d847e181e566ec9427b5fbf",
+        "784960a52ea48d93d255d207d8a8ca18f3d4a3d1",
+        "4033ba1d6e76d885bf3764ff30b296dce73fbc4b",
+        "390807d21d7aa784f8a8df93e39bfc8c181c3424",
+        "4087bf14ae4c1baa334104ca2d3fa46a931a9c5c",
+        "1a9fd45891bbcb4acf93140463cb39ae165854f5",
+        "699de0608d711523f676d4f2f1cdfe372c928bcd",
+        "be90e1b9eb49963e82448c88e700bd16d5bcb888",
+        "a8c46b93475d0b35670e2fc1ca12414e94b2fa64",
+        "e3e53ae7961ec02494689bcb36d348d9cec54856",
+        "f79755045b0d8a238606f0847efabb8393f89a48",
+        "1b5abdea2f7bc5b0abc476e704c97813cc53c274",
+        "1c4158010f600bd77c3bddcd84a655d454a92368",
+        "9bd2d795ba5e5ab6c1f2892bcd4481c730aed1c3",
+        "08f4e5c9b8cbfcb895e7907d8f0328a8aeddd7a6",
+        "f6929950a6fa8e942ae2d5d0f2016f10bf605f4b",
+        "31d0d52712bddb6eac98faa6f69ff0e1aeec7d78",
+        "5c5c8c3359ed0a35a14050d554bb960c6bdb276d",
+        "41a771adfd6f0690ef0c093e9a764107d4e6c1fe",
+        "f3c288010b8fac91dbf0bcdd9fa6411f8e43fb34",
+        "4abc01c655d8298627ffc91f990cb129f1809bb0",
+        "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
+        "7ea063893f3324b79a9311e9690607c4964af248",
+        "14d4f920276715649e00a71094f0a41c7cddf010",
+        "65587b16d12a26ec52e0e3df2807bbd4f8917207",
+        "84f6a9cc644057b56634070758dd1e7a21424072",
+        "89aaa1b162586c3a6cf69e3471dcd988437e2823",
+        "b2d55053a5339e9f22dc58bafb0c08517990ca32"
       ],
-      "commit_set_status": "Exact 30 unique commit SHAs enumerated; latest head 14d4f920276715649e00a71094f0a41c7cddf010; Architecture and PostgreSQL provisioning contracts passed 2/3 exact-head workflows, Privacy Governance pending; no overlap with other open PR commit sets.",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
+      "commit_set_status": "34/34 exact compare commits enumerated; zero overlap with other open PR sets.",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
       "owner_role": "Database/reliability owner",
       "next_action": "Complete exact-head Privacy Governance CI; obtain independent security review of head 14d4f920276715649e00a71094f0a41c7cddf010; only then obtain explicit staging-operator authorization, execute through the guarded wrapper and approved secret manager, verify positive/negative service access and deployed connections, and capture restore evidence."
     },
@@ -10114,8 +10300,8 @@
     {
       "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
       "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
-      "last_activity_source": "Commit timestamp not independently refreshed in this snapshot; PR #394 is the verified activity association.",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 394,
@@ -10126,7 +10312,8 @@
           "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
           "merged_at": null,
           "updated_at": null,
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394"
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
         }
       ],
       "unique_commits_vs_main": 1,
@@ -10134,7 +10321,11 @@
       "disposition": "incorporated_into_active_pr",
       "active_pr": 394,
       "disposition_reason": "open documentation-only research synthesis; one commit / one path; exact-head Architecture and Twin worker contract CI 2/2; no model selected or promoted",
-      "review_required": true
+      "review_required": true,
+      "unique_commit_shas": [
+        "56d9950e817b3a3a25483db693de29c3f7bd5a5e"
+      ],
+      "commit_set_status": "1/1 exact compare commits enumerated; zero overlap with other open PR sets."
     },
     {
       "branch": "research/retrieval-lock-integrity-gate",
@@ -10751,8 +10942,8 @@
     {
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
       "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
-      "last_activity_source": "latest associated PR updated_at",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 396,
@@ -10760,22 +10951,29 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396"
+          "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
         }
       ],
       "unique_commits_vs_main": 3,
       "changed_files_count": 1,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 396,
-      "disposition_reason": "Two exact compare commits are preserved in active PR #396; read-only recovery audit only, no snapshot or restore mutation.",
-      "review_required": true
+      "disposition_reason": "Open REL-10 read-only evidence PR #396; 3 ahead / 0 behind main; all 3 unique SHAs enumerated; no snapshot schedule, alert/rollback drill or RPO/RTO acceptance; preserved in named PR.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "7e2d840a0d952e925c0c969d63b3877ccea47e77",
+        "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+        "91a204306ba07d25627208c241de52523bbb5e7c"
+      ],
+      "commit_set_status": "3/3 exact compare commits enumerated; zero overlap with other open PR sets."
     },
     {
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
       "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
       "last_activity_at": "2026-12-06T22:04:00+03:00",
-      "last_activity_source": "latest associated PR updated_at",
+      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 397,
@@ -10784,15 +10982,33 @@
           "draft": false,
           "base": "main",
           "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
-          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
+          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
         }
       ],
       "unique_commits_vs_main": 14,
       "changed_files_count": 6,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 397,
-      "disposition_reason": "Fourteen exact compare commits are preserved in active PR #397; exact-host allowlist hardening and regression tests added. Exact-head CI is running; no collector delivery or operational acceptance.",
-      "review_required": true
+      "disposition_reason": "Open REL-23 OTLP tracing PR #397; 14 ahead / 0 behind main; all 14 unique SHAs enumerated; exact-head CI and independent review/real collector delivery remain separate acceptance requirements.",
+      "review_required": true,
+      "unique_commit_shas": [
+        "de0497c1fca39e1e6ebdbd2e1e3cfe98cfbb9eba",
+        "0d704c6fcbf38adc78f21fcea6036b2d275729ea",
+        "f6756aff07a2505d8ec708ac2e3c743bdba5dfc0",
+        "717eee05c98c7f8fe5faab21924bc3de7db17821",
+        "10de349d717ce8bdf8d6bb6df3035aa6120755d3",
+        "9df2a4e49f6755c960aa6daab535f54b1095246f",
+        "842f0c5ccdac18a8a344c54a3a57da51d261d352",
+        "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+        "ce01b03bfb08be46a19b7e5ff5167e7cc8503c63",
+        "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
+        "f93e8cea8051ce86001f897cc4f543720a50de51",
+        "ffb70487766252c35d2252311532a38b1ce3dfe6",
+        "be08b29889cef610fd283401231980c6b5f79aa9",
+        "7e2c4ef937c57f9fef67c877ec1ae850520490b2"
+      ],
+      "commit_set_status": "14/14 exact compare commits enumerated; zero overlap with other open PR sets."
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -11836,12 +12052,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "f92ccab3034e7df64f04004789d5242e3bfc41ef",
+      "head_sha": "815107be6ce6646536a85f50bdc90b3a3edba86c",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 94,
+      "ahead_by": 95,
       "behind_by": 0,
       "changed_paths": 9,
-      "disposition": "open; 94 ahead / 0 behind main at recorded head; 94 unique SHAs enumerated; current self-updating register commit intentionally excluded; independent audit review pending",
+      "disposition": "open audit/evidence PR; 95 ahead / 0 behind main; 94 prior unique SHAs enumerated; current self-updating head intentionally excluded; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
@@ -12221,7 +12437,7 @@
           "message": "docs(release): correct REL-23 gate status and exact-head CI snapshot"
         }
       ],
-      "commit_set_status": "94/94 exact compare commits enumerated against main; current self-updating #388 commit intentionally excluded."
+      "commit_set_status": "94/95 exact compare commits enumerated; current self-updating head intentionally excluded"
     },
     {
       "pr_number": 389,
@@ -17951,8 +18167,8 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 227,
-    "known_distinct_shas": 1089,
+    "open_pr_unique_commits": 239,
+    "known_distinct_shas": 1101,
     "open_pr_commits_not_yet_enumerated": 1,
     "remote_branches": 385,
     "total_pull_requests": 360,
@@ -18251,7 +18467,7 @@
       "passed": 0,
       "in_progress": 8,
       "blocked": 15,
-      "gate_movement": "REL-23 moved to in_progress; zero gates passed."
+      "gate_movement": "REL-03 advanced with live staging snapshot/restore and database invariant evidence; no gate passed."
     },
     "open_pr_commit_reconciliation": {
       "open_pr_ahead_commits": 239,
@@ -18285,5 +18501,22 @@
       "open": 34,
       "closed": 3
     }
+  },
+  "latest_session": {
+    "observed_at": "2026-12-06T22:04:00+03:00",
+    "timezone": "Africa/Nairobi",
+    "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+    "selected_gate": "REL-03",
+    "gate_status": "in_progress",
+    "passed_gates": 0,
+    "fixed_gate_denominator": 23,
+    "staging_snapshot_id": "snap-sweet-silence-bhx5udex",
+    "restored_branch_id": "br-late-sun-bhwzoy9y",
+    "provider_evidence": "docs/release/evidence/2026-12-06-rel03-live-neon-restore-verification.md",
+    "production_mutations": 0,
+    "paid_provisioning": 0,
+    "branches_deleted": 0,
+    "force_pushes": 0,
+    "next_action": "Obtain independent database/security review, then complete guarded staging runtime LOGIN and service-connection provisioning and test representative order/payment/inventory invariants on an isolated restored dataset."
   }
 }
