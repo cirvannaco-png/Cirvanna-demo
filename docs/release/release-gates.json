@@ -27,7 +27,8 @@
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md",
-        "docs/release/evidence/2026-12-06-rel02-infrastructure-ownership-audit.md"
+        "docs/release/evidence/2026-12-06-rel02-infrastructure-ownership-audit.md",
+        "docs/release/evidence/2026-12-06-rel02-approved-recovery-policy.md"
       ],
       "verified_commit": null
     },
@@ -276,7 +277,7 @@
       "in_progress": 1,
       "blocked": 21
     },
-    "gate_movement": "REL-01 passed; REL-02 infrastructure audit completed and is in progress pending approved recovery ownership/RPO/RTO/alert recipient and paid-plan evidence",
+    "gate_movement": "REL-01 passed; REL-02 owner/recovery policy approved and recorded; paid-plan/provider configuration remains pending because current connected controls expose no existing-resource plan upgrade or service configuration mutation",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -435,7 +436,7 @@
       "gpu_inference": "not run",
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
-      "paid_provisioning": "not authorized",
+      "paid_provisioning": "approved by repository owner without cost inquiry; not executed because Supabase organization upgrade and Render existing-service plan/configuration mutations are not exposed by the connected controls",
       "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
     },
     "main_protection": {
@@ -456,7 +457,8 @@
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
       "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
       "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences.",
-      "REL-02 read-only audit identified Cirvanna Supabase staging project opmfudcofezmatqqsfho in eu-central-1 (free org plan) and Render catalog staging service srv-dc46g7ijnfac73bm8g5g in Frankfurt (free plan); Midas Postgres resource explicitly excluded. Recovery owner, RPO/RTO, alert recipient and paid-plan evidence remain unresolved."
+      "Repository owner approved the proposed REL-02 recovery baseline by directing execution to proceed: named recovery owner Kelson Kiiru (founder/repository owner); RPO 15 minutes; RTO 1 hour; incident alerts to the Cirvanna Render workspace owner contact cirvanna.co@gmail.com; paid target baseline Supabase Pro with 7-day PITR and Small compute plus Render Starter for the Cirvanna catalog service. No cost inquiry was made.",
+      "The approved recovery objectives are targets, not demonstrated service levels. Supabase documentation states PITR is available on Pro/Team/Enterprise with at least Small compute, and describes a two-minute worst-case RPO; the current Cirvanna Supabase organization remains Free and has no demonstrated backup/restore configuration. Render's existing Cirvanna catalog service remains Free, tracks an old integration branch, and has auto-deploy disabled. The current connected controls expose no existing-resource plan-upgrade or service-configuration mutation, so no paid upgrade or deployment is claimed."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -469,7 +471,7 @@
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
-      "gate_movement": "REL-01 passed; REL-02 infrastructure audit completed and is in progress pending approved recovery ownership/RPO/RTO/alert recipient and paid-plan evidence",
+      "gate_movement": "REL-01 passed; REL-02 owner/recovery policy approved and recorded; paid-plan/provider configuration remains pending because current connected controls expose no existing-resource plan upgrade or service configuration mutation",
       "pull_requests": [
         {
           "number": 365,
@@ -535,6 +537,15 @@
           "changed_paths": 3,
           "exact_head_workflows": "Architecture validation 1/1 successful",
           "decision": "REL-01 evidence accepted; REL-02 audit in progress"
+        },
+        {
+          "number": 400,
+          "head_sha": "",
+          "state": "merged",
+          "merge_commit": "1c46a0d576af5fb0c6c48fb22ab6a6e4e490af7f",
+          "changed_paths": 2,
+          "exact_head_workflows": "Architecture validation 1/1 successful",
+          "decision": "REL-02 infrastructure audit evidence accepted; owner policy baseline now approved; paid provider configuration still pending"
         }
       ],
       "release_boundary": "REL-01 is a CI/provenance gate only; 22 other gates remain blocked and production release remains blocked."
