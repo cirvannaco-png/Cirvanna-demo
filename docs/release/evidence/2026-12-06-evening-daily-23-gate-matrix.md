@@ -1,6 +1,6 @@
 # Daily 23-gate execution matrix — 2026-12-06 evening
 
-**Observed:** 2026-12-06 22:04 Africa/Nairobi (REL-03 live provider execution appended)  
+**Observed:** 2026-12-06 22:50 Africa/Nairobi
 **Canonical main:** `39cf322024b649ee370eadf064a5e6270a018332`  
 **Fixed denominator:** 23 required gates  
 **Mainline acceptance:** 0 passed / 23 blocked.  
@@ -17,7 +17,7 @@
 | REL-07 | CAL acceptance reviewed; no deployed current-main cross-surface SHOW/BLOCK/REVIEW journey or immutable purchase-receipt E2E. | BLOCKED | Decision-platform owner; deployed service identities | Run current-main CAL route and receipt immutability E2E |
 | REL-08 | Rechecked #394 research boundary; dossier is not a licensed safety/FCI provider execution or independent validation report. | IN_PROGRESS | Model validation owner; provider licence, corpus, independent assessor | Run pinned provider on approved corpus with calibration/subgroup/failure report |
 | REL-09 | PR #389 exact-head provisioning/Privacy Governance CI 4/4; #395 compatibility CI 3/3. These are code checks. Appearance deletion workflow still requires protected provider URL/token; no deletion executed. | IN_PROGRESS | Security/privacy owner; independent review and provider secrets | Complete independent review and real consent/deletion/revocation propagation |
-| REL-10 | PR #396 now includes a fresh 2026-12-06 read-only Neon recheck: free_v3, 6-hour PITR, two branches, zero snapshots, empty default-branch schedule, unprotected default branch and public connections not blocked. No new snapshot, restore or rollback performed. | BLOCKED | Database/reliability owner; policy approval and independent approver | Obtain staging-only snapshot frequency/retention and RPO/RTO decision; then exercise isolated restore |
+| REL-10 | PR #396 adds a guarded staging snapshot automation slice: daily 03:00 UTC GitHub Actions workflow (dormant until explicit owner approval), Neon API snapshot creation plus inventory verification, and reproducible fail-closed/API-contract tests. Exact PR head 50dbcd2e614dcac4aee49c9cd794d046026a8ccb, 8 ahead / 1 behind current main b1616c75773b5478d8e79cd36a2bcc06c5054d16, 4 changed paths, mergeable=true. Hosted exact-head Architecture validation and REL-10 workflow checks passed (runs 47693915834 and 47693915870). Live Neon free_v3 project has 3 branches, 1 manual snapshot belonging to REL-03, empty native schedule; set_snapshot_schedule returned 404 because schedule creation is not enabled. No REL-10 snapshot/restore or rollback was performed. | BLOCKED | Service operations owner / database-reliability owner; Neon project-scoped API secret, explicit daily-frequency/retention policy, RPO/RTO, named independent approver | Configure NEON_API_KEY, approve daily schedule and set retention variables; then run the staging snapshot workflow and isolated restore/recovery drill; assign on-call and exercise exact-candidate rollback/alert route |
 | REL-11 | No exact-current-main deployed identity-to-commerce-to-CAL journey or redacted E2E evidence. | BLOCKED | QA/release owner; canonical deployed graph | Run deployed positive/negative/failure journey tied to candidate SHA |
 | REL-12 | No signed capability/launch scope approval. Visual dossier and CI do not qualify Twin, Try-On, Click It or Look It. | BLOCKED | Product/risk approver | Sign evidence-based live/limited/unavailable/deferred scope |
 | REL-13 | No real trusted FX/tax/fulfilment quote, market revalidation or order-bound booking executed. | BLOCKED | Commerce/marketplace owner; market providers | Run provider-backed market quote/revalidation/booking in staging |
@@ -39,7 +39,7 @@
 - All 8 open PRs are preserved and individually compared to main or their declared parent. Their compare sets enumerate 227 unique commit SHAs with zero overlap; the current self-updating #388 register commit is the one intentional exclusion. #390 correctly remains based on #365.
 - Full unique-commit reconciliation is not complete: 17/113 pending branch commit sets and 24/127 closed-unmerged PR commit sets were previously enumerated. The two newer branches for PRs #396 and #397 have exact commit sets enumerated and are incorporated into their named active PRs. The machine-readable branch register is refreshed on this PR branch; two new branch records (#396 and #397) and their 2/8 exact commit sets are preserved in active PRs.
 - No branches deleted, no force pushes, no direct main commits, no PR merges.
-- Current main SHA remains `39cf322024b649ee370eadf064a5e6270a018332`.
+- Current main SHA is b1616c75773b5478d8e79cd36a2bcc06c5054d16.
 - No paid provisioning, production deployment/database mutation, live payment, GPU inference or external-provider mutation occurred.
 
 ## Accepted work and release decision
@@ -63,3 +63,13 @@ A manual Neon snapshot was created and restored to a separate ready staging bran
 
 
 **REL-03 additional test evidence:** On the isolated restored branch, a synthetic Catalog product/variant transaction and a Commerce merchant/listing/variant/order/item/reservation/inventory-movement/webhook/refund transaction each returned expected row counts inside a savepoint and zero rows after rollback. Four negative tests were rejected by PostgreSQL constraints/unique indexes (variant reservation bounds, order-item quantity, duplicate webhook event, duplicate order idempotency); audit UPDATE/DELETE were rejected by the immutability trigger. No fixtures remain. This verifies schema-level behavior only; it does not replace real deployed service/provider transactions or production data invariants.
+
+
+## REL-10 execution addendum — 2026-12-06 22:50 Africa/Nairobi
+
+- Implemented `.github/workflows/rel10-neon-staging-snapshot.yml`, `scripts/ops/create_neon_recovery_snapshot.sh` and `tests/ops/test_neon_recovery_snapshot.sh` on PR #396.
+- Local checks: both shell files passed `bash -n`; fail-closed test proved no request is sent while policy approval is false; mocked API contract test verified a create POST followed by snapshot inventory GET and exact source-branch match; workflow YAML parsed.
+- Exact-head hosted CI: Architecture validation and REL-10 staging recovery snapshot workflow both passed on `50dbcd2e614dcac4aee49c9cd794d046026a8ccb` (runs https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/47693915834 and https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/47693915870).
+- Native Neon snapshot scheduling was attempted and rejected with HTTP 404, `backup schedule creation is not enabled for this project`. The GitHub Actions fallback remains dormant until explicit owner approval and retention are configured. No new REL-10 snapshot was created.
+- Existing snapshot `snap-sweet-silence-bhx5udex` and restored branch `br-late-sun-bhwzoy9y` are REL-03 evidence only; not double-counted for REL-10.
+- REL-10 remains BLOCKED: owner-approved daily frequency/retention, project-scoped `NEON_API_KEY`, RPO/RTO, named recovery owner/independent approver, private alert delivery and exact-candidate rollback remain unverified.
