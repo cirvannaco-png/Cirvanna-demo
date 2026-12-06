@@ -7,9 +7,9 @@
     "head_sha": "39cf322024b649ee370eadf064a5e6270a018332"
   },
   "inventory": {
-    "branch_count": 383,
-    "pull_request_count": 358,
-    "open_pull_requests": 6,
+    "branch_count": 385,
+    "pull_request_count": 360,
+    "open_pull_requests": 8,
     "closed_pull_requests": 352,
     "merged_pull_requests": 225,
     "closed_unmerged_pull_requests": 127,
@@ -18,10 +18,10 @@
     "closed_issues": 1
   },
   "disposition_counts": {
-    "total_branches": 383,
+    "total_branches": 385,
     "main_branches": 1,
     "merged_into_main": 208,
-    "incorporated_into_active_pr": 11,
+    "incorporated_into_active_pr": 13,
     "archived_after_preservation": 14,
     "pending_disposition": 113,
     "first_orphan_batch": {
@@ -122,7 +122,8 @@
     "2026-12-04 evening execution: freshly compared all 17 previously SHA-enumerated pending high-impact branches against canonical main 39cf322024b649ee370eadf064a5e6270a018332. All 17 comparisons returned successfully and each recorded head SHA matched the live remote ref. Sixteen compare commit lists were complete; feat/cal-cross-surface-release-harness reports 351 ahead commits but GitHub returned the 250-commit compare page cap, so its complete SHA list remains unverified. No branch was promoted, rejected, force-pushed or deleted. All 17 remain pending review because graph comparison alone does not establish functional equivalence or safety; the CAL harness branch requires full commit pagination/independent review.",
     "2026-12-04 evening self-ledger closure: enumerated prior PR #388 register heads 56b7303bf81ff4a42ceb265414d3eb2d9fcfa1fa and d229527e6a2f0ff2599864e47de9c28b8b4e273f. PR #388 now records 57 prior unique SHAs through d229527e6a2f0ff2599864e47de9c28b8b4e273f; the commit created by this register refresh is the sole intentional self-update exception. Five open PRs contain 179 enumerated unique commits with zero overlap; current compare-ahead total is 180 including the self-update.",
     "2026-12-04 evening Supabase read-only verification: cirvanna-staging (opmfudcofezmatqqsfho), Frankfurt eu-central-1, ACTIVE_HEALTHY on PostgreSQL 17.12; 23 migrations through 20261125170001; six application/service group roles are NOLOGIN and non-privileged; zero dedicated service LOGIN roles; app-to-service memberships have admin=false, inherit=true, set=true; postgres is LOGIN/BYPASSRLS and a member of the three service groups with admin=true, inherit=false, set=false; 16/16 private tables have RLS, 0 FORCE RLS, and 16 policies. All checks were read-only. No role, password, secret, DDL/DML, deployment or service connection was created. REL-03 and REL-09 remain blocked.",
-    "2026-12-04 evening register self-ledger closure: PR #388's prior head 13f8974da29eadb19c9894bef75b9052854ce100 is now included in the exact SHA set. The new self-updating commit is the sole intentional unenumerated open-PR commit. Five open PRs now have 181 enumerated unique commits, zero overlap; current compare-ahead total is 182 including the self-update. Known distinct commits across the selected open/closed/pending histories is refreshed to 1043; repository-wide reconciliation remains incomplete."
+    "2026-12-04 evening register self-ledger closure: PR #388's prior head 13f8974da29eadb19c9894bef75b9052854ce100 is now included in the exact SHA set. The new self-updating commit is the sole intentional unenumerated open-PR commit. Five open PRs now have 181 enumerated unique commits, zero overlap; current compare-ahead total is 182 including the self-update. Known distinct commits across the selected open/closed/pending histories is refreshed to 1043; repository-wide reconciliation remains incomplete.",
+    "2026-12-06 evening: complete branch pagination returned 385 refs (100+100+100+85; no fifth page). PR inventory is 360 total: 8 open, 352 closed (225 merged, 127 closed-unmerged). Added exact active-PR branch records for #396 (2 commits) and #397 (8 commits); both branches are preserved in named open PRs. Open PR compare sets total 207 unique SHAs with zero overlap; #388's self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 (103 outstanding). No branch deleted or force-pushed."
   ],
   "orphan_batch": [
     {
@@ -10688,6 +10689,52 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
+    },
+    {
+      "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+      "last_activity_at": "2026-12-06T05:26:18Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 396,
+          "title": "docs(operations): record current REL-10 staging recovery blockers",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396"
+        }
+      ],
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 1,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 396,
+      "disposition_reason": "Two exact compare commits are preserved in active PR #396; read-only recovery audit only, no snapshot or restore mutation.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel23-private-otel-tracing-2026-12-05",
+      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "last_activity_at": "2026-12-06T06:21:27Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 397,
+          "title": "feat(telemetry): export privacy-safe OTLP request traces",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
+        }
+      ],
+      "unique_commits_vs_main": 8,
+      "changed_files_count": 5,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 397,
+      "disposition_reason": "Eight exact compare commits are preserved in active PR #397; code/CI only, no collector delivery or operational acceptance.",
+      "review_required": true
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -10923,6 +10970,36 @@
       "tests": "Isolated Privacy Governance suite 50/50 with OpenTelemetry API 1.45.3; hosted Architecture and Privacy Governance passed; container image build pending.",
       "provider_validation": "Dependency compatibility evidence only; no production provider or deployment validation.",
       "next_action": "Wait for exact-head container build, obtain independent review, then re-run PR #389's full Privacy Governance workflow after this dependency constraint is merged."
+    },
+    {
+      "number": 396,
+      "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+      "owner": "cirvannaco-png",
+      "status": "open; 2 ahead / 0 behind main; read-only REL-10 evidence; no restore acceptance",
+      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+      "base_branch": "main",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "net_changed_paths": 1,
+      "tests": "Architecture validation 1/1 successful.",
+      "provider_validation": "Read-only Neon metadata only; no snapshot, backup, restore, rollback or alert delivery.",
+      "next_action": "Obtain staging-only snapshot policy, retention, RPO/RTO and named operator/independent approver."
+    },
+    {
+      "number": 397,
+      "branch": "ops/rel23-private-otel-tracing-2026-12-05",
+      "owner": "cirvannaco-png",
+      "status": "open; 8 ahead / 0 behind main; REL-23 instrumentation code slice",
+      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "base_branch": "main",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "net_changed_paths": 5,
+      "tests": "Exact-head CI 7/7 successful.",
+      "provider_validation": "No private collector, authenticated OTLP delivery, retention, dashboards, alert route or on-call test.",
+      "next_action": "Independent privacy/security review, then approved private collector and real staging delivery test."
     }
   ],
   "execution_snapshot": {
@@ -11712,6 +11789,66 @@
         "96e38afbf0319fc5449a14a5028a72d822bbd40e"
       ],
       "commit_set_status": "Exact one unique commit SHA enumerated; no overlap with other open PR commit sets."
+    },
+    {
+      "pr_number": 396,
+      "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths": 1,
+      "disposition": "open; preserved in PR #396 pending independent review and REL-10 owner decisions",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
+      "unique_commits": [
+        {
+          "sha": "7e2d840a0d952e925c0c969d63b3877ccea47e77",
+          "message": "docs(operations): record REL-10 staging recovery evidence gap"
+        },
+        {
+          "sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+          "message": "docs(operations): record scheduled deletion recovery failure evidence"
+        }
+      ],
+      "commit_set_status": "2/2 exact compare commits enumerated; no production recovery operation performed."
+    },
+    {
+      "pr_number": 397,
+      "branch": "ops/rel23-private-otel-tracing-2026-12-05",
+      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "ahead_by": 8,
+      "behind_by": 0,
+      "changed_paths": 5,
+      "disposition": "open; preserved in PR #397 pending independent privacy/security review and collector qualification",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
+      "unique_commits": [
+        {
+          "sha": "de0497c1fca39e1e6ebdbd2e1e3cfe98cfbb9eba"
+        },
+        {
+          "sha": "0d704c6fcbf38adc78f21fcea6036b2d275729ea"
+        },
+        {
+          "sha": "f6756aff07a2505d8ec708ac2e3c743bdba5dfc0"
+        },
+        {
+          "sha": "717eee05c98c7f8fe5faab21924bc3de7db17821"
+        },
+        {
+          "sha": "10de349d717ce8bdf8d6bb6df3035aa6120755d3"
+        },
+        {
+          "sha": "9df2a4e49f6755c960aa6daab535f54b1095246f"
+        },
+        {
+          "sha": "842f0c5ccdac18a8a344c54a3a57da51d261d352"
+        },
+        {
+          "sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7"
+        }
+      ],
+      "commit_set_status": "8/8 exact compare commits enumerated; no overlap with other current open PR compare sets."
     }
   ],
   "closed_pr_commit_ledger": [
@@ -16507,9 +16644,9 @@
   ],
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
-    "open_prs": 6,
-    "open_pr_ahead_commits": 187,
-    "open_pr_unique_commits": 187,
+    "open_prs": 8,
+    "open_pr_ahead_commits": 207,
+    "open_pr_unique_commits": 207,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16517,10 +16654,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1049,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1069,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Recorded against canonical main 39cf322024b649ee370eadf064a5e6270a018332. Exact current compare counts at the recorded snapshot: #365 86 ahead / 2 behind; #388 63 ahead / 0 behind; #389 30 ahead / 0 behind; #390 six child-only commits / 0 behind parent #365; #394 one ahead / 0 behind; #395 one ahead / 0 behind. The #388 ledger enumerates 63 unique SHAs through 229f3cef73e681974067313ab766114b5280b658; the next self-updating register commit is intentionally excluded. Open-PR ledger enumerates 187 unique SHAs with no overlap. Pending branch SHA enumeration remains 17/113 (758 distinct), with 96 branches remaining. Closed-unmerged PR SHA enumeration remains 24/127, with 103 remaining. Known distinct SHA total remains incomplete repository-wide.",
+    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 207 distinct commits with zero overlap. #396 and #397 commit sets are SHA-enumerated here. The self-updating #388 register commit created by this update is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). The complete repository-wide unique commit inventory is still incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17166,12 +17303,12 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 187,
-    "known_distinct_shas": 1049,
+    "open_pr_unique_commits": 207,
+    "known_distinct_shas": 1069,
     "open_pr_commits_not_yet_enumerated": 1,
-    "remote_branches": 383,
-    "total_pull_requests": 358,
-    "open_pull_requests": 6,
+    "remote_branches": 385,
+    "total_pull_requests": 360,
+    "open_pull_requests": 8,
     "pending_branch_dispositions": 113,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17454,32 +17591,46 @@
     }
   },
   "repository_inventory_refresh": {
-    "observed_at": "2026-12-04T19:02:02.096Z",
+    "observed_at": "2026-12-06T19:37:58+03:00",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-    "branches": 383,
-    "pull_requests": 358,
-    "open_pull_requests": 6,
+    "branches": 385,
+    "pull_requests": 360,
+    "open_pull_requests": 8,
     "merged_pull_requests": 225,
     "closed_unmerged_pull_requests": 127,
     "acceptance": {
       "fixed_denominator": 23,
       "passed": 0,
-      "in_progress": 7,
-      "blocked": 16,
-      "gate_movement": "seven gates moved to in_progress; zero passed; release remains blocked"
+      "in_progress": 8,
+      "blocked": 15,
+      "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 187,
-      "open_pr_unique_commits": 187,
+      "open_pr_ahead_commits": 207,
+      "open_pr_unique_commits": 207,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1049
+      "known_distinct_commits": 1069
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
       "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
       "disposition": "incorporated_into_active_pr",
       "active_pr": 395
-    }
+    },
+    "latest_added_branches": [
+      {
+        "name": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+        "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+        "disposition": "incorporated_into_active_pr",
+        "active_pr": 396
+      },
+      {
+        "name": "ops/rel23-private-otel-tracing-2026-12-05",
+        "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+        "disposition": "incorporated_into_active_pr",
+        "active_pr": 397
+      }
+    ]
   }
 }
