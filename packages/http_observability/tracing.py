@@ -28,6 +28,12 @@ def validate_otlp_endpoint(value: str) -> str:
     """Require an HTTPS collector endpoint with no embedded credentials."""
     endpoint = value.strip()
     parsed = urlsplit(endpoint)
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("OTLP traces endpoint must use a valid TCP port") from exc
+    if port is not None and not 1 <= port <= 65535:
+        raise ValueError("OTLP traces endpoint port must be between 1 and 65535")
     if (
         parsed.scheme != "https"
         or not parsed.hostname
@@ -56,8 +62,14 @@ def parse_otlp_headers(value: str) -> dict[str, str]:
         key, raw_value = item.split("=", 1)
         key = key.strip().lower()
         decoded = unquote(raw_value.strip())
-        if not _HEADER_NAME.fullmatch(key) or not decoded or "\r" in decoded or "\n" in decoded:
+        if (
+            not _HEADER_NAME.fullmatch(key)
+            or not decoded
+            or len(decoded) > 8192
+            or any(ord(char) < 0x20 or ord(char) == 0x7F for char in decoded)
+        ):
             raise ValueError("OTLP header name or value is invalid")
+
         if key in headers:
             raise ValueError("duplicate OTLP header names are not allowed")
         headers[key] = decoded
