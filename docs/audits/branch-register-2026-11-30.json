@@ -10692,8 +10692,8 @@
     },
     {
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
-      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
-      "last_activity_at": "2026-12-06T05:26:18Z",
+      "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
+      "last_activity_at": "2026-12-06T19:37:58+03:00",
       "last_activity_source": "latest associated PR updated_at",
       "associated_prs": [
         {
@@ -10706,7 +10706,7 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396"
         }
       ],
-      "unique_commits_vs_main": 2,
+      "unique_commits_vs_main": 3,
       "changed_files_count": 1,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 396,
@@ -10975,14 +10975,14 @@
       "number": 396,
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
       "owner": "cirvannaco-png",
-      "status": "open; 2 ahead / 0 behind main; read-only REL-10 evidence; no restore acceptance",
-      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+      "status": "open; 3 ahead / 0 behind main; read-only REL-10 evidence; no restore acceptance",
+      "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
       "base_branch": "main",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 2,
+      "ahead_by": 3,
       "behind_by": 0,
       "net_changed_paths": 1,
-      "tests": "Architecture validation 1/1 successful.",
+      "tests": "Latest exact-head Architecture validation queued; previous head passed 1/1.",
       "provider_validation": "Read-only Neon metadata only; no snapshot, backup, restore, rollback or alert delivery.",
       "next_action": "Obtain staging-only snapshot policy, retention, RPO/RTO and named operator/independent approver."
     },
@@ -11793,9 +11793,9 @@
     {
       "pr_number": 396,
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
-      "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+      "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 2,
+      "ahead_by": 3,
       "behind_by": 0,
       "changed_paths": 1,
       "disposition": "open; preserved in PR #396 pending independent review and REL-10 owner decisions",
@@ -11808,9 +11808,13 @@
         {
           "sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
           "message": "docs(operations): record scheduled deletion recovery failure evidence"
+        },
+        {
+          "sha": "91a204306ba07d25627208c241de52523bbb5e7c",
+          "message": "docs(ops): refresh REL-10 live Neon recovery blockers"
         }
       ],
-      "commit_set_status": "2/2 exact compare commits enumerated; no production recovery operation performed."
+      "commit_set_status": "3/3 exact compare commits enumerated; read-only provider recheck only."
     },
     {
       "pr_number": 397,
@@ -16645,8 +16649,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 207,
-    "open_pr_unique_commits": 207,
+    "open_pr_ahead_commits": 208,
+    "open_pr_unique_commits": 208,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -16654,7 +16658,7 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1069,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1070,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
     "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 207 distinct commits with zero overlap. #396 and #397 commit sets are SHA-enumerated here. The self-updating #388 register commit created by this update is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). The complete repository-wide unique commit inventory is still incomplete.",
@@ -17303,8 +17307,8 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 207,
-    "known_distinct_shas": 1069,
+    "open_pr_unique_commits": 208,
+    "known_distinct_shas": 1070,
     "open_pr_commits_not_yet_enumerated": 1,
     "remote_branches": 385,
     "total_pull_requests": 360,
@@ -17606,11 +17610,11 @@
       "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 207,
-      "open_pr_unique_commits": 207,
+      "open_pr_ahead_commits": 208,
+      "open_pr_unique_commits": 208,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1069
+      "known_distinct_commits": 1070
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
