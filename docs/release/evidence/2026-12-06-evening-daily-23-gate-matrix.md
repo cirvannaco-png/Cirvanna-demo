@@ -36,7 +36,7 @@
 
 - GitHub API branch pagination: 385 branch refs across four pages (100 + 100 + 100 + 85); no fifth page returned.
 - Pull requests: 360 total; 8 open and 352 closed (225 merged, 127 closed-unmerged).
-- All 8 open PRs are preserved and compared against current main (PR #390 against parent #365). Ahead/behind: #365 86/4, #388 123/2 (recorded parent head `87bb293ee4a9363b8c781d79aac125364286ee87`), #389 36/0, #390 6/0, #394 1/2, #395 1/2, #396 8/2, #397 14/2. The current #388 self-update commit created by the next register refresh is excluded from the parent snapshot.
+- All 8 open PRs are preserved and compared against current main (PR #390 against parent #365). Ahead/behind: #365 86/4, #388 125/2 (current head `8675a91ae681f96304367fd2a15ae2b2860f4c1b`; register parent head `b0f751309e04453080ab27e4783738ae077d788f`), #389 36/0, #390 6/0, #394 1/2, #395 1/2, #396 8/2, #397 14/2. The current #388 self-update commit created by the next register refresh is excluded from the parent snapshot.
 - Full unique-commit reconciliation is not complete: 17/113 pending branch commit sets and 24/127 closed-unmerged PR commit sets were previously enumerated. The two newer branches for PRs #396 and #397 have exact commit sets enumerated and are incorporated into their named active PRs. The machine-readable branch register is refreshed on this PR branch; two new branch records (#396 and #397) and their 2/8 exact commit sets are preserved in active PRs.
 - No branches deleted, no force pushes, no direct main commits, no PR merges.
 - Current main SHA is `ad30d70651ae14df6125ae7a29eccc322168e8a8`.
@@ -78,8 +78,8 @@ A manual Neon snapshot was created and restored to a separate ready staging bran
 ## Final reconciliation correction — 2026-12-06 22:50 Africa/Nairobi
 
 - Current canonical main is `ad30d70651ae14df6125ae7a29eccc322168e8a8`.
-- All 8 open PR compare ranges were rechecked against current main (PR #390 against parent #365): #365 86/4, #388 123/2, #389 36/0, #390 6/0, #394 1/2, #395 1/2, #396 8/2, #397 14/2. Ahead counts total 275 at the recorded parent head.
-- Open PR ledger: 271 exact SHAs enumerated with zero overlap; four additional SHAs remain unenumerated but preserved in active PRs #388 (two) and #389 (two). Total ahead commits at the recorded parent head are 275; the next self-updating register commit is excluded.
+- All 8 open PR compare ranges were rechecked against current main (PR #390 against parent #365): #365 86/4, #388 123/2, #389 36/0, #390 6/0, #394 1/2, #395 1/2, #396 8/2, #397 14/2. Ahead counts total 277 at the live compare, or 276 excluding the current self-update commit.
+- Open PR ledger: 273 exact SHAs enumerated with zero overlap; three additional SHAs remain unenumerated but preserved in active PRs #388 (two) and #389 (one). Total ahead commits excluding the current self-update are 276; the next self-updating register commit is excluded.
 - PR #396 is mergeable but has no independent review; it remains open and unmerged. Its exact-head workflow's test job passed; staging snapshot execution was skipped pending owner approval.
 
 
