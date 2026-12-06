@@ -277,24 +277,26 @@
       "id": "REL-23",
       "name": "Production telemetry, alerting and incident operations",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Platform reliability / security / service owners",
       "acceptance": "All production services export privacy-safe low-cardinality metrics, structured logs and traces through an approved private telemetry backend; secrets, user IDs, images and sensitive request content are excluded. Dashboards, SLOs, alert routes and notifications are tested with named owners/on-call. Payment reconciliation, provider outage, image/privacy incident, rights quarantine/deletion, database backup/restore, rollback and disaster-recovery runbooks are executed. Exact configuration, retention/access controls, measured RPO/RTO and exercise evidence are tied to the release commit.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
+      ],
       "verified_commit": null
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-04T18:54:38.990Z",
+    "observed_at": "2026-12-06T19:37:58+03:00",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "fixed_denominator": 23,
     "passed_count": 0,
-    "blocked_count": 16,
+    "blocked_count": 15,
     "gate_status_counts": {
-      "blocked": 16,
-      "in_progress": 7
+      "blocked": 15,
+      "in_progress": 8
     },
-    "gate_movement": "Seven gates moved from blocked to in_progress to reflect active, reviewable engineering work; no acceptance gate passed and release remains blocked.",
+    "gate_movement": "REL-23 moved from blocked to in_progress because PR #397 contains privacy-minimized OTLP request tracing with 7/7 exact-head checks passing; no gate passed.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -370,13 +372,34 @@
         "compare": "1 ahead / 0 behind main",
         "exact_head_ci": "2/2 successful",
         "classification": "research dossier only; no model/provider selected or promoted"
+      },
+      {
+        "pr": 397,
+        "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+        "compare": "8 ahead / 0 behind main; 5 paths",
+        "exact_head_ci": "7/7 successful: build-images, decision-api, architecture, privacy-governance, virtual-try-on, appearance, bff-tests",
+        "classification": "privacy-minimized OTLP instrumentation code and configuration tests only; no private collector, authenticated delivery, dashboards, alerts, retention or on-call evidence"
+      },
+      {
+        "pr": 389,
+        "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
+        "compare": "34 ahead / 0 behind main; 8 paths",
+        "exact_head_ci": "4/4 successful: Architecture, Supabase provisioning contracts, Privacy Governance, container image builds",
+        "classification": "operator provisioning procedure and CI contracts only; no staging LOGIN creation, secret binding or service connection; independent security review still absent"
+      },
+      {
+        "pr": 396,
+        "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+        "compare": "2 ahead / 0 behind main; 1 path",
+        "exact_head_ci": "Architecture validation 1/1 successful",
+        "classification": "read-only REL-10 recovery blocker evidence only; no backup, restore, snapshot schedule, rollback or alert delivery"
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 382,
-      "total_pull_requests": 357,
-      "open_pull_requests": 5,
-      "pending_dispositions": 113,
+      "remote_branches": 385,
+      "total_pull_requests": 360,
+      "open_pull_requests": 8,
+      "pending_dispositions": 115,
       "pending_branches_with_exact_commit_sha_sets": 17,
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
@@ -395,7 +418,9 @@
       "closed_unmerged_prs_missing_branch_association": 0,
       "newly_dispositioned_branches": 1,
       "superseded_by_active_pr": 1,
-      "pending_branch_dispositions": 113
+      "pending_branch_dispositions": 113,
+      "closed_pull_requests": 352,
+      "full_unique_commit_reconciliation": "incomplete; only 17/113 pending branch SHA sets and 24/127 closed-unmerged PR SHA sets were previously enumerated; two new branches are pending enumeration"
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -673,94 +698,57 @@
       }
     },
     "latest_run": {
-      "id": "2026-12-04-midday",
+      "id": "2026-12-06-evening",
       "timezone": "Africa/Nairobi",
-      "scope": "Supabase staging LOGIN target guard hardening and branch/PR reconciliation",
+      "scope": "REL-23 privacy-safe OTLP instrumentation exact-head verification; REL-03/REL-09 provisioning compatibility CI; daily 23-gate and inventory refresh",
       "implementation": {
-        "pr": 389,
-        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
-        "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
-        "commits": [
-          "4abc01c655d8298627ffc91f990cb129f1809bb0",
-          "58470d97072aa639a367b54f5af1bdb0bdba0dd2"
-        ],
-        "local_tests": "10/10 unittest cases passed",
-        "hosted_ci": {
-          "architecture": {
-            "run_id": 47258415430,
-            "conclusion": "success"
-          },
-          "supabase_provisioning": {
-            "run_id": 47258415549,
-            "conclusion": "success"
-          },
-          "privacy_governance": {
-            "run_id": 47258415563,
-            "conclusion": "success"
-          }
+        "pr": 397,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
+        "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+        "commits": "8 ahead of main; individual commit SHAs not fully enumerated in this run",
+        "hosted_ci": "7/7 successful"
+      },
+      "related_prs": {
+        "389": {
+          "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
+          "hosted_ci": "4/4 successful",
+          "independent_review": false
+        },
+        "396": {
+          "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+          "hosted_ci": "Architecture 1/1 successful"
         }
       },
       "inventory": {
-        "branches": 382,
-        "pull_requests": 357,
-        "open_pull_requests": 5,
+        "branches": 385,
+        "pull_requests": 360,
+        "open_pull_requests": 8,
+        "closed_pull_requests": 352,
         "merged_pull_requests": 225,
         "closed_unmerged_pull_requests": 127
       },
-      "open_prs": [
-        {
-          "number": 365,
-          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
-          "ahead": 86,
-          "behind": 2,
-          "draft": true,
-          "decision": "hold; resolve divergence and obtain independent privacy/security review"
-        },
-        {
-          "number": 388,
-          "head_sha": "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
-          "ahead": "51 including current self-updates",
-          "behind": 0,
-          "decision": "hold; refresh exact-head Architecture CI and independent audit review"
-        },
-        {
-          "number": 389,
-          "head_sha": "58470d97072aa639a367b54f5af1bdb0bdba0dd2",
-          "ahead": 28,
-          "behind": 0,
-          "decision": "hold pending independent security review and authorized staging execution"
-        },
-        {
-          "number": 390,
-          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
-          "child_commits": 6,
-          "parent_pr": 365,
-          "decision": "keep dependent on #365"
-        },
-        {
-          "number": 394,
-          "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
-          "ahead": 1,
-          "behind": 0,
-          "decision": "documentation-only; no model promotion"
-        }
-      ],
       "branch_reconciliation": {
-        "open_pr_unique_shas_enumerated": 170,
-        "self_updating_audit_head_excluded": 1,
         "pending_branch_sha_sets_enumerated": 17,
         "pending_branch_sha_sets_remaining": 96,
         "closed_unmerged_pr_sha_sets_enumerated": 24,
-        "closed_unmerged_pr_sha_sets_remaining": 103
+        "closed_unmerged_pr_sha_sets_remaining": 103,
+        "new_branches_pending_sha_enumeration": 2
       },
       "provider_execution": {
-        "supabase_staging_mutation": "not performed",
-        "service_logins_created": 0,
-        "secret_binding": "not performed",
+        "private_otel_collector": "not configured or tested",
+        "supabase_staging": "no mutation; no service logins created",
+        "neon_recovery": "read-only audit only; no snapshot/restore",
         "production_deployment": "not performed",
         "gpu_inference": "not performed",
         "live_payments": "none",
-        "shopify_mutation": "none"
+        "paid_provisioning": "not authorized"
+      },
+      "acceptance": {
+        "fixed_denominator": 23,
+        "passed": 0,
+        "blocked": 15,
+        "in_progress": 8,
+        "gate_movement": "REL-23 blocked -> in_progress only; no gate accepted"
       },
       "independent_approved_reviews": 0
     }
