@@ -18,11 +18,15 @@ from http_observability.tracing import (
 def test_otlp_endpoint_requires_https_and_no_embedded_credentials():
     assert validate_otlp_endpoint("https://collector.internal") == "https://collector.internal/v1/traces"
     assert validate_otlp_endpoint("https://collector.internal/v1/traces") == "https://collector.internal/v1/traces"
+    assert validate_otlp_endpoint("https://collector.internal:4318") == "https://collector.internal:4318/v1/traces"
     for invalid in (
         "http://collector.internal",
         "https://" + "user" + ":" + "secret" + "@collector.internal/v1/traces",
         "https://collector.internal/v1/traces?token=secret",
         "https://collector.internal/custom-path",
+        "https://collector.internal:0/v1/traces",
+        "https://collector.internal:65536/v1/traces",
+        "https://collector.internal:not-a-port/v1/traces",
     ):
         with pytest.raises(ValueError):
             validate_otlp_endpoint(invalid)
@@ -33,7 +37,15 @@ def test_otlp_headers_are_parsed_without_accepting_duplicates_or_newlines():
         "authorization": "Bearer opaque",
         "x-tenant": "cirvanna",
     }
-    for invalid in ("authorization", "x-token=one,x-token=two", "x-token=bad%0Avalue", "=empty"):
+    for invalid in (
+        "authorization",
+        "x-token=one,x-token=two",
+        "x-token=bad%0Avalue",
+        "x-token=%00",
+        "x-token=%7F",
+        "x-token=" + "a" * 8193,
+        "=empty",
+    ):
         with pytest.raises(ValueError):
             parse_otlp_headers(invalid)
 
