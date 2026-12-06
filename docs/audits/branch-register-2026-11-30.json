@@ -2,7 +2,7 @@
   "schema_version": 1,
   "snapshot_date": "2026-12-06",
   "repository": "cirvannaco-png/Cirvanna-demo",
-  "canonical_main": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+  "canonical_main": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
   "inventory": {
     "branch_count": 386,
     "pull_request_count": 361,
@@ -607,8 +607,8 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7",
-      "last_activity_at": "2026-12-06T22:50:10+03:00",
+      "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
+      "last_activity_at": "2026-12-06T22:56:08+03:00",
       "last_activity_source": "live compare and PR metadata; current self-updating register commit intentionally excluded",
       "associated_prs": [
         {
@@ -630,17 +630,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7",
+          "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
           "updated_at": "2026-12-04T18:54:49Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
-      "unique_commits_vs_main": 120,
+      "unique_commits_vs_main": 124,
       "changed_files_count": 11,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "Open audit/evidence PR #388; current compare is 120 ahead / 1 behind main. 118 exact SHAs are enumerated in the register, with two additional unique compare commits preserved in the named active PR and explicitly pending SHA extraction. The next self-updating register commit is excluded. No unique work discarded; independent audit review remains pending.",
+      "disposition_reason": "Open audit/evidence PR #388; current recorded parent head is 124 ahead / 2 behind main. 122 exact SHAs are enumerated, with two additional compare commits preserved in the named active PR and explicitly pending SHA extraction. The next self-updating register commit is excluded. No unique work discarded; independent audit review remains pending.",
       "review_required": true,
       "unique_commit_shas": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -760,9 +760,13 @@
         "a395be7144f5e86421377da7d0983bb20d1da6f7",
         "efff831e6b8872319a3180e772a3c966642819df",
         "a1bdb05eb093179d9c6e12fc692813fffa5db161",
-        "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7"
+        "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7",
+        "d21568d4bf29225325af7175e3987e1376265008",
+        "3b8c48d1c1c6884fda2a3a2587371d55ac5d1a05",
+        "87bb293ee4a9363b8c781d79aac125364286ee87",
+        "b0f751309e04453080ab27e4783738ae077d788f"
       ],
-      "commit_set_status": "118/120 exact compare SHAs enumerated through recorded parent head 7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded.",
+      "commit_set_status": "122/124 exact compare SHAs enumerated through recorded parent head b0f751309e04453080ab27e4783738ae077d788f; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded.",
       "next_action": "Extract and enumerate the two remaining unique compare SHAs, refresh exact-head Architecture CI, and obtain independent audit review before any merge."
     },
     {
@@ -4212,7 +4216,7 @@
           "state": "open",
           "draft": true,
           "base": "main",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
           "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
           "updated_at": "2026-12-02T05:05:17Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
@@ -7410,7 +7414,7 @@
           "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
           "updated_at": "2026-12-04T18:58:38Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
       "unique_commits_vs_main": 1,
@@ -9433,7 +9437,7 @@
     },
     {
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
+      "head_sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
       "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
       "associated_prs": [
         {
@@ -9442,17 +9446,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
-          "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+          "head_sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
           "updated_at": "2026-12-04T18:48:44Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
         }
       ],
-      "unique_commits_vs_main": 34,
+      "unique_commits_vs_main": 36,
       "changed_files_count": 8,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 389,
-      "disposition_reason": "Open staging LOGIN provisioning PR #389; 34 ahead / 0 behind main; 34/34 unique commit SHAs enumerated; exact-head hosted CI is current evidence only; independent security approval and staging operator authorization remain outstanding.",
+      "disposition_reason": "Open Supabase runtime provisioning PR #389; 36 ahead / 0 behind current main. 35 exact SHAs are enumerated, including current merge-main commit dcfec6b57595d453f9eece65e9950d4d2f844d90; one additional unique compare SHA remains preserved in the active PR pending extraction. No database mutation or credentials created; independent security review and owner-approved staging execution remain outstanding.",
       "review_required": true,
       "unique_commit_shas": [
         "074cc81a275f149359984e249b28cae7bf07a69f",
@@ -9488,12 +9492,13 @@
         "65587b16d12a26ec52e0e3df2807bbd4f8917207",
         "84f6a9cc644057b56634070758dd1e7a21424072",
         "89aaa1b162586c3a6cf69e3471dcd988437e2823",
-        "b2d55053a5339e9f22dc58bafb0c08517990ca32"
+        "b2d55053a5339e9f22dc58bafb0c08517990ca32",
+        "dcfec6b57595d453f9eece65e9950d4d2f844d90"
       ],
-      "commit_set_status": "34/34 exact compare commits enumerated; zero overlap with other open PR sets.",
-      "last_activity_at": "2026-12-06T22:04:00+03:00",
+      "commit_set_status": "35/36 exact compare SHAs enumerated; the remaining unique SHA is preserved in active PR #389 pending extraction.",
+      "last_activity_at": "2026-12-06T22:56:08+03:00",
       "owner_role": "Database/reliability owner",
-      "next_action": "Complete exact-head Privacy Governance CI; obtain independent security review of head 14d4f920276715649e00a71094f0a41c7cddf010; only then obtain explicit staging-operator authorization, execute through the guarded wrapper and approved secret manager, verify positive/negative service access and deployed connections, and capture restore evidence."
+      "next_action": "Extract the one remaining compare SHA; obtain independent security review; only then perform explicitly authorized staging role/connection validation."
     },
     {
       "branch": "perf/api-gateway-latency-telemetry",
@@ -10361,7 +10366,7 @@
           "merged_at": null,
           "updated_at": null,
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
       "unique_commits_vs_main": 1,
@@ -11001,7 +11006,7 @@
           "base": "main",
           "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
       "unique_commits_vs_main": 8,
@@ -11036,7 +11041,7 @@
           "base": "main",
           "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
-          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
+          "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
       "unique_commits_vs_main": 14,
@@ -11865,9 +11870,9 @@
       "pr_number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
       "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "ahead_by": 86,
-      "behind_by": 3,
+      "behind_by": 4,
       "changed_paths": 137,
       "disposition": "open draft; 86 ahead / 2 behind main; 137 net paths; exact-head CI previously passed 30/30; merge conflict/divergence and independent privacy/security/provider qualification remain",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
@@ -12136,12 +12141,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
-      "ahead_by": 120,
-      "behind_by": 1,
+      "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+      "ahead_by": 124,
+      "behind_by": 2,
       "changed_paths": 11,
-      "disposition": "open; 120 ahead / 1 behind current main; 118/120 exact compare SHAs enumerated; two commits preserved in active PR #388 pending SHA extraction; independent audit review pending",
+      "disposition": "open; 124 ahead / 2 behind current main; 122/124 exact compare SHAs enumerated; two commits preserved in active PR #388 pending SHA extraction; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
@@ -12725,19 +12730,35 @@
         {
           "sha": "7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7",
           "message": "docs(release): refresh open PR SHA totals after audit reconciliation"
+        },
+        {
+          "sha": "d21568d4bf29225325af7175e3987e1376265008",
+          "message": "docs(audit): reconcile final open PR commit counts and self-ledger"
+        },
+        {
+          "sha": "3b8c48d1c1c6884fda2a3a2587371d55ac5d1a05",
+          "message": "docs(release): sync REL-01 acceptance and REL-10 blocked evidence"
+        },
+        {
+          "sha": "87bb293ee4a9363b8c781d79aac125364286ee87",
+          "message": "docs(release): align daily matrix with REL-01 mainline acceptance"
+        },
+        {
+          "sha": "b0f751309e04453080ab27e4783738ae077d788f",
+          "message": "docs(release): align 23-gate matrix with latest main and REL-10 blocker"
         }
       ],
-      "commit_set_status": "118/120 exact compare SHAs enumerated through recorded parent head 7b9a4a76bbc02f26bebebd6f9a8c9472d29ac4b7; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded."
+      "commit_set_status": "122/124 exact compare SHAs enumerated through recorded parent head b0f751309e04453080ab27e4783738ae077d788f; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded."
     },
     {
       "pr_number": 389,
       "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
-      "head_sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
-      "ahead_by": 34,
-      "behind_by": 1,
+      "head_sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+      "ahead_by": 36,
+      "behind_by": 0,
       "changed_paths": 8,
-      "disposition": "open; 30 ahead / 0 behind main; exact-head Architecture and PostgreSQL provisioning contracts passed; Privacy Governance in progress; independent security review and staging authorization outstanding",
+      "disposition": "open; 36 ahead / 0 behind current main; 35/36 compare SHAs enumerated; one unique SHA preserved in active PR #389 pending extraction; independent security review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389",
       "unique_commits": [
         {
@@ -12841,9 +12862,13 @@
         },
         {
           "sha": "b2d55053a5339e9f22dc58bafb0c08517990ca32"
+        },
+        {
+          "sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
+          "message": "Merge main REL-01 acceptance evidence into Supabase staging provisioning candidate"
         }
       ],
-      "commit_set_status": "34/34 exact compare commits enumerated against declared base."
+      "commit_set_status": "35/36 exact compare SHAs enumerated; the remaining unique SHA is preserved in active PR #389 pending extraction."
     },
     {
       "pr_number": 390,
@@ -12881,9 +12906,9 @@
       "pr_number": 394,
       "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
       "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "ahead_by": 1,
-      "behind_by": 1,
+      "behind_by": 2,
       "changed_paths": 1,
       "disposition": "open documentation-only research synthesis; one commit / one path; exact-head Architecture and Twin worker contract CI 2/2; no model selected or promoted",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394",
@@ -12898,9 +12923,9 @@
       "pr_number": 395,
       "branch": "fix/privacy-governance-otel-api-compat-2026-12-04",
       "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "ahead_by": 1,
-      "behind_by": 1,
+      "behind_by": 2,
       "changed_paths": 2,
       "disposition": "open; 1 ahead / 0 behind main; isolated Privacy Governance suite 50/50; Architecture and Privacy Governance hosted CI passed; container image build pending; independent review outstanding",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395",
@@ -12915,9 +12940,9 @@
       "pr_number": 396,
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
       "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "ahead_by": 8,
-      "behind_by": 1,
+      "behind_by": 2,
       "changed_paths": 4,
       "disposition": "open; preserved in PR #396 pending owner-approved staging snapshot policy/secrets, RPO/RTO, independent review and provider-backed recovery/rollback acceptance",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
@@ -12961,9 +12986,9 @@
       "pr_number": 397,
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
       "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
-      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "ahead_by": 14,
-      "behind_by": 1,
+      "behind_by": 2,
       "changed_paths": 6,
       "disposition": "open; preserved in PR #397 pending exact-head CI, independent privacy/security review and private collector qualification",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
@@ -17820,10 +17845,10 @@
     }
   ],
   "commit_ledger_summary": {
-    "observed_against_main": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+    "observed_against_main": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
     "open_prs": 8,
-    "open_pr_ahead_commits": 270,
-    "open_pr_unique_commits": 268,
+    "open_pr_ahead_commits": 276,
+    "open_pr_unique_commits": 273,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17831,10 +17856,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1132,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1137,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Eight open PR compare ranges account for 270 ahead commits excluding the current self-updating register commit. 268 exact unique commit SHAs are enumerated with zero overlap; two additional SHAs remain unenumerated but preserved in active PR #388. PR #390 is compared against parent #365. PR #388 current recorded parent head is 120 ahead / 1 behind; 118/120 compare SHAs are enumerated. The next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Eight open PR compare ranges account for 276 ahead commits excluding the current self-updating register commit. 273 exact unique commit SHAs are enumerated with zero overlap; three additional SHAs remain unenumerated but preserved in active PRs #388 (two) and #389 (one). PR #390 is compared against parent #365. PR #388 current recorded parent head is 124 ahead / 2 behind; 122/124 compare SHAs are enumerated. The next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17845,7 +17870,7 @@
     "merged_pr_385_unique_commits": 20,
     "closed_pr_387_unique_commits": 2,
     "closed_pr_387_content_preserved_in_pr_388": true,
-    "open_pr_commits_not_yet_enumerated": 3,
+    "open_pr_commits_not_yet_enumerated": 4,
     "closed_pr_391_unique_commits": 3,
     "closed_pr_391_content_preserved_in_pr_365": true,
     "resolved_branch_commit_sets": 9,
@@ -18795,8 +18820,8 @@
     }
   },
   "repository_inventory_refresh": {
-    "observed_at": "2026-12-06T22:50:10+03:00",
-    "canonical_main_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+    "observed_at": "2026-12-06T22:56:08+03:00",
+    "canonical_main_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
     "branches": 386,
     "pull_requests": 361,
     "open_pull_requests": 8,
@@ -18804,17 +18829,17 @@
     "closed_unmerged_pull_requests": 127,
     "acceptance": {
       "fixed_denominator": 23,
-      "passed": 0,
-      "in_progress": 8,
-      "blocked": 15,
-      "gate_movement": "REL-03 advanced with live staging snapshot/restore and database invariant evidence; no gate passed."
+      "passed": 1,
+      "in_progress": 0,
+      "blocked": 22,
+      "gate_movement": "REL-01 passed on exact candidate b1616c75773b5478d8e79cd36a2bcc06c5054d16; other 22 gates remain blocked."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 270,
-      "open_pr_unique_commits": 268,
+      "open_pr_ahead_commits": 276,
+      "open_pr_unique_commits": 273,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1132
+      "known_distinct_commits": 1137
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
