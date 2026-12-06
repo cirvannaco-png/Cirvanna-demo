@@ -491,8 +491,8 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
+      "head_sha": "5757c41024ded5abc39bf3f3613fd5b0e1b665c2",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
       "last_activity_source": "verified GitHub commit timestamp; current register snapshot records prior head and excludes this next self-updating commit",
       "associated_prs": [
         {
@@ -514,17 +514,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "229f3cef73e681974067313ab766114b5280b658",
+          "head_sha": "5757c41024ded5abc39bf3f3613fd5b0e1b665c2",
           "updated_at": "2026-12-04T18:54:49Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 86,
+      "unique_commits_vs_main": 91,
       "changed_files_count": 9,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "Open audit/evidence PR #388; 63 ahead / 0 behind main at recorded head; 383 remote branch names reconciled; 63 unique commits enumerated through 229f3cef73e681974067313ab766114b5280b658; next self-updating register commit intentionally excluded; independent audit review pending.",
+      "disposition_reason": "Open audit/evidence PR #388; 91 ahead / 0 behind main at recorded head; 385 remote branch names reconciled; 91 unique SHAs enumerated through 5757c41024ded5abc39bf3f3613fd5b0e1b665c2; next self-updating register commit intentionally excluded; independent audit review pending.",
       "review_required": true,
       "unique_commit_shas": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -11779,12 +11779,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
+      "head_sha": "5757c41024ded5abc39bf3f3613fd5b0e1b665c2",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 86,
+      "ahead_by": 91,
       "behind_by": 0,
       "changed_paths": 9,
-      "disposition": "open; 62 ahead / 0 behind main at recorded head; 62 unique SHAs enumerated through 201dcae2f46da3bdd38d82f67a47fd44133108f1; next self-updating register commit intentionally excluded; independent audit review pending",
+      "disposition": "open; 91 ahead / 0 behind main at recorded head; 91 unique SHAs enumerated; current self-updating register commit intentionally excluded; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
@@ -12130,9 +12130,29 @@
         {
           "sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
           "message": "docs(release): update REL-23 hardening and SHA count"
+        },
+        {
+          "sha": "e713b3755bb2c41e791fc05b1a3205eac6a096ab",
+          "message": "docs(audit): refresh latest telemetry PR and audit SHA sets"
+        },
+        {
+          "sha": "f45fc5a40047cc0248dafea522362ec9c320a554",
+          "message": "docs(audit): reconcile REL-23 hardening commits and PR head"
+        },
+        {
+          "sha": "812990c35057d576407a6799a06a63040940b2e1",
+          "message": "docs(audit): correct refreshed open PR commit totals"
+        },
+        {
+          "sha": "5308287e3656249c3654166e0e775ef67ec35335",
+          "message": "docs(release): attach REL-23 collector allowlist hardening evidence"
+        },
+        {
+          "sha": "5757c41024ded5abc39bf3f3613fd5b0e1b665c2",
+          "message": "docs(release): update daily matrix with REL-23 allowlist hardening"
         }
       ],
-      "commit_set_status": "86/86 exact compare commits enumerated; next self-updating #388 commit intentionally excluded."
+      "commit_set_status": "91/91 exact compare commits enumerated against main; current self-updating #388 commit intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -17204,8 +17224,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 231,
-    "open_pr_unique_commits": 231,
+    "open_pr_ahead_commits": 236,
+    "open_pr_unique_commits": 236,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17213,10 +17233,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1093,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1098,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 231 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 236 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -18165,11 +18185,11 @@
       "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 231,
-      "open_pr_unique_commits": 231,
+      "open_pr_ahead_commits": 236,
+      "open_pr_unique_commits": 236,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1093
+      "known_distinct_commits": 1098
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
