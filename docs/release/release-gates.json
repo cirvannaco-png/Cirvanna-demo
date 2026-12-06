@@ -395,6 +395,13 @@
         "compare": "2 ahead / 0 behind main; 1 path",
         "exact_head_ci": "Architecture validation 1/1 successful",
         "classification": "read-only REL-10 recovery blocker evidence only; no backup, restore, snapshot schedule, rollback or alert delivery"
+      },
+      {
+        "pr": 397,
+        "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
+        "compare": "10 ahead / 0 behind main; 5 paths",
+        "exact_head_ci": "7 check runs queued/in progress",
+        "classification": "added TCP port-range validation and bounded/control-character-free OTLP headers with regression tests; provider delivery still unverified"
       }
     ],
     "branch_reconciliation": {
@@ -406,9 +413,9 @@
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 220,
+      "open_pr_unique_commits": 227,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1082,
+      "known_distinct_shas": 1089,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -737,7 +744,7 @@
         "pending_branch_sha_sets_remaining": 96,
         "closed_unmerged_pr_sha_sets_enumerated": 24,
         "closed_unmerged_pr_sha_sets_remaining": 103,
-        "open_pr_unique_commits": 220,
+        "open_pr_unique_commits": 227,
         "open_pr_overlaps": 0,
         "self_updating_register_commit_excluded": 1
       },
