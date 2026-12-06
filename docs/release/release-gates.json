@@ -283,7 +283,8 @@
       "owner_role": "Platform reliability / security / service owners",
       "acceptance": "All production services export privacy-safe low-cardinality metrics, structured logs and traces through an approved private telemetry backend; secrets, user IDs, images and sensitive request content are excluded. Dashboards, SLOs, alert routes and notifications are tested with named owners/on-call. Payment reconciliation, provider outage, image/privacy incident, rights quarantine/deletion, database backup/restore, rollback and disaster-recovery runbooks are executed. Exact configuration, retention/access controls, measured RPO/RTO and exercise evidence are tied to the release commit.",
       "evidence_refs": [
-        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
+        "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
+        "https://github.com/cirvannaco-png/Cirvanna-demo/commit/7e2c4ef937c57f9fef67c877ec1ae850520490b2"
       ],
       "verified_commit": null
     }
