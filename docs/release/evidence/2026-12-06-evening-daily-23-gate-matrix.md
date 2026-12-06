@@ -1,6 +1,6 @@
 # Daily 23-gate execution matrix — 2026-12-06 evening
 
-**Observed:** 2026-12-06 22:04 Africa/Nairobi  
+**Observed:** 2026-12-06 22:04 Africa/Nairobi (REL-03 live provider execution appended)  
 **Canonical main:** `39cf322024b649ee370eadf064a5e6270a018332`  
 **Fixed denominator:** 23 required gates  
 **Mainline acceptance:** 0 passed / 23 blocked.  
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | REL-01 | Main exact-SHA Architecture workflow 46951237427 succeeded. PR #397 exact-head CI 7/7; PR #389 4/4. No strict source-lineage audit on a release candidate. | BLOCKED | Release engineer; exact candidate and strict lineage | Run all required workflows and strict lineage audit on one candidate SHA |
 | REL-02 | Rechecked infrastructure prerequisites. Existing Neon staging is free-plan; no owner-approved backup policy/RPO/RTO/alert ownership or production workspace approval. | BLOCKED | Platform owner / budget approver | Approve canonical host, region, budget, recovery and alert owners |
-| REL-03 | PR #389 head `b2d55053a5339e9f22dc58bafb0c08517990ca32` now passes 4/4 exact-head hosted workflows including container image build. No staging LOGINs, credentials, secret bindings or service connections created. | IN_PROGRESS | Database/reliability owner; independent security review and staging operator authorization | Obtain review, then execute guarded staging provisioning and negative cross-schema probes |
+| REL-03 | Created Neon staging snapshot `snap-sweet-silence-bhx5udex` from `br-empty-unit-bhpa7igy`; restored with `finalize=false` to ready branch `br-late-sun-bhwzoy9y`. Compared all 11 databases: 82/82 table row counts, 257 indexes, 301 constraints and 10 triggers matched; all 301 constraints and 46 FKs validated. Catalog/Commerce/CIL revisions match. Supabase staging has 23 migrations, 16/16 private tables with RLS and 16 policies. Commerce audit UPDATE/DELETE were rejected by live triggers on the isolated restored branch; sentinels rolled back. No order/payment/inventory records exist, Supabase runtime LOGINs and service connections remain absent, and snapshot-specific encryption metadata/independent review are outstanding. Evidence: `docs/release/evidence/2026-12-06-rel03-live-neon-restore-verification.md`. | IN_PROGRESS | Database/reliability owner; independent security review, dedicated service LOGINs/secrets/connections, representative business-data invariants and snapshot-encryption evidence | Obtain independent review; provision approved staging runtime identities through the guarded secret-manager path; run order/payment/inventory restore invariants and close the remaining acceptance evidence |
 | REL-04 | Rechecked provider-issued OIDC lifecycle criteria; no new live issuer/login/refresh/logout/rotation evidence. | BLOCKED | Identity/security owner; approved OIDC provider | Execute provider-issued browser lifecycle and negative-token tests |
 | REL-05 | No Stripe transaction or webhook test executed; test-mode-only restriction retained. | BLOCKED | Commerce/payment owner; Stripe test credentials | Execute idempotent test-mode payment, invalid/duplicate webhook and reconciliation suite |
 | REL-06 | No new approved merchant/KYC/inventory source, freshness or oversell evidence. | BLOCKED | Marketplace operations owner | Verify real merchant and inventory provider lifecycle |
@@ -55,3 +55,8 @@ No production gate passed. No percentage of the fixed accepted remaining-work de
 - PR #397: [current reviewable change](https://github.com/cirvannaco-png/Cirvanna-demo/pull/397). Exact-head hosted CI is 5/6 successful at final recheck; Architecture, Decision Gateway, Marketplace BFF, Privacy Governance and Appearance passed, while container image builds remain in progress. No independent review is recorded.
 - Release ledger REL-23 remains `in_progress`; no gate is passed. No real collector delivery, provider provisioning or deployment occurred.
 - Required next: complete exact-head CI; request/obtain independent security review; only then qualify an approved private staging collector and prove authenticated span delivery and alert acknowledgement.
+
+
+## REL-03 live provider execution addendum — 2026-12-06 22:04 EAT
+
+A manual Neon snapshot was created and restored to a separate ready staging branch; the source branch was not replaced. All 11 databases were present, with 82 tables, 257 indexes, 301 constraints and 10 triggers. Exact row counts matched for all 82 tables. The restored branch had zero unvalidated constraints and zero unvalidated foreign keys. Commerce audit UPDATE and DELETE attempts by the actual runtime LOGIN were rejected by database triggers and rolled back. This is real staging restore evidence; it does not establish order/payment/inventory invariants because those business tables are empty. REL-03 remains in progress and no gate is passed.
