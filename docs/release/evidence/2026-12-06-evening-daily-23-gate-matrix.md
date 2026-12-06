@@ -36,7 +36,7 @@
 
 - GitHub API branch pagination: 385 branch refs across four pages (100 + 100 + 100 + 85); no fifth page returned.
 - Pull requests: 360 total; 8 open and 352 closed (225 merged, 127 closed-unmerged).
-- All 8 open PRs are preserved and individually compared to main or their declared parent. Their compare sets enumerate 214 unique commit SHAs with zero overlap; the current self-updating #388 register commit is the one intentional exclusion. #390 correctly remains based on #365.
+- All 8 open PRs are preserved and individually compared to main or their declared parent. Their compare sets enumerate 220 unique commit SHAs with zero overlap; the current self-updating #388 register commit is the one intentional exclusion. #390 correctly remains based on #365.
 - Full unique-commit reconciliation is not complete: 17/113 pending branch commit sets and 24/127 closed-unmerged PR commit sets were previously enumerated. The two newer branches for PRs #396 and #397 have exact commit sets enumerated and are incorporated into their named active PRs. The machine-readable branch register is refreshed on this PR branch; two new branch records (#396 and #397) and their 2/8 exact commit sets are preserved in active PRs.
 - No branches deleted, no force pushes, no direct main commits, no PR merges.
 - Current main SHA remains `39cf322024b649ee370eadf064a5e6270a018332`.
