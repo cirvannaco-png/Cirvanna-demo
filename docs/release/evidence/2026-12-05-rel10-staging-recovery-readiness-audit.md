@@ -42,3 +42,21 @@ Confirm a staging-only backup policy for this Neon project: snapshot frequency, 
 Provider reads: project metadata, branch inventory, snapshot inventory, default-branch schedule and read-only branch description. The historical drill document is `docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md`.
 
 No backup/restore operation, deployment, traffic switch, application E2E, alert delivery, payment reconciliation, or production operation was executed. REL-10 remains BLOCKED; this note does not change any of the 23 gate statuses.
+
+
+## 2026-12-06 scheduled deletion-reconciliation execution
+
+A fresh scheduled GitHub Actions run on exact current main SHA `39cf322024b649ee370eadf064a5e6270a018332` failed before invoking the appearance service:
+
+- Workflow: `.github/workflows/appearance-deletion-reconciliation.yml`
+- Run: [47589384744](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/47589384744)
+- Job: `reconcile`, failed at step `Check deployment credentials`.
+- Step `Process queued appearance deletions` was skipped.
+- The workflow requires repository Actions secrets `APPEARANCE_SERVICE_URL` and `APPEARANCE_SERVICE_TOKEN`.
+- No deletion request was sent. This is a fail-closed operational stop, not proof that queued deletions are empty or processed.
+
+This is direct evidence that scheduled privacy-deletion reconciliation is not operationally active on current mainline. It affects REL-09 and REL-10 procedures and should be included in REL-23 private telemetry/alerting.
+
+**Smallest owner action:** configure the two named repository Actions secrets with the approved staging appearance-service HTTPS endpoint and scoped service token. Do not place secret values in issues, PR comments, logs or evidence files. Then manually dispatch the workflow and verify authenticated successful processing plus independently reconciled queue state. A green credential preflight alone is not deletion proof.
+
+No secret values were accessed or printed. No workflow, provider, database or production setting was changed.
