@@ -448,11 +448,12 @@
     },
     "notes": [
       "CI, unit tests, container builds and disposable PostgreSQL migration/restore probes do not satisfy production provider acceptance.",
-      "All 23 fixed release gates remain blocked; no completion percentage or gate promotion is claimed.",
+      "REL-01 passed on exact verified main candidate b1616c75773b5478d8e79cd36a2bcc06c5054d16; 22 of 23 fixed release gates remain blocked. No completion percentage is claimed.",
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
-      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation."
+      "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
+      "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -460,75 +461,27 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-02T22:15:00+03:00",
-      "canonical_main_sha": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
+      "observed_at": "2026-12-06T19:52:00Z",
+      "canonical_main_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
       "fixed_denominator": 23,
-      "passed_count": 0,
-      "blocked_count": 23,
-      "gate_movement": "none",
+      "passed_count": 1,
+      "blocked_count": 22,
+      "gate_movement": "REL-01 passed with exact-main hosted CI and strict source-lineage evidence",
       "pull_requests": [
         {
-          "number": 365,
-          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
-          "state": "open",
-          "draft": true,
-          "compare": "86 ahead / 0 behind main",
-          "exact_head_workflows": "24/24 successful",
-          "independent_review": false,
-          "provider_qualification": false,
-          "decision": "hold; Click It remains disabled"
-        },
-        {
-          "number": 388,
-          "head_sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3",
-          "state": "open",
-          "draft": false,
-          "compare": "40 ahead / 0 behind main",
-          "changed_paths": 3,
-          "exact_head_workflows": "Architecture 1/1 successful",
-          "independent_review": false,
-          "decision": "hold; audit evidence needs independent verification"
-        },
-        {
-          "number": 389,
-          "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
-          "state": "open",
-          "draft": false,
-          "compare": "19 ahead / 0 behind main",
-          "changed_paths": 4,
-          "exact_head_workflows": "3/3 successful: PostgreSQL provisioning contracts, Privacy Governance, Architecture",
-          "independent_review": false,
-          "decision": "hold pending independent security review and authorized staging execution"
-        },
-        {
-          "number": 390,
-          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
-          "state": "open",
-          "draft": false,
-          "base_pr": 365,
-          "compare": "6 ahead / 0 behind parent #365",
-          "exact_head_workflows": "3/3 successful: worker security, Privacy Governance, container build",
-          "independent_review": false,
-          "decision": "dependent on #365; do not merge independently"
+          "number": 398,
+          "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+          "merge_commit": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+          "state": "merged",
+          "changed_paths": 2,
+          "exact_main_workflows": "Architecture validation 1/1 successful on merge commit",
+          "local_verification": "274 architecture tests, 25 Intelligence Layer tests, 14 secret scanner tests; strict lineage audit zero unreconciled differences",
+          "owner_approval": true,
+          "independent_third_party_review": false,
+          "decision": "REL-01 accepted; proceed to REL-02"
         }
       ],
-      "merged_documentation": {
-        "pr": 392,
-        "merge_commit": "b8674216abe1c8ba8e16deed295e9f5d1d78aa32",
-        "scope": "release evidence ledger refresh only",
-        "exact_head_check_runs": "none visible before merge; no code or runtime behavior changed"
-      },
-      "provider_state": {
-        "supabase_staging": "Previously read-only verified ACTIVE_HEALTHY, PostgreSQL 17.12, 23 migrations; no dedicated service LOGINs or service connections",
-        "staging_mutation": "none",
-        "credentials_or_secrets_created": "none",
-        "gpu_inference": "none",
-        "production_deployment": "none",
-        "paid_provisioning": "none",
-        "live_payment_or_shopify_mutation": "none"
-      },
-      "independent_approved_reviews": 0,
-      "release_boundary": "CI and documentation are not production acceptance; do not promote any release gate"
+      "release_boundary": "REL-01 is a CI/provenance gate only; 22 other gates remain blocked and production release remains blocked."
     }
   }
 }
