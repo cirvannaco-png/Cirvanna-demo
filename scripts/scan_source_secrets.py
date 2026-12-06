@@ -24,8 +24,9 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("google-api-key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
     ("slack-token", re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{20,}\b")),
     ("stripe-live-secret", re.compile(r"\b(?:sk|rk)_live_[0-9A-Za-z]{20,}\b")),
-    ("embedded-url-credentials", re.compile(r"\bhttps?://[^\s/:@]+:[^\s/@]+@[^\s]+")),
-    ("database-uri-credentials", re.compile(r"\b(?P<scheme>postgres(?:ql)?(?:\+[A-Za-z0-9._-]+)?|mysql(?:\+[A-Za-z0-9._-]+)?|mongodb(?:\+srv)?|rediss?|amqps?|nats(?:\+tls)?|mqtts?|kafka)://(?P<user>[^/\s:@]+):(?P<password>[^@\s/]+)@(?P<host>[^/\s]+)", re.IGNORECASE)),
+    # Scan userinfo credentials for every URI scheme, not only known database,
+    # cache and broker protocols. Unknown schemes are still connection secrets.
+    ("database-uri-credentials", re.compile(r"\b(?P<scheme>[A-Za-z][A-Za-z0-9+.-]*)://(?P<user>[^/\s:@]+):(?P<password>[^@\s/]+)@(?P<host>[^/\s]+)", re.IGNORECASE)),
 )
 
 # These exact guest:guest AMQP values are preserved in the immutable, non-runtime
@@ -251,8 +252,7 @@ def main() -> int:
         print(f"Found {len(findings)} potential secret(s); inspect privately and rotate any exposed credential.")
         return 1
     print("Secret-pattern scan passed: no configured high-confidence credential patterns found.")
-    print("LIMITATION: URI schemes outside the explicit database/cache/broker allowlist are not scanned for embedded userinfo credentials.")
-    print("Review and externalize any unsupported connection URI before promoting a source candidate; this scan is not a substitute for provider-side secret scanning.")
+    print("URI userinfo credentials are scanned across arbitrary URI schemes; this is not a substitute for provider-side secret scanning or credential rotation.")
     return 0
 
 

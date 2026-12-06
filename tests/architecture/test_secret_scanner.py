@@ -26,6 +26,13 @@ class SecretScannerRegressionTests(unittest.TestCase):
                 findings = self.scan_text(f'DATABASE_URL = "{uri}"\n')
                 self.assertIn((1, "database-uri-credentials"), findings)
 
+    def test_detects_credentials_in_unlisted_uri_schemes(self) -> None:
+        for scheme in ("sftp", "ftps", "custom+tls", "https"):
+            with self.subTest(scheme=scheme):
+                uri = f"{scheme}://service:" + "nonPlaceholderSecret" + "@host.internal/resource"
+                findings = self.scan_text(f'CONNECTION_URI = "{uri}"\n')
+                self.assertIn((1, "database-uri-credentials"), findings)
+
     def test_ignores_redacted_database_uri(self) -> None:
         findings = self.scan_text(
             'DATABASE_URL = "postgresql://app:REDACTED@db.internal/app"\n'
