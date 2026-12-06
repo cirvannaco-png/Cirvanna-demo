@@ -92,3 +92,49 @@ Before any provider mutation, the owner must confirm:
 After that decision, the authorized operator can configure the approved staging schedule, create a fresh recovery point, restore into a new isolated branch, and reconcile schema plus Commerce/Privacy Governance invariants. Record measured restore duration and data-loss window. Do not finalize or replace the default branch as part of this drill.
 
 This recheck is provider-state evidence only; it is not a backup/restore exercise, an operational pass, or a release-gate promotion.
+
+
+
+## 2026-12-06 22:50 Africa/Nairobi — REL-10 execution and automation hardening
+
+**Classification:** provider-backed preflight plus code implementation; still not recovery acceptance.
+
+### Current live Neon state
+
+A fresh provider read shows project `twilight-leaf-50209271` remains on `free_v3`, AWS `eu-central-1`, PostgreSQL 17, 1 GiB branch logical-size limit and six-hour PITR history. The default `main` branch is ready but unprotected; `block_public_connections=false` and the allowed-IP list is empty.
+
+The provider now lists three branches:
+- default `main` — `br-empty-unit-bhpa7igy`;
+- `cirvanna-rel03-restore-2026-12-06` — `br-late-sun-bhwzoy9y`;
+- historical `cirvanna-staging-restore-drill-2026-11-26` — `br-damp-firefly-bhc4lboy`.
+
+One manual snapshot is listed: `snap-sweet-silence-bhx5udex`, created at `2026-12-06T19:04:28Z`, expiring `2026-12-13T19:00:00Z`. It is the REL-03 recovery point and is explicitly **not credited to REL-10**, avoiding cross-gate double counting. The REL-03 restored branch is ready, but its evidence remains scoped to REL-03.
+
+The default branch's native automatic snapshot schedule is still empty. An attempted read-only-safe configuration call to Neon `set_snapshot_schedule` returned HTTP 404: `backup schedule creation is not enabled for this project`. No provider schedule or project setting changed. Do not upgrade the project or provision paid resources.
+
+### Implemented in this PR
+
+- `.github/workflows/rel10-neon-staging-snapshot.yml`: daily 03:00 UTC scheduled workflow plus manual dispatch. Scheduled execution remains dormant unless `NEON_REL10_SNAPSHOT_POLICY_APPROVED=true`.
+- `scripts/ops/create_neon_recovery_snapshot.sh`: fail-closed validation of the exact project/branch, owner approval and 1-hour–35-day retention; creates a manual snapshot through the Neon REST API; then verifies the snapshot is visible for the exact source branch. POST is not retried, response bodies are withheld, and the API key is never printed.
+- `tests/ops/test_neon_recovery_snapshot.sh`: verifies the unapproved policy fails before any provider request and that a successful create/list response is bound to the exact configured source branch.
+
+Exact source target is pinned to staging project `twilight-leaf-50209271`, default branch `br-empty-unit-bhpa7igy`; no production project is referenced.
+
+### Verification performed
+
+- `bash -n` passed for the production script and test harness.
+- Local fail-closed test passed: unapproved policy made zero provider requests.
+- Local mocked API contract test passed: one POST followed by one GET; exact snapshot ID and source branch verified.
+- Workflow YAML parsed successfully.
+- These are local/mocked checks only. No new snapshot was created by this workflow; no authenticated GitHub Actions execution is claimed.
+
+### Exact dependencies and remaining acceptance
+
+The current Neon project does not enable native automatic snapshot schedules. The implemented GitHub Actions fallback requires:
+1. repository secret `NEON_API_KEY` (project-scoped to this staging project);
+2. repository variable `NEON_REL10_SNAPSHOT_POLICY_APPROVED=true` only after owner approval of daily frequency;
+3. repository variable `NEON_REL10_SNAPSHOT_RETENTION_SECONDS` with the owner-approved retention.
+
+Still required independently of snapshot automation: approved RPO/RTO, named database/reliability owner and independent approver, private metrics/logs/traces across every service, tested alert route and named on-call acknowledgement, and an exact-candidate service rollback/traffic-switch drill with immutable image digests, schema compatibility and post-rollback critical-path verification.
+
+No new snapshot, branch, restore, deployment, traffic switch, database row mutation or paid provisioning was performed in this execution. REL-10 remains **BLOCKED**; no release gate is promoted.
