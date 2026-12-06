@@ -21,12 +21,13 @@
       "id": "REL-02",
       "name": "Approved infrastructure and ownership",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Platform owner / budget approver",
       "acceptance": "Approved workspace, region, paid plan/budget, service/database IDs, recovery owner, RPO/RTO, and alert recipient are recorded. No unrelated project's resources are reused.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
-        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md",
+        "docs/release/evidence/2026-12-06-rel02-infrastructure-ownership-audit.md"
       ],
       "verified_commit": null
     },
@@ -265,16 +266,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-06T19:52:00Z",
-    "canonical_main_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+    "observed_at": "2026-12-06T19:58:00Z",
+    "canonical_main_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 22,
+    "blocked_count": 21,
     "gate_status_counts": {
       "passed": 1,
-      "blocked": 22
+      "in_progress": 1,
+      "blocked": 21
     },
-    "gate_movement": "REL-01 passed on exact verified main candidate; all other gates unchanged",
+    "gate_movement": "REL-01 passed; REL-02 infrastructure audit completed and is in progress pending approved recovery ownership/RPO/RTO/alert recipient and paid-plan evidence",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -448,12 +450,13 @@
     },
     "notes": [
       "CI, unit tests, container builds and disposable PostgreSQL migration/restore probes do not satisfy production provider acceptance.",
-      "REL-01 passed on exact verified main candidate b1616c75773b5478d8e79cd36a2bcc06c5054d16; 22 of 23 fixed release gates remain blocked. No completion percentage is claimed.",
+      "REL-01 passed on exact verified main candidate b1616c75773b5478d8e79cd36a2bcc06c5054d16; REL-02 is in progress; 21 required gates remain blocked. No completion percentage is claimed.",
       "No production database, paid resource, live payment, provider mutation, GPU inference or deployment was performed.",
       "The audit PR's own head is the pre-update SHA; live GitHub PR metadata remains authoritative after this combined commit.",
       "PR #371 was identified as the sole closed-unmerged PR previously missing from branch associations. Its one commit is now SHA-enumerated and explicitly superseded by the newer branch register; 103 other closed-unmerged PR commit sets remain unenumerated.",
       "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
-      "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences."
+      "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences.",
+      "REL-02 read-only audit identified Cirvanna Supabase staging project opmfudcofezmatqqsfho in eu-central-1 (free org plan) and Render catalog staging service srv-dc46g7ijnfac73bm8g5g in Frankfurt (free plan); Midas Postgres resource explicitly excluded. Recovery owner, RPO/RTO, alert recipient and paid-plan evidence remain unresolved."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -461,12 +464,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-06T19:52:00Z",
-      "canonical_main_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "observed_at": "2026-12-06T19:58:00Z",
+      "canonical_main_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 22,
-      "gate_movement": "REL-01 passed with exact-main hosted CI and strict source-lineage evidence",
+      "blocked_count": 21,
+      "gate_movement": "REL-01 passed; REL-02 infrastructure audit completed and is in progress pending approved recovery ownership/RPO/RTO/alert recipient and paid-plan evidence",
       "pull_requests": [
         {
           "number": 365,
@@ -523,6 +526,15 @@
           "owner_approval": true,
           "independent_third_party_review": false,
           "decision": "REL-01 accepted; proceed to REL-02"
+        },
+        {
+          "number": 399,
+          "head_sha": "7d5ecf9ffded53e36b519c72668ab724c3eaa229",
+          "state": "merged",
+          "merge_commit": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+          "changed_paths": 3,
+          "exact_head_workflows": "Architecture validation 1/1 successful",
+          "decision": "REL-01 evidence accepted; REL-02 audit in progress"
         }
       ],
       "release_boundary": "REL-01 is a CI/provenance gate only; 22 other gates remain blocked and production release remains blocked."
