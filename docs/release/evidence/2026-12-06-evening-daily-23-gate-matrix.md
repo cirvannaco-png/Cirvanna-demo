@@ -1,6 +1,6 @@
 # Daily 23-gate execution matrix — 2026-12-06 evening
 
-**Observed:** 2026-12-06 19:37:58 Africa/Nairobi  
+**Observed:** 2026-12-06 22:04 Africa/Nairobi  
 **Canonical main:** `39cf322024b649ee370eadf064a5e6270a018332`  
 **Fixed denominator:** 23 required gates  
 **Mainline acceptance:** 0 passed / 23 blocked.  
@@ -30,7 +30,7 @@
 | REL-20 | No trusted consented recommendation-outcome adapter or 30-contributor cohort evidence. | BLOCKED | Identity/CAL/CIL governance owner | Run consent, idempotency, revocation, cohort suppression and CAL retrieval E2E |
 | REL-21 | No deployed cross-user-safe PNELLY wardrobe-to-three-look-to-Try-On journey or persistent rotation evidence. | IN_PROGRESS | Product/recommendation/identity owners; live Identity/Commerce/CAL services | Execute subject-bound wardrobe discovery and CAL-gated three-look flow |
 | REL-22 | No provider-authenticated merchant verification or order-bound fulfilment booking/tracking/cancellation/reconciliation. | BLOCKED | Commerce/merchant/logistics owner | Execute approved provider verification and idempotent fulfilment lifecycle |
-| REL-23 | PR #397 adds opt-in HTTPS OTLP export for API Gateway and Marketplace BFF with bounded attributes, endpoint/header validation, valid-port enforcement, control-character/header-size bounds and timeout guard. The original exact head passed 7/7; the hardened head is awaiting fresh exact-head CI. No collector, authenticated delivery, retention, dashboards, alert routing, or all-service coverage. | IN_PROGRESS | Platform reliability/security owners; private collector, secret and on-call contacts | Provision approved private collector only after authorization; prove authenticated span delivery and alert acknowledgement |
+| REL-23 | PR #397 now requires `OTEL_EXPORTER_OTLP_ALLOWED_HOSTS`: exact DNS hostname allowlist, no wildcards/ports/URL entries/duplicates; configured HTTPS endpoint must match before exporter initialization. Regression coverage added for exact match, mismatch, malformed allowlist and fail-closed startup. Latest head `7e2c4ef937c57f9fef67c877ec1ae850520490b2`, 14 ahead / 0 behind main, six changed paths. At 22:04, Architecture passed; Decision Gateway, Marketplace BFF, Privacy Governance, Appearance and container builds were still running. No collector, authenticated delivery, retention, dashboards, alert routing or all-service coverage. | IN_PROGRESS | Platform reliability/security owners; approved private collector hostname, secret, network policy and on-call contacts | Complete exact-head CI, obtain independent privacy/security review, then prove authenticated staging span delivery and alert acknowledgement |
 
 ## Inventory and reconciliation snapshot
 
@@ -45,3 +45,13 @@
 ## Accepted work and release decision
 
 No production gate passed. No percentage of the fixed accepted remaining-work denominator is claimed. PR #397 is an in-progress instrumentation implementation with exact-head CI evidence, not deployed telemetry acceptance. REL-03/REL-09 code and contract checks likewise do not prove real runtime service connections or deletion. Keep checkout and Click It disabled; keep Twin/Try-On/Look It unavailable wherever provider, consent, licensing or masking requirements are unmet.
+
+
+## Midday/ad-hoc engineering addendum — 2026-12-06 22:04 Africa/Nairobi
+
+- REL-23 implementation change: the OTLP exporter now requires an explicit exact-host allowlist (`OTEL_EXPORTER_OTLP_ALLOWED_HOSTS`) and rejects wildcard, URL, port, duplicate and malformed entries. Startup fails closed if the configured HTTPS collector host is not allowlisted.
+- Regression tests added for allowlist parsing, exact host matching, mismatch rejection and missing-allowlist startup failure. Existing endpoint, TLS, timeout, header-control and header-size tests remain.
+- Code commits: `f93e8cea8051ce86001f897cc4f543720a50de51`, `ffb70487766252c35d2252311532a38b1ce3dfe6`, `be08b29889cef610fd283401231980c6b5f79aa9`. Configuration evidence commit: `7e2c4ef937c57f9fef67c877ec1ae850520490b2`.
+- PR #397: [current reviewable change](https://github.com/cirvannaco-png/Cirvanna-demo/pull/397). Exact-head hosted CI is still running at this snapshot; Architecture validation passed. No independent review is recorded.
+- Release ledger REL-23 remains `in_progress`; no gate is passed. No real collector delivery, provider provisioning or deployment occurred.
+- Required next: complete exact-head CI; request/obtain independent security review; only then qualify an approved private staging collector and prove authenticated span delivery and alert acknowledgement.
