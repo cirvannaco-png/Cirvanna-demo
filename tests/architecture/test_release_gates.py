@@ -32,6 +32,7 @@ class ReleaseGateValidationTests(unittest.TestCase):
         # Evidence refs on the real REL-01 gate are intentional; clear them here
         # so this negative test isolates the missing-evidence validation path.
         document["gates"][0]["evidence_refs"] = []
+        document["gates"][0]["verified_commit"] = None
         errors = validate_release_gates(document)
         self.assertTrue(any("evidence_refs" in error for error in errors))
         self.assertTrue(any("verified_commit" in error for error in errors))
