@@ -607,7 +607,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
+      "head_sha": "ebaedcb5fb77dd59ad15b3870992f78385ca04eb",
       "last_activity_at": "2026-12-06T22:56:08+03:00",
       "last_activity_source": "live compare and PR metadata; current self-updating register commit intentionally excluded",
       "associated_prs": [
@@ -630,17 +630,17 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
+          "head_sha": "ebaedcb5fb77dd59ad15b3870992f78385ca04eb",
           "updated_at": "2026-12-04T18:54:49Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
           "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8"
         }
       ],
-      "unique_commits_vs_main": 124,
+      "unique_commits_vs_main": 126,
       "changed_files_count": 11,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
-      "disposition_reason": "Open audit/evidence PR #388; current recorded parent head is 124 ahead / 2 behind main. 122 exact SHAs are enumerated, with two additional compare commits preserved in the named active PR and explicitly pending SHA extraction. The next self-updating register commit is excluded. No unique work discarded; independent audit review remains pending.",
+      "disposition_reason": "Open audit/evidence PR #388; current recorded parent head is 126 ahead / 2 behind main. 124 exact SHAs are enumerated, with two additional compare commits preserved in the named active PR and explicitly pending SHA extraction. The next self-updating register commit is excluded. No unique work discarded; independent audit review remains pending.",
       "review_required": true,
       "unique_commit_shas": [
         "96002e5cecbcd70623dc9ef406a1c8641551354f",
@@ -764,9 +764,11 @@
         "d21568d4bf29225325af7175e3987e1376265008",
         "3b8c48d1c1c6884fda2a3a2587371d55ac5d1a05",
         "87bb293ee4a9363b8c781d79aac125364286ee87",
-        "b0f751309e04453080ab27e4783738ae077d788f"
+        "b0f751309e04453080ab27e4783738ae077d788f",
+        "8675a91ae681f96304367fd2a15ae2b2860f4c1b",
+        "ebaedcb5fb77dd59ad15b3870992f78385ca04eb"
       ],
-      "commit_set_status": "122/124 exact compare SHAs enumerated through recorded parent head b0f751309e04453080ab27e4783738ae077d788f; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded.",
+      "commit_set_status": "124/126 exact compare SHAs enumerated through recorded parent head ebaedcb5fb77dd59ad15b3870992f78385ca04eb; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded.",
       "next_action": "Extract and enumerate the two remaining unique compare SHAs, refresh exact-head Architecture CI, and obtain independent audit review before any merge."
     },
     {
@@ -9495,7 +9497,7 @@
         "b2d55053a5339e9f22dc58bafb0c08517990ca32",
         "dcfec6b57595d453f9eece65e9950d4d2f844d90"
       ],
-      "commit_set_status": "35/36 exact compare SHAs enumerated; the remaining unique SHA is preserved in active PR #389 pending extraction.",
+      "commit_set_status": "35/36 exact compare SHAs enumerated; one remaining unique SHA is preserved in active PR #389 pending extraction.",
       "last_activity_at": "2026-12-06T22:56:08+03:00",
       "owner_role": "Database/reliability owner",
       "next_action": "Extract the one remaining compare SHA; obtain independent security review; only then perform explicitly authorized staging role/connection validation."
@@ -12141,12 +12143,12 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "b0f751309e04453080ab27e4783738ae077d788f",
+      "head_sha": "ebaedcb5fb77dd59ad15b3870992f78385ca04eb",
       "base_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
-      "ahead_by": 124,
+      "ahead_by": 126,
       "behind_by": 2,
       "changed_paths": 11,
-      "disposition": "open; 124 ahead / 2 behind current main; 122/124 exact compare SHAs enumerated; two commits preserved in active PR #388 pending SHA extraction; independent audit review pending",
+      "disposition": "open; 126 ahead / 2 behind current main; 124/126 exact compare SHAs enumerated; two commits preserved in active PR #388 pending SHA extraction; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
@@ -12746,9 +12748,17 @@
         {
           "sha": "b0f751309e04453080ab27e4783738ae077d788f",
           "message": "docs(release): align 23-gate matrix with latest main and REL-10 blocker"
+        },
+        {
+          "sha": "8675a91ae681f96304367fd2a15ae2b2860f4c1b",
+          "message": "docs(audit): reconcile all active PRs against latest main and REL-01 acceptance"
+        },
+        {
+          "sha": "ebaedcb5fb77dd59ad15b3870992f78385ca04eb",
+          "message": "docs(release): correct live PR commit counts and REL-10 evidence"
         }
       ],
-      "commit_set_status": "122/124 exact compare SHAs enumerated through recorded parent head b0f751309e04453080ab27e4783738ae077d788f; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded."
+      "commit_set_status": "124/126 exact compare SHAs enumerated through recorded parent head ebaedcb5fb77dd59ad15b3870992f78385ca04eb; two additional SHAs remain unenumerated but preserved in active PR #388; next self-updating register commit intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -12868,7 +12878,7 @@
           "message": "Merge main REL-01 acceptance evidence into Supabase staging provisioning candidate"
         }
       ],
-      "commit_set_status": "35/36 exact compare SHAs enumerated; the remaining unique SHA is preserved in active PR #389 pending extraction."
+      "commit_set_status": "35/36 exact compare SHAs enumerated; one remaining unique SHA is preserved in active PR #389 pending extraction."
     },
     {
       "pr_number": 390,
@@ -17847,8 +17857,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
     "open_prs": 8,
-    "open_pr_ahead_commits": 276,
-    "open_pr_unique_commits": 273,
+    "open_pr_ahead_commits": 278,
+    "open_pr_unique_commits": 275,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17856,10 +17866,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1137,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1139,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Eight open PR compare ranges account for 276 ahead commits excluding the current self-updating register commit. 273 exact unique commit SHAs are enumerated with zero overlap; three additional SHAs remain unenumerated but preserved in active PRs #388 (two) and #389 (one). PR #390 is compared against parent #365. PR #388 current recorded parent head is 124 ahead / 2 behind; 122/124 compare SHAs are enumerated. The next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Eight open PR compare ranges account for 278 ahead commits excluding the current self-updating register commit. 275 exact unique commit SHAs are enumerated with zero overlap; three additional SHAs remain unenumerated but preserved in active PRs #388 (two) and #389 (one). PR #390 is compared against parent #365. PR #388 current recorded parent head is 126 ahead / 2 behind; 124/126 compare SHAs are enumerated. The next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -18835,11 +18845,11 @@
       "gate_movement": "REL-01 passed on exact candidate b1616c75773b5478d8e79cd36a2bcc06c5054d16; other 22 gates remain blocked."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 276,
-      "open_pr_unique_commits": 273,
+      "open_pr_ahead_commits": 278,
+      "open_pr_unique_commits": 275,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1137
+      "known_distinct_commits": 1139
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
