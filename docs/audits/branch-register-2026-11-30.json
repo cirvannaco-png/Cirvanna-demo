@@ -10717,7 +10717,7 @@
     {
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
       "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
-      "last_activity_at": "2026-12-06T19:37:58+03:00",
+      "last_activity_at": "2026-12-06T22:04:00+03:00",
       "last_activity_source": "latest associated PR updated_at",
       "associated_prs": [
         {
@@ -17216,7 +17216,7 @@
     "known_distinct_commits_across_open_closed_and_selected_pending": 1093,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 227 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 231 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
