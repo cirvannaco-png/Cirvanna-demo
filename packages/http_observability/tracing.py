@@ -19,6 +19,7 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.trace import Tracer
 
 _HEADER_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,126}$")
+_DNS_HOST = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$")
 _LOCK = threading.Lock()
 _PROVIDER: TracerProvider | None = None
 _SERVICE: str | None = None
@@ -50,6 +51,30 @@ def validate_otlp_endpoint(value: str) -> str:
         raise ValueError("OTLP traces endpoint path must end in /v1/traces")
     return f"https://{parsed.netloc}{path}"
 
+
+
+def parse_otlp_allowed_hosts(value: str) -> frozenset[str]:
+    """Parse exact collector DNS hostnames; wildcards and URL fragments are forbidden."""
+    hosts: set[str] = set()
+    for item in value.split(","):
+        host = item.strip().lower().rstrip(".")
+        if not host:
+            continue
+        if not _DNS_HOST.fullmatch(host):
+            raise ValueError("OTLP allowed hosts must be exact DNS hostnames without wildcards or ports")
+        if host in hosts:
+            raise ValueError("duplicate OTLP allowed collector hostnames are not allowed")
+        hosts.add(host)
+    if not hosts:
+        raise ValueError("OTEL_EXPORTER_OTLP_ALLOWED_HOSTS must contain at least one approved collector hostname")
+    return frozenset(hosts)
+
+
+def require_approved_collector(endpoint: str, allowed_hosts: frozenset[str]) -> None:
+    """Prevent exporter credentials/spans from being sent to an unapproved HTTPS host."""
+    hostname = urlsplit(endpoint).hostname
+    if not hostname or hostname.lower().rstrip(".") not in allowed_hosts:
+        raise ValueError("OTLP collector hostname is not in the approved host allowlist")
 
 def parse_otlp_headers(value: str) -> dict[str, str]:
     """Parse comma-separated OTLP headers without logging secret values."""
@@ -88,6 +113,8 @@ def configure_tracing(service: str) -> Tracer | None:
     if not endpoint:
         return None
     endpoint = validate_otlp_endpoint(endpoint)
+    allowed_hosts = parse_otlp_allowed_hosts(os.getenv("OTEL_EXPORTER_OTLP_ALLOWED_HOSTS", ""))
+    require_approved_collector(endpoint, allowed_hosts)
     headers = parse_otlp_headers(os.getenv("OTEL_EXPORTER_OTLP_HEADERS", ""))
     try:
         timeout = float(os.getenv("OTEL_EXPORTER_OTLP_TIMEOUT", "5"))
