@@ -399,14 +399,14 @@
       "remote_branches": 385,
       "total_pull_requests": 360,
       "open_pull_requests": 8,
-      "pending_dispositions": 115,
+      "pending_dispositions": 113,
       "pending_branches_with_exact_commit_sha_sets": 17,
       "pending_branches_remaining_for_sha_enumeration": 96,
       "pending_ahead_commits_enumerated": 839,
       "pending_distinct_shas_enumerated": 758,
-      "open_pr_unique_commits": 170,
+      "open_pr_unique_commits": 207,
       "closed_pr_367_unique_commits": 9,
-      "known_distinct_shas": 1032,
+      "known_distinct_shas": 1069,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
       "force_pushes": 0,
@@ -732,7 +732,9 @@
         "pending_branch_sha_sets_remaining": 96,
         "closed_unmerged_pr_sha_sets_enumerated": 24,
         "closed_unmerged_pr_sha_sets_remaining": 103,
-        "new_branches_pending_sha_enumeration": 2
+        "open_pr_unique_commits": 207,
+        "open_pr_overlaps": 0,
+        "self_updating_register_commit_excluded": 1
       },
       "provider_execution": {
         "private_otel_collector": "not configured or tested",
@@ -748,7 +750,7 @@
         "passed": 0,
         "blocked": 15,
         "in_progress": 8,
-        "gate_movement": "REL-23 blocked -> in_progress only; no gate accepted"
+        "gate_movement": "REL-23 in_progress; zero accepted gates."
       },
       "independent_approved_reviews": 0
     }
