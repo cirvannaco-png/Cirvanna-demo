@@ -79,5 +79,5 @@ A manual Neon snapshot was created and restored to a separate ready staging bran
 
 - Current canonical main is `b1616c75773b5478d8e79cd36a2bcc06c5054d16`.
 - All 8 open PR compare ranges were rechecked against current main (PR #390 against parent #365): #365 86/3, #388 116/1 (115 ahead through recorded parent; current self-update excluded), #389 34/1, #390 6/0, #394 1/1, #395 1/1, #396 8/1, #397 14/1. These ahead counts total 266 including the current #388 self-update commit; 265 are included in the register's parent snapshot.
-- Open PR ledger: 263 exact SHAs enumerated with zero overlap, 2 additional #388 compare SHAs remain unenumerated but preserved in that active PR, and one current self-updating register commit is excluded; total ahead commits excluding the self-update are 265. No unique work was discarded.
+- Open PR ledger: 268 exact SHAs enumerated with zero overlap, 2 additional #388 compare SHAs remain unenumerated but preserved in that active PR, and one current self-updating register commit is excluded; total ahead commits excluding the self-update are 270. No unique work was discarded.
 - PR #396 is mergeable but has no independent review; it remains open and unmerged. Its exact-head workflow's test job passed; staging snapshot execution was skipped pending owner approval.
