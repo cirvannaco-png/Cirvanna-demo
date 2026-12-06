@@ -10716,7 +10716,7 @@
     },
     {
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
-      "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
+      "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
       "last_activity_at": "2026-12-06T19:37:58+03:00",
       "last_activity_source": "latest associated PR updated_at",
       "associated_prs": [
@@ -10726,15 +10726,15 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+          "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
         }
       ],
-      "unique_commits_vs_main": 10,
-      "changed_files_count": 5,
+      "unique_commits_vs_main": 14,
+      "changed_files_count": 6,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 397,
-      "disposition_reason": "Eight exact compare commits are preserved in active PR #397; code/CI only, no collector delivery or operational acceptance.",
+      "disposition_reason": "Fourteen exact compare commits are preserved in active PR #397; exact-host allowlist hardening and regression tests added. Exact-head CI is running; no collector delivery or operational acceptance.",
       "review_required": true
     }
   ],
@@ -12342,12 +12342,12 @@
     {
       "pr_number": 397,
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
-      "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
+      "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 10,
+      "ahead_by": 14,
       "behind_by": 0,
-      "changed_paths": 5,
-      "disposition": "open; preserved in PR #397 pending independent privacy/security review and collector qualification",
+      "changed_paths": 6,
+      "disposition": "open; preserved in PR #397 pending exact-head CI, independent privacy/security review and private collector qualification",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
       "unique_commits": [
         {
@@ -12389,9 +12389,25 @@
         {
           "sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
           "message": "test(telemetry): cover invalid collector ports and control headers"
+        },
+        {
+          "sha": "f93e8cea8051ce86001f897cc4f543720a50de51",
+          "message": "fix(telemetry): restrict OTLP exporter to approved collector hosts"
+        },
+        {
+          "sha": "ffb70487766252c35d2252311532a38b1ce3dfe6",
+          "message": "fix(telemetry): correct exact DNS allowlist validation"
+        },
+        {
+          "sha": "be08b29889cef610fd283401231980c6b5f79aa9",
+          "message": "test(telemetry): cover collector host allowlist and fail-closed startup"
+        },
+        {
+          "sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
+          "message": "docs(telemetry): document exact collector host allowlist"
         }
       ],
-      "commit_set_status": "10/10 exact compare commits enumerated; next self-updating #388 commit intentionally excluded."
+      "commit_set_status": "14/14 exact compare commits enumerated against main; current #388 self-updating commit intentionally excluded."
     }
   ],
   "closed_pr_commit_ledger": [
@@ -17188,8 +17204,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 227,
-    "open_pr_unique_commits": 227,
+    "open_pr_ahead_commits": 231,
+    "open_pr_unique_commits": 231,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17197,7 +17213,7 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1089,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1093,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
     "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 227 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
@@ -18134,7 +18150,7 @@
     }
   },
   "repository_inventory_refresh": {
-    "observed_at": "2026-12-06T19:37:58+03:00",
+    "observed_at": "2026-12-06T22:04:00+03:00",
     "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
     "branches": 385,
     "pull_requests": 360,
@@ -18149,11 +18165,11 @@
       "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 227,
-      "open_pr_unique_commits": 227,
+      "open_pr_ahead_commits": 231,
+      "open_pr_unique_commits": 231,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1089
+      "known_distinct_commits": 1093
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
@@ -18170,7 +18186,7 @@
       },
       {
         "name": "ops/rel23-private-otel-tracing-2026-12-05",
-        "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+        "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
         "disposition": "incorporated_into_active_pr",
         "active_pr": 397
       }
