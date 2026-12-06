@@ -60,3 +60,35 @@ This is direct evidence that scheduled privacy-deletion reconciliation is not op
 **Smallest owner action:** configure the two named repository Actions secrets with the approved staging appearance-service HTTPS endpoint and scoped service token. Do not place secret values in issues, PR comments, logs or evidence files. Then manually dispatch the workflow and verify authenticated successful processing plus independently reconciled queue state. A green credential preflight alone is not deletion proof.
 
 No secret values were accessed or printed. No workflow, provider, database or production setting was changed.
+
+
+## 2026-12-06 evening live Neon provider recheck (read-only)
+
+**Observed:** 2026-12-06 19:37 Africa/Nairobi.  
+**Project:** `cirvanna-catalog-staging` / `twilight-leaf-50209271`.  
+**Region / engine:** AWS `eu-central-1`, PostgreSQL 17.  
+**Plan:** `free_v3`; branch logical-size limit 1 GiB; PITR history retention 21,600 seconds (6 hours).
+
+Live read-only Neon API results:
+
+- Project state: active; default compute is 0.25 CU min/max with immediate scale-to-zero.
+- Project settings report `block_public_connections=false`; allowed-IP list is empty. No change was made. This remains an infrastructure/security review item before accepting any deployed service connection.
+- Branch inventory: exactly two branches. Default `main` (`br-empty-unit-bhpa7igy`) is `ready`, unprotected. Historical `cirvanna-staging-restore-drill-2026-11-26` (`br-damp-firefly-bhc4lboy`) is `ready`, restored from `snap-lingering-hat-bhgnln33`.
+- Snapshot inventory: **0 snapshots**.
+- Automatic snapshot schedule on the default branch: **empty**.
+- Project settings updated at `2026-12-05T16:59:45Z`; no settings were changed in this recheck.
+
+The recheck confirms the previous recovery blocker remains. The historical restored branch is not a fresh recovery point. Six-hour PITR history is not equivalent to a retained scheduled backup plus a tested isolated restore, and it does not satisfy the gate's measured recovery evidence.
+
+## Current REL-10 decision and smallest owner action
+
+REL-10 remains **BLOCKED**. No snapshot was created, no schedule was configured, no branch restored, no database row read or changed, no compute provisioned and no paid resource used.
+
+Before any provider mutation, the owner must confirm:
+1. A staging-only snapshot frequency and retention policy that fits the existing free-plan limits (or explicitly approve a different plan; no upgrade is assumed).
+2. Named database/reliability operator and independent approver.
+3. Approved RPO and RTO targets.
+
+After that decision, the authorized operator can configure the approved staging schedule, create a fresh recovery point, restore into a new isolated branch, and reconcile schema plus Commerce/Privacy Governance invariants. Record measured restore duration and data-loss window. Do not finalize or replace the default branch as part of this drill.
+
+This recheck is provider-state evidence only; it is not a backup/restore exercise, an operational pass, or a release-gate promotion.
