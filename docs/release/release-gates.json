@@ -130,7 +130,10 @@
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
         "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
-        "docs/release/evidence/2026-12-05-rel10-staging-recovery-readiness-audit.md"
+        "docs/release/evidence/2026-12-05-rel10-staging-recovery-readiness-audit.md",
+        ".github/workflows/rel10-neon-staging-snapshot.yml",
+        "scripts/ops/create_neon_recovery_snapshot.sh",
+        "tests/ops/test_neon_recovery_snapshot.sh"
       ],
       "verified_commit": null
     },
