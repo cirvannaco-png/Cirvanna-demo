@@ -102,3 +102,20 @@ No independent APPROVED review was found for these workstreams. No qualifying PR
 8. Record measured RPO/RTO and obtain independent acceptance against the approved recovery objectives.
 
 **Acceptance boundary:** This record documents real staging observations and bounded recovery work. It does not pass REL-03 or REL-10, does not certify production recovery, and does not authorize production mutation or release.
+
+
+## 7. Fresh isolated recovery-branch copy
+
+After the first branch-limit rejection, a child branch was successfully created from the fresh recovery point:
+- Fresh recovery branch: `br-aged-shape-bhev6ajh` (READY).
+- Isolated child copy: `br-hidden-silence-bhqe8v8l` (READY), parent `br-aged-shape-bhev6ajh`.
+- The isolated child was queried independently in Catalog and Commerce.
+- Exact row counts matched its fresh recovery parent across all 4 Catalog tables and all 30 Commerce tables.
+
+This child branch provides a fresh isolated copy-on-write restore target without replacing the default branch. It is not a second manual snapshot and is not protected; the current Neon plan rejects protected-branch configuration. The previous snapshot-backed restore branch remains separate and unchanged.
+
+## 8. Staging application connection attempt
+
+The isolated child contains the least-privilege `cirvanna_catalog_runtime` LOGIN role (LOGIN enabled; SUPERUSER, CREATEDB, CREATEROLE, REPLICATION and BYPASSRLS disabled). Main and isolated branches both expose that role.
+
+An attempt to inject the branch-specific runtime connection URI into the existing Render Catalog staging service was blocked by the platform's safety checks before any environment update or deployment was accepted. No secret was changed and no deployment was started. Application recovery against the isolated branch therefore remains unverified. The existing Render service still tracks the November integration branch with auto-deploy disabled.
