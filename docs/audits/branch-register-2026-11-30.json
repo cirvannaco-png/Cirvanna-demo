@@ -491,7 +491,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "2c6381439d843ca69d63433d10c4f5123742e4b3",
+      "head_sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
       "last_activity_at": "2026-12-06T19:37:58+03:00",
       "last_activity_source": "verified GitHub commit timestamp; current register snapshot records prior head and excludes this next self-updating commit",
       "associated_prs": [
@@ -520,7 +520,7 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 83,
+      "unique_commits_vs_main": 86,
       "changed_files_count": 9,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
@@ -10716,7 +10716,7 @@
     },
     {
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
-      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
       "last_activity_at": "2026-12-06T19:37:58+03:00",
       "last_activity_source": "latest associated PR updated_at",
       "associated_prs": [
@@ -10730,7 +10730,7 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
         }
       ],
-      "unique_commits_vs_main": 8,
+      "unique_commits_vs_main": 10,
       "changed_files_count": 5,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 397,
@@ -10901,11 +10901,11 @@
       "number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvanna-co-png",
-      "status": "open audit PR; 83 ahead / 0 behind main; current branch/commit register; current self-update excluded",
-      "head_sha": "2c6381439d843ca69d63433d10c4f5123742e4b3",
+      "status": "open; 86 ahead / 0 behind main; exact commit set enumerated; independent review pending",
+      "head_sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
       "base_branch": "main",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 83,
+      "ahead_by": 86,
       "behind_by": 0,
       "net_changed_paths": 9,
       "tests": "Architecture validation passed on recorded head 229f3cef73e681974067313ab766114b5280b658; the next self-updating register commit requires fresh exact-head CI.",
@@ -10991,11 +10991,11 @@
       "number": 397,
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
       "owner": "cirvannaco-png",
-      "status": "open; 8 ahead / 0 behind main; REL-23 instrumentation code slice",
-      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "status": "open; 10 ahead / 0 behind main; exact commit set enumerated; independent review pending",
+      "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
       "base_branch": "main",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 8,
+      "ahead_by": 10,
       "behind_by": 0,
       "net_changed_paths": 5,
       "tests": "Exact-head CI 7/7 successful.",
@@ -11779,9 +11779,9 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "2c6381439d843ca69d63433d10c4f5123742e4b3",
+      "head_sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 83,
+      "ahead_by": 86,
       "behind_by": 0,
       "changed_paths": 9,
       "disposition": "open; 62 ahead / 0 behind main at recorded head; 62 unique SHAs enumerated through 201dcae2f46da3bdd38d82f67a47fd44133108f1; next self-updating register commit intentionally excluded; independent audit review pending",
@@ -12118,9 +12118,21 @@
         {
           "sha": "2c6381439d843ca69d63433d10c4f5123742e4b3",
           "message": "docs(audit): refresh non-PR issue inventory"
+        },
+        {
+          "sha": "44d04a0d1dfd0062c7a04337f5a0a88c055f6d85",
+          "message": "docs(audit): finalize exact open PR SHA inventory"
+        },
+        {
+          "sha": "5f05aa2727d1370623aa569385f0b954190cabc9",
+          "message": "docs(release): record OTLP config hardening and SHA refresh"
+        },
+        {
+          "sha": "782444290913a1ddb48afbb5fb25cf9f6226889a",
+          "message": "docs(release): update REL-23 hardening and SHA count"
         }
       ],
-      "commit_set_status": "83/83 exact compare commits enumerated; next self-updating register commit intentionally excluded."
+      "commit_set_status": "86/86 exact compare commits enumerated; next self-updating #388 commit intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -12330,40 +12342,56 @@
     {
       "pr_number": 397,
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
-      "head_sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+      "head_sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 8,
+      "ahead_by": 10,
       "behind_by": 0,
       "changed_paths": 5,
       "disposition": "open; preserved in PR #397 pending independent privacy/security review and collector qualification",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397",
       "unique_commits": [
         {
-          "sha": "de0497c1fca39e1e6ebdbd2e1e3cfe98cfbb9eba"
+          "sha": "de0497c1fca39e1e6ebdbd2e1e3cfe98cfbb9eba",
+          "message": "feat(telemetry): add privacy-safe OTLP tracing"
         },
         {
-          "sha": "0d704c6fcbf38adc78f21fcea6036b2d275729ea"
+          "sha": "0d704c6fcbf38adc78f21fcea6036b2d275729ea",
+          "message": "feat(telemetry): export bounded HTTP spans"
         },
         {
-          "sha": "f6756aff07a2505d8ec708ac2e3c743bdba5dfc0"
+          "sha": "f6756aff07a2505d8ec708ac2e3c743bdba5dfc0",
+          "message": "build(telemetry): install OTLP tracing exporter"
         },
         {
-          "sha": "717eee05c98c7f8fe5faab21924bc3de7db17821"
+          "sha": "717eee05c98c7f8fe5faab21924bc3de7db17821",
+          "message": "build(telemetry): install OTLP tracing exporter"
         },
         {
-          "sha": "10de349d717ce8bdf8d6bb6df3035aa6120755d3"
+          "sha": "10de349d717ce8bdf8d6bb6df3035aa6120755d3",
+          "message": "test(telemetry): validate private OTLP tracing config"
         },
         {
-          "sha": "9df2a4e49f6755c960aa6daab535f54b1095246f"
+          "sha": "9df2a4e49f6755c960aa6daab535f54b1095246f",
+          "message": "test(telemetry): avoid scanner false positive in URL fixture"
         },
         {
-          "sha": "842f0c5ccdac18a8a344c54a3a57da51d261d352"
+          "sha": "842f0c5ccdac18a8a344c54a3a57da51d261d352",
+          "message": "test(telemetry): make shared package import explicit"
         },
         {
-          "sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7"
+          "sha": "1d3369fd330f3e6f0c4494091b663d832805a8b7",
+          "message": "test(telemetry): cover exporter timeout guard"
+        },
+        {
+          "sha": "ce01b03bfb08be46a19b7e5ff5167e7cc8503c63",
+          "message": "fix(telemetry): reject malformed collector ports and control headers"
+        },
+        {
+          "sha": "03bddddaeeca65fe179aa047e7966d8d0ec66bd7",
+          "message": "test(telemetry): cover invalid collector ports and control headers"
         }
       ],
-      "commit_set_status": "8/8 exact compare commits enumerated against declared base."
+      "commit_set_status": "10/10 exact compare commits enumerated; next self-updating #388 commit intentionally excluded."
     }
   ],
   "closed_pr_commit_ledger": [
@@ -17160,8 +17188,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 222,
-    "open_pr_unique_commits": 222,
+    "open_pr_ahead_commits": 227,
+    "open_pr_unique_commits": 227,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17169,10 +17197,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1084,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1089,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 222 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 227 distinct commits with zero overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17818,8 +17846,8 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 222,
-    "known_distinct_shas": 1084,
+    "open_pr_unique_commits": 227,
+    "known_distinct_shas": 1089,
     "open_pr_commits_not_yet_enumerated": 1,
     "remote_branches": 385,
     "total_pull_requests": 360,
@@ -18121,11 +18149,11 @@
       "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 222,
-      "open_pr_unique_commits": 222,
+      "open_pr_ahead_commits": 227,
+      "open_pr_unique_commits": 227,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1084
+      "known_distinct_commits": 1089
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
