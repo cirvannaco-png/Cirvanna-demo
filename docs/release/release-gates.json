@@ -469,10 +469,54 @@
       "gate_movement": "REL-01 passed with exact-main hosted CI and strict source-lineage evidence",
       "pull_requests": [
         {
+          "number": 365,
+          "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+          "state": "open",
+          "draft": true,
+          "compare": "86 ahead / 0 behind main",
+          "exact_head_workflows": "24/24 successful",
+          "independent_review": false,
+          "provider_qualification": false,
+          "decision": "hold; Click It remains disabled"
+        },
+        {
+          "number": 388,
+          "head_sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3",
+          "state": "open",
+          "draft": false,
+          "compare": "40 ahead / 0 behind main",
+          "changed_paths": 3,
+          "exact_head_workflows": "Architecture 1/1 successful",
+          "independent_review": false,
+          "decision": "hold; audit evidence needs independent verification"
+        },
+        {
+          "number": 389,
+          "head_sha": "1c4158010f600bd77c3bddcd84a655d454a92368",
+          "state": "open",
+          "draft": false,
+          "compare": "19 ahead / 0 behind main",
+          "changed_paths": 4,
+          "exact_head_workflows": "3/3 successful: PostgreSQL provisioning contracts, Privacy Governance, Architecture",
+          "independent_review": false,
+          "decision": "hold pending independent security review and authorized staging execution"
+        },
+        {
+          "number": 390,
+          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+          "state": "open",
+          "draft": false,
+          "base_pr": 365,
+          "compare": "6 ahead / 0 behind parent #365",
+          "exact_head_workflows": "3/3 successful: worker security, Privacy Governance, container build",
+          "independent_review": false,
+          "decision": "dependent on #365; do not merge independently"
+        },
+        {
           "number": 398,
           "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
-          "merge_commit": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
           "state": "merged",
+          "merge_commit": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
           "changed_paths": 2,
           "exact_main_workflows": "Architecture validation 1/1 successful on merge commit",
           "local_verification": "274 architecture tests, 25 Intelligence Layer tests, 14 secret scanner tests; strict lineage audit zero unreconciled differences",
