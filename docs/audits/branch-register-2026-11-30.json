@@ -490,7 +490,7 @@
     },
     {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "60b1d512902219ce499532127c40de4c7bfe159f",
+      "head_sha": "7c5278db4f4ff3820d6ce24bbb66d8bcea7e7081",
       "last_activity_at": "2026-12-06T19:37:58+03:00",
       "last_activity_source": "verified GitHub commit timestamp; current register snapshot records prior head and excludes this next self-updating commit",
       "associated_prs": [
@@ -519,7 +519,7 @@
           "base_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5"
         }
       ],
-      "unique_commits_vs_main": 75,
+      "unique_commits_vs_main": 78,
       "changed_files_count": 9,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 388,
@@ -10900,11 +10900,11 @@
       "number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "owner": "cirvanna-co-png",
-      "status": "open audit PR; 63 ahead / 0 behind at recorded head; seven evidence/ledger paths; exact-head Architecture validation passed on head 229f3cef73e681974067313ab766114b5280b658; independent audit review outstanding",
-      "head_sha": "60b1d512902219ce499532127c40de4c7bfe159f",
+      "status": "open audit PR; 78 ahead / 0 behind main; latest matrix and branch ledger; exact-head Architecture validation pending",
+      "head_sha": "7c5278db4f4ff3820d6ce24bbb66d8bcea7e7081",
       "base_branch": "main",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 75,
+      "ahead_by": 78,
       "behind_by": 0,
       "net_changed_paths": 9,
       "tests": "Architecture validation passed on recorded head 229f3cef73e681974067313ab766114b5280b658; the next self-updating register commit requires fresh exact-head CI.",
@@ -11778,241 +11778,328 @@
     {
       "pr_number": 388,
       "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "60b1d512902219ce499532127c40de4c7bfe159f",
+      "head_sha": "7c5278db4f4ff3820d6ce24bbb66d8bcea7e7081",
       "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 75,
+      "ahead_by": 78,
       "behind_by": 0,
       "changed_paths": 9,
       "disposition": "open; 62 ahead / 0 behind main at recorded head; 62 unique SHAs enumerated through 201dcae2f46da3bdd38d82f67a47fd44133108f1; next self-updating register commit intentionally excluded; independent audit review pending",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
       "unique_commits": [
         {
-          "sha": "96002e5cecbcd70623dc9ef406a1c8641551354f"
+          "sha": "96002e5cecbcd70623dc9ef406a1c8641551354f",
+          "message": "docs(release): consolidate visual acceptance into the fixed 23 gates"
         },
         {
-          "sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70"
+          "sha": "2d3902a38f028b7a0d512fbe0c9ea894e6109e70",
+          "message": "docs(release): preserve visual acceptance criteria alongside latest main evidence"
         },
         {
-          "sha": "105efd562abcd7388e32952d3c42d96c7c1cba17"
+          "sha": "105efd562abcd7388e32952d3c42d96c7c1cba17",
+          "message": "Merge main into audit follow-up and reconcile 375-branch inventory"
         },
         {
-          "sha": "00c4cd91a7739ef7aef0f064ffb57c59eb82cecb"
+          "sha": "00c4cd91a7739ef7aef0f064ffb57c59eb82cecb",
+          "message": "docs(audit): reconcile 376 branches and superseded acceptance PR"
         },
         {
-          "sha": "07d257026e177ea22904372aa5e63b8a170816c8"
+          "sha": "07d257026e177ea22904372aa5e63b8a170816c8",
+          "message": "docs(audit): reconcile final PR commit ledger and live branch head"
         },
         {
-          "sha": "7cc881634ec34af44c34b92f84c1959f183412f1"
+          "sha": "7cc881634ec34af44c34b92f84c1959f183412f1",
+          "message": "docs(audit): close branch register commit ledger against live PR head"
         },
         {
-          "sha": "a77c5457fba8da423bdbfa548e6bb63bed3fa370"
+          "sha": "a77c5457fba8da423bdbfa548e6bb63bed3fa370",
+          "message": "docs(audit): refresh 379-branch inventory and exact PR ledgers"
         },
         {
-          "sha": "5ecc12906592f2b2cd397783bc35d187eb41027c"
+          "sha": "5ecc12906592f2b2cd397783bc35d187eb41027c",
+          "message": "docs(release): refresh exact-head evidence without gate promotion"
         },
         {
-          "sha": "d636ef5a5b6dc1535d04f64f9c110cf1b7f7339d"
+          "sha": "d636ef5a5b6dc1535d04f64f9c110cf1b7f7339d",
+          "message": "docs(audit): close refreshed PR and provider evidence ledger"
         },
         {
-          "sha": "3cc11de6e961b4e4e858e664e5027b9884830bca"
+          "sha": "3cc11de6e961b4e4e858e664e5027b9884830bca",
+          "message": "docs(audit): preserve duplicate VTON readiness branch and close reconciliation"
         },
         {
-          "sha": "1da3cff0f68d70fadf19bdfde0facd7eab9148e2"
+          "sha": "1da3cff0f68d70fadf19bdfde0facd7eab9148e2",
+          "message": "docs(audit): reconcile latest branch register head and closed PR"
         },
         {
-          "sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53"
+          "sha": "a843b0fcd1f93e64c04b2ba45588544bfcad2b53",
+          "message": "docs(release): reconcile closed PR and exact provider evidence"
         },
         {
-          "sha": "c37ab1a53494b913fa007e422ce9915982a15e2b"
+          "sha": "c37ab1a53494b913fa007e422ce9915982a15e2b",
+          "message": "docs(audit): record refreshed provider and closed-PR evidence"
         },
         {
-          "sha": "062a1b88e5faffcea71963306f40aaf770c187d1"
+          "sha": "062a1b88e5faffcea71963306f40aaf770c187d1",
+          "message": "docs(audit): reconcile Supabase provisioning PR head and commit ledger"
         },
         {
-          "sha": "3735166afea848b321996c5912c729325d5a7899"
+          "sha": "3735166afea848b321996c5912c729325d5a7899",
+          "message": "docs(audit): enumerate prior self-ledger commits and refresh audit head"
         },
         {
-          "sha": "8d4590d15a2fc49c8df66e93e202194aba99e4c9"
+          "sha": "8d4590d15a2fc49c8df66e93e202194aba99e4c9",
+          "message": "docs(audit): reconcile latest Supabase evidence and active PR heads"
         },
         {
-          "sha": "a2213daefb503be51ae32c6bd1ea200fd31f2d55"
+          "sha": "a2213daefb503be51ae32c6bd1ea200fd31f2d55",
+          "message": "docs(release): record midday CI and branch reconciliation evidence"
         },
         {
-          "sha": "ba5619c24d3aa99b15b8bc8069f2a82aaf649f79"
+          "sha": "ba5619c24d3aa99b15b8bc8069f2a82aaf649f79",
+          "message": "docs(audit): reconcile midday branch dispositions and exact PR ledgers"
         },
         {
-          "sha": "739245e8b46e09d63158b9ebf8842af4bfd40834"
+          "sha": "739245e8b46e09d63158b9ebf8842af4bfd40834",
+          "message": "docs(release): record midday provider blockers and CI evidence"
         },
         {
-          "sha": "94951311deac48536a02130967a057ffe660d8f7"
+          "sha": "94951311deac48536a02130967a057ffe660d8f7",
+          "message": "docs(release): link current provider blocker evidence without gate promotion"
         },
         {
-          "sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e"
+          "sha": "4f099da603d39be8eb829ced2b5607dfcfd4559e",
+          "message": "docs(audit): close current PR ledger before self-update"
         },
         {
-          "sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc"
+          "sha": "412ea0413d767dd67947bf7f0a7f72363ef168fc",
+          "message": "docs(audit): record completed exact-head CI and final commit ledger"
         },
         {
-          "sha": "335f935d3ff17c2daee31a503a7a54616a85c7ec"
+          "sha": "335f935d3ff17c2daee31a503a7a54616a85c7ec",
+          "message": "docs(audit): finalize exact-head register and commit accounting"
         },
         {
-          "sha": "032393b15f40c63586948998ba1b26e48dde2b76"
+          "sha": "032393b15f40c63586948998ba1b26e48dde2b76",
+          "message": "docs(audit): reconcile evening branch heads and commit sets"
         },
         {
-          "sha": "c073172f4f24889e6c809506aacdd6479e9a5612"
+          "sha": "c073172f4f24889e6c809506aacdd6479e9a5612",
+          "message": "docs(evidence): record evening provider and CI recheck"
         },
         {
-          "sha": "7498c7118846f7a493de6af3cb77e2f75e527755"
+          "sha": "7498c7118846f7a493de6af3cb77e2f75e527755",
+          "message": "docs(release): refresh evening provider and acceptance evidence"
         },
         {
-          "sha": "d0c7203844fb342e98668412e9801e3c6eea2472"
+          "sha": "d0c7203844fb342e98668412e9801e3c6eea2472",
+          "message": "docs(audit): finalize evening commit ledger and handoff"
         },
         {
-          "sha": "480d8478acdbad1ea4db00cd65d38876efc6e4f8"
+          "sha": "480d8478acdbad1ea4db00cd65d38876efc6e4f8",
+          "message": "docs(audit): record review-ready PR and exact head status"
         },
         {
-          "sha": "d81e2ceb4577a844b86aff0c060be9c03e7be263"
+          "sha": "d81e2ceb4577a844b86aff0c060be9c03e7be263",
+          "message": "docs(audit): reconcile 380th branch and current Supabase PR head"
         },
         {
-          "sha": "104f30cb1b2033e36f447b9f3571ae7b7e1126c2"
+          "sha": "104f30cb1b2033e36f447b9f3571ae7b7e1126c2",
+          "message": "docs(release): reconcile latest main and current provider evidence"
         },
         {
-          "sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c"
+          "sha": "d9a33b00c9497f7adb8ee4a357019d4f07dc874c",
+          "message": "merge latest main into branch reconciliation ledger"
         },
         {
-          "sha": "2d1fe6de1ef2db5e9f6d89fd2859dcd4daa24e5d"
+          "sha": "2d1fe6de1ef2db5e9f6d89fd2859dcd4daa24e5d",
+          "message": "docs(audit): close 380-branch and current PR commit ledgers"
         },
         {
-          "sha": "c971dddf6b6892f09c63ca0616b51b9334f0d690"
+          "sha": "c971dddf6b6892f09c63ca0616b51b9334f0d690",
+          "message": "docs(audit): reconcile visual parent and dependent worker PR heads"
         },
         {
-          "sha": "4cc0733bebe10df817d707a303a39e2bfa76328c"
+          "sha": "4cc0733bebe10df817d707a303a39e2bfa76328c",
+          "message": "docs(audit): close active PR unique commit ledger"
         },
         {
-          "sha": "9d32ba4ff7988cf0433e2033b4098c1e3743757a"
+          "sha": "9d32ba4ff7988cf0433e2033b4098c1e3743757a",
+          "message": "docs(audit): enumerate prior register self-update commit"
         },
         {
-          "sha": "00d8b8d9fea43af8dc2e6c63fd4c8903f854af6c"
+          "sha": "00d8b8d9fea43af8dc2e6c63fd4c8903f854af6c",
+          "message": "docs(audit): enumerate previous branch register self-update"
         },
         {
-          "sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4"
+          "sha": "eef5b59e8a8a0e345deb19924a92c8bdfc2077d4",
+          "message": "docs(audit): correct complete PR and issue inventory counts"
         },
         {
-          "sha": "fd0cce712421cf4d22e5f68b7bce6eba07f3350c"
+          "sha": "fd0cce712421cf4d22e5f68b7bce6eba07f3350c",
+          "message": "docs(audit): reconcile all open PR commit SHA sets"
         },
         {
-          "sha": "d97cdec5c3d48c10b898ebcce0beeb9bf53c93be"
+          "sha": "d97cdec5c3d48c10b898ebcce0beeb9bf53c93be",
+          "message": "docs(audit): close current open PR commit SHA reconciliation"
         },
         {
-          "sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3"
+          "sha": "3962dddda462fb93d85e46e5e45e28d5afb904f3",
+          "message": "docs(audit): enumerate latest Supabase provisioning correction"
         },
         {
-          "sha": "b4ce1835464d690bacf98d7c9c57880624123a5a"
+          "sha": "b4ce1835464d690bacf98d7c9c57880624123a5a",
+          "message": "docs(audit): record exact-head Supabase provisioning CI evidence"
         },
         {
-          "sha": "e441ac0c95af907dc3069fdaa06a7c28bd84ff26"
+          "sha": "e441ac0c95af907dc3069fdaa06a7c28bd84ff26",
+          "message": "Merge latest main and reconcile the 381-branch inventory"
         },
         {
-          "sha": "3cd24352377bb64ecacd7d8a3b7bf1b7fddbaa79"
+          "sha": "3cd24352377bb64ecacd7d8a3b7bf1b7fddbaa79",
+          "message": "docs(audit): refresh exact open PR commit ledger and 381-branch inventory"
         },
         {
-          "sha": "41cd4229a9b1f44eab508064adc0dbe407c7b984"
+          "sha": "41cd4229a9b1f44eab508064adc0dbe407c7b984",
+          "message": "docs(audit): refresh midday branch and unique-commit ledger"
         },
         {
-          "sha": "b4f1896b5a51b1e07e83a09d0ac36e7cdcd36098"
+          "sha": "b4f1896b5a51b1e07e83a09d0ac36e7cdcd36098",
+          "message": "docs(audit): refresh branch and acceptance ledgers for evening run"
         },
         {
-          "sha": "a10db9d4ca37764ec6a9431594c2ae1168420b21"
+          "sha": "a10db9d4ca37764ec6a9431594c2ae1168420b21",
+          "message": "docs(audit): reconcile live 382-branch and five-PR inventory"
         },
         {
-          "sha": "41008a09697a7b001b7b40a8a7773e4b0bb56bfd"
+          "sha": "41008a09697a7b001b7b40a8a7773e4b0bb56bfd",
+          "message": "docs(release): attach Supabase target-guard evidence"
         },
         {
-          "sha": "2669516c252dfc258ee7e0f77a5b10a2d5504fe8"
+          "sha": "2669516c252dfc258ee7e0f77a5b10a2d5504fe8",
+          "message": "docs(evidence): record staging target guard validation"
         },
         {
-          "sha": "c1bada3d1c2f2e8803cd29cb877707c22831e022"
+          "sha": "c1bada3d1c2f2e8803cd29cb877707c22831e022",
+          "message": "docs(audit): close current PR commit reconciliation"
         },
         {
-          "sha": "8664d4fd124f50c4fa56285b56945fff82c5b129"
+          "sha": "8664d4fd124f50c4fa56285b56945fff82c5b129",
+          "message": "docs(release): record Dec 4 Supabase target hardening evidence"
         },
         {
-          "sha": "aab6d771bdaa8ef58d071d6ed794baf6fcfe5988"
+          "sha": "aab6d771bdaa8ef58d071d6ed794baf6fcfe5988",
+          "message": "docs(audit): refresh Dec 4 branch and unique-commit ledger"
         },
         {
-          "sha": "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a"
+          "sha": "6f02489e8bfb421d8f191f707b2e8c780ebd1f3a",
+          "message": "docs(release): correct live PR inventory count"
         },
         {
-          "sha": "8af349a2dc9502d822e0256eac85df019ed62631"
+          "sha": "8af349a2dc9502d822e0256eac85df019ed62631",
+          "message": "docs(release): update Dec 4 execution evidence without gate promotion"
         },
         {
-          "sha": "e3adc95c2495d68e62df4414e11670d45af789e1"
+          "sha": "e3adc95c2495d68e62df4414e11670d45af789e1",
+          "message": "docs(audit): close Dec 4 PR and branch reconciliation snapshot"
         },
         {
-          "sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127"
+          "sha": "fc7c48dfc189fcf630ba13a59214a1ef1ed1a127",
+          "message": "docs(audit): refresh Supabase provisioning head and SHA ledger"
         },
         {
-          "sha": "56b7303bf81ff4a42ceb265414d3eb2d9fcfa1fa"
+          "sha": "56b7303bf81ff4a42ceb265414d3eb2d9fcfa1fa",
+          "message": "docs(audit): enumerate prior branch-register self-update commits"
         },
         {
-          "sha": "d229527e6a2f0ff2599864e47de9c28b8b4e273f"
+          "sha": "d229527e6a2f0ff2599864e47de9c28b8b4e273f",
+          "message": "docs(audit): record evening pending-branch compare batch"
         },
         {
-          "sha": "0ff5945f876c9dae695e3a8d2c61e82ec9864b5c"
+          "sha": "0ff5945f876c9dae695e3a8d2c61e82ec9864b5c",
+          "message": "docs(audit): close prior register self-update SHA ledger"
         },
         {
-          "sha": "13f8974da29eadb19c9894bef75b9052854ce100"
+          "sha": "13f8974da29eadb19c9894bef75b9052854ce100",
+          "message": "docs(release): record read-only staging verification and reconcile ledger"
         },
         {
-          "sha": "290b8791fca7aaf7e26f8b81ef788d6741988018"
+          "sha": "290b8791fca7aaf7e26f8b81ef788d6741988018",
+          "message": "docs(audit): enumerate latest register self-update SHA"
         },
         {
-          "sha": "9f053430073ab04dc84deea06223d48ddfc1c011"
+          "sha": "9f053430073ab04dc84deea06223d48ddfc1c011",
+          "message": "docs(audit): reconcile latest Supabase provisioning head"
         },
         {
-          "sha": "201dcae2f46da3bdd38d82f67a47fd44133108f1"
+          "sha": "201dcae2f46da3bdd38d82f67a47fd44133108f1",
+          "message": "docs(release): activate seven gate workstreams with blockers"
         },
         {
-          "sha": "229f3cef73e681974067313ab766114b5280b658"
+          "sha": "229f3cef73e681974067313ab766114b5280b658",
+          "message": "docs(audit): reconcile latest release-gate workstream snapshot"
         },
         {
-          "sha": "9c34668cf95abeb28cd46c1807d2fe16728309c1"
+          "sha": "9c34668cf95abeb28cd46c1807d2fe16728309c1",
+          "message": "docs(audit): reconcile new privacy fix and gate status"
         },
         {
-          "sha": "e16b847a2b85de07f4015d20e7e36d09b2aff23e"
+          "sha": "e16b847a2b85de07f4015d20e7e36d09b2aff23e",
+          "message": "docs(release): record evening 23-gate execution matrix"
         },
         {
-          "sha": "81414fb4296f555d160b7a40982ae5dc1ef55038"
+          "sha": "81414fb4296f555d160b7a40982ae5dc1ef55038",
+          "message": "docs(release): refresh exact-head CI and branch inventory counts"
         },
         {
-          "sha": "4e6032c376d4625581169472c570a058d47e6420"
+          "sha": "4e6032c376d4625581169472c570a058d47e6420",
+          "message": "docs(release): align daily matrix with working gate statuses"
         },
         {
-          "sha": "66e0c2dbea3f1ae89d46441a8cc12bddc96e5cee"
+          "sha": "66e0c2dbea3f1ae89d46441a8cc12bddc96e5cee",
+          "message": "docs(release): record Dec 6 gate evidence and REL-23 workstream"
         },
         {
-          "sha": "b3c70863a0f612da501f0f28e885d78325db96c9"
+          "sha": "b3c70863a0f612da501f0f28e885d78325db96c9",
+          "message": "docs(release): add Dec 6 evening 23-gate execution matrix"
         },
         {
-          "sha": "2cf6ff20cabcc6c67e69452a4ef953374aaa335b"
+          "sha": "2cf6ff20cabcc6c67e69452a4ef953374aaa335b",
+          "message": "docs(audit): reconcile Dec 6 branch and PR inventory"
         },
         {
-          "sha": "e62df8167b2f6e2df136a6cd667540fbd682d8cc"
+          "sha": "e62df8167b2f6e2df136a6cd667540fbd682d8cc",
+          "message": "docs(release): correct Dec 6 branch disposition counts"
         },
         {
-          "sha": "9030ad9ccdd942d2ffd0ead685b99b7fe9e6515f"
+          "sha": "9030ad9ccdd942d2ffd0ead685b99b7fe9e6515f",
+          "message": "docs(release): correct Dec 6 daily matrix reconciliation"
         },
         {
-          "sha": "de4b2a7b3d9d9233c0f3bcf69bc41299d36ff3c4"
+          "sha": "de4b2a7b3d9d9233c0f3bcf69bc41299d36ff3c4",
+          "message": "docs(release): attach fresh REL-10 provider recheck"
         },
         {
-          "sha": "43f999d4acc42f82147a7144f96c9ebdb69422aa"
+          "sha": "43f999d4acc42f82147a7144f96c9ebdb69422aa",
+          "message": "docs(release): refresh REL-10 daily gate evidence"
         },
         {
-          "sha": "60b1d512902219ce499532127c40de4c7bfe159f"
+          "sha": "60b1d512902219ce499532127c40de4c7bfe159f",
+          "message": "docs(audit): refresh PR 396 branch head and commit ledger"
+        },
+        {
+          "sha": "ac6f29b9b0bde11163982e4a15160c955f5c6879",
+          "message": "docs(audit): refresh all eight open PR commit sets"
+        },
+        {
+          "sha": "f774361343e9e10ea83331d15472e0deecc2902f",
+          "message": "docs(release): sync current open PR commit reconciliation"
+        },
+        {
+          "sha": "7c5278db4f4ff3820d6ce24bbb66d8bcea7e7081",
+          "message": "docs(release): record open PR SHA reconciliation count"
         }
       ],
-      "commit_set_status": "75/75 exact compare commits enumerated against declared base."
+      "commit_set_status": "78/78 exact compare commits enumerated. The next self-updating register commit is intentionally excluded."
     },
     {
       "pr_number": 389,
@@ -17052,8 +17139,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 214,
-    "open_pr_unique_commits": 214,
+    "open_pr_ahead_commits": 217,
+    "open_pr_unique_commits": 217,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17061,10 +17148,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1076,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1079,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 214 distinct commits with 0 overlap. The next self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Current open PR compare sets against canonical main (except #390 against parent #365) enumerate 217 distinct commits with zero overlap. The current self-updating #388 register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -17710,8 +17797,8 @@
     }
   ],
   "branch_reconciliation": {
-    "open_pr_unique_commits": 214,
-    "known_distinct_shas": 1076,
+    "open_pr_unique_commits": 217,
+    "known_distinct_shas": 1079,
     "open_pr_commits_not_yet_enumerated": 1,
     "remote_branches": 385,
     "total_pull_requests": 360,
@@ -18013,11 +18100,11 @@
       "gate_movement": "REL-23 moved to in_progress; zero gates passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 214,
-      "open_pr_unique_commits": 214,
+      "open_pr_ahead_commits": 217,
+      "open_pr_unique_commits": 217,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1076
+      "known_distinct_commits": 1079
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
