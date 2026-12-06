@@ -2,23 +2,21 @@
   "schema_version": 1,
   "snapshot_date": "2026-12-06",
   "repository": "cirvannaco-png/Cirvanna-demo",
-  "canonical_main": {
-    "branch": "main",
-    "head_sha": "39cf322024b649ee370eadf064a5e6270a018332"
-  },
+  "canonical_main": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
   "inventory": {
-    "branch_count": 385,
-    "pull_request_count": 360,
+    "branch_count": 386,
+    "pull_request_count": 361,
     "open_pull_requests": 8,
-    "closed_pull_requests": 352,
-    "merged_pull_requests": 225,
+    "closed_pull_requests": 353,
+    "merged_pull_requests": 226,
     "closed_unmerged_pull_requests": 127,
     "issue_count": 37,
     "open_issues": 34,
-    "closed_issues": 3
+    "closed_issues": 3,
+    "closed_unmerged_prs": 127
   },
   "disposition_counts": {
-    "total_branches": 385,
+    "total_branches": 386,
     "main_branches": 1,
     "merged_into_main": 208,
     "incorporated_into_active_pr": 13,
@@ -32,7 +30,7 @@
       "reviewed_superseded_by_mainline": 6,
       "reviewed_incorporated_into_main": 5
     },
-    "incorporated_into_main": 12,
+    "incorporated_into_main": 13,
     "superseded_by_mainline": 24
   },
   "reconciliation_notes": [
@@ -10967,9 +10965,9 @@
     },
     {
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
-      "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
-      "last_activity_at": "2026-12-06T22:04:00+03:00",
-      "last_activity_source": "verified live GitHub compare and PR metadata at 2026-12-06 22:04 Africa/Nairobi",
+      "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+      "last_activity_at": "2026-12-06T22:50:10+03:00",
+      "last_activity_source": "verified GitHub PR head and compare plus local test evidence at 2026-12-06 22:50 Africa/Nairobi",
       "associated_prs": [
         {
           "number": 396,
@@ -10977,23 +10975,28 @@
           "state": "open",
           "draft": false,
           "base": "main",
-          "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
+          "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
-          "base_sha": "39cf322024b649ee370eadf064a5e6270a018332"
+          "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16"
         }
       ],
-      "unique_commits_vs_main": 3,
-      "changed_files_count": 1,
+      "unique_commits_vs_main": 8,
+      "changed_files_count": 4,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 396,
-      "disposition_reason": "Open REL-10 read-only evidence PR #396; 3 ahead / 0 behind main; all 3 unique SHAs enumerated; no snapshot schedule, alert/rollback drill or RPO/RTO acceptance; preserved in named PR.",
+      "disposition_reason": "Open REL-10 implementation PR #396; 8 commits ahead / 1 behind current main; four changed paths include guarded scheduled snapshot workflow, provider script, reproducible tests and live blocker evidence. Local checks passed; exact-head hosted Architecture and REL-10 workflow tests passed. No provider snapshot created by workflow. PR remains open pending owner policy/secrets, RPO/RTO, independent review and real recovery/rollback/alert evidence.",
       "review_required": true,
       "unique_commit_shas": [
         "7e2d840a0d952e925c0c969d63b3877ccea47e77",
         "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
-        "91a204306ba07d25627208c241de52523bbb5e7c"
+        "91a204306ba07d25627208c241de52523bbb5e7c",
+        "b9389950767b818759e8e2be57dd12ab7bdc539d",
+        "b0f4e771d6004f25600ced715e9ef99af5fe7188",
+        "7fcbf7a6d21e92d8c0c3c2f9416883f8dfe0c2dc",
+        "b00a843bfb7408e03fb5e9e68f27681e3c8bf49f",
+        "50dbcd2e614dcac4aee49c9cd794d046026a8ccb"
       ],
-      "commit_set_status": "3/3 exact compare commits enumerated; zero overlap with other open PR sets."
+      "commit_set_status": "8/8 exact compare commits enumerated; branch is 8 ahead / 1 behind current main b1616c75773b5478d8e79cd36a2bcc06c5054d16; mergeable=true; independent review and REL-10 owner/provider acceptance remain outstanding."
     },
     {
       "branch": "ops/rel23-private-otel-tracing-2026-12-05",
@@ -11035,6 +11038,37 @@
         "7e2c4ef937c57f9fef67c877ec1ae850520490b2"
       ],
       "commit_set_status": "14/14 exact compare commits enumerated; zero overlap with other open PR sets."
+    },
+    {
+      "branch": "fix/rel01-generic-uri-credential-scan-2026-12-06",
+      "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+      "last_activity_at": "2026-12-06T19:50:57Z",
+      "last_activity_source": "merged PR #398 metadata and exact compare against current main",
+      "associated_prs": [
+        {
+          "number": 398,
+          "title": "fix(security): scan credentialed URIs across all schemes",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+          "merged_at": "2026-12-06T19:50:57Z",
+          "updated_at": "2026-12-06T19:50:57Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/398"
+        }
+      ],
+      "unique_commits_vs_main": 3,
+      "changed_files_count": 2,
+      "disposition": "incorporated_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #398 merged to main at merge commit b1616c75773b5478d8e79cd36a2bcc06c5054d16 with owner authorization. Source branch compares 3 ahead / 1 behind because the merge commit incorporated equivalent content rather than preserving the branch tip as an ancestor; both changed paths and resulting scanner/test content are present in main. Three source-branch commits are enumerated in the merged PR ledger.",
+      "review_required": false,
+      "unique_commit_shas": [
+        "e08bdaf5bfea6241441c658ae5365880b5385bb7",
+        "2d722a3b9b193708691911508678975d0096c8e5",
+        "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a"
+      ],
+      "commit_set_status": "3/3 source-branch commits enumerated; PR #398 merged with verified content equivalence at main merge commit b1616c75773b5478d8e79cd36a2bcc06c5054d16."
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -12824,25 +12858,48 @@
     {
       "pr_number": 396,
       "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
-      "head_sha": "91a204306ba07d25627208c241de52523bbb5e7c",
-      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-      "ahead_by": 3,
-      "behind_by": 0,
-      "changed_paths": 1,
-      "disposition": "open; preserved in PR #396 pending independent review and REL-10 owner decisions",
+      "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+      "base_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "ahead_by": 8,
+      "behind_by": 1,
+      "changed_paths": 4,
+      "disposition": "open; preserved in PR #396 pending owner-approved staging snapshot policy/secrets, RPO/RTO, independent review and provider-backed recovery/rollback acceptance",
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396",
       "unique_commits": [
         {
-          "sha": "7e2d840a0d952e925c0c969d63b3877ccea47e77"
+          "sha": "7e2d840a0d952e925c0c969d63b3877ccea47e77",
+          "message": "docs(ops): record REL-10 recovery blockers"
         },
         {
-          "sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9"
+          "sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
+          "message": "docs(ops): refresh REL-10 provider state"
         },
         {
-          "sha": "91a204306ba07d25627208c241de52523bbb5e7c"
+          "sha": "91a204306ba07d25627208c241de52523bbb5e7c",
+          "message": "docs(ops): append live Neon recovery recheck"
+        },
+        {
+          "sha": "b9389950767b818759e8e2be57dd12ab7bdc539d",
+          "message": "feat(ops): add guarded Neon staging snapshot automation"
+        },
+        {
+          "sha": "b0f4e771d6004f25600ced715e9ef99af5fe7188",
+          "message": "feat(ops): schedule guarded Neon staging recovery snapshots"
+        },
+        {
+          "sha": "7fcbf7a6d21e92d8c0c3c2f9416883f8dfe0c2dc",
+          "message": "test(ops): cover guarded Neon recovery snapshot automation"
+        },
+        {
+          "sha": "b00a843bfb7408e03fb5e9e68f27681e3c8bf49f",
+          "message": "docs(ops): record REL-10 snapshot automation and provider blocker"
+        },
+        {
+          "sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+          "message": "test(ops): run recovery snapshot contract checks on pull requests"
         }
       ],
-      "commit_set_status": "3/3 exact compare commits enumerated against declared base."
+      "commit_set_status": "8/8 exact compare commits enumerated against merge base; branch 8 ahead / 1 behind current main; no unique SHA omitted."
     },
     {
       "pr_number": 397,
@@ -17709,8 +17766,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "39cf322024b649ee370eadf064a5e6270a018332",
     "open_prs": 8,
-    "open_pr_ahead_commits": 255,
-    "open_pr_unique_commits": 255,
+    "open_pr_ahead_commits": 257,
+    "open_pr_unique_commits": 257,
     "open_pr_duplicate_commits": 0,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -17718,10 +17775,10 @@
     "pending_branch_ahead_commits": 839,
     "pending_branch_unique_commits": 758,
     "pending_branch_commits_also_in_open_prs": 2,
-    "known_distinct_commits_across_open_closed_and_selected_pending": 1117,
+    "known_distinct_commits_across_open_closed_and_selected_pending": 1122,
     "pending_branch_dispositions_total": 113,
     "pending_branches_with_no_compare_count": 96,
-    "note": "Eight open PR compare ranges enumerate 255 unique commit SHAs with zero overlap (PR #390 compared against parent #365). PR #388 is self-updating: all 110 commits through recorded parent head e1817ef1afb775700edef184d9797515e8fe48a4 are enumerated; the next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
+    "note": "Eight open PR compare ranges enumerate 257 unique commit SHAs with zero overlap (PR #390 compared against parent #365). PR #388 is self-updating: all 110 commits through recorded parent head e1817ef1afb775700edef184d9797515e8fe48a4 are enumerated; the next self-updating register commit is intentionally excluded. Pending branch commit sets remain 17/113 enumerated (96 outstanding); closed-unmerged PR commit sets remain 24/127 enumerated (103 outstanding). Repository-wide unique commit count remains incomplete.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 127,
     "closed_unmerged_prs_with_commit_sha_enumeration": 24,
@@ -18088,6 +18145,33 @@
       ],
       "merge_commit_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
       "merged_at": "2026-12-01T17:45:34Z"
+    },
+    {
+      "pr_number": 398,
+      "branch": "fix/rel01-generic-uri-credential-scan-2026-12-06",
+      "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+      "base_sha": "39cf322024b649ee370eadf064a5e6270a018332",
+      "ahead_by": 3,
+      "behind_by": 1,
+      "changed_paths": 2,
+      "disposition": "incorporated_into_main",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/398",
+      "unique_commits": [
+        {
+          "sha": "e08bdaf5bfea6241441c658ae5365880b5385bb7",
+          "message": "scan credentialed database and broker URIs: scripts/scan_source_secrets.py"
+        },
+        {
+          "sha": "2d722a3b9b193708691911508678975d0096c8e5",
+          "message": "scan credentialed database and broker URIs: tests/architecture/test_secret_scanner.py"
+        },
+        {
+          "sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+          "message": "test(security): normalize URI scanner fixture newline"
+        }
+      ],
+      "merge_commit_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+      "merged_at": "2026-12-06T19:50:57Z"
     }
   ],
   "resolved_branch_commit_ledger": [
@@ -18655,12 +18739,12 @@
     }
   },
   "repository_inventory_refresh": {
-    "observed_at": "2026-12-06T22:04:00+03:00",
-    "canonical_main_sha": "39cf322024b649ee370eadf064a5e6270a018332",
-    "branches": 385,
-    "pull_requests": 360,
+    "observed_at": "2026-12-06T22:50:10+03:00",
+    "canonical_main_sha": "b1616c75773b5478d8e79cd36a2bcc06c5054d16",
+    "branches": 386,
+    "pull_requests": 361,
     "open_pull_requests": 8,
-    "merged_pull_requests": 225,
+    "merged_pull_requests": 226,
     "closed_unmerged_pull_requests": 127,
     "acceptance": {
       "fixed_denominator": 23,
@@ -18670,11 +18754,11 @@
       "gate_movement": "REL-03 advanced with live staging snapshot/restore and database invariant evidence; no gate passed."
     },
     "open_pr_commit_reconciliation": {
-      "open_pr_ahead_commits": 255,
-      "open_pr_unique_commits": 255,
+      "open_pr_ahead_commits": 257,
+      "open_pr_unique_commits": 257,
       "duplicates": 0,
       "current_self_updating_head_excluded": 1,
-      "known_distinct_commits": 1117
+      "known_distinct_commits": 1122
     },
     "latest_added_branch": {
       "name": "fix/privacy-governance-otel-api-compat-2026-12-04",
@@ -18684,16 +18768,22 @@
     },
     "latest_added_branches": [
       {
-        "name": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
-        "head_sha": "44cc6faadc19fd362621f43ffe934fdc7fc580c9",
-        "disposition": "incorporated_into_active_pr",
-        "active_pr": 396
-      },
-      {
         "name": "ops/rel23-private-otel-tracing-2026-12-05",
         "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
         "disposition": "incorporated_into_active_pr",
         "active_pr": 397
+      },
+      {
+        "name": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+        "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+        "disposition": "incorporated_into_active_pr",
+        "active_pr": 396
+      },
+      {
+        "name": "fix/rel01-generic-uri-credential-scan-2026-12-06",
+        "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+        "disposition": "incorporated_into_main",
+        "merged_pr": 398
       }
     ],
     "non_pr_issues": {
