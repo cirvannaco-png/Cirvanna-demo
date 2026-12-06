@@ -267,8 +267,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-06T19:58:00Z",
-    "canonical_main_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+    "observed_at": "2026-12-06T20:27:13Z",
+    "canonical_main_sha": "c05406d24d2c70b1a7093f2d79da56d04702527b",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -458,7 +458,8 @@
       "Supabase staging is ACTIVE_HEALTHY with 23 migrations matching main, 16 RLS-enabled private tables and 16 policies; however, all Cirvanna service group roles are NOLOGIN and no dedicated LOGIN/service connection exists. FORCE RLS is false; postgres owns and bypasses the tables. Read-only audit only; no database mutation.",
       "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences.",
       "Repository owner approved the proposed REL-02 recovery baseline by directing execution to proceed: named recovery owner Kelson Kiiru (founder/repository owner); RPO 15 minutes; RTO 1 hour; incident alerts to the Cirvanna Render workspace owner contact cirvanna.co@gmail.com; paid target baseline Supabase Pro with 7-day PITR and Small compute plus Render Starter for the Cirvanna catalog service. No cost inquiry was made.",
-      "The approved recovery objectives are targets, not demonstrated service levels. Supabase documentation states PITR is available on Pro/Team/Enterprise with at least Small compute, and describes a two-minute worst-case RPO; the current Cirvanna Supabase organization remains Free and has no demonstrated backup/restore configuration. Render's existing Cirvanna catalog service remains Free, tracks an old integration branch, and has auto-deploy disabled. The current connected controls expose no existing-resource plan-upgrade or service-configuration mutation, so no paid upgrade or deployment is claimed."
+      "The approved recovery objectives are targets, not demonstrated service levels. Supabase documentation states PITR is available on Pro/Team/Enterprise with at least Small compute, and describes a two-minute worst-case RPO; the current Cirvanna Supabase organization remains Free and has no demonstrated backup/restore configuration. Render's existing Cirvanna catalog service remains Free, tracks an old integration branch, and has auto-deploy disabled. The current connected controls expose no existing-resource plan-upgrade or service-configuration mutation, so no paid upgrade or deployment is claimed.",
+      "PR #401 merged to main as c05406d24d2c70b1a7093f2d79da56d04702527b; exact-main Architecture Validation run 47697725459 passed. The ledger snapshot is refreshed to this verified main commit."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -466,8 +467,8 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-06T19:58:00Z",
-      "canonical_main_sha": "ad30d70651ae14df6125ae7a29eccc322168e8a8",
+      "observed_at": "2026-12-06T20:27:13Z",
+      "canonical_main_sha": "c05406d24d2c70b1a7093f2d79da56d04702527b",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
@@ -546,9 +547,18 @@
           "changed_paths": 2,
           "exact_head_workflows": "Architecture validation 1/1 successful",
           "decision": "REL-02 infrastructure audit evidence accepted; owner policy baseline now approved; paid provider configuration still pending"
+        },
+        {
+          "number": 401,
+          "head_sha": "b412bed8244dd6ac9c79d33c3a5150f99e7209af",
+          "state": "merged",
+          "merge_commit": "c05406d24d2c70b1a7093f2d79da56d04702527b",
+          "changed_paths": 2,
+          "exact_head_workflows": "Architecture validation 1/1 successful on PR head; exact-main Architecture Validation run 47697725459 successful",
+          "decision": "REL-02 approved recovery policy recorded; gate remains in progress until paid provider configuration is applied and verified"
         }
       ],
-      "release_boundary": "REL-01 is a CI/provenance gate only; 22 other gates remain blocked and production release remains blocked."
+      "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
     }
   }
 }
