@@ -39,17 +39,12 @@ jobs:
             exit 1
           fi
           echo "Readiness HTTP status: $status"
-          jq '{status, ready, database_connected, schema_present, authentication_configured, migrations_required, migrations_applied, schema_revision}' "$response"
           if [[ "$status" != "200" ]]; then
             echo "Readiness probe returned HTTP $status"
+            jq . "$response" 2>/dev/null || true
             exit 1
           fi
-          jq -e '
-            .status == "ready" and
-            .ready == true and
-            .database_connected == true and
-            .schema_present == true and
-            .authentication_configured == true and
-            .migrations_required == true and
-            .migrations_applied == true
-          ' "$response" >/dev/null
+          # Production mode intentionally returns only status/service; database,
+          # schema, migration and auth diagnostics are redacted from public probes.
+          jq -e '.status == "ready" and (.service | type == "string" and length > 0)' "$response" >/dev/null
+          jq '{status, service}' "$response"
