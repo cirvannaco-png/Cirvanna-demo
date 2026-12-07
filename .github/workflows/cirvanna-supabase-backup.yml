@@ -1,0 +1,91 @@
+name: Cirvanna Supabase encrypted logical backup
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cirvanna-supabase-logical-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate required backup configuration
+        env:
+          SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.CIRVANNA_BACKUP_AGE_RECIPIENT }}
+        run: |
+          set -eu
+          test -n "$SUPABASE_DB_URL" || { echo "::error::Missing CIRVANNA_SUPABASE_DB_URL repository secret"; exit 1; }
+          test -n "$BACKUP_AGE_RECIPIENT" || { echo "::error::Missing CIRVANNA_BACKUP_AGE_RECIPIENT repository secret"; exit 1; }
+
+      - name: Install age encryption utility
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age
+
+      - name: Create encrypted PostgreSQL logical backup
+        id: backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.CIRVANNA_BACKUP_AGE_RECIPIENT }}
+        run: |
+          set -eu
+          umask 077
+          mkdir -p "$RUNNER_TEMP/cirvanna-backup"
+          docker run --rm \
+            --env SUPABASE_DB_URL \
+            --volume "$RUNNER_TEMP/cirvanna-backup:/backup" \
+            postgres:17-alpine \
+            sh -ec 'pg_dump --format=custom --no-owner --no-acl --file=/backup/database.dump "$SUPABASE_DB_URL"'
+          test -s "$RUNNER_TEMP/cirvanna-backup/database.dump"
+
+          # Verify the custom-format archive can be parsed before encrypting it.
+          docker run --rm \
+            --volume "$RUNNER_TEMP/cirvanna-backup:/backup:ro" \
+            postgres:17-alpine \
+            pg_restore --list /backup/database.dump > "$RUNNER_TEMP/cirvanna-backup/archive.list"
+          test -s "$RUNNER_TEMP/cirvanna-backup/archive.list"
+
+          # Exercise age encryption/decryption with an ephemeral key; the real
+          # backup is encrypted separately to the repository-configured recipient.
+          age-keygen -o "$RUNNER_TEMP/cirvanna-backup/smoke.agekey" 2>/dev/null
+          TEST_RECIPIENT="$(age-keygen -y "$RUNNER_TEMP/cirvanna-backup/smoke.agekey")"
+          age -r "$TEST_RECIPIENT" -o "$RUNNER_TEMP/cirvanna-backup/smoke.age" "$RUNNER_TEMP/cirvanna-backup/database.dump"
+          age --decrypt -i "$RUNNER_TEMP/cirvanna-backup/smoke.agekey" -o "$RUNNER_TEMP/cirvanna-backup/smoke.dump" "$RUNNER_TEMP/cirvanna-backup/smoke.age"
+          cmp "$RUNNER_TEMP/cirvanna-backup/database.dump" "$RUNNER_TEMP/cirvanna-backup/smoke.dump"
+          rm -f "$RUNNER_TEMP/cirvanna-backup/smoke.agekey" "$RUNNER_TEMP/cirvanna-backup/smoke.age" "$RUNNER_TEMP/cirvanna-backup/smoke.dump" "$RUNNER_TEMP/cirvanna-backup/archive.list"
+
+          age -r "$BACKUP_AGE_RECIPIENT" -o "$RUNNER_TEMP/cirvanna-backup/cirvanna-postgres.dump.age" "$RUNNER_TEMP/cirvanna-backup/database.dump"
+          sha256sum "$RUNNER_TEMP/cirvanna-backup/cirvanna-postgres.dump.age" > "$RUNNER_TEMP/cirvanna-backup/cirvanna-postgres.dump.age.sha256"
+          cat > "$RUNNER_TEMP/cirvanna-backup/metadata.txt" <<EOF
+          created_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          repository=$GITHUB_REPOSITORY
+          commit=$GITHUB_SHA
+          workflow_run_id=$GITHUB_RUN_ID
+          database_engine=postgresql-17
+          format=pg_dump-custom-encrypted-with-age
+          scope=database-only
+          EOF
+
+          # Never publish the plaintext dump, even as an intermediate artifact.
+          rm -f "$RUNNER_TEMP/cirvanna-backup/database.dump"
+          test -s "$RUNNER_TEMP/cirvanna-backup/cirvanna-postgres.dump.age"
+
+      - name: Upload encrypted backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cirvanna-supabase-backup-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/cirvanna-backup/cirvanna-postgres.dump.age
+            ${{ runner.temp }}/cirvanna-backup/cirvanna-postgres.dump.age.sha256
+            ${{ runner.temp }}/cirvanna-backup/metadata.txt
+          if-no-files-found: error
+          retention-days: 30
