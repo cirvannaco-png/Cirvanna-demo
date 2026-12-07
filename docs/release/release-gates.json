@@ -128,7 +128,8 @@
         ".github/workflows/rel10-render-readiness.yml",
         "render.rel10-free.yaml",
         "tests/ops/test_neon_pitr_recovery_branch.sh",
-        "tests/architecture/test_rel10_neon_pitr_recovery.py"
+        "tests/architecture/test_rel10_neon_pitr_recovery.py",
+        ".github/workflows/cirvanna-supabase-backup.yml"
       ],
       "verified_commit": null
     },
