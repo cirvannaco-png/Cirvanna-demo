@@ -38,8 +38,8 @@ Fixed denominator: 23 gates. Baseline is unchanged. This matrix records the curr
 
 ## Verified versus unverified
 
-- Verified: main SHA, Supabase staging project metadata/status, source implementation, focused branch compare (2 ahead / 0 behind), and branch-local code/test commits.
-- Pending: hosted exact-head CI and independent review.
+- Verified: main SHA, Supabase staging project metadata/status, source implementation, PR #425 current compare: 6 commits ahead / 0 behind main; 5 changed paths, and branch-local code/test commits.
+- On prior exact PR head 25c22acb22724426aacbecb38378eff08feb534f: Marketplace BFF checks passed (206 tests), Architecture validation passed, Privacy Governance passed, Appearance look-session checks passed; container image build was still running. Current exact PR head 41a8170a28c43e1c67215db2ab5391676eadcfcd has a fresh Architecture run in progress; remaining exact-head workflows must be rechecked. Independent review is still absent.
 - Unverified: real Supabase provider credentials/settings, BFF runtime connection, provider-issued login/refresh/logout, session expiry, live signing-key rotation, wrong issuer/audience, and role-isolation E2E.
 
 Gate movement this session: 0/23 accepted. REL-04 received an implementation candidate only; overall release ledger remains 1 passed, 1 in progress, 21 blocked.
