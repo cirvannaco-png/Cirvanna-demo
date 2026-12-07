@@ -284,17 +284,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T18:45:00Z",
-    "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+    "observed_at": "2026-12-07T20:10:09Z",
+    "canonical_main_sha": "6bf01bc87fe919591c8178f96f8e665172d4709f",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 19,
+    "blocked_count": 17,
     "gate_status_counts": {
       "passed": 1,
       "in_progress": 3,
       "blocked": 19
     },
-    "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
+    "gate_movement": "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f. REL-05 and REL-06 are now in_progress with evidence references; REL-02, REL-04 and REL-14 remain in_progress. REL-01 remains the only passed gate. Exact-main Architecture Validation run 47908192073 passed. No gate acceptance or production readiness is implied.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -503,7 +503,8 @@
       "PR #409 merged to main as d82ac5ca23b681ce00b65f5515a35795701e25c3. Exact-head CI passed: Architecture run 47758702647, PostgreSQL 17 provisioning contracts run 47758702731, Privacy Governance run 47758702657. This merges guarded staging-only provisioning code and preflight evidence; it does not provision credentials, execute deletion, deploy workers or pass REL-03. Independent review count remains zero. Branch inventory counts remain from the prior audit and were not refreshed in this snapshot update.",
       "Live inventory totals refreshed 2026-12-07 from paginated GitHub API reads: 399 remote branches; 374 pull requests total (10 open, 364 closed, 235 merged). This refresh updates inventory totals only. Commit-level branch/PR disposition counts remain at the prior reconciliation checkpoint: 96 pending branch SHA sets and 103 closed-unmerged PR commit sets remain unresolved; full branch-to-main reconciliation is not complete.",
       "PR #414 merged to main as d7a26ceb904161be43d2fb81a26c1a9640fa8284. It adds the guarded encrypted Supabase Free-to-R2 backup workflow, a disposable PostgreSQL backup/restore CI harness, and an operator runbook. PR-head Architecture Validation run 47759617072 and backup/restore harness run 47759617140 passed; exact-main Architecture Validation run 47759747059 passed. No live R2 backup was executed, no provider credentials were configured, and REL-02 remains in_progress pending explicit owner approval of the no-cost baseline and real provider setup.",
-      "PR #415 merged the REL-02 evidence and canonical ledger refresh as ae5bea4629f74357324285264c2944ccbeafbbab. PR-head Architecture Validation run 47759926046 and exact-main Architecture Validation run 47759986059 passed. REL-02 remains in_progress; no live R2 backup or Supabase-compatible restore has been executed."
+      "PR #415 merged the REL-02 evidence and canonical ledger refresh as ae5bea4629f74357324285264c2944ccbeafbbab. PR-head Architecture Validation run 47759926046 and exact-main Architecture Validation run 47759986059 passed. REL-02 remains in_progress; no live R2 backup or Supabase-compatible restore has been executed.",
+      "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f; REL-05 and REL-06 promoted to in_progress only with evidence-backed acceptance blockers retained. Exact-main Architecture Validation run 47908192073 passed. Stripe test-mode provider E2E and real merchant KYB/KYC/inventory acceptance remain outstanding. malibanks was mentioned for review but no formal review was recorded; merge proceeded under repository-owner authorization."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -511,12 +512,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T18:45:00Z",
-      "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+      "observed_at": "2026-12-07T20:10:09Z",
+      "canonical_main_sha": "6bf01bc87fe919591c8178f96f8e665172d4709f",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 19,
-      "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
+      "blocked_count": 17,
+      "gate_movement": "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f. REL-05 and REL-06 are now in_progress with evidence references; REL-02, REL-04 and REL-14 remain in_progress. REL-01 remains the only passed gate. Exact-main Architecture Validation run 47908192073 passed. No gate acceptance or production readiness is implied.",
       "pull_requests": [
         {
           "number": 365,
