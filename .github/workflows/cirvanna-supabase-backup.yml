@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/cirvanna-supabase-backup.yml"
 
 permissions:
   contents: read
@@ -14,6 +17,7 @@ concurrency:
 
 jobs:
   backup:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,7 +36,6 @@ jobs:
           sudo apt-get install --yes age
 
       - name: Create encrypted PostgreSQL logical backup
-        id: backup
         env:
           SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
           BACKUP_AGE_RECIPIENT: ${{ secrets.CIRVANNA_BACKUP_AGE_RECIPIENT }}
@@ -42,6 +45,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cirvanna-backup"
           docker run --rm \
             --env SUPABASE_DB_URL \
+            --env PGSSLMODE=require \
             --volume "$RUNNER_TEMP/cirvanna-backup:/backup" \
             postgres:17-alpine \
             sh -ec 'pg_dump --format=custom --no-owner --no-acl --file=/backup/database.dump "$SUPABASE_DB_URL"'
@@ -89,3 +93,65 @@ jobs:
             ${{ runner.temp }}/cirvanna-backup/metadata.txt
           if-no-files-found: error
           retention-days: 30
+
+  backup-restore-harness:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test-only-password
+          POSTGRES_DB: cirvanna_backup_source
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cirvanna_backup_source"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Install age encryption utility
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age
+
+      - name: Exercise dump, encryption, decryption and isolated restore
+        run: |
+          set -eu
+          umask 077
+          mkdir -p "$RUNNER_TEMP/restore-harness"
+          docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_backup_source -v ON_ERROR_STOP=1 \
+            -c "CREATE TABLE backup_smoke (id integer PRIMARY KEY, external_key text UNIQUE NOT NULL, payload text NOT NULL);" \
+            -c "INSERT INTO backup_smoke VALUES (1, 'alpha', 'restore-check-one'), (2, 'beta', 'restore-check-two');"
+
+          docker run --rm --network host --volume "$RUNNER_TEMP/restore-harness:/backup" postgres:17-alpine \
+            pg_dump --format=custom --no-owner --no-acl \
+            --dbname="postgresql://postgres:test-only-password@127.0.0.1:5432/cirvanna_backup_source?sslmode=disable" \
+            --file=/backup/database.dump
+          docker run --rm --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
+            pg_restore --list /backup/database.dump > "$RUNNER_TEMP/restore-harness/archive.list"
+
+          age-keygen -o "$RUNNER_TEMP/restore-harness/test.agekey" 2>/dev/null
+          TEST_RECIPIENT="$(age-keygen -y "$RUNNER_TEMP/restore-harness/test.agekey")"
+          age -r "$TEST_RECIPIENT" -o "$RUNNER_TEMP/restore-harness/database.dump.age" "$RUNNER_TEMP/restore-harness/database.dump"
+          age --decrypt -i "$RUNNER_TEMP/restore-harness/test.agekey" -o "$RUNNER_TEMP/restore-harness/decrypted.dump" "$RUNNER_TEMP/restore-harness/database.dump.age"
+          cmp "$RUNNER_TEMP/restore-harness/database.dump" "$RUNNER_TEMP/restore-harness/decrypted.dump"
+
+          docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            createdb -h 127.0.0.1 -U postgres cirvanna_restore_verify
+          docker run --rm --network host --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
+            pg_restore --no-owner --no-acl --exit-on-error \
+            --dbname="postgresql://postgres:test-only-password@127.0.0.1:5432/cirvanna_restore_verify?sslmode=disable" \
+            /backup/decrypted.dump
+
+          ROW_COUNT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
+            "SELECT count(*) FROM backup_smoke WHERE payload IN ('restore-check-one', 'restore-check-two');")"
+          test "$ROW_COUNT" = "2"
+          UNIQUE_CONSTRAINT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
+            "SELECT count(*) FROM pg_constraint WHERE conrelid = 'backup_smoke'::regclass AND contype = 'u';")"
+          test "$UNIQUE_CONSTRAINT" = "1"
