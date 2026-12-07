@@ -268,8 +268,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T05:24:00Z",
-    "canonical_main_sha": "72ed21afe22dc43180dbcd580a24c3637205a969",
+    "observed_at": "2026-12-07T05:25:00Z",
+    "canonical_main_sha": "aa806951f7abd7551abe74925d3913eff3e7d3a9",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -278,7 +278,7 @@
       "in_progress": 1,
       "blocked": 21
     },
-    "gate_movement": "REL-01 passed. REL-02 recovery ownership/RPO/RTO/alert policy is approved and recorded. PR #404 adds the isolated Render catalog target configuration and passed Architecture CI; Render plan application is blocked by need_payment_info, while Supabase organization remains Free. No paid provider change or deployment was applied.",
+    "gate_movement": "REL-01 passed. REL-02 remains in_progress: owner/recovery policy is recorded; PR #404's paid Render target config is merged; the Render provider plan returned need_payment_info and Supabase organization remains Free, so neither paid target is applied.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -464,7 +464,8 @@
       "PR #404 merged to main as 72ed21afe22dc43180dbcd580a24c3637205a969 after Architecture check run 47755815010 passed. It adds render.rel02.yaml targeting only the existing Frankfurt catalog service on main/Starter with auto-deploy disabled.",
       "Render Blueprint exs-dc3hqlhksfps73a4kg50 planning against render.rel02.yaml failed with need_payment_info. The existing catalog service was re-read unchanged (Free plan, old integration branch, auto-deploy off); no sync or deployment occurred. Blueprint settings were restored to the original render.yaml/integration branch. The resulting original Blueprint plan proposed a separate Intelligence service and required CIL_DATABASE_URL; that unrelated creation was not approved.",
       "Supabase organization jxqdiqnuqougxgfpmzee remains on Free. Supabase's official plan-change flow is organization Billing settings; the connected Supabase controls expose no subscription-upgrade/payment-method operation. The approved Pro/Small/7-day-PITR target remains unapplied.",
-      "REL-02 remains in progress pending workspace payment information and application/verification of the approved Render Starter and Supabase Pro/compute/PITR configuration. No Midas resource was used; no database, secret, or application deployment mutation occurred."
+      "REL-02 remains in progress pending workspace payment information and application/verification of the approved Render Starter and Supabase Pro/compute/PITR configuration. No Midas resource was used; no database, secret, or application deployment mutation occurred.",
+      "PR #406 merged to main as aa806951f7abd7551abe74925d3913eff3e7d3a9. Exact-main Architecture Validation run 47756073566 passed. This snapshot refresh records the exact merge commit; it does not change REL-02 from in_progress."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -472,12 +473,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T05:24:00Z",
-      "canonical_main_sha": "72ed21afe22dc43180dbcd580a24c3637205a969",
+      "observed_at": "2026-12-07T05:25:00Z",
+      "canonical_main_sha": "aa806951f7abd7551abe74925d3913eff3e7d3a9",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
-      "gate_movement": "REL-01 passed. REL-02 recovery ownership/RPO/RTO/alert policy is approved and recorded. PR #404 adds the isolated Render catalog target configuration and passed Architecture CI; Render plan application is blocked by need_payment_info, while Supabase organization remains Free. No paid provider change or deployment was applied.",
+      "gate_movement": "REL-01 passed. REL-02 remains in_progress: owner/recovery policy is recorded; PR #404's paid Render target config is merged; the Render provider plan returned need_payment_info and Supabase organization remains Free, so neither paid target is applied.",
       "pull_requests": [
         {
           "number": 365,
@@ -570,6 +571,15 @@
           "changed_paths": 1,
           "exact_head_workflows": "Architecture 1/1 successful; run 47755815010",
           "decision": "REL-02 Render target configuration only; provider sync blocked by need_payment_info, no service change applied"
+        },
+        {
+          "number": 406,
+          "head_sha": "444a771532e4210bad91d9f13265765c67289260",
+          "state": "merged",
+          "merge_commit": "aa806951f7abd7551abe74925d3913eff3e7d3a9",
+          "changed_paths": 2,
+          "exact_head_workflows": "Architecture 1/1 successful; run 47756025412; exact-main Architecture Validation run 47756073566 successful",
+          "decision": "REL-02 provider blocker evidence and exact-main ledger refresh; gate remains in_progress pending paid provider activation"
         }
       ],
       "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
