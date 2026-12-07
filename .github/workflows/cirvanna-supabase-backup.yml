@@ -248,8 +248,9 @@ jobs:
             --volume "$PWD:/backup:ro" postgres:17-alpine \
             psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -v ON_ERROR_STOP=1 \
             --single-transaction --file=/backup/roles.sql --file=/backup/schema.sql \
-            --file=/backup/migration-history-schema.sql --file=/backup/data.sql \
-            --file=/backup/migration-history-data.sql
+            --file=/backup/migration-history-schema.sql \
+            --command "SET session_replication_role = replica" \
+            --file=/backup/data.sql --file=/backup/migration-history-data.sql
 
           ROW_COUNT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
             psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
