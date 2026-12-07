@@ -271,8 +271,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T05:55:00Z",
-    "canonical_main_sha": "d7a26ceb904161be43d2fb81a26c1a9640fa8284",
+    "observed_at": "2026-12-07T05:56:52Z",
+    "canonical_main_sha": "ae5bea4629f74357324285264c2944ccbeafbbab",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -281,7 +281,7 @@
       "in_progress": 1,
       "blocked": 21
     },
-    "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
+    "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; PR #415 linked the implementation evidence in the canonical ledger. Exact-main Architecture Validation passed on ae5bea4629f74357324285264c2944ccbeafbbab. Live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -489,7 +489,8 @@
       "PR #406 merged to main as aa806951f7abd7551abe74925d3913eff3e7d3a9. Exact-main Architecture Validation run 47756073566 passed. This snapshot refresh records the exact merge commit; it does not change REL-02 from in_progress.",
       "PR #409 merged to main as d82ac5ca23b681ce00b65f5515a35795701e25c3. Exact-head CI passed: Architecture run 47758702647, PostgreSQL 17 provisioning contracts run 47758702731, Privacy Governance run 47758702657. This merges guarded staging-only provisioning code and preflight evidence; it does not provision credentials, execute deletion, deploy workers or pass REL-03. Independent review count remains zero. Branch inventory counts remain from the prior audit and were not refreshed in this snapshot update.",
       "Live inventory totals refreshed 2026-12-07 from paginated GitHub API reads: 399 remote branches; 374 pull requests total (10 open, 364 closed, 235 merged). This refresh updates inventory totals only. Commit-level branch/PR disposition counts remain at the prior reconciliation checkpoint: 96 pending branch SHA sets and 103 closed-unmerged PR commit sets remain unresolved; full branch-to-main reconciliation is not complete.",
-      "PR #414 merged to main as d7a26ceb904161be43d2fb81a26c1a9640fa8284. It adds the guarded encrypted Supabase Free-to-R2 backup workflow, a disposable PostgreSQL backup/restore CI harness, and an operator runbook. PR-head Architecture Validation run 47759617072 and backup/restore harness run 47759617140 passed; exact-main Architecture Validation run 47759747059 passed. No live R2 backup was executed, no provider credentials were configured, and REL-02 remains in_progress pending explicit owner approval of the no-cost baseline and real provider setup."
+      "PR #414 merged to main as d7a26ceb904161be43d2fb81a26c1a9640fa8284. It adds the guarded encrypted Supabase Free-to-R2 backup workflow, a disposable PostgreSQL backup/restore CI harness, and an operator runbook. PR-head Architecture Validation run 47759617072 and backup/restore harness run 47759617140 passed; exact-main Architecture Validation run 47759747059 passed. No live R2 backup was executed, no provider credentials were configured, and REL-02 remains in_progress pending explicit owner approval of the no-cost baseline and real provider setup.",
+      "PR #415 merged the REL-02 evidence and canonical ledger refresh as ae5bea4629f74357324285264c2944ccbeafbbab. PR-head Architecture Validation run 47759926046 and exact-main Architecture Validation run 47759986059 passed. REL-02 remains in_progress; no live R2 backup or Supabase-compatible restore has been executed."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -497,12 +498,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T05:55:00Z",
-      "canonical_main_sha": "d7a26ceb904161be43d2fb81a26c1a9640fa8284",
+      "observed_at": "2026-12-07T05:56:52Z",
+      "canonical_main_sha": "ae5bea4629f74357324285264c2944ccbeafbbab",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
-      "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
+      "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; PR #415 linked the implementation evidence in the canonical ledger. Exact-main Architecture Validation passed on ae5bea4629f74357324285264c2944ccbeafbbab. Live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
       "pull_requests": [
         {
           "number": 365,
@@ -625,6 +626,17 @@
           "exact_main_workflow": "Architecture Validation 47759747059 successful",
           "independent_review": false,
           "decision": "cost-avoidance implementation merged; provider setup and owner acceptance pending; REL-02 remains in_progress"
+        },
+        {
+          "number": 415,
+          "head_sha": "380630f92a6bf3cda224685b7b2bcedefea76768",
+          "state": "merged",
+          "merge_commit": "ae5bea4629f74357324285264c2944ccbeafbbab",
+          "changed_paths": 2,
+          "exact_head_workflow": "Architecture Validation 47759926046 successful",
+          "exact_main_workflow": "Architecture Validation 47759986059 successful",
+          "independent_review": false,
+          "decision": "REL-02 evidence/ledger refreshed; gate remains in_progress pending provider setup and owner approval"
         }
       ],
       "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
