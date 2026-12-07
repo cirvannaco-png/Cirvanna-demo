@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   backup:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && vars.CIRVANNA_BACKUP_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
