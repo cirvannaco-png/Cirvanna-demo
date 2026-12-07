@@ -943,7 +943,7 @@ def delete_parent_assets(
     rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
-        AssetRow.status == "active",
+        AssetRow.status.in_({"active", "deleted"}),
     )).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
