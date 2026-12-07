@@ -69,6 +69,8 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
         self.assertIn("uses: actions/checkout@v4", workflow)
         self.assertIn("uses: supabase/setup-cli@v3", workflow)
         self.assertIn("version: 3.0.0", workflow)
+        self.assertEqual(workflow.count("uses: supabase/setup-cli@v3"), 2)
+        self.assertIn("supabase db dump --help", workflow)
         self.assertIn("python3 scripts/ops/validate_supabase_backup_url.py", workflow)
         self.assertIn("export PGSSLMODE=require", workflow)
         self.assertIn("--role-only", workflow)
