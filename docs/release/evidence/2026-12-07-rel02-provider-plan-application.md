@@ -39,7 +39,7 @@ The Blueprint was restored to its original configuration (`render.yaml`, branch 
 
 ## Supabase plan status
 
-- Organization: `cirvanna-cofe`? No. Canonical organization: `cirvanna-png's Org`, ID `jxqdiqnuqougxgfpmzee`.
+- Organization: `cirvanna-png's Org`, ID `jxqdiqnuqougxgfpmzee`.
 - Current organization tier: `free`.
 - Project: `cirvanna-staging`, ID `opmfudcofezmatqqsfho`, Frankfurt (`eu-central-1`), `ACTIVE_HEALTHY`.
 - Connected Supabase actions expose project/organization inspection and project compute add-ons, but no organization subscription upgrade or payment-method operation.
