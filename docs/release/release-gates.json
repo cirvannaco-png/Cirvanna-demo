@@ -38,13 +38,14 @@
       "id": "REL-03",
       "name": "Managed database migrations and restore",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Database/reliability owner",
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
-        "docs/release/evidence/2026-12-07-rel03-staging-login-provisioning-preflight.md"
+        "docs/release/evidence/2026-12-07-rel03-staging-login-provisioning-preflight.md",
+        "docs/release/evidence/2026-12-07-rel03-staging-schema-parity-promotion.md"
       ],
       "verified_commit": null
     },
@@ -284,13 +285,13 @@
     "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 19,
+    "blocked_count": 18,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 3,
-      "blocked": 19
+      "in_progress": 4,
+      "blocked": 18
     },
-    "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
+    "gate_movement": "REL-03 promoted to in_progress based on fresh read-only provider confirmation that the isolated restored staging branch is ready and schema-identical to the current default branch across all 11 application databases. Prior exact row-count/constraint evidence remains cited as prior evidence, not rerun. REL-03 acceptance remains unverified pending current row/data invariants, shared identity-learning migration, runtime credential/immutability tests, encrypted restore and independent database/reliability approval.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -511,8 +512,8 @@
       "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 19,
-      "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
+      "blocked_count": 18,
+      "gate_movement": "REL-03 promoted to in_progress based on fresh read-only provider confirmation that the isolated restored staging branch is ready and schema-identical to the current default branch across all 11 application databases. Prior exact row-count/constraint evidence remains cited as prior evidence, not rerun. REL-03 acceptance remains unverified pending current row/data invariants, shared identity-learning migration, runtime credential/immutability tests, encrypted restore and independent database/reliability approval.",
       "pull_requests": [
         {
           "number": 365,
