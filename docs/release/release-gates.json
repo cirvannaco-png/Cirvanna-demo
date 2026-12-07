@@ -281,17 +281,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T18:45:00Z",
-    "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+    "observed_at": "2026-12-07T19:44:30.333Z",
+    "canonical_main_sha": "04ff87c2782f4831e4029fc419f09f0d99d85a42",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 18,
+    "blocked_count": 19,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 4,
-      "blocked": 18
+      "in_progress": 3,
+      "blocked": 19
     },
-    "gate_movement": "REL-03 promoted to in_progress based on fresh read-only provider confirmation that the isolated restored staging branch is ready and schema-identical to the current default branch across all 11 application databases. Prior exact row-count/constraint evidence remains cited as prior evidence, not rerun. REL-03 acceptance remains unverified pending current row/data invariants, shared identity-learning migration, runtime credential/immutability tests, encrypted restore and independent database/reliability approval.",
+    "gate_movement": "Canonical main at 04ff87c2782f4831e4029fc419f09f0d99d85a42 has REL-02, REL-04 and REL-14 in_progress; REL-01 passed; 19 gates remain blocked. PR #429 proposes REL-03 in_progress on its unmerged branch only. Fresh source/restore verification found exact row-count parity across 82 tables and matching Catalog/CIL/Commerce migration revisions; audit runtime privilege and provider recovery acceptance remain outstanding.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -508,12 +508,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T18:45:00Z",
-      "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+      "observed_at": "2026-12-07T19:44:30.333Z",
+      "canonical_main_sha": "04ff87c2782f4831e4029fc419f09f0d99d85a42",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 18,
-      "gate_movement": "REL-03 promoted to in_progress based on fresh read-only provider confirmation that the isolated restored staging branch is ready and schema-identical to the current default branch across all 11 application databases. Prior exact row-count/constraint evidence remains cited as prior evidence, not rerun. REL-03 acceptance remains unverified pending current row/data invariants, shared identity-learning migration, runtime credential/immutability tests, encrypted restore and independent database/reliability approval.",
+      "blocked_count": 19,
+      "gate_movement": "Canonical main at 04ff87c2782f4831e4029fc419f09f0d99d85a42 has REL-02, REL-04 and REL-14 in_progress; REL-01 passed; 19 gates remain blocked. PR #429 proposes REL-03 in_progress on its unmerged branch only. Fresh source/restore verification found exact row-count parity across 82 tables and matching Catalog/CIL/Commerce migration revisions; audit runtime privilege and provider recovery acceptance remain outstanding.",
       "pull_requests": [
         {
           "number": 365,
@@ -652,20 +652,32 @@
           "pr": 425,
           "head_sha": "c2e22cafa9ba68fbb38a354ec9c32b07a874f4bf",
           "state": "open",
-          "exact_head_workflows": "5/5 exact-head workflows successful; no independent review; provider/browser E2E outstanding",
+          "base_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+          "exact_head_workflows": "5/5 successful",
           "independent_review": false,
-          "decision": "REL-04 implementation promoted to in_progress only; acceptance remains unverified"
+          "decision": "hold; stale base, GitHub reports not mergeable; provider-issued browser E2E outstanding"
         },
         {
           "pr": 426,
-          "head_sha": "b3ef3dbe298ac6d809bfe74a3100a0d89c31814e",
+          "head_sha": "b202cb1747663aa1df6b896aa4b55a70b0b889c6",
           "state": "open",
-          "exact_head_workflows": "5/5 exact-head workflows successful; Codex review failed with unresolved findings; provider deletion propagation outstanding",
+          "base_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
+          "exact_head_workflows": "no runs or statuses on exact current head",
           "independent_review": false,
-          "decision": "REL-14 implementation promoted to in_progress only; acceptance remains unverified"
+          "decision": "hold; exact-head workflow matrix and provider deletion propagation outstanding"
+        },
+        {
+          "pr": 429,
+          "head_sha": "a547e53e8a9a827cb1fb6ae9d081d0dc5b9c6653",
+          "state": "open",
+          "base_sha": "04ff87c2782f4831e4029fc419f09f0d99d85a42",
+          "compare": "3 ahead / 0 behind main",
+          "exact_head_workflows": "none; documentation-only diff",
+          "independent_review": false,
+          "decision": "REL-03 promotion candidate; fresh 82-table row-count parity and migration revisions recorded; audit-probe TRUNCATE privilege and runtime mutation rejection remain unresolved"
         }
       ],
-      "release_boundary": "REL-01 passed; REL-02, REL-04 and REL-14 in progress; 19 of 23 required gates remain blocked. Production release remains blocked."
+      "release_boundary": "REL-01 passed; REL-02, REL-04 and REL-14 in_progress on main; REL-03 remains a PR-only promotion candidate; 19 gates blocked. Production release remains blocked."
     }
   }
 }
