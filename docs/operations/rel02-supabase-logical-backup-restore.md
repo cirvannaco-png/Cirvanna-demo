@@ -51,7 +51,20 @@ psql "$SUPABASE_RESTORE_DB_URL" \
   --file migration-history-data.sql
 ```
 
-The target must be empty enough for the role and schema definitions to apply without conflicts. Review and apply the project's required default-privilege restrictions before exposing the restored project. Do not expose the restore target publicly until role grants, RLS, schema ownership, and application invariants have been verified.
+The target must be empty enough for the role and schema definitions to apply without conflicts.
+
+Before restoring the schema, remove Supabase's target-project default grants for the API roles. This prevents new objects from inheriting broader access than the source dump intended:
+
+```sh
+psql "$SUPABASE_RESTORE_DB_URL" \
+  --set ON_ERROR_STOP=1 \
+  --single-transaction \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated" \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated" \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated"
+```
+
+Run this on the fresh Supabase target, where the `anon` and `authenticated` roles already exist. Apply equivalent, explicitly reviewed default-privilege restrictions for any other exposed schemas used by the application. The restore is not complete until grants, RLS, schema ownership, and application invariants have been inspected. Do not expose the restore target publicly before those checks pass.
 
 ## Post-restore verification
 
