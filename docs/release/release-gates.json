@@ -121,7 +121,8 @@
       "owner_role": "Service operations owner",
       "acceptance": "Dashboards, logs, latency/error alerts, on-call/contact ownership, support/refund/returns, fulfilment/shipping/tax procedures, incident response, backup schedule, rollback plan, timeout/dependency failure exercises, and incident/rollback drill are approved. Central metrics, structured logs and traces are collected privately for every production service; named alert routes are tested; service owners/on-call and incident commander are assigned; payment, provider, privacy and database recovery runbooks are exercised; RPO/RTO and restore evidence are recorded. The exercised rollback must be recorded in a rollback evidence record tied to exact candidate/rollback commit SHAs and per-service immutable image digests; it includes traffic-switch, schema compatibility, database strategy/backup/recovery, post-rollback critical-path, measured RTO/RPO, data-loss/reconciliation, named operator and independent-approver evidence. A runbook or unexecuted template is not evidence.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
+        "docs/release/evidence/2026-12-07-rel10-free-tier-recovery-branch-verification.md"
       ],
       "verified_commit": null
     },
