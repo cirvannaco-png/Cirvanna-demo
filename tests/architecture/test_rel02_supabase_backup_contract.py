@@ -84,6 +84,7 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
         self.assertIn("SELECT count(*) FROM supabase_migrations.schema_migrations", workflow)
         self.assertIn("SELECT count(*) FROM pg_roles", workflow)
         self.assertIn("SET session_replication_role = replica", workflow)
+        self.assertNotIn('-c "CREATE ROLE cirvanna_restore_smoke NOLOGIN;"', workflow)
 
         runbook = (ROOT / "docs" / "operations" / "rel02-supabase-logical-backup-restore.md").read_text(
             encoding="utf-8"
