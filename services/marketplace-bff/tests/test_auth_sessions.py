@@ -93,7 +93,7 @@ def test_jwt_verifier_accepts_only_valid_supabase_es256_claims(monkeypatch):
             "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4",
             "iat": now,
             "exp": now + 300,
-            "app_role": "customer",
+            "app_metadata": {"app_role": "customer"},
         },
         private_key,
         algorithm="ES256",
@@ -353,6 +353,28 @@ def test_api_session_refresh_marks_cookie_for_sliding_expiry(monkeypatch):
     assert request.state.auth_session_refresh_max_age == 86400
 
 
+
+def test_trusted_application_role_ignores_user_metadata_and_unscoped_claims():
+    claims = {
+        "app_role": "admin",
+        "user_metadata": {"app_role": "admin"},
+        "app_metadata": {"app_role": "merchant"},
+    }
+    assert auth_sessions._trusted_app_role(claims) == "merchant"
+
+
+def test_trusted_application_role_defaults_to_customer_without_server_metadata():
+    claims = {"app_role": "admin", "user_metadata": {"app_role": "admin"}}
+    assert auth_sessions._trusted_app_role(claims) == "customer"
+
+
+def test_trusted_application_role_rejects_malformed_app_metadata():
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._trusted_app_role({"app_metadata": ["admin"], "app_role": "admin"})
+    assert exc.value.status_code == 403
+    assert exc.value.detail["code"] == "AUTH_APP_METADATA_INVALID"
+
+
 def test_jwks_client_is_recreated_when_configured_issuer_changes(monkeypatch):
     from types import SimpleNamespace
 
@@ -418,7 +440,7 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
     private_key = ec.generate_private_key(ec.SECP256R1())
     now = int(time.time())
     token = jwt.encode(
-        {"iss": "https://project.supabase.co/auth/v1", "aud": "authenticated", "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4", "iat": now, "exp": now + 300, "app_role": "superuser"},
+        {"iss": "https://project.supabase.co/auth/v1", "aud": "authenticated", "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4", "iat": now, "exp": now + 300, "app_metadata": {"app_role": "superuser"}},
         private_key, algorithm="ES256", headers={"kid": "role-test-key"},
     )
     class FakeJwks:
