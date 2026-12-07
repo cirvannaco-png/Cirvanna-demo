@@ -25,7 +25,12 @@ def validate_database_url(value: str) -> None:
     if parsed.scheme not in {"postgres", "postgresql"} or not parsed.hostname:
         raise ValueError("database connection URL must be a PostgreSQL URI with a host")
 
-    ssl_modes = query.get("sslmode", [])
+    ssl_modes = [
+        mode
+        for key, values in query.items()
+        if key.lower() == "sslmode"
+        for mode in values
+    ]
     if len(ssl_modes) > 1:
         raise ValueError("database connection URL must not contain duplicate sslmode parameters")
     if ssl_modes and ssl_modes[0].lower() not in _ALLOWED_TLS_MODES:
