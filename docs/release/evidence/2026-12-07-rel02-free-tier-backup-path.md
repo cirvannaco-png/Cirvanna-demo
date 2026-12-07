@@ -82,3 +82,15 @@ A plain PostgreSQL container smoke test is not equivalent to a Supabase restore:
 4. Measure repeated backup age and restoration duration. If the 15-minute RPO or one-hour RTO is missed, record the actual result and do not claim the target.
 5. Confirm the account-wide R2 usage remains below its free allowance and test owner notification on a failed backup.
 6. Revisit the REL-02 approved infrastructure baseline and release-gate acceptance with the repository owner before changing any paid-plan requirement to a Free-tier design.
+
+
+## Merged implementation and CI evidence
+
+- PR #414 merged to main as `d7a26ceb904161be43d2fb81a26c1a9640fa8284`.
+- The PR was based on main commit `a4fc011ead1655a4e3126bef2d5d6da405b41766`; main advanced independently with REL-10 evidence while the PR was open. The PR remained mergeable/clean, changed only the two REL-02 files, and merged without force-push or branch deletion.
+- PR-head Architecture Validation run `47759617072` passed, including source ownership, import-boundary, deployment inventory, rollback evidence, release-gate registry, architecture tests, Intelligence Layer contract tests, and secret scanning.
+- PR-head isolated PostgreSQL dump/encryption/decryption/restore harness run `47759617140` passed. It verified restored test rows and the unique constraint in a separate disposable database. This is a generic PostgreSQL harness, not a Supabase managed-project restore.
+- Exact-main Architecture Validation run `47759747059` passed on merge commit `d7a26ceb904161be43d2fb81a26c1a9640fa8284`.
+- The scheduled/manual provider job is guarded by repository variable `CIRVANNA_BACKUP_ENABLED=true`; the change does not enable it. Cloudflare R2 account/bucket/token, the six repository secrets, and the activation variable have not been configured or verified in this workstream.
+- No Supabase or Render billing, database, schema, role, credential, or deployment mutation occurred. No paid resources were provisioned. The 15-minute RPO and one-hour RTO remain targets, not measured service levels.
+- REL-02 remains `in_progress`; this implementation does not satisfy the existing paid-plan/budget acceptance until the repository owner explicitly approves a revised no-cost baseline and the provider setup is verified.
