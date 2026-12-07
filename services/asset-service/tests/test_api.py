@@ -20,6 +20,7 @@ class FakeObjectStore:
         self.objects = {}
         self.private_controls_valid = True
         self.versioning_status = None
+        self.fail_delete = False
 
     def put_object(self, *, Bucket, Key, Body, ContentType, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
@@ -30,6 +31,9 @@ class FakeObjectStore:
         return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
 
     def delete_object(self, *, Bucket, Key):
+        if self.fail_delete:
+            from botocore.exceptions import ClientError
+            raise ClientError({"Error": {"Code": "AccessDenied", "Message": "denied"}}, "DeleteObject")
         self.objects.pop((Bucket, Key), None)
 
     def head_bucket(self, *, Bucket):
@@ -886,3 +890,67 @@ def test_flat_lay_garment_asset_purposes_are_private_source_assets(client, purpo
     assert body["asset_role"] == "source"
     assert body["publication_scope"] == "private_only"
     assert body["publication_state"] == "private_only"
+
+
+
+def test_single_asset_delete_tombstones_before_provider_failure_and_retry_purges(client):
+    response, store = client
+    asset_id = upload(response).json()["asset_id"]
+    store.fail_delete = True
+
+    failed = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+    )
+    assert failed.status_code == 503
+    assert failed.json()["detail"]["code"] == "ASSET_OBJECT_DELETE_PENDING"
+    assert len(store.objects) == 1
+
+    # A provider failure must not leave a deleted asset readable.
+    denied = response.get(
+        f"/internal/v1/assets/{asset_id}/content",
+        headers=auth(),
+        params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-001"},
+    )
+    assert denied.status_code == 404
+
+    store.fail_delete = False
+    retried = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+    )
+    assert retried.status_code == 204
+    assert store.objects == {}
+
+
+def test_parent_delete_tombstones_all_assets_before_provider_failure_and_retry(client):
+    response, store = client
+    first = upload(response).json()["asset_id"]
+    second = upload(response, purpose="try_on_output").json()["asset_id"]
+    store.fail_delete = True
+
+    failed = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert failed.status_code == 503
+    assert failed.json()["detail"]["code"] == "ASSET_PARENT_DELETE_INCOMPLETE"
+
+    for asset_id, purpose in ((first, "twin_source_image"), (second, "try_on_output")):
+        denied = response.get(
+            f"/internal/v1/assets/{asset_id}/content",
+            headers=auth(),
+            params={"subject_id": "subject-001", "purpose": purpose, "parent_id": "twin-001"},
+        )
+        assert denied.status_code == 404
+
+    store.fail_delete = False
+    retried = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert retried.status_code == 200
+    assert retried.json()["deleted_count"] == 2
+    assert store.objects == {}
