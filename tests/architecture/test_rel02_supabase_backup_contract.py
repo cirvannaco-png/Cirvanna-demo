@@ -81,6 +81,7 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
         self.assertNotIn("database_size_bytes=", workflow)
         self.assertIn("SELECT count(*) FROM supabase_migrations.schema_migrations", workflow)
         self.assertIn("SELECT count(*) FROM pg_roles", workflow)
+        self.assertIn("SET session_replication_role = replica", workflow)
         self.assertLess(
             workflow.index("age -r \"$BACKUP_AGE_RECIPIENT\""),
             workflow.index('aws s3 cp "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age"'),
