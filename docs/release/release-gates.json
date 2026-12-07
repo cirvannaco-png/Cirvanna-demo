@@ -269,8 +269,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T05:25:00Z",
-    "canonical_main_sha": "aa806951f7abd7551abe74925d3913eff3e7d3a9",
+    "observed_at": "2026-12-07T05:46:53Z",
+    "canonical_main_sha": "d82ac5ca23b681ce00b65f5515a35795701e25c3",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -279,7 +279,7 @@
       "in_progress": 1,
       "blocked": 21
     },
-    "gate_movement": "REL-01 passed. REL-02 remains in_progress: owner/recovery policy is recorded; PR #404's paid Render target config is merged; the Render provider plan returned need_payment_info and Supabase organization remains Free, so neither paid target is applied.",
+    "gate_movement": "REL-01 remains passed; REL-02 remains in_progress pending approved paid provider activation. REL-03 remains blocked. PR #409 merged as d82ac5ca23b681ce00b65f5515a35795701e25c3 after exact-head Architecture, PostgreSQL 17 provisioning contracts and Privacy Governance workflows passed. The merge adds the guarded NOLOGIN-first staging provisioning procedure, tests, operator runbook and live preflight evidence only. No LOGIN credentials were created, no deletion was run, and no service was deployed or connected. The branch inventory subreport remains at its prior audit timestamp and has not been refreshed by this ledger update.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -466,7 +466,8 @@
       "Render Blueprint exs-dc3hqlhksfps73a4kg50 planning against render.rel02.yaml failed with need_payment_info. The existing catalog service was re-read unchanged (Free plan, old integration branch, auto-deploy off); no sync or deployment occurred. Blueprint settings were restored to the original render.yaml/integration branch. The resulting original Blueprint plan proposed a separate Intelligence service and required CIL_DATABASE_URL; that unrelated creation was not approved.",
       "Supabase organization jxqdiqnuqougxgfpmzee remains on Free. Supabase's official plan-change flow is organization Billing settings; the connected Supabase controls expose no subscription-upgrade/payment-method operation. The approved Pro/Small/7-day-PITR target remains unapplied.",
       "REL-02 remains in progress pending workspace payment information and application/verification of the approved Render Starter and Supabase Pro/compute/PITR configuration. No Midas resource was used; no database, secret, or application deployment mutation occurred.",
-      "PR #406 merged to main as aa806951f7abd7551abe74925d3913eff3e7d3a9. Exact-main Architecture Validation run 47756073566 passed. This snapshot refresh records the exact merge commit; it does not change REL-02 from in_progress."
+      "PR #406 merged to main as aa806951f7abd7551abe74925d3913eff3e7d3a9. Exact-main Architecture Validation run 47756073566 passed. This snapshot refresh records the exact merge commit; it does not change REL-02 from in_progress.",
+      "PR #409 merged to main as d82ac5ca23b681ce00b65f5515a35795701e25c3. Exact-head CI passed: Architecture run 47758702647, PostgreSQL 17 provisioning contracts run 47758702731, Privacy Governance run 47758702657. This merges guarded staging-only provisioning code and preflight evidence; it does not provision credentials, execute deletion, deploy workers or pass REL-03. Independent review count remains zero. Branch inventory counts remain from the prior audit and were not refreshed in this snapshot update."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -474,12 +475,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T05:25:00Z",
-      "canonical_main_sha": "aa806951f7abd7551abe74925d3913eff3e7d3a9",
+      "observed_at": "2026-12-07T05:46:53Z",
+      "canonical_main_sha": "d82ac5ca23b681ce00b65f5515a35795701e25c3",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
-      "gate_movement": "REL-01 passed. REL-02 remains in_progress: owner/recovery policy is recorded; PR #404's paid Render target config is merged; the Render provider plan returned need_payment_info and Supabase organization remains Free, so neither paid target is applied.",
+      "gate_movement": "REL-01 remains passed; REL-02 remains in_progress pending approved paid provider activation. REL-03 remains blocked. PR #409 merged as d82ac5ca23b681ce00b65f5515a35795701e25c3 after exact-head Architecture, PostgreSQL 17 provisioning contracts and Privacy Governance workflows passed. The merge adds the guarded NOLOGIN-first staging provisioning procedure, tests, operator runbook and live preflight evidence only. No LOGIN credentials were created, no deletion was run, and no service was deployed or connected. The branch inventory subreport remains at its prior audit timestamp and has not been refreshed by this ledger update.",
       "pull_requests": [
         {
           "number": 365,
@@ -581,6 +582,16 @@
           "changed_paths": 2,
           "exact_head_workflows": "Architecture 1/1 successful; run 47756025412; exact-main Architecture Validation run 47756073566 successful",
           "decision": "REL-02 provider blocker evidence and exact-main ledger refresh; gate remains in_progress pending paid provider activation"
+        },
+        {
+          "number": 409,
+          "head_sha": "9f4de3f7213463ed028b1ba2eb5e5627d35c2964",
+          "state": "merged",
+          "merge_commit": "d82ac5ca23b681ce00b65f5515a35795701e25c3",
+          "changed_paths": 7,
+          "exact_head_workflows": "3/3 successful: Architecture 47758702647; PostgreSQL 17 provisioning contracts 47758702731; Privacy Governance 47758702657",
+          "independent_review": false,
+          "decision": "REL-03 remains blocked; guarded operator tooling and preflight evidence merged, but staging credentials, deployed runtime connections, authenticated deletion, and application recovery are unverified"
         }
       ],
       "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
