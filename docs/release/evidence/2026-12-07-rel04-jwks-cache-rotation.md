@@ -13,15 +13,15 @@ The readiness check already fails closed when its private session database, encr
 
 ## Change in this session
 - services/marketplace-bff/app/auth_sessions.py: bind the cached PyJWKClient instance to the exact configured JWKS URL. If the configured Supabase project/JWKS URL changes during a rolling configuration rotation, the verifier now constructs a new key client rather than reusing a client tied to the prior project.
-- services/marketplace-bff/tests/test_auth_sessions.py: add a regression test proving the key client is recreated when the configured issuer/JWKS URL changes.
+- services/marketplace-bff/tests/test_auth_sessions.py: add a regression test proving the key client is recreated when the configured issuer/JWKS URL changes, plus negative JWT tests for wrong audience (401) and an untrusted application role (403).
 
 Candidate branch: fix/rel04-jwks-client-binding-2026-12-07
 Implementation commit: 22345871fde9738987c3f243c178312746207df8
 Regression-test commit: a96807e36f6b99081cbacc5378a320ba82be36f0
 
 ## Verification boundary
-- GitHub compare against current main: 2 commits ahead / 0 behind; 2 changed paths.
-- Hosted PR CI: pending until the focused PR is opened; no local test result is claimed.
+- The code-only change initially compared 2 commits ahead / 0 behind. The complete PR #425 currently compares 6 commits ahead / 0 behind main across 5 paths.
+- Prior exact PR head 25c22acb22724426aacbecb38378eff08feb534f passed Marketplace BFF checks (206 tests), Architecture validation, Privacy Governance and Appearance look-session checks; container image build was still in progress at the last observation. A second JWT negative-test increment is now on head 41a8170a28c43e1c67215db2ab5391676eadcfcd; its exact-head CI must be rechecked.
 - Live Supabase project inspection: cirvanna-staging, opmfudcofezmatqqsfho, eu-central-1, ACTIVE_HEALTHY, PostgreSQL 17.12.
 - The available Supabase project metadata does not expose Auth provider secrets or configured Google/Apple/Azure provider state. The BFF runtime is not deployed in the inspected Render workspace; only the existing catalog service is present.
 - No real provider-issued browser login, refresh, logout, expiry, signing-key rotation, wrong-issuer/audience, or role-isolation E2E was executed.
