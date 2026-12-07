@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/bin"
+
+cat > "$tmp/bin/curl" <<'CURL'
+#!/usr/bin/env bash
+set -Eeuo pipefail
+method="GET"
+url=""
+output=""
+data=""
+while (($#)); do
+  case "$1" in
+    --request) method="$2"; shift 2 ;;
+    --output) output="$2"; shift 2 ;;
+    --data) data="$2"; shift 2 ;;
+    --write-out) shift 2 ;;
+    --header|--connect-timeout|--max-time) shift 2 ;;
+    --silent|--show-error|--url) shift ;;
+    http*) url="$1"; shift ;;
+    *) shift ;;
+  esac
+done
+printf '%s %s\n' "$method" "$url" >> "$CURL_MARKER"
+if [[ "$method" == "GET" && "$url" == */branches ]]; then
+  if [[ "${PITR_EXISTING:-false}" == "true" ]]; then
+    jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \
+      '{branches:[{id:"br-main",name:"main"},{id:"br-test-pitr",name:$name,parent_timestamp:$timestamp}]} ' > "$output"
+  else
+    jq -cn --argjson count "${PITR_BRANCH_COUNT:-6}" \
+      '{branches:[range(0;$count)|{id:("br-existing-"+tostring),name:("existing-"+tostring)}]}' > "$output"
+  fi
+  printf '200'
+elif [[ "$method" == "POST" ]]; then
+  printf '%s' "$data" > "$PITR_PAYLOAD_FILE"
+  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \
+    '{branch:{id:"br-test-pitr",name:$name,parent_timestamp:$timestamp}}' > "$output"
+  printf '201'
+elif [[ "$method" == "GET" && "$url" == */branches/* ]]; then
+  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" --arg created "$PITR_CREATED_AT" \
+    '{branch:{id:"br-test-pitr",name:$name,current_state:"ready",parent_id:"br-main",parent_timestamp:$timestamp,parent_lsn:"0/5A3F348",created_at:$created}}' > "$output"
+  printf '200'
+else
+  echo "Unexpected mock curl request: $method $url" >&2
+  exit 1
+fi
+CURL
+chmod +x "$tmp/bin/curl"
+cat > "$tmp/bin/sleep" <<'SLEEP'
+#!/usr/bin/env bash
+exit 0
+SLEEP
+chmod +x "$tmp/bin/sleep"
+
+now="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+target="$(date -u -d '5 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
+old="$(date -u -d '7 hours ago' '+%Y-%m-%dT%H:%M:%SZ')"
+branch_name="cirvanna-rel10-pitr-123"
+common_env=(
+  "PATH=$tmp/bin:$PATH"
+  "CURL_MARKER=$tmp/curl-called"
+  "PITR_PAYLOAD_FILE=$tmp/payload.json"
+  "PITR_BRANCH_NAME=$branch_name"
+  "PITR_EXPECTED_TIMESTAMP=$target"
+  "PITR_CREATED_AT=$now"
+  "NEON_API_KEY=unit-test-only"
+  "NEON_PROJECT_ID=twilight-leaf-50209271"
+  "NEON_BRANCH_ID=br-main"
+  "GITHUB_RUN_ID=123"
+  "REL10_PITR_TIMESTAMP=$target"
+)
+
+# Missing credentials must fail before any provider traffic.
+if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-secret-called" \
+  "NEON_PROJECT_ID=twilight-leaf-50209271" "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" \
+  bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/missing.log" 2>&1; then
+  echo "Expected missing API key to fail closed" >&2; exit 1
+fi
+[[ ! -e "$tmp/missing-secret-called" ]] || { echo "Provider traffic occurred without API key" >&2; exit 1; }
+
+# A historical PITR branch is created with no endpoint and verified at ready state.
+env "${common_env[@]}" bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/create.log"
+grep -q "id=br-test-pitr" "$tmp/create.log"
+grep -q "compute_endpoint=none" "$tmp/create.log"
+jq -e '.branch.parent_id == "br-main" and .branch.parent_timestamp == env.PITR_EXPECTED_TIMESTAMP and (has("endpoints") | not)' "$tmp/payload.json" >/dev/null
+[[ "$(grep -c '^POST ' "$tmp/curl-called")" == "1" ]]
+[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "2" ]]
+
+# A retry reuses the same run-scoped branch and does not issue another POST.
+: > "$tmp/curl-called"
+env "${common_env[@]}" PITR_EXISTING=true bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/reuse.log"
+grep -q "id=br-test-pitr" "$tmp/reuse.log"
+[[ "$(grep -c '^POST ' "$tmp/curl-called" || true)" == "0" ]]
+
+# The Free plan's ten-branch cap is enforced before creation.
+: > "$tmp/curl-called"
+if env "${common_env[@]}" PITR_BRANCH_COUNT=10 bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/limit.log" 2>&1; then
+  echo "Expected branch quota to fail closed" >&2; exit 1
+fi
+grep -q "branch limit reached" "$tmp/limit.log"
+[[ "$(grep -c '^POST ' "$tmp/curl-called" || true)" == "0" ]]
+
+# A timestamp outside the six-hour history window is rejected before provider traffic.
+: > "$tmp/curl-called"
+if env "${common_env[@]}" REL10_PITR_TIMESTAMP="$old" bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/old.log" 2>&1; then
+  echo "Expected stale PITR timestamp to fail closed" >&2; exit 1
+fi
+grep -q "outside the Neon Free six-hour history window" "$tmp/old.log"
+[[ ! -s "$tmp/curl-called" ]] || { echo "Provider traffic occurred for stale PITR timestamp" >&2; exit 1; }
+
+echo "PASS: missing API credentials fail closed before provider traffic"
+echo "PASS: historical branch uses parent_timestamp and creates no compute endpoint"
+echo "PASS: ready branch is verified against the exact source and six-hour history window"
+echo "PASS: retries reuse the same run-scoped branch"
+echo "PASS: Free-plan branch quota is enforced before creation"
+echo "PASS: timestamps outside the Free history window fail closed"
