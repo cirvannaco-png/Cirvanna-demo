@@ -52,10 +52,12 @@
       "id": "REL-04",
       "name": "Real OIDC identity and browser session lifecycle",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Identity/security owner",
       "acceptance": "A real provider is configured for exact issuer/audience/JWKS and trusted role claims. Browser login, refresh, logout, expiry, key rotation, wrong issuer/audience and role isolation pass with provider-issued tokens. No shopper-pasted JWT flow.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-07-rel-04-in-progress-promotion.md"
+      ],
       "verified_commit": null
     },
     {
@@ -169,11 +171,12 @@
       "id": "REL-14",
       "name": "Click It privacy, rights and child safeguards",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Security / privacy owner",
       "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md"
+        "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
+        "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md"
       ],
       "verified_commit": null
     },
@@ -277,17 +280,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T05:56:52Z",
-    "canonical_main_sha": "ae5bea4629f74357324285264c2944ccbeafbbab",
+    "observed_at": "2026-12-07T18:45:00Z",
+    "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 21,
+    "blocked_count": 19,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 1,
-      "blocked": 21
+      "in_progress": 3,
+      "blocked": 19
     },
-    "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; PR #415 linked the implementation evidence in the canonical ledger. Exact-main Architecture Validation passed on ae5bea4629f74357324285264c2944ccbeafbbab. Live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
+    "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -504,12 +507,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T05:56:52Z",
-      "canonical_main_sha": "ae5bea4629f74357324285264c2944ccbeafbbab",
+      "observed_at": "2026-12-07T18:45:00Z",
+      "canonical_main_sha": "57069471b1cc4992446bd91f5568cae5b3af6af1",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 21,
-      "gate_movement": "REL-01 remains passed; REL-02 remains in_progress. PR #414 merged the encrypted Free-tier R2 backup implementation and CI restore harness; PR #415 linked the implementation evidence in the canonical ledger. Exact-main Architecture Validation passed on ae5bea4629f74357324285264c2944ccbeafbbab. Live R2 provider setup, a Supabase-compatible restore, measured RPO/RTO and owner approval of a revised no-cost baseline remain outstanding. REL-03 remains blocked.",
+      "blocked_count": 19,
+      "gate_movement": "REL-04 and REL-14 promoted from blocked to in_progress on the strength of focused implementation candidates and successful exact-head CI. Neither gate passed: provider-issued authentication/browser lifecycle and full privacy deletion/independent review remain outstanding. REL-02 remains in_progress; 19 other gates remain blocked.",
       "pull_requests": [
         {
           "number": 365,
@@ -643,9 +646,25 @@
           "exact_main_workflow": "Architecture Validation 47759986059 successful",
           "independent_review": false,
           "decision": "REL-02 evidence/ledger refreshed; gate remains in_progress pending provider setup and owner approval"
+        },
+        {
+          "pr": 425,
+          "head_sha": "c2e22cafa9ba68fbb38a354ec9c32b07a874f4bf",
+          "state": "open",
+          "exact_head_workflows": "5/5 exact-head workflows successful; no independent review; provider/browser E2E outstanding",
+          "independent_review": false,
+          "decision": "REL-04 implementation promoted to in_progress only; acceptance remains unverified"
+        },
+        {
+          "pr": 426,
+          "head_sha": "b3ef3dbe298ac6d809bfe74a3100a0d89c31814e",
+          "state": "open",
+          "exact_head_workflows": "5/5 exact-head workflows successful; Codex review failed with unresolved findings; provider deletion propagation outstanding",
+          "independent_review": false,
+          "decision": "REL-14 implementation promoted to in_progress only; acceptance remains unverified"
         }
       ],
-      "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
+      "release_boundary": "REL-01 passed; REL-02, REL-04 and REL-14 in progress; 19 of 23 required gates remain blocked. Production release remains blocked."
     }
   }
 }
