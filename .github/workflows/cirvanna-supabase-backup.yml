@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Validate required backup configuration
         env:
           SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
@@ -40,6 +43,9 @@ jobs:
             https://*.r2.cloudflarestorage.com) ;;
             *) echo "::error::CIRVANNA_R2_ENDPOINT must be the account R2 S3 endpoint"; exit 1 ;;
           esac
+          # A libpq URI parameter overrides PGSSLMODE. Reject downgrade-capable
+          # URI values before pg_dump; the container also sets PGSSLMODE=require.
+          python3 scripts/ops/validate_supabase_backup_url.py
 
       - name: Install backup utilities
         run: |
@@ -81,7 +87,7 @@ jobs:
           commit=$GITHUB_SHA
           workflow_run_id=$GITHUB_RUN_ID
           database_engine=postgresql-17
-          database_size_bytes=$(stat -c%s "$BACKUP_DIR/database.dump")
+          dump_size_bytes=$(stat -c%s "$BACKUP_DIR/database.dump")
           format=pg_dump-custom-encrypted-with-age
           scope=database-only
           EOF
