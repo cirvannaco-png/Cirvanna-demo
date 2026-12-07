@@ -270,7 +270,7 @@
   ],
   "execution_snapshot": {
     "observed_at": "2026-12-07T05:46:53Z",
-    "canonical_main_sha": "d82ac5ca23b681ce00b65f5515a35795701e25c3",
+    "canonical_main_sha": "3470e9253272ce1305997261bca34bc7959da3e4",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -315,9 +315,9 @@
       }
     ],
     "branch_reconciliation": {
-      "remote_branches": 374,
-      "total_pull_requests": 349,
-      "open_pull_requests": 4,
+      "remote_branches": 399,
+      "total_pull_requests": 374,
+      "open_pull_requests": 10,
       "pending_dispositions": 122,
       "pending_branches_with_exact_commit_sha_sets": 26,
       "pending_branches_remaining_for_sha_enumeration": 96,
@@ -331,7 +331,10 @@
       "force_pushes": 0,
       "closed_unmerged_prs_total": 125,
       "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
+      "closed_pull_requests": 364,
+      "merged_pull_requests": 235,
+      "last_inventory_observed_on": "2026-12-07"
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -467,7 +470,8 @@
       "Supabase organization jxqdiqnuqougxgfpmzee remains on Free. Supabase's official plan-change flow is organization Billing settings; the connected Supabase controls expose no subscription-upgrade/payment-method operation. The approved Pro/Small/7-day-PITR target remains unapplied.",
       "REL-02 remains in progress pending workspace payment information and application/verification of the approved Render Starter and Supabase Pro/compute/PITR configuration. No Midas resource was used; no database, secret, or application deployment mutation occurred.",
       "PR #406 merged to main as aa806951f7abd7551abe74925d3913eff3e7d3a9. Exact-main Architecture Validation run 47756073566 passed. This snapshot refresh records the exact merge commit; it does not change REL-02 from in_progress.",
-      "PR #409 merged to main as d82ac5ca23b681ce00b65f5515a35795701e25c3. Exact-head CI passed: Architecture run 47758702647, PostgreSQL 17 provisioning contracts run 47758702731, Privacy Governance run 47758702657. This merges guarded staging-only provisioning code and preflight evidence; it does not provision credentials, execute deletion, deploy workers or pass REL-03. Independent review count remains zero. Branch inventory counts remain from the prior audit and were not refreshed in this snapshot update."
+      "PR #409 merged to main as d82ac5ca23b681ce00b65f5515a35795701e25c3. Exact-head CI passed: Architecture run 47758702647, PostgreSQL 17 provisioning contracts run 47758702731, Privacy Governance run 47758702657. This merges guarded staging-only provisioning code and preflight evidence; it does not provision credentials, execute deletion, deploy workers or pass REL-03. Independent review count remains zero. Branch inventory counts remain from the prior audit and were not refreshed in this snapshot update.",
+      "Live inventory totals refreshed 2026-12-07 from paginated GitHub API reads: 399 remote branches; 374 pull requests total (10 open, 364 closed, 235 merged). This refresh updates inventory totals only. Commit-level branch/PR disposition counts remain at the prior reconciliation checkpoint: 96 pending branch SHA sets and 103 closed-unmerged PR commit sets remain unresolved; full branch-to-main reconciliation is not complete."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -476,7 +480,7 @@
     },
     "latest_verification": {
       "observed_at": "2026-12-07T05:46:53Z",
-      "canonical_main_sha": "d82ac5ca23b681ce00b65f5515a35795701e25c3",
+      "canonical_main_sha": "3470e9253272ce1305997261bca34bc7959da3e4",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
