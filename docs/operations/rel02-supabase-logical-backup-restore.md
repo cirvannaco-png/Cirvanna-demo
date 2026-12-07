@@ -40,6 +40,15 @@ tar -xzf "$RESTORE_DIR/payload.tar.gz" -C "$RESTORE_DIR"
 cd "$RESTORE_DIR"
 sha256sum --check SHA256SUMS
 
+# Revoke Supabase's target-project default grants before restoring roles
+# or creating objects, so restored objects do not inherit broader API access.
+psql "$SUPABASE_RESTORE_DB_URL" \
+  --set ON_ERROR_STOP=1 \
+  --single-transaction \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated" \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated" \
+  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated"
+
 psql "$SUPABASE_RESTORE_DB_URL" \
   --set ON_ERROR_STOP=1 \
   --single-transaction \
@@ -51,20 +60,7 @@ psql "$SUPABASE_RESTORE_DB_URL" \
   --file migration-history-data.sql
 ```
 
-The target must be empty enough for the role and schema definitions to apply without conflicts.
-
-Before restoring the schema, remove Supabase's target-project default grants for the API roles. This prevents new objects from inheriting broader access than the source dump intended:
-
-```sh
-psql "$SUPABASE_RESTORE_DB_URL" \
-  --set ON_ERROR_STOP=1 \
-  --single-transaction \
-  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated" \
-  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated" \
-  --command "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated"
-```
-
-Run this on the fresh Supabase target, where the `anon` and `authenticated` roles already exist. Apply equivalent, explicitly reviewed default-privilege restrictions for any other exposed schemas used by the application. The restore is not complete until grants, RLS, schema ownership, and application invariants have been inspected. Do not expose the restore target publicly before those checks pass.
+Run the default-privilege revocations on the fresh Supabase target, where the `anon` and `authenticated` roles already exist. Apply equivalent, explicitly reviewed default-privilege restrictions for any other exposed schemas used by the application. The target must be empty enough for the role and schema definitions to apply without conflicts. The restore is not complete until grants, RLS, schema ownership, and application invariants have been inspected. Do not expose the restore target publicly before those checks pass.
 
 ## Post-restore verification
 
