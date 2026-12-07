@@ -11,13 +11,13 @@ SPEC.loader.exec_module(MODULE)
 
 class SupabaseBackupTlsGuardTests(unittest.TestCase):
     def test_accepts_postgres_uri_without_override_when_workflow_sets_require(self):
-        MODULE.validate_database_url("postgresql://backup:secret@pooler.example:6543/postgres")
+        MODULE.validate_database_url("postgresql://backup:dummy-password@pooler.example:6543/postgres")
 
     def test_accepts_explicit_secure_tls_modes(self):
         for mode in ("require", "verify-ca", "verify-full"):
             with self.subTest(mode=mode):
                 MODULE.validate_database_url(
-                    f"postgresql://backup:secret@pooler.example/postgres?sslmode={mode}"
+                    f"postgresql://backup:dummy-password@pooler.example/postgres?sslmode={mode}"
                 )
 
     def test_rejects_tls_downgrade_modes(self):
@@ -25,13 +25,13 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 with self.assertRaisesRegex(ValueError, "insecure TLS mode"):
                     MODULE.validate_database_url(
-                        f"postgresql://backup:secret@pooler.example/postgres?sslmode={mode}"
+                        f"postgresql://backup:dummy-password@pooler.example/postgres?sslmode={mode}"
                     )
 
     def test_rejects_duplicate_sslmode_parameters(self):
         with self.assertRaisesRegex(ValueError, "duplicate sslmode"):
             MODULE.validate_database_url(
-                "postgresql://backup:secret@pooler.example/postgres?sslmode=require&sslmode=disable"
+                "postgresql://backup:dummy-password@pooler.example/postgres?sslmode=require&sslmode=disable"
             )
 
     def test_rejects_non_postgres_or_hostless_urls(self):
