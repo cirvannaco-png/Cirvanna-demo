@@ -194,6 +194,20 @@ jobs:
           --health-timeout 5s
           --health-retries 12
     steps:
+      - name: Install pinned Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.0.0
+
+      - name: Verify Supabase CLI dump contract
+        run: |
+          set -eu
+          supabase --version
+          supabase db dump --help > "$RUNNER_TEMP/supabase-db-dump-help.txt"
+          for flag in --remote --role-only --data-only --schema --exclude; do
+            grep -q -- "$flag" "$RUNNER_TEMP/supabase-db-dump-help.txt"
+          done
+
       - name: Install age encryption utility
         run: |
           sudo apt-get update
