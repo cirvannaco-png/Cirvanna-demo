@@ -54,27 +54,27 @@ The source and recovery branches each expose the same 11 databases. Read-only qu
 
 All database operations in this verification were read-only. No application rows were inserted, updated, or deleted.
 
-## 3. Application recovery inspection — not accepted
+## 3. Application recovery inspection — mainline healthy; isolated-branch test pending
 
-The only Cirvanna Render service returned by the connected Cirvanna workspace is:
+The original Render service was found on an old integration branch. That deployment configuration was corrected through a reviewed Free-plan Blueprint update; no second service was created.
 
+Current service state:
 - Service: `cirvanna-catalog-staging-bpqz` / `srv-dc46g7ijnfac73bm8g5g`
 - Plan/region: Free / Frankfurt
-- Configured source branch: `integration/private-identity-age-evidence-2026-11-25`, not `main`
+- Source branch: `main`
 - Auto-deploy: disabled
-- Latest live deployment: `955c7d563144af2c40783992ae55d32221cc0606`, created 2026-11-26
 - Health path: `/ready`
-- Ingress allowlist: `0.0.0.0/0`
+- Latest verified live deployment: `dep-dcb4pdgjo6nc73de51jg`
+- Deployed commit: `3d6ed4d129bc8108f28a9ee6e14ea5be11156370`
+- `CATALOG_AUTO_CREATE_SCHEMA=false` was explicitly set; existing database and service tokens were preserved.
+- Render reports the deployment as `live`; internal `GET /ready` checks repeatedly returned HTTP 200.
+- GitHub Actions readiness run `47761333773` passed. Its external probe received HTTP 200 and the production-safe response `{"status":"ready","service":"catalog-service"}`.
 
-The deployment is reported as live and the service is not suspended, but the connected Render metrics query returned no datapoints for HTTP request count, HTTP latency or instance count. The event query and log query returned no records. These results do not establish a successful readiness probe or a working application-to-recovery-database connection. The service's configured database URL variable exists, but its secret value was not read or disclosed; it was not changed.
+Production mode intentionally redacts database, schema, migration and authentication diagnostics from the public readiness response. The application readiness implementation checks database connectivity, required schema, authentication configuration and migration state before returning ready; the public response does not disclose those internal details.
 
-No traffic switch, application deployment, service configuration change, database connection rebind, or rollback was performed. The connected Render controls do not expose a safe source-branch mutation for this existing service. The application recovery and rollback portions of REL-10 therefore remain unverified.
+**Important boundary:** the Render service is currently connected to the default Neon `main` database branch, not the isolated REL-10 recovery branch. The cross-connector safety boundary blocked transferring the runtime database connection string into Render. No connection string or password was exposed in chat, and no attempt was made to bypass that control. Therefore application recovery against the isolated branch is not yet proven. The safe next step is to set `CATALOG_DATABASE_URL` directly in the Render dashboard to the connection string for Neon branch `br-flat-sound-bhphf1fd`, database `cirvanna_catalog`, role `cirvanna_catalog_runtime`; do not use the owner role or paste the credential into chat. After the readiness drill, restore the value to the default branch's runtime-role connection string.
 
-## 4. Approved targets versus measured results
-
-The owner-approved REL-02 recovery policy records RPO = 15 minutes and RTO = 1 hour, with the founder/repository owner as recovery owner and the Cirvanna workspace owner contact as the alert recipient. Those values are approved objectives, not measured outcomes.
-
-The current Neon project retains a six-hour history window. No historical PITR restore was executed in this run, so neither the 15-minute RPO nor one-hour RTO has been demonstrated. No alert was delivered or acknowledged, no named incident commander/on-call operator was evidenced, and no independent approver reviewed an incident or rollback record.
+No traffic rollback, immutable image-digest rollback, production deployment, or production database mutation was performed.
 
 ## 4. Supabase identity/twin database recovery inspection — blocked by Free-plan capability
 
@@ -97,15 +97,24 @@ No Supabase branch was created because the connected branch operation can incur 
 
 The 23 migrations and RLS metadata prove current schema state only. They do not prove a backup exists, a restore works, or application/business data can be recovered. With all 16 private application tables empty, there are no live identity, consent, age-evidence, twin, or deletion records to reconcile in this staging database.
 
-## 5. Remaining REL-10 acceptance blockers
+## 5. Historical PITR workflow result
 
-1. Execute a genuine historical PITR restore from a timestamp/LSN inside the configured history window into a fresh isolated branch, then record the restore duration and observed data-loss interval.
-2. Verify application recovery on the exact approved candidate commit, connected to the isolated recovery database, with authenticated readiness and critical-path checks.
-3. Exercise a controlled traffic rollback to the last-known-good immutable image digests; record candidate/rollback SHAs, service image digests, schema compatibility, traffic-switch reference, post-rollback checks, and measured RTO/RPO.
-4. Reconcile populated Commerce payment/order/inventory and Privacy Governance consent/revocation/deletion events against authoritative provider events. Current staging rows are insufficient.
-5. Configure private central metrics, structured logs and traces for the complete service graph; test a real alert delivery and named on-call acknowledgement.
-6. Record named incident commander, service operators, and an independent approver. The repository owner is the approved recovery owner, but cannot serve as the independent approver for their own rollback evidence.
+A fail-closed historical restore workflow was merged to `main`:
+- Workflow: `.github/workflows/rel10-neon-pitr-recovery.yml`
+- It creates a child branch with `parent_timestamp` five minutes before the run, omits compute endpoints, checks the six-hour history window, enforces the ten-branch Free-plan cap, and reuses a run-scoped branch on retry.
+- The PR contract suite passed locally and the Architecture Validation run passed.
+- Post-merge workflow run `47760590823` failed before making a Neon API request because the repository Actions secret `NEON_API_KEY` is absent. The logs show the missing-secret guard exited before provider traffic.
+- Consequently, no historical PITR branch was created; Neon branch count remains six. The current-head recovery clone in section 1 is not credited as a historical restore.
+
+## 6. Updated REL-10 acceptance blockers
+
+1. Add a project-scoped Neon API key as the GitHub Actions secret `NEON_API_KEY`; rerun the fail-closed workflow and verify a historical PITR branch, parent timestamp/LSN, restore duration and six-hour-window eligibility.
+2. Configure the existing Render service's `CATALOG_DATABASE_URL` directly in Render to use the isolated Neon recovery branch and least-privilege `cirvanna_catalog_runtime` role; verify `/ready` on that branch, then restore the default-branch connection string.
+3. Exercise controlled traffic rollback to a last-known-good immutable image digest; record candidate/rollback SHAs, image digests, schema compatibility, traffic-switch reference, post-rollback checks, and measured RTO/RPO.
+4. Reconcile populated Commerce payment/order/inventory and Privacy Governance consent/revocation/deletion events against authoritative provider events. Current staging data is too sparse: only seven rows across the 82 Neon base tables, and all 16 Supabase private application tables are empty.
+5. Configure private central metrics, structured logs and traces for the complete service graph; test real alert delivery and named on-call acknowledgement.
+6. Record named incident commander, service operators and an independent approver. The repository owner is the approved recovery owner but cannot independently approve their own rollback evidence.
 7. Exercise dependency timeout/provider outage, incident containment, support/refund/returns and fulfilment escalation procedures.
-8. Establish a repeatable recovery policy that stays within the no-cost boundary. The native automatic snapshot schedule is unavailable on this Neon project; the existing REL-03 manual snapshot is not a substitute for a REL-10 schedule or a fresh REL-10 snapshot.
+8. Establish repeatable cross-provider recovery for Supabase. The current Supabase Free organization has no automatic backups, PITR or branching; a manual CLI logical dump remains possible only after an authorized database credential and durable off-site destination are configured.
 
-**Gate decision: REL-10 remains BLOCKED.** The branch-level recovery point and 82-table parity verification are useful partial evidence, but they do not satisfy historical PITR, application recovery, operational alerting, rollback exercise, populated business reconciliation, or independent approval. No acceptance criterion has been lowered.
+**Gate decision: REL-10 remains BLOCKED.** The Neon current-head recovery clone has verified schema/row-count parity, and the catalog service is live on `main` with a passing production-safe readiness probe. Neither a historical PITR restore nor application recovery against the isolated clone has been demonstrated. RPO 15 minutes and RTO 1 hour remain approved objectives, not measured results. No acceptance criterion has been lowered.
