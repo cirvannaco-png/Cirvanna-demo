@@ -950,9 +950,13 @@ def delete_parent_assets(
     # Persist the access-revoking state before attempting provider deletion.
     now = datetime.now(timezone.utc)
     for row in rows:
-        row.status = "deleted"
-        row.deleted_at = now
-        _mark_publication_revoked(row, now)
+        # Preserve the first durable deletion timestamp across retries. A legacy
+        # tombstone missing publication revocation is still repaired fail-closed.
+        if row.status != "deleted":
+            row.status = "deleted"
+            row.deleted_at = now
+        if row.publication_state != "revoked":
+            _mark_publication_revoked(row, now)
     try:
         db.commit()
     except SQLAlchemyError as exc:
