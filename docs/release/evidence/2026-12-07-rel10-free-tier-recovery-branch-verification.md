@@ -76,6 +76,27 @@ The owner-approved REL-02 recovery policy records RPO = 15 minutes and RTO = 1 h
 
 The current Neon project retains a six-hour history window. No historical PITR restore was executed in this run, so neither the 15-minute RPO nor one-hour RTO has been demonstrated. No alert was delivered or acknowledged, no named incident commander/on-call operator was evidenced, and no independent approver reviewed an incident or rollback record.
 
+## 4. Supabase identity/twin database recovery inspection — blocked by Free-plan capability
+
+The approved Supabase staging project was rechecked independently:
+
+- Organization: `jxqdiqnuqougxgfpmzee`, plan `free`
+- Project: `cirvanna-staging` / `opmfudcofezmatqqsfho`
+- Region: `eu-central-1`; status: `ACTIVE_HEALTHY`; PostgreSQL 17.12
+- Supabase development branch inventory: zero branches
+- Applied repository migrations: 23, latest `20261125170001`
+- Private application schemas: 16 tables across `auth_private`, `identity_private` and `twin_private`; all 16 have RLS enabled
+- Application-owned rows in those 16 private tables: zero
+
+The Supabase organization has no automatic daily backups, PITR, or database branching on its current Free plan. Supabase's own documentation confirms that Free projects have no automatic backups and recommends manual logical exports with the Supabase CLI; daily backups require Pro or above, while PITR is a paid add-on. References:
+- https://supabase.com/kb/faqs/platform/free-plan-backups
+- https://supabase.com/docs/guides/platform/backups
+- https://supabase.com/pricing
+
+No Supabase branch was created because the connected branch operation can incur hourly compute and other usage charges, and the user has prohibited expenses. No project restore was initiated. The connected Supabase actions do not expose a downloadable logical backup artifact or a safe restore-to-new-project operation on this Free project. A CLI `db dump` to an independently controlled off-site destination remains a possible no-plan-upgrade path, but it requires an authorized database connection credential and a durable off-site destination; neither was available through the connected actions in this run.
+
+The 23 migrations and RLS metadata prove current schema state only. They do not prove a backup exists, a restore works, or application/business data can be recovered. With all 16 private application tables empty, there are no live identity, consent, age-evidence, twin, or deletion records to reconcile in this staging database.
+
 ## 5. Remaining REL-10 acceptance blockers
 
 1. Execute a genuine historical PITR restore from a timestamp/LSN inside the configured history window into a fresh isolated branch, then record the restore duration and observed data-loss interval.
