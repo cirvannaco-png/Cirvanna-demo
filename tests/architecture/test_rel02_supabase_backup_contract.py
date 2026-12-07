@@ -35,7 +35,6 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
             )
 
     def test_rejects_percent_encoded_tls_downgrade_parameter_name(self):
-        # Query keys are URL-decoded before comparison; obfuscation must not bypass the guard.
         with self.assertRaisesRegex(ValueError, "insecure TLS mode"):
             MODULE.validate_database_url(
                 "postgresql://backup:dummy-password@pooler.example/postgres?ssl%6Dode=disable"
@@ -63,15 +62,25 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "malformed"):
             MODULE.validate_database_url("postgresql://[invalid-authority/postgres")
 
-    def test_workflow_enforces_tls_and_uses_accurate_dump_metadata(self):
+    def test_workflow_uses_supabase_filtered_split_dumps_and_restore_verification(self):
         workflow = (ROOT / ".github" / "workflows" / "cirvanna-supabase-backup.yml").read_text(
             encoding="utf-8"
         )
         self.assertIn("uses: actions/checkout@v4", workflow)
+        self.assertIn("uses: supabase/setup-cli@v3", workflow)
+        self.assertIn("version: 3.0.0", workflow)
         self.assertIn("python3 scripts/ops/validate_supabase_backup_url.py", workflow)
-        self.assertIn("--env PGSSLMODE=require", workflow)
-        self.assertIn("dump_size_bytes=", workflow)
+        self.assertIn("export PGSSLMODE=require", workflow)
+        self.assertIn("--role-only", workflow)
+        self.assertIn("--remote=\"$SUPABASE_DB_URL\"", workflow)
+        self.assertIn("--schema supabase_migrations", workflow)
+        self.assertIn("migration-history-data.sql", workflow)
+        self.assertIn("SHA256SUMS", workflow)
+        self.assertIn("scope=application-schema-data-roles-and-migration-history", workflow)
+        self.assertNotIn("pg_dump --format=custom", workflow)
         self.assertNotIn("database_size_bytes=", workflow)
+        self.assertIn("SELECT count(*) FROM supabase_migrations.schema_migrations", workflow)
+        self.assertIn("SELECT count(*) FROM pg_roles", workflow)
         self.assertLess(
             workflow.index("age -r \"$BACKUP_AGE_RECIPIENT\""),
             workflow.index('aws s3 cp "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age"'),
