@@ -28,7 +28,8 @@
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md",
         "docs/release/evidence/2026-12-06-rel02-infrastructure-ownership-audit.md",
-        "docs/release/evidence/2026-12-06-rel02-approved-recovery-policy.md"
+        "docs/release/evidence/2026-12-06-rel02-approved-recovery-policy.md",
+        "docs/release/evidence/2026-12-07-rel02-provider-plan-application.md"
       ],
       "verified_commit": null
     },
@@ -267,8 +268,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-06T20:27:13Z",
-    "canonical_main_sha": "c05406d24d2c70b1a7093f2d79da56d04702527b",
+    "observed_at": "2026-12-07T05:24:00Z",
+    "canonical_main_sha": "72ed21afe22dc43180dbcd580a24c3637205a969",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 21,
@@ -277,7 +278,7 @@
       "in_progress": 1,
       "blocked": 21
     },
-    "gate_movement": "REL-01 passed; REL-02 owner/recovery policy approved and recorded; paid-plan/provider configuration remains pending because current connected controls expose no existing-resource plan upgrade or service configuration mutation",
+    "gate_movement": "REL-01 passed. REL-02 recovery ownership/RPO/RTO/alert policy is approved and recorded. PR #404 adds the isolated Render catalog target configuration and passed Architecture CI; Render plan application is blocked by need_payment_info, while Supabase organization remains Free. No paid provider change or deployment was applied.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -436,8 +437,8 @@
       "gpu_inference": "not run",
       "managed_database_mutation": "not run",
       "production_deployment": "not run",
-      "paid_provisioning": "approved by repository owner without cost inquiry; not executed because Supabase organization upgrade and Render existing-service plan/configuration mutations are not exposed by the connected controls",
-      "supabase_staging": "read-only schema/migration/role audit only; no DDL, DML, role creation or credential changes"
+      "paid_provisioning": "owner authorization recorded; Render Blueprint planning returned need_payment_info; Supabase organization subscription upgrade is a dashboard billing action not exposed by connected controls; no paid plan changes or deployments applied",
+      "supabase_staging": "project remains ACTIVE_HEALTHY; no DDL, DML, role creation, credential changes, migrations, or backup/restore operations performed"
     },
     "main_protection": {
       "protected": false,
@@ -459,7 +460,11 @@
       "PR #398 merged to main as b1616c75773b5478d8e79cd36a2bcc06c5054d16 after repository-owner approval; exact-main Architecture Validation run 47693943581 passed, and strict source-lineage audit returned zero unreconciled differences.",
       "Repository owner approved the proposed REL-02 recovery baseline by directing execution to proceed: named recovery owner Kelson Kiiru (founder/repository owner); RPO 15 minutes; RTO 1 hour; incident alerts to the Cirvanna Render workspace owner contact cirvanna.co@gmail.com; paid target baseline Supabase Pro with 7-day PITR and Small compute plus Render Starter for the Cirvanna catalog service. No cost inquiry was made.",
       "The approved recovery objectives are targets, not demonstrated service levels. Supabase documentation states PITR is available on Pro/Team/Enterprise with at least Small compute, and describes a two-minute worst-case RPO; the current Cirvanna Supabase organization remains Free and has no demonstrated backup/restore configuration. Render's existing Cirvanna catalog service remains Free, tracks an old integration branch, and has auto-deploy disabled. The current connected controls expose no existing-resource plan-upgrade or service-configuration mutation, so no paid upgrade or deployment is claimed.",
-      "PR #401 merged to main as c05406d24d2c70b1a7093f2d79da56d04702527b; exact-main Architecture Validation run 47697725459 passed. The ledger snapshot is refreshed to this verified main commit."
+      "PR #401 merged to main as c05406d24d2c70b1a7093f2d79da56d04702527b; exact-main Architecture Validation run 47697725459 passed. The ledger snapshot is refreshed to this verified main commit.",
+      "PR #404 merged to main as 72ed21afe22dc43180dbcd580a24c3637205a969 after Architecture check run 47755815010 passed. It adds render.rel02.yaml targeting only the existing Frankfurt catalog service on main/Starter with auto-deploy disabled.",
+      "Render Blueprint exs-dc3hqlhksfps73a4kg50 planning against render.rel02.yaml failed with need_payment_info. The existing catalog service was re-read unchanged (Free plan, old integration branch, auto-deploy off); no sync or deployment occurred. Blueprint settings were restored to the original render.yaml/integration branch. The resulting original Blueprint plan proposed a separate Intelligence service and required CIL_DATABASE_URL; that unrelated creation was not approved.",
+      "Supabase organization jxqdiqnuqougxgfpmzee remains on Free. Supabase's official plan-change flow is organization Billing settings; the connected Supabase controls expose no subscription-upgrade/payment-method operation. The approved Pro/Small/7-day-PITR target remains unapplied.",
+      "REL-02 remains in progress pending workspace payment information and application/verification of the approved Render Starter and Supabase Pro/compute/PITR configuration. No Midas resource was used; no database, secret, or application deployment mutation occurred."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -467,12 +472,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-06T20:27:13Z",
-      "canonical_main_sha": "c05406d24d2c70b1a7093f2d79da56d04702527b",
+      "observed_at": "2026-12-07T05:24:00Z",
+      "canonical_main_sha": "72ed21afe22dc43180dbcd580a24c3637205a969",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 21,
-      "gate_movement": "REL-01 passed; REL-02 owner/recovery policy approved and recorded; paid-plan/provider configuration remains pending because current connected controls expose no existing-resource plan upgrade or service configuration mutation",
+      "gate_movement": "REL-01 passed. REL-02 recovery ownership/RPO/RTO/alert policy is approved and recorded. PR #404 adds the isolated Render catalog target configuration and passed Architecture CI; Render plan application is blocked by need_payment_info, while Supabase organization remains Free. No paid provider change or deployment was applied.",
       "pull_requests": [
         {
           "number": 365,
@@ -556,6 +561,15 @@
           "changed_paths": 2,
           "exact_head_workflows": "Architecture validation 1/1 successful on PR head; exact-main Architecture Validation run 47697725459 successful",
           "decision": "REL-02 approved recovery policy recorded; gate remains in progress until paid provider configuration is applied and verified"
+        },
+        {
+          "number": 404,
+          "head_sha": "42bbdb547fa8c4d2ec2b6fb14d29cb0983b0579e",
+          "state": "merged",
+          "merge_commit": "72ed21afe22dc43180dbcd580a24c3637205a969",
+          "changed_paths": 1,
+          "exact_head_workflows": "Architecture 1/1 successful; run 47755815010",
+          "decision": "REL-02 Render target configuration only; provider sync blocked by need_payment_info, no service change applied"
         }
       ],
       "release_boundary": "REL-01 passed, REL-02 in progress, 21 of 23 required gates remain blocked; production release remains blocked."
