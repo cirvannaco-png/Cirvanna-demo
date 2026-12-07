@@ -84,6 +84,19 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
         self.assertIn("SELECT count(*) FROM supabase_migrations.schema_migrations", workflow)
         self.assertIn("SELECT count(*) FROM pg_roles", workflow)
         self.assertIn("SET session_replication_role = replica", workflow)
+
+        runbook = (ROOT / "docs" / "operations" / "rel02-supabase-logical-backup-restore.md").read_text(
+            encoding="utf-8"
+        )
+        for object_type in ("TABLES", "FUNCTIONS", "SEQUENCES"):
+            self.assertIn(
+                f"ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON {object_type} FROM anon, authenticated",
+                runbook,
+            )
+        self.assertLess(
+            runbook.index("ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES"),
+            runbook.index("--file roles.sql"),
+        )
         self.assertLess(
             workflow.index("age -r \"$BACKUP_AGE_RECIPIENT\""),
             workflow.index('aws s3 cp "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age"'),
