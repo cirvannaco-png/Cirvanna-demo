@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cirvanna-catalog-staging-bpqz
+    runtime: docker
+    repo: https://github.com/cirvannaco-png/Cirvanna-demo
+    branch: main
+    region: frankfurt
+    plan: starter
+    autoDeploy: false
+    healthCheckPath: /ready
+    dockerfilePath: services/catalog-service/Dockerfile
+    dockerContext: services/catalog-service
