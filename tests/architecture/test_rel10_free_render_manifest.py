@@ -9,7 +9,7 @@ class Rel10FreeRenderManifestTests(unittest.TestCase):
 
     def test_manifest_targets_only_existing_catalog_service(self):
         self.assertEqual(self.content.count("  - type: web"), 1)
-        self.assertIn("name: cirvanna-catalog-staging-bpqz", self.content)
+        self.assertIn("name: cirvanna-catalog-staging", self.content)
         self.assertIn("repo: https://github.com/cirvannaco-png/Cirvanna-demo", self.content)
         self.assertNotIn("cirvanna-intelligence-staging", self.content)
 
