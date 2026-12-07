@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cirvanna-catalog-staging-bpqz
+    name: cirvanna-catalog-staging
     runtime: docker
     repo: https://github.com/cirvannaco-png/Cirvanna-demo
     branch: main
