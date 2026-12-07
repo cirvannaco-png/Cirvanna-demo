@@ -7,6 +7,13 @@ on:
       - ".github/workflows/rel10-neon-pitr-recovery.yml"
       - "scripts/ops/create_neon_pitr_recovery_branch.sh"
       - "tests/ops/test_neon_pitr_recovery_branch.sh"
+      - "tests/architecture/test_rel10_neon_pitr_recovery.py"
+  pull_request:
+    paths:
+      - ".github/workflows/rel10-neon-pitr-recovery.yml"
+      - "scripts/ops/create_neon_pitr_recovery_branch.sh"
+      - "tests/ops/test_neon_pitr_recovery_branch.sh"
+      - "tests/architecture/test_rel10_neon_pitr_recovery.py"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +39,7 @@ jobs:
 
   staging-pitr:
     needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
