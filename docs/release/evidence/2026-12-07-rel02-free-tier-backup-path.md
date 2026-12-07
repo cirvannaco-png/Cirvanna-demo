@@ -31,6 +31,8 @@ Cloudflare is not connected to this workspace, so account creation, bucket creat
    - `CIRVANNA_R2_ACCESS_KEY_ID`: R2 token Access Key ID.
    - `CIRVANNA_R2_SECRET_ACCESS_KEY`: R2 token Secret Access Key.
 
+After the six secrets are configured, add the repository variable `CIRVANNA_BACKUP_ENABLED=true`. Until this explicit switch is enabled, the scheduled/manual backup job remains skipped; the pull-request restore harness still runs.
+
 Do not place any secret value in Git, workflow YAML, issues, PR comments, or logs.
 
 ## Backup workflow
