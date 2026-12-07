@@ -35,3 +35,26 @@ Provide approved Supabase Auth provider configuration (Google, Apple and Azure c
 
 ## Next implementation target
 Verify the exact-head hosted auth tests, then qualify the real Supabase provider settings and a no-cost BFF staging deployment without enabling public sign-in until the security review and acceptance suite pass.
+
+## Evening execution update — 2026-12-07
+
+### Additional server-authoritative role hardening
+
+- `services/marketplace-bff/app/auth_sessions.py`: normalize `app_role` only from the signed Supabase `app_metadata.app_role` claim. Ignore user-editable `user_metadata` and unscoped top-level `app_role`; malformed `app_metadata` and unknown roles fail closed.
+- `services/marketplace-bff/tests/test_auth_sessions.py`: cover server-controlled role selection, user-metadata and unscoped-claim spoofing, default-customer fallback, malformed metadata rejection, and invalid privileged roles.
+- Implementation commits: `351c17d5f23ce1bbb414be455e4ad349836f661a` (role derivation), `e0658d5430ad53afbfc45105b248a589eb76628c` (role regression tests).
+- Supabase documentation basis: [Custom Access Token Hook](https://supabase.com/docs/guides/auth/auth-hooks/custom-access-token-hook) describes the signed `app_metadata` claim and the user metadata distinction.
+
+### CI reliability correction
+
+- `.github/workflows/marketplace-bff.yml`: wait for the official PostgreSQL image's initialization-complete marker and a successful SQL probe before applying the auth migration. This avoids accepting the temporary bootstrap server as the final database.
+- Workflow commit: `192025935729d21d01e198c100764133651e353e`.
+- Exact code-head test result: 211 passed; PostgreSQL 17 private-auth migration, RLS/grants, rollback/reapplication and Python compile passed. Architecture, Privacy Governance and Appearance passed. Container image build remained in progress at the last check.
+
+### Live provider and deployment boundary
+
+Supabase staging was inspected read-only. The dedicated BFF LOGIN principal, provider credentials/configuration and real provider-issued sessions remain absent or unverified. Render's only Cirvanna workspace contains the existing catalog staging service on the Free plan in Frankfurt; no BFF runtime exists. Render's Free web tier is explicitly not for production and can bill supplementary bandwidth/build-pipeline usage beyond included limits. The connector cannot verify payment method, spend limit or remaining included usage; therefore no deployment or resource creation was attempted.
+
+### Gate decision and next action
+
+REL-04 remains BLOCKED / IMPLEMENTED-UNVERIFIED. This candidate improves verifier key rotation, server-authoritative role handling and CI migration reliability, but does not meet real-provider/browser-session acceptance. Next: complete container build, obtain independent review, configure approved Supabase providers and server-side roles, provision the dedicated BFF LOGIN/key through the approved secret manager, establish a verifiably zero-charge staging runtime, and execute provider-issued browser lifecycle and role-isolation E2E.
