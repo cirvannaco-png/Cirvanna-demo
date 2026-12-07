@@ -954,3 +954,39 @@ def test_parent_delete_tombstones_all_assets_before_provider_failure_and_retry(c
     assert retried.status_code == 200
     assert retried.json()["deleted_count"] == 2
     assert store.objects == {}
+
+def test_parent_delete_retry_preserves_original_tombstone_timestamp(client):
+    response, store = client
+    asset_id = upload(response).json()["asset_id"]
+    store.fail_delete = True
+
+    failed = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert failed.status_code == 503
+    assert failed.json()["detail"]["code"] == "ASSET_PARENT_DELETE_INCOMPLETE"
+
+    database_url = response.app.state.asset_test_database_url
+    with main._sessions(database_url)() as db:
+        tombstone = db.get(main.AssetRow, asset_id)
+        original_deleted_at = tombstone.deleted_at.isoformat()
+        original_revoked_at = tombstone.revoked_at.isoformat()
+        assert tombstone.status == "deleted"
+        assert tombstone.publication_state == "revoked"
+
+    store.fail_delete = False
+    retried = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert retried.status_code == 200
+    assert retried.json()["deleted_count"] == 1
+
+    with main._sessions(database_url)() as db:
+        tombstone = db.get(main.AssetRow, asset_id)
+        assert tombstone.deleted_at.isoformat() == original_deleted_at
+        assert tombstone.revoked_at.isoformat() == original_revoked_at
+    assert store.objects == {}
