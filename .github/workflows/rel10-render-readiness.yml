@@ -25,12 +25,23 @@ jobs:
         run: |
           set -euo pipefail
           response="$(mktemp)"
-          trap 'rm -f "$response"' EXIT
-          status="$(curl --silent --show-error --connect-timeout 10 --max-time 30 \
-            --output "$response" --write-out '%{http_code}' "$RENDER_READY_URL")"
+          curl_error="$(mktemp)"
+          trap 'rm -f "$response" "$curl_error"' EXIT
+          set +e
+          status="$(curl --silent --show-error --location --retry 4 --retry-delay 5 --retry-all-errors \
+            --connect-timeout 10 --max-time 30 --output "$response" --write-out '%{http_code}' \
+            "$RENDER_READY_URL" 2>"$curl_error")"
+          curl_exit=$?
+          set -e
+          if [[ "$curl_exit" != "0" ]]; then
+            echo "External readiness request failed; curl exit=$curl_exit"
+            cat "$curl_error"
+            exit 1
+          fi
+          echo "Readiness HTTP status: $status"
+          jq '{status, ready, database_connected, schema_present, authentication_configured, migrations_required, migrations_applied, schema_revision}' "$response"
           if [[ "$status" != "200" ]]; then
             echo "Readiness probe returned HTTP $status"
-            jq '{detail, status, ready, database_connected, schema_present, authentication_configured, migrations_applied, schema_revision}' "$response" 2>/dev/null || true
             exit 1
           fi
           jq -e '
@@ -39,6 +50,6 @@ jobs:
             .database_connected == true and
             .schema_present == true and
             .authentication_configured == true and
+            .migrations_required == true and
             .migrations_applied == true
           ' "$response" >/dev/null
-          jq '{status, ready, database_connected, schema_present, authentication_configured, migrations_required, migrations_applied, schema_revision}' "$response"
