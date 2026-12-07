@@ -15,7 +15,7 @@ fail() {
 [[ "$NEON_BRANCH_ID" =~ ^[a-z0-9-]{1,60}$ ]] || fail "Invalid Neon source branch identifier."
 [[ "$GITHUB_RUN_ID" =~ ^[0-9]+$ ]] || fail "Invalid GitHub workflow run identifier."
 
-for command_name in curl jq date sleep; do
+for command_name in curl jq date sleep seq head; do
   command -v "$command_name" >/dev/null 2>&1 || fail "$command_name is required."
 done
 
