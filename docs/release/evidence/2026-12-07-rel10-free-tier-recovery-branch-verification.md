@@ -76,26 +76,31 @@ Production mode intentionally redacts database, schema, migration and authentica
 
 No traffic rollback, immutable image-digest rollback, production deployment, or production database mutation was performed.
 
-## 4. Supabase identity/twin database recovery inspection — blocked by Free-plan capability
+## 4. Supabase identity/twin database recovery inspection — encrypted R2 backup path exists but is not verified active
 
 The approved Supabase staging project was rechecked independently:
 
 - Organization: `jxqdiqnuqougxgfpmzee`, plan `free`
 - Project: `cirvanna-staging` / `opmfudcofezmatqqsfho`
 - Region: `eu-central-1`; status: `ACTIVE_HEALTHY`; PostgreSQL 17.12
-- Supabase development branch inventory: zero branches
 - Applied repository migrations: 23, latest `20261125170001`
 - Private application schemas: 16 tables across `auth_private`, `identity_private` and `twin_private`; all 16 have RLS enabled
 - Application-owned rows in those 16 private tables: zero
+- `auth.users`: zero rows; `storage.objects`: zero rows; `storage.buckets`: zero rows
+- Current database size: 12,285,619 bytes (about 11.7 MiB)
+- The organization lists two projects: this active project and one older inactive project. The inactive project was left untouched because its data and purpose are unknown.
 
-The Supabase organization has no automatic daily backups, PITR, or database branching on its current Free plan. Supabase's own documentation confirms that Free projects have no automatic backups and recommends manual logical exports with the Supabase CLI; daily backups require Pro or above, while PITR is a paid add-on. References:
-- https://supabase.com/kb/faqs/platform/free-plan-backups
+An encrypted logical-backup workflow already exists in main: `.github/workflows/cirvanna-supabase-backup.yml`. It is scheduled every 15 minutes and uses `pg_dump` custom format, age encryption, a Cloudflare R2 prefix, seven-day object retention, byte-for-byte upload/download verification, and a 9,000,000,000-byte upload safety ceiling. It does not create a Supabase branch or use a paid Supabase backup feature.
+
+The PR restore harness passed in workflow run `47759617140`: it exercised a synthetic PostgreSQL dump, age encrypt/decrypt, isolated restore, row-count verification and unique-constraint verification. The provider backup job was skipped on that PR because the workflow explicitly excludes pull-request events. No scheduled or manual provider-backup run was present in the retrieved Actions run history. Therefore no real Supabase backup object or restore from the live project has been proven.
+
+The live backup job requires the repository variable `CIRVANNA_BACKUP_ENABLED=true` and these secrets: `CIRVANNA_SUPABASE_DB_URL`, `CIRVANNA_BACKUP_AGE_RECIPIENT`, `CIRVANNA_R2_ENDPOINT`, `CIRVANNA_R2_BUCKET`, `CIRVANNA_R2_ACCESS_KEY_ID`, and `CIRVANNA_R2_SECRET_ACCESS_KEY`. The age private identity must remain offline. None of these values should be pasted into chat.
+
+Cloudflare documents a Standard R2 free allowance of 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month, with free egress. The workflow's 9 GB prefix ceiling is below the 10 GB storage allowance, and its 15-minute cadence would be well below the operation allowances. However, the ceiling only measures the Cirvanna prefix, not other storage in the Cloudflare account. Since account-wide R2 usage and bucket configuration were not accessible through the connected tools, enabling this job could not be certified zero-cost. It remains disabled/unverified until account usage is checked and the required configuration is confirmed. References:
+- https://developers.cloudflare.com/r2/pricing/
 - https://supabase.com/docs/guides/platform/backups
-- https://supabase.com/pricing
 
-No Supabase branch was created because the connected branch operation can incur hourly compute and other usage charges, and the user has prohibited expenses. No project restore was initiated. The connected Supabase actions do not expose a downloadable logical backup artifact or a safe restore-to-new-project operation on this Free project. A CLI `db dump` to an independently controlled off-site destination remains a possible no-plan-upgrade path, but it requires an authorized database connection credential and a durable off-site destination; neither was available through the connected actions in this run.
-
-The 23 migrations and RLS metadata prove current schema state only. They do not prove a backup exists, a restore works, or application/business data can be recovered. With all 16 private application tables empty, there are no live identity, consent, age-evidence, twin, or deletion records to reconcile in this staging database.
+The current Supabase Free plan itself has no automatic backups, PITR or development branches. No new Supabase project was created, no inactive project was resumed, and no paid feature was enabled. The 23 migrations and RLS metadata prove current schema state only; the synthetic harness does not prove a live backup exists or that the live Supabase project can be restored.
 
 ## 5. Historical PITR workflow result
 
@@ -115,6 +120,6 @@ A fail-closed historical restore workflow was merged to `main`:
 5. Configure private central metrics, structured logs and traces for the complete service graph; test real alert delivery and named on-call acknowledgement.
 6. Record named incident commander, service operators and an independent approver. The repository owner is the approved recovery owner but cannot independently approve their own rollback evidence.
 7. Exercise dependency timeout/provider outage, incident containment, support/refund/returns and fulfilment escalation procedures.
-8. Establish repeatable cross-provider recovery for Supabase. The current Supabase Free organization has no automatic backups, PITR or branching; a manual CLI logical dump remains possible only after an authorized database credential and durable off-site destination are configured.
+8. Activate and verify the existing encrypted Supabase-to-R2 backup workflow: confirm account-wide R2 usage leaves the 10 GB Standard free allowance intact; set `CIRVANNA_BACKUP_ENABLED=true` and the six required repository secrets; obtain one real backup object; then restore that actual artifact into an isolated PostgreSQL/Supabase-compatible target and compare schema, RLS, migration history and data. The PR-only synthetic restore harness already passes, but the live backup job has not run.
 
 **Gate decision: REL-10 remains BLOCKED.** The Neon current-head recovery clone has verified schema/row-count parity, and the catalog service is live on `main` with a passing production-safe readiness probe. Neither a historical PITR restore nor application recovery against the isolated clone has been demonstrated. RPO 15 minutes and RTO 1 hour remain approved objectives, not measured results. No acceptance criterion has been lowered.
