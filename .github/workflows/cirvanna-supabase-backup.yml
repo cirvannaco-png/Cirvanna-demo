@@ -220,8 +220,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/restore-harness"
           docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
             psql -h 127.0.0.1 -U postgres -d cirvanna_backup_source -v ON_ERROR_STOP=1 \
-            -c "CREATE ROLE cirvanna_restore_smoke NOLOGIN;" \
-            -c "CREATE SCHEMA backup_test;" \
+                      -c "CREATE SCHEMA backup_test;" \
             -c "CREATE TABLE backup_test.backup_smoke (id integer PRIMARY KEY, external_key text UNIQUE NOT NULL, payload text NOT NULL);" \
             -c "INSERT INTO backup_test.backup_smoke VALUES (1, 'alpha', 'restore-check-one'), (2, 'beta', 'restore-check-two');" \
             -c "CREATE SCHEMA supabase_migrations;" \
