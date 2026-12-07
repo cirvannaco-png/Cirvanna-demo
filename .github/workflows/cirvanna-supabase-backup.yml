@@ -1,0 +1,214 @@
+name: Cirvanna Supabase encrypted logical backup
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/cirvanna-supabase-backup.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cirvanna-supabase-logical-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.event_name != 'pull_request' && vars.CIRVANNA_BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate required backup configuration
+        env:
+          SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.CIRVANNA_BACKUP_AGE_RECIPIENT }}
+          R2_ENDPOINT: ${{ secrets.CIRVANNA_R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.CIRVANNA_R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.CIRVANNA_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.CIRVANNA_R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -eu
+          test -n "$SUPABASE_DB_URL" || { echo "::error::Missing CIRVANNA_SUPABASE_DB_URL repository secret"; exit 1; }
+          test -n "$BACKUP_AGE_RECIPIENT" || { echo "::error::Missing CIRVANNA_BACKUP_AGE_RECIPIENT repository secret"; exit 1; }
+          test -n "$R2_BUCKET" || { echo "::error::Missing CIRVANNA_R2_BUCKET repository secret"; exit 1; }
+          test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::Missing CIRVANNA_R2_ACCESS_KEY_ID repository secret"; exit 1; }
+          test -n "$AWS_SECRET_ACCESS_KEY" || { echo "::error::Missing CIRVANNA_R2_SECRET_ACCESS_KEY repository secret"; exit 1; }
+          case "$R2_ENDPOINT" in
+            https://*.r2.cloudflarestorage.com) ;;
+            *) echo "::error::CIRVANNA_R2_ENDPOINT must be the account R2 S3 endpoint"; exit 1 ;;
+          esac
+
+      - name: Install backup utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age awscli
+
+      - name: Create encrypted PostgreSQL logical backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.CIRVANNA_SUPABASE_DB_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.CIRVANNA_BACKUP_AGE_RECIPIENT }}
+          R2_ENDPOINT: ${{ secrets.CIRVANNA_R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.CIRVANNA_R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.CIRVANNA_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.CIRVANNA_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          set -eu
+          umask 077
+          BACKUP_DIR="$RUNNER_TEMP/cirvanna-backup"
+          PREFIX="cirvanna/postgres/"
+          mkdir -p "$BACKUP_DIR"
+
+          docker run --rm \
+            --env SUPABASE_DB_URL \
+            --env PGSSLMODE=require \
+            --volume "$BACKUP_DIR:/backup" \
+            postgres:17-alpine \
+            sh -ec 'pg_dump --format=custom --no-owner --no-acl --file=/backup/database.dump "$SUPABASE_DB_URL"'
+          test -s "$BACKUP_DIR/database.dump"
+          docker run --rm --volume "$BACKUP_DIR:/backup:ro" postgres:17-alpine \
+            pg_restore --list /backup/database.dump > "$BACKUP_DIR/archive.list"
+          test -s "$BACKUP_DIR/archive.list"
+
+          sha256sum "$BACKUP_DIR/database.dump" > "$BACKUP_DIR/database.dump.sha256"
+          cat > "$BACKUP_DIR/metadata.txt" <<EOF
+          created_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          repository=$GITHUB_REPOSITORY
+          commit=$GITHUB_SHA
+          workflow_run_id=$GITHUB_RUN_ID
+          database_engine=postgresql-17
+          database_size_bytes=$(stat -c%s "$BACKUP_DIR/database.dump")
+          format=pg_dump-custom-encrypted-with-age
+          scope=database-only
+          EOF
+          tar -czf "$BACKUP_DIR/payload.tar.gz" -C "$BACKUP_DIR" database.dump database.dump.sha256 metadata.txt
+
+          # Verify age encryption/decryption before encrypting to the offline recovery recipient.
+          age-keygen -o "$BACKUP_DIR/smoke.agekey" 2>/dev/null
+          TEST_RECIPIENT="$(age-keygen -y "$BACKUP_DIR/smoke.agekey")"
+          age -r "$TEST_RECIPIENT" -o "$BACKUP_DIR/smoke.age" "$BACKUP_DIR/payload.tar.gz"
+          age --decrypt -i "$BACKUP_DIR/smoke.agekey" -o "$BACKUP_DIR/smoke.tar.gz" "$BACKUP_DIR/smoke.age"
+          cmp "$BACKUP_DIR/payload.tar.gz" "$BACKUP_DIR/smoke.tar.gz"
+
+          age -r "$BACKUP_AGE_RECIPIENT" -o "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age" "$BACKUP_DIR/payload.tar.gz"
+          test -s "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age"
+          rm -f "$BACKUP_DIR/database.dump" "$BACKUP_DIR/database.dump.sha256" "$BACKUP_DIR/metadata.txt" "$BACKUP_DIR/archive.list" "$BACKUP_DIR/payload.tar.gz" "$BACKUP_DIR/smoke.agekey" "$BACKUP_DIR/smoke.age" "$BACKUP_DIR/smoke.tar.gz"
+
+          # Remove only expired objects under the dedicated Cirvanna backup prefix.
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix "$PREFIX" \
+            --endpoint-url "$R2_ENDPOINT" --region auto --output json > "$BACKUP_DIR/r2-objects.json"
+          python - "$BACKUP_DIR/r2-objects.json" "$BACKUP_DIR/expired-keys.txt" <<'PY'
+          import datetime as dt
+          import json
+          import sys
+
+          source, destination = sys.argv[1:]
+          now = dt.datetime.now(dt.timezone.utc)
+          with open(source, encoding="utf-8") as handle:
+              objects = json.load(handle).get("Contents", [])
+          with open(destination, "w", encoding="utf-8") as handle:
+              for item in objects:
+                  modified = dt.datetime.fromisoformat(item["LastModified"].replace("Z", "+00:00"))
+                  if now - modified > dt.timedelta(days=7):
+                      handle.write(item["Key"] + "\n")
+          PY
+          while IFS= read -r expired_key; do
+            [ -n "$expired_key" ] || continue
+            aws s3api delete-object --bucket "$R2_BUCKET" --key "$expired_key" \
+              --endpoint-url "$R2_ENDPOINT" --region auto >/dev/null
+          done < "$BACKUP_DIR/expired-keys.txt"
+
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix "$PREFIX" \
+            --endpoint-url "$R2_ENDPOINT" --region auto --output json > "$BACKUP_DIR/r2-current.json"
+          CURRENT_BYTES="$(python - "$BACKUP_DIR/r2-current.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              objects = json.load(handle).get("Contents", [])
+          print(sum(item["Size"] for item in objects))
+          PY
+          )"
+          NEW_BYTES="$(stat -c%s "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age")"
+          if [ "$((CURRENT_BYTES + NEW_BYTES))" -gt 9000000000 ]; then
+            echo "::error::R2 backup prefix would exceed the 9 GB safety ceiling; upload refused to prevent billable storage."
+            exit 1
+          fi
+
+          OBJECT_KEY="${PREFIX}$(date -u +%Y/%m/%d/%H%M%S)-${GITHUB_RUN_ID}.tar.gz.age"
+          aws s3 cp "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age" \
+            "s3://${R2_BUCKET}/${OBJECT_KEY}" --endpoint-url "$R2_ENDPOINT" --region auto \
+            --only-show-errors --no-progress
+          aws s3 cp "s3://${R2_BUCKET}/${OBJECT_KEY}" "$BACKUP_DIR/roundtrip.age" \
+            --endpoint-url "$R2_ENDPOINT" --region auto --only-show-errors --no-progress
+          cmp "$BACKUP_DIR/cirvanna-postgres-backup.tar.gz.age" "$BACKUP_DIR/roundtrip.age"
+          echo "Encrypted backup uploaded and byte-for-byte verified in R2. Object key: $OBJECT_KEY"
+          rm -rf "$BACKUP_DIR"
+
+  backup-restore-harness:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test-only-password
+          POSTGRES_DB: cirvanna_backup_source
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cirvanna_backup_source"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Install age encryption utility
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age
+
+      - name: Exercise dump, encryption, decryption and isolated restore
+        run: |
+          set -eu
+          umask 077
+          mkdir -p "$RUNNER_TEMP/restore-harness"
+          docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_backup_source -v ON_ERROR_STOP=1 \
+            -c "CREATE TABLE backup_smoke (id integer PRIMARY KEY, external_key text UNIQUE NOT NULL, payload text NOT NULL);" \
+            -c "INSERT INTO backup_smoke VALUES (1, 'alpha', 'restore-check-one'), (2, 'beta', 'restore-check-two');"
+
+          docker run --rm --network host --env PGPASSWORD=test-only-password \
+            --env PGHOST=127.0.0.1 --env PGPORT=5432 --env PGUSER=postgres \
+            --env PGDATABASE=cirvanna_backup_source --env PGSSLMODE=disable \
+            --volume "$RUNNER_TEMP/restore-harness:/backup" postgres:17-alpine \
+            pg_dump --format=custom --no-owner --no-acl --file=/backup/database.dump
+          docker run --rm --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
+            pg_restore --list /backup/database.dump > "$RUNNER_TEMP/restore-harness/archive.list"
+
+          age-keygen -o "$RUNNER_TEMP/restore-harness/test.agekey" 2>/dev/null
+          TEST_RECIPIENT="$(age-keygen -y "$RUNNER_TEMP/restore-harness/test.agekey")"
+          age -r "$TEST_RECIPIENT" -o "$RUNNER_TEMP/restore-harness/database.dump.age" "$RUNNER_TEMP/restore-harness/database.dump"
+          age --decrypt -i "$RUNNER_TEMP/restore-harness/test.agekey" -o "$RUNNER_TEMP/restore-harness/decrypted.dump" "$RUNNER_TEMP/restore-harness/database.dump.age"
+          cmp "$RUNNER_TEMP/restore-harness/database.dump" "$RUNNER_TEMP/restore-harness/decrypted.dump"
+
+          docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            createdb -h 127.0.0.1 -U postgres cirvanna_restore_verify
+          docker run --rm --network host --env PGPASSWORD=test-only-password \
+            --env PGHOST=127.0.0.1 --env PGPORT=5432 --env PGUSER=postgres \
+            --env PGDATABASE=cirvanna_restore_verify --env PGSSLMODE=disable \
+            --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
+            pg_restore --no-owner --no-acl --exit-on-error --dbname=cirvanna_restore_verify /backup/decrypted.dump
+
+          ROW_COUNT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
+            "SELECT count(*) FROM backup_smoke WHERE payload IN ('restore-check-one', 'restore-check-two');")"
+          test "$ROW_COUNT" = "2"
+          UNIQUE_CONSTRAINT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
+            psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
+            "SELECT count(*) FROM pg_constraint WHERE conrelid = 'backup_smoke'::regclass AND contype = 'u';")"
+          test "$UNIQUE_CONSTRAINT" = "1"
