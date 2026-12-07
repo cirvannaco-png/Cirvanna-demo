@@ -67,3 +67,18 @@ Main advanced to `72ed21afe22dc43180dbcd580a24c3637205a969` during this work, on
 - Restore into isolated database and verify application health and business-data invariants; retain measured RPO/RTO evidence.
 
 **Acceptance:** This record is evidence of the live preflight and CI checks only. REL-03 remains blocked and must not be marked passed.
+
+
+## Additional read-only cross-schema privilege verification
+
+A live `has_schema_privilege` matrix was executed for each of the three existing service privilege groups against all three private schemas. The results are strictly isolated:
+
+| Service privilege group | `auth_private` USAGE | `identity_private` USAGE | `twin_private` USAGE |
+|---|---:|---:|---:|
+| `cirvanna_bff_auth` | true | false | false |
+| `identity_learning_service` | false | true | false |
+| `twin_registry_service` | false | false | true |
+
+All three groups have CREATE=false on all three schemas. This supports the intended schema boundary at the privilege-group layer. It is still a metadata privilege check, not a login-based positive/negative SQL probe; dedicated LOGIN principals remain absent, so actual connection-level isolation is untested.
+
+The catalog also confirms RLS is enabled on all 16 private tables and FORCE RLS is false on all 16. The tables are owned by `postgres`. Runtime identities must therefore not be table owners and must not have BYPASSRLS; the owner connection must not be used by any service. No DDL/DML was run.
