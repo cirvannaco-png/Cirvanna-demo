@@ -28,6 +28,12 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
                         f"postgresql://backup:dummy-password@pooler.example/postgres?sslmode={mode}"
                     )
 
+    def test_rejects_case_variant_tls_downgrade_parameter(self):
+        with self.assertRaisesRegex(ValueError, "insecure TLS mode"):
+            MODULE.validate_database_url(
+                "postgresql://backup:dummy-password@pooler.example/postgres?SSLMode=disable"
+            )
+
     def test_rejects_duplicate_sslmode_parameters(self):
         with self.assertRaisesRegex(ValueError, "duplicate sslmode"):
             MODULE.validate_database_url(
