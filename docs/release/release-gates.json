@@ -653,12 +653,13 @@
           "schedule_owner": "midday-auth-identity",
           "gate": "REL-04",
           "status": "IMPLEMENTED-UNVERIFIED",
-          "last_verified_sha": "7cb517568dd990f15aae16dfe0c33a424258a93c",
+          "last_verified_sha": "e65de8216ffb8ace1e58a639ec366e3c224f8ab9",
           "evidence": [
             "docs/release/evidence/2026-12-07-rel04-jwks-cache-rotation.md",
+            "docs/release/evidence/2026-12-07-midday-23-gate-matrix.md",
             "docs/release/evidence/2026-12-07-midday-23-gate-matrix.md"
           ],
-          "next_action": "Verify exact-head CI, then qualify real provider settings and provider-issued browser lifecycle E2E."
+          "next_action": "Recheck all exact-head CI on the final PR SHA, obtain independent review, then qualify real provider settings and provider-issued browser lifecycle E2E."
         }
       }
     },
@@ -667,12 +668,13 @@
         "schedule_owner": "midday-auth-identity",
         "gate": "REL-04",
         "status": "IMPLEMENTED-UNVERIFIED",
-        "last_verified_sha": "7cb517568dd990f15aae16dfe0c33a424258a93c",
+        "last_verified_sha": "e65de8216ffb8ace1e58a639ec366e3c224f8ab9",
         "evidence": [
           "docs/release/evidence/2026-12-07-rel04-jwks-cache-rotation.md",
+          "docs/release/evidence/2026-12-07-midday-23-gate-matrix.md",
           "docs/release/evidence/2026-12-07-midday-23-gate-matrix.md"
         ],
-        "next_action": "Verify exact-head CI, then qualify real provider settings and provider-issued browser lifecycle E2E."
+        "next_action": "Recheck all exact-head CI on the final PR SHA, obtain independent review, then qualify real provider settings and provider-issued browser lifecycle E2E."
       }
     }
   }
