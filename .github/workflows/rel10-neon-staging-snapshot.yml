@@ -1,0 +1,51 @@
+name: REL-10 staging recovery snapshot
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/rel10-neon-staging-snapshot.yml"
+      - "scripts/ops/create_neon_recovery_snapshot.sh"
+      - "tests/ops/test_neon_recovery_snapshot.sh"
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rel10-neon-staging-snapshot
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the reviewed workflow source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate snapshot automation syntax
+        run: |
+          bash -n scripts/ops/create_neon_recovery_snapshot.sh
+          bash -n tests/ops/test_neon_recovery_snapshot.sh
+      - name: Run fail-closed and API-contract tests
+        run: bash tests/ops/test_neon_recovery_snapshot.sh
+
+  staging-snapshot:
+    needs: test
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.NEON_REL10_SNAPSHOT_POLICY_APPROVED == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the reviewed workflow source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Create and verify owner-approved staging recovery point
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: twilight-leaf-50209271
+          NEON_BRANCH_ID: br-empty-unit-bhpa7igy
+          NEON_SNAPSHOT_POLICY_APPROVED: ${{ vars.NEON_REL10_SNAPSHOT_POLICY_APPROVED }}
+          NEON_SNAPSHOT_RETENTION_SECONDS: ${{ vars.NEON_REL10_SNAPSHOT_RETENTION_SECONDS }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: bash scripts/ops/create_neon_recovery_snapshot.sh
