@@ -32,6 +32,7 @@ ALLOWED_APP_ROLES = {"customer", "merchant", "admin"}
 _pool: asyncpg.Pool | None = None
 _pool_lock = asyncio.Lock()
 _jwks_client: jwt.PyJWKClient | None = None
+_jwks_client_url: str | None = None
 
 
 def _required(name: str) -> str:
@@ -198,7 +199,7 @@ async def _exchange_code(code: str, verifier: str) -> dict[str, Any]:
 
 
 def _verify_jwt(token: str) -> dict[str, Any]:
-    global _jwks_client
+    global _jwks_client, _jwks_client_url
     jwks_url = _required("SUPABASE_JWKS_URL")
     issuer = _required("SUPABASE_JWT_ISSUER")
     audience = os.getenv("SUPABASE_JWT_AUDIENCE", "authenticated").strip()
@@ -207,8 +208,12 @@ def _verify_jwt(token: str) -> dict[str, Any]:
         raise HTTPException(503, detail={"code": "SUPABASE_JWT_AUDIENCE_INVALID"})
     if jwks_url != supabase_url + "/auth/v1/.well-known/jwks.json" or issuer != supabase_url + "/auth/v1":
         raise HTTPException(503, detail={"code": "SUPABASE_JWT_TRUST_CONFIG_INVALID"})
-    if _jwks_client is None:
+    # Bind the cached key client to the exact configured issuer's JWKS URL.
+    # This prevents a live configuration rotation from reusing a prior project's
+    # signing-key cache during a rolling deployment or secret refresh.
+    if _jwks_client is None or _jwks_client_url != jwks_url:
         _jwks_client = jwt.PyJWKClient(jwks_url, cache_jwk_set=True, timeout=5)
+        _jwks_client_url = jwks_url
     try:
         signing_key = _jwks_client.get_signing_key_from_jwt(token)
         claims = jwt.decode(
