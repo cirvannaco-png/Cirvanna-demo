@@ -86,7 +86,7 @@ fi
 env "${common_env[@]}" bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/create.log"
 grep -q "id=br-test-pitr" "$tmp/create.log"
 grep -q "compute_endpoint=none" "$tmp/create.log"
-jq -e '.branch.parent_id == "br-main" and .branch.parent_timestamp == env.PITR_EXPECTED_TIMESTAMP and (has("endpoints") | not)' "$tmp/payload.json" >/dev/null
+jq -e --arg timestamp "$target" '.branch.parent_id == "br-main" and .branch.parent_timestamp == $timestamp and (has("endpoints") | not)' "$tmp/payload.json" >/dev/null
 [[ "$(grep -c '^POST ' "$tmp/curl-called")" == "1" ]]
 [[ "$(grep -c '^GET ' "$tmp/curl-called")" == "2" ]]
 
