@@ -127,10 +127,11 @@ jobs:
             -c "CREATE TABLE backup_smoke (id integer PRIMARY KEY, external_key text UNIQUE NOT NULL, payload text NOT NULL);" \
             -c "INSERT INTO backup_smoke VALUES (1, 'alpha', 'restore-check-one'), (2, 'beta', 'restore-check-two');"
 
-          docker run --rm --network host --volume "$RUNNER_TEMP/restore-harness:/backup" postgres:17-alpine \
-            pg_dump --format=custom --no-owner --no-acl \
-            --dbname="postgresql://postgres:test-only-password@127.0.0.1:5432/cirvanna_backup_source?sslmode=disable" \
-            --file=/backup/database.dump
+          docker run --rm --network host --env PGPASSWORD=test-only-password \
+            --env PGHOST=127.0.0.1 --env PGPORT=5432 --env PGUSER=postgres \
+            --env PGDATABASE=cirvanna_backup_source --env PGSSLMODE=disable \
+            --volume "$RUNNER_TEMP/restore-harness:/backup" postgres:17-alpine \
+            pg_dump --format=custom --no-owner --no-acl --file=/backup/database.dump
           docker run --rm --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
             pg_restore --list /backup/database.dump > "$RUNNER_TEMP/restore-harness/archive.list"
 
@@ -142,10 +143,11 @@ jobs:
 
           docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
             createdb -h 127.0.0.1 -U postgres cirvanna_restore_verify
-          docker run --rm --network host --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
-            pg_restore --no-owner --no-acl --exit-on-error \
-            --dbname="postgresql://postgres:test-only-password@127.0.0.1:5432/cirvanna_restore_verify?sslmode=disable" \
-            /backup/decrypted.dump
+          docker run --rm --network host --env PGPASSWORD=test-only-password \
+            --env PGHOST=127.0.0.1 --env PGPORT=5432 --env PGUSER=postgres \
+            --env PGDATABASE=cirvanna_restore_verify --env PGSSLMODE=disable \
+            --volume "$RUNNER_TEMP/restore-harness:/backup:ro" postgres:17-alpine \
+            pg_restore --no-owner --no-acl --exit-on-error --dbname=cirvanna_restore_verify /backup/decrypted.dump
 
           ROW_COUNT="$(docker run --rm --network host --env PGPASSWORD=test-only-password postgres:17-alpine \
             psql -h 127.0.0.1 -U postgres -d cirvanna_restore_verify -Atqc \
