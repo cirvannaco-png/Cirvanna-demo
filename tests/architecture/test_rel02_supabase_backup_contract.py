@@ -34,6 +34,19 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
                 "postgresql://backup:dummy-password@pooler.example/postgres?SSLMode=disable"
             )
 
+    def test_rejects_percent_encoded_tls_downgrade_parameter_name(self):
+        # Query keys are URL-decoded before comparison; obfuscation must not bypass the guard.
+        with self.assertRaisesRegex(ValueError, "insecure TLS mode"):
+            MODULE.validate_database_url(
+                "postgresql://backup:dummy-password@pooler.example/postgres?ssl%6Dode=disable"
+            )
+
+    def test_rejects_empty_tls_mode(self):
+        with self.assertRaisesRegex(ValueError, "insecure TLS mode"):
+            MODULE.validate_database_url(
+                "postgresql://backup:dummy-password@pooler.example/postgres?sslmode="
+            )
+
     def test_rejects_duplicate_sslmode_parameters(self):
         with self.assertRaisesRegex(ValueError, "duplicate sslmode"):
             MODULE.validate_database_url(
@@ -45,6 +58,10 @@ class SupabaseBackupTlsGuardTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     MODULE.validate_database_url(value)
+
+    def test_rejects_malformed_authority_without_exposing_uri(self):
+        with self.assertRaisesRegex(ValueError, "malformed"):
+            MODULE.validate_database_url("postgresql://[invalid-authority/postgres")
 
     def test_workflow_enforces_tls_and_uses_accurate_dump_metadata(self):
         workflow = (ROOT / ".github" / "workflows" / "cirvanna-supabase-backup.yml").read_text(
