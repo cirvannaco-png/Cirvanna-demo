@@ -7,6 +7,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/cirvanna-supabase-backup.yml"
+      - "scripts/ops/validate_supabase_backup_url.py"
+      - "tests/architecture/test_rel02_supabase_backup_contract.py"
 
 permissions:
   contents: read
