@@ -1086,11 +1086,11 @@ def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before
 def test_purge_retry_order_explicitly_prioritizes_unattempted_rows_on_postgresql():
     from sqlalchemy.dialects import postgresql
 
-    statement = main.select(main.AssetRow).order_by(
-        main.AssetRow.purge_attempted_at.asc().nulls_first()
-    )
+    statement = main._pending_asset_purge_query(datetime.now(timezone.utc))
     compiled = str(statement.compile(dialect=postgresql.dialect()))
     assert "purge_attempted_at ASC NULLS FIRST" in compiled
+    assert "purge_completed_at IS NULL" in compiled
+    assert "retention_until" in compiled
 
 
 
