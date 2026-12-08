@@ -1363,3 +1363,38 @@ def test_decision_route_does_not_use_client_age_for_eepl_or_legal_gate(monkeypat
     assert captured["legal_signal"].state is main.SignalState.UNKNOWN
     assert captured["legal_signal"].reason_code == "LEGAL_AGE_EVIDENCE_MISSING"
     assert "no redeemed, request-bound Yoti evidence is available" in captured["legal_signal"].explanation
+
+
+def test_required_cil_cal_review_fails_closed_when_candidate_review_is_missing(monkeypatch):
+    monkeypatch.setenv("CIL_CAL_REVIEW_ENFORCEMENT_REQUIRED", "true")
+    monkeypatch.setenv("CIL_SERVICE_URL", "https://cil.internal")
+    monkeypatch.setenv("CIL_CAL_SERVICE_TOKEN", "cil-cal-service-token-that-is-at-least-32-bytes")
+
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return {"context_key": "warm-everyday", "decisions": []}
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def post(self, url, json, headers, **kwargs):
+            assert url == "https://cil.internal/cal/feedback-decisions"
+            assert json == {"product_ids": [PRODUCT_ID], "context_key": "warm-everyday"}
+            assert headers["Authorization"].startswith("Bearer cil-cal-service-token")
+            return FakeResponse()
+
+    monkeypatch.setattr(main.httpx, "Client", FakeClient)
+    with pytest.raises(main.HTTPException) as exc:
+        main._load_cil_feedback_decisions([PRODUCT_ID], "warm-everyday")
+
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "CIL_CAL_FEEDBACK_DECISION_MISSING"
