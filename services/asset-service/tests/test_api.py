@@ -1013,6 +1013,7 @@ def test_parent_delete_retry_preserves_original_tombstone_timestamp(client):
         tombstone = db.get(main.AssetRow, asset_id)
         assert tombstone.deleted_at.isoformat() == original_deleted_at
         assert tombstone.revoked_at.isoformat() == original_revoked_at
+        assert tombstone.purge_completed_at is not None
     assert store.objects == {}
 
 
@@ -1074,9 +1075,11 @@ def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before
             assert row.purge_completed_at is not None
 
     # Completed rows are not reprocessed on every scheduled run.
+    calls_after_completion = store.delete_calls
     no_op = response.post("/internal/v1/assets/purge-expired", headers=headers)
     assert no_op.status_code == 200
     assert no_op.json() == {"status": "complete", "purged_count": 0, "failed_count": 0}
+    assert store.delete_calls == calls_after_completion
 
 
 
