@@ -292,8 +292,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T07:10:55.164Z",
-    "canonical_main_sha": "4587e60a8b29046806103d0bc061d0c3c5d107d7",
+    "observed_at": "2026-12-08T07:12:47.999Z",
+    "canonical_main_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 13,
@@ -340,7 +340,15 @@
       "PR #433 merged to main as 0354bf007fb3217ac37c29c14b47301f6ad419bc. Exact-head Architecture Validation, Marketplace BFF, Privacy Governance and Appearance checks passed. The BFF image build step completed successfully. REL-04 remains in_progress; real provider-issued browser login/refresh/logout/expiry and live key-rotation acceptance remain outstanding.",
       "PR #435 merged to main as 19c105d777c52bd9f0ea255989dc8c5ebb567602. Exact-head Architecture, Private asset and Virtual Try-On, Privacy Governance and Appearance checks passed; asset-service lifecycle tests, PostgreSQL migration/restore and private asset image build passed. REL-14 and shared REL-09 deletion work remain in_progress; provider/CDN/cache/backup propagation and full privacy acceptance remain outstanding.",
       "PR #437 merged to main as 233fd1a3db7a6008a472d060e9e6503f6c88f82a. REL-09 moved from blocked to in_progress only on merged tombstone-before-delete and retry safeguards; broader threat review, consent, retention, tenant isolation and external deletion propagation remain outstanding.",
-      "PR #438 merged to main as 6203bccc7ee7d4fa01d0d83d2387c6d974952366. Exact-head Architecture Validation 47987767245, Marketplace BFF 47987767343, Privacy Governance 47987767195, Decision gateway 47987767259 and Appearance look-session 47987767221 passed. Privacy-safe OTLP tracing, HTTPS endpoint validation, exact DNS host allowlisting, bounded headers/timeouts and low-cardinality span attributes are on main. The broad container image matrix 47987767342 was still running at merge; Marketplace BFF image step completed, but API Gateway image build was not yet observed. REL-23 promoted to in_progress only; no private collector delivery, dashboards, SLOs, alert routes, retention, on-call or production telemetry acceptance is claimed."
+      "PR #438 merged to main as 6203bccc7ee7d4fa01d0d83d2387c6d974952366. Exact-head Architecture Validation 47987767245, Marketplace BFF 47987767343, Privacy Governance 47987767195, Decision gateway 47987767259 and Appearance look-session 47987767221 passed. Privacy-safe OTLP tracing, HTTPS endpoint validation, exact DNS host allowlisting, bounded headers/timeouts and low-cardinality span attributes are on main. The broad container image matrix 47987767342 was still running at merge; Marketplace BFF image step completed, but API Gateway image build was not yet observed. REL-23 promoted to in_progress only; no private collector delivery, dashboards, SLOs, alert routes, retention, on-call or production telemetry acceptance is claimed.",
+      {
+        "pr": 443,
+        "head_sha": "5d9e77bfe6c93146d7f3db189330133c3f649b2e",
+        "compare": "2 commits ahead / 1 behind main at merge; only two intended files changed",
+        "exact_head_ci": "Architecture Validation and Privacy Governance Service checks passed; container image matrix in progress",
+        "source_exact_head_ci": "Source PR #395 Architecture, Privacy Governance and Container image builds passed",
+        "classification": "dependency compatibility correction; not privacy/security acceptance or production certification"
+      }
     ],
     "branch_reconciliation": {
       "remote_branches": 429,
@@ -531,12 +539,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-08T07:10:55.164Z",
-      "canonical_main_sha": "4587e60a8b29046806103d0bc061d0c3c5d107d7",
+      "observed_at": "2026-12-08T07:12:47.999Z",
+      "canonical_main_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 13,
-      "gate_movement": "REL-09 promoted from blocked to in_progress after PR #435 merged durable asset tombstones and retry-safe object deletion. REL-23 promoted from blocked to in_progress after PR #438 merged opt-in privacy-safe OTLP tracing for API Gateway and Marketplace BFF with exact-host HTTPS collector validation and bounded low-cardinality span attributes. These are partial implementation milestones only: no full security/privacy acceptance, collector delivery, dashboards, SLOs, alert routes, service-wide coverage, retention controls, on-call ownership, or incident exercise is claimed. REL-01 remains the only passed gate; no acceptance criterion was lowered. PR #442 merged the Supabase-filtered split logical-backup implementation, TLS downgrade guard, checksums, encryption packaging, and synthetic isolated restore harness; exact-head Architecture Validation, PostgreSQL provisioning contracts and backup/restore harness passed, and exact-main Architecture Validation passed. No live Supabase export, R2 upload, provider restore or RPO/RTO measurement is claimed.",
+      "gate_movement": "REL-09 promoted from blocked to in_progress after PR #435 merged durable asset tombstones and retry-safe object deletion. REL-23 promoted from blocked to in_progress after PR #438 merged opt-in privacy-safe OTLP tracing for API Gateway and Marketplace BFF with exact-host HTTPS collector validation and bounded low-cardinality span attributes. These are partial implementation milestones only: no full security/privacy acceptance, collector delivery, dashboards, SLOs, alert routes, service-wide coverage, retention controls, on-call ownership, or incident exercise is claimed. REL-01 remains the only passed gate; no acceptance criterion was lowered. PR #442 merged the Supabase-filtered split logical-backup implementation, TLS downgrade guard, checksums, encryption packaging, and synthetic isolated restore harness; exact-head Architecture Validation, PostgreSQL provisioning contracts and backup/restore harness passed, and exact-main Architecture Validation passed. No live Supabase export, R2 upload, provider restore or RPO/RTO measurement is claimed. PR #443 merged the FastAPI/OpenTelemetry compatibility pin and regression evidence onto current main. Its exact-head Architecture Validation and Privacy Governance Service checks passed; the exact-head full container image matrix remained in progress at merge, while the original source candidate #395 had passed its exact-head container image build. The merged main commit's Architecture, Privacy Governance and container image workflows were still running at this ledger refresh. This is dependency compatibility evidence only and does not pass REL-09.",
       "pull_requests": [
         {
           "number": 365,
@@ -735,6 +743,16 @@
           "state": "open",
           "exact_head_workflows": "Architecture Validation and Privacy Governance Service checks successful; container image build matrix still in progress",
           "decision": "OpenTelemetry compatibility correction rebased onto latest main; hold merge until exact-head container image build completes"
+        },
+        {
+          "number": 443,
+          "head_sha": "5d9e77bfe6c93146d7f3db189330133c3f649b2e",
+          "state": "merged",
+          "merge_commit": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
+          "exact_head_workflows": "Architecture Validation and Privacy Governance Service checks successful; full container image matrix remained in progress at merge",
+          "source_candidate_validation": "PR #395 exact-head Architecture, Privacy Governance and Container image builds all successful",
+          "exact_main_workflows": "Architecture Validation, Privacy Governance Service checks and Container image builds started on merge commit; pending at snapshot time",
+          "decision": "FastAPI/OpenTelemetry dependency compatibility fix merged; code-level reliability improvement only; REL-09 acceptance unchanged"
         }
       ],
       "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked.",
