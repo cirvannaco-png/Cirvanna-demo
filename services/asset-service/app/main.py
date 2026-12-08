@@ -66,7 +66,7 @@ class AssetRow(Base):
     __table_args__ = (
         Index("ix_asset_owner_parent_status", "owner_user_id", "parent_id", "status"),
         Index("ix_asset_expiry_status", "retention_until", "status"),
-        Index("ix_asset_pending_purge", "status", "purge_completed_at", "retention_until"),
+        Index("ix_asset_pending_purge", "status", "purge_completed_at", "purge_attempted_at", "retention_until"),
         Index("ix_asset_publication_state", "publication_scope", "publication_state", "status"),
         CheckConstraint("asset_role IN ('unclassified','source','derivative','representation')", name="ck_asset_role"),
         CheckConstraint("publication_scope IN ('private_only','approved_public')", name="ck_asset_publication_scope"),
