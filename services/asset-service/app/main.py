@@ -217,7 +217,8 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 db_project_ref = db_user.split(".", 1)[1]
             else:
                 return False
-            endpoint_host = (client.meta.endpoint_url or "").lower()
+            from urllib.parse import urlsplit
+            endpoint_host = (urlsplit(client.meta.endpoint_url or "").hostname or "").lower()
             suffix = ".storage.supabase.co"
             if not endpoint_host.endswith(suffix):
                 return False
