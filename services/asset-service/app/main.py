@@ -20,7 +20,7 @@ from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, create_engine, select
+from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -66,6 +66,7 @@ class AssetRow(Base):
     __table_args__ = (
         Index("ix_asset_owner_parent_status", "owner_user_id", "parent_id", "status"),
         Index("ix_asset_expiry_status", "retention_until", "status"),
+        Index("ix_asset_pending_purge", "status", "purge_completed_at", "purge_attempted_at", "retention_until"),
         Index("ix_asset_publication_state", "publication_scope", "publication_state", "status"),
         CheckConstraint("asset_role IN ('unclassified','source','derivative','representation')", name="ck_asset_role"),
         CheckConstraint("publication_scope IN ('private_only','approved_public')", name="ck_asset_publication_scope"),
@@ -103,6 +104,9 @@ class AssetRow(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
     retention_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Set only after the object-store provider confirms deletion; NULL means retry is required.
+    purge_attempted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 @lru_cache(maxsize=4)
@@ -834,23 +838,36 @@ def delete_asset(
     row = db.get(AssetRow, asset_id)
     if row is None or row.owner_user_id != owner_user_id.strip():
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    # Revoke authorization durably before touching object storage. If storage is
-    # unavailable, the asset remains unreadable and a retry can finish physical purge.
+    if row.purge_completed_at is not None:
+        return Response(status_code=204)
+
+    # Commit access revocation and retry state before touching object storage.
+    now = datetime.now(timezone.utc)
     if row.status != "deleted":
-        now = datetime.now(timezone.utc)
         row.status = "deleted"
         row.deleted_at = now
+    if row.publication_state != "revoked":
         _mark_publication_revoked(row, now)
-        try:
-            db.commit()
-        except SQLAlchemyError as exc:
-            db.rollback()
-            raise HTTPException(503, detail={"code": "ASSET_DELETION_TOMBSTONE_FAILED"}) from exc
+    row.purge_attempted_at = now
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_DELETION_TOMBSTONE_FAILED"}) from exc
+
     client, bucket = _object_store()
     try:
         client.delete_object(Bucket=bucket, Key=row.object_key)
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING"}) from exc
+    row.purge_completed_at = datetime.now(timezone.utc)
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        # The provider may already have deleted the object. Leave completion NULL
+        # so the scheduled reconciler safely retries the idempotent DeleteObject.
+        raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
     return Response(status_code=204)
 
 
@@ -892,34 +909,43 @@ def delete_assets(
     }
     if any(row.purpose not in allowed_purposes for row in parent_rows):
         raise HTTPException(409, detail={"code": "ASSET_PARENT_CONTAINS_UNRELATED_PURPOSE"})
-    # Commit tombstones for the whole owner/parent set before external I/O. This
-    # prevents reads while object deletion is pending or the provider is unavailable.
+
     now = datetime.now(timezone.utc)
+    pending_rows: list[AssetRow] = []
+    deleted_ids: list[str] = []
     for row in parent_rows:
-        if row.status == "active":
+        if row.status != "deleted":
             row.status = "deleted"
             row.deleted_at = now
+        if row.publication_state != "revoked":
             _mark_publication_revoked(row, now)
+        if row.purge_completed_at is not None:
+            deleted_ids.append(row.asset_id)
+        else:
+            row.purge_attempted_at = now
+            pending_rows.append(row)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
         raise HTTPException(503, detail={"code": "ASSET_PARENT_DELETE_TOMBSTONE_FAILED"}) from exc
 
-    client, bucket = _object_store()
-    deleted_ids: list[str] = []
     failed_ids: list[str] = []
-    for row in parent_rows:
-        if row.status != "deleted":
-            failed_ids.append(row.asset_id)
-            continue
+    if pending_rows:
+        client, bucket = _object_store()
+        for row in pending_rows:
+            try:
+                client.delete_object(Bucket=bucket, Key=row.object_key)
+                row.purge_completed_at = datetime.now(timezone.utc)
+                deleted_ids.append(row.asset_id)
+            except (BotoCoreError, ClientError):
+                failed_ids.append(row.asset_id)
         try:
-            # DeleteObject is idempotent for the private, non-versioned bucket
-            # contract; retries must revisit tombstoned rows until purge succeeds.
-            client.delete_object(Bucket=bucket, Key=row.object_key)
-            deleted_ids.append(row.asset_id)
-        except (BotoCoreError, ClientError):
-            failed_ids.append(row.asset_id)
+            db.commit()
+        except SQLAlchemyError as exc:
+            db.rollback()
+            raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
+
     if failed_ids or not set(requested).issubset(set(deleted_ids)):
         raise HTTPException(503, detail={
             "code": "ASSET_PARENT_DELETE_INCOMPLETE",
@@ -947,31 +973,43 @@ def delete_parent_assets(
     )).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
-    # Persist the access-revoking state before attempting provider deletion.
+
     now = datetime.now(timezone.utc)
+    pending_rows: list[AssetRow] = []
+    completed = 0
     for row in rows:
-        # Preserve the first durable deletion timestamp across retries. A legacy
-        # tombstone missing publication revocation is still repaired fail-closed.
         if row.status != "deleted":
             row.status = "deleted"
             row.deleted_at = now
         if row.publication_state != "revoked":
             _mark_publication_revoked(row, now)
+        if row.purge_completed_at is not None:
+            completed += 1
+        else:
+            row.purge_attempted_at = now
+            pending_rows.append(row)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
         raise HTTPException(503, detail={"code": "ASSET_PARENT_DELETE_TOMBSTONE_FAILED"}) from exc
 
-    client, bucket = _object_store()
-    deleted = 0
     failed = 0
-    for row in rows:
+    deleted = completed
+    if pending_rows:
+        client, bucket = _object_store()
+        for row in pending_rows:
+            try:
+                client.delete_object(Bucket=bucket, Key=row.object_key)
+                row.purge_completed_at = datetime.now(timezone.utc)
+                deleted += 1
+            except (BotoCoreError, ClientError):
+                failed += 1
         try:
-            client.delete_object(Bucket=bucket, Key=row.object_key)
-            deleted += 1
-        except (BotoCoreError, ClientError):
-            failed += 1
+            db.commit()
+        except SQLAlchemyError as exc:
+            db.rollback()
+            raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
     if failed:
         raise HTTPException(503, detail={
             "code": "ASSET_PARENT_DELETE_INCOMPLETE",
@@ -979,6 +1017,25 @@ def delete_parent_assets(
             "failed_count": failed,
         })
     return {"status": "deleted", "deleted_count": deleted}
+
+
+def _pending_asset_purge_query(now: datetime):
+    """Return bounded, fair work for expired assets and incomplete tombstone purges."""
+    pending = or_(
+        and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
+        and_(
+            AssetRow.status == "active",
+            AssetRow.retention_until.is_not(None),
+            AssetRow.retention_until <= now,
+        ),
+    )
+    return (
+        select(AssetRow)
+        .where(pending)
+        # PostgreSQL sorts NULL last for ASC by default; make fairness explicit.
+        .order_by(AssetRow.purge_attempted_at.asc().nulls_first(), AssetRow.deleted_at, AssetRow.retention_until)
+        .limit(1000)
+    )
 
 
 @app.post("/internal/v1/assets/purge-expired", dependencies=[Depends(require_internal_token)])
@@ -991,30 +1048,40 @@ def purge_expired_assets(
     if len(expected.encode("utf-8")) < 32 or not hmac.compare_digest(cron_token, expected):
         raise HTTPException(401, detail={"code": "ASSET_CRON_AUTH_REQUIRED"})
     now = datetime.now(timezone.utc)
-    rows = list(db.scalars(select(AssetRow).where(
-        AssetRow.status == "active", AssetRow.retention_until.is_not(None)
-    ).order_by(AssetRow.retention_until).limit(1000)).all())
-    expired = []
-    for row in rows:
-        expiry = row.retention_until
-        if expiry is not None:
-            if expiry.tzinfo is None:
-                expiry = expiry.replace(tzinfo=timezone.utc)
-            if expiry <= now:
-                expired.append(row)
-    if not expired:
+    candidates = list(db.scalars(_pending_asset_purge_query(now)).all())
+    if not candidates:
         return {"status": "complete", "purged_count": 0, "failed_count": 0}
-    client, bucket = _object_store()
-    purged = 0
-    failed = 0
-    for row in expired:
-        try:
-            client.delete_object(Bucket=bucket, Key=row.object_key)
+
+    # Access revocation is the durable first step for expiry-driven deletion too.
+    # Commit before any provider I/O so a storage outage cannot leave expired data readable.
+    for row in candidates:
+        if row.status != "deleted":
             row.status = "deleted"
             row.deleted_at = now
             _mark_publication_revoked(row, now)
+        row.purge_attempted_at = now
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_PURGE_TOMBSTONE_FAILED"}) from exc
+
+    client, bucket = _object_store()
+    purged = 0
+    failed = 0
+    for row in candidates:
+        try:
+            client.delete_object(Bucket=bucket, Key=row.object_key)
+            row.purge_completed_at = now
             purged += 1
         except (BotoCoreError, ClientError):
+            # Keep purge_completed_at NULL so a later scheduled run retries.
             failed += 1
-    db.commit()
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        # Provider deletion may already have succeeded. The NULL marker makes the
+        # next run safely repeat DeleteObject under the required non-versioned bucket contract.
+        raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
     return {"status": "complete" if failed == 0 else "partial", "purged_count": purged, "failed_count": failed}
