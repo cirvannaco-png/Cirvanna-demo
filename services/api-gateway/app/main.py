@@ -2873,11 +2873,14 @@ def _assess_cil_product_serving(product: dict[str, Any], purpose: str = "commerc
 
 def _cil_cal_review_enforcement_required() -> bool:
     """Production cannot opt out of the final CIL feedback veto integration."""
-    environment = os.getenv(
-        "CIRVANNA_ENVIRONMENT", os.getenv("COMMERCE_ENVIRONMENT", "development")
-    ).strip().lower()
+    # Either deployment marker can identify production. A conflicting
+    # lower-trust marker must never disable production authorization checks.
+    production = any(
+        os.getenv(name, "").strip().lower() == "production"
+        for name in ("CIRVANNA_ENVIRONMENT", "COMMERCE_ENVIRONMENT")
+    )
     configured = os.getenv("CIL_CAL_REVIEW_ENFORCEMENT_REQUIRED", "false").strip().lower()
-    return environment == "production" or configured == "true"
+    return production or configured == "true"
 
 
 def _cil_feedback_context_key(context: Any) -> str:
@@ -2953,6 +2956,12 @@ def _load_cil_feedback_decisions(product_ids: list[str], context_key: str) -> di
         if product_id in decisions:
             raise HTTPException(502, detail={"code": "CIL_CAL_FEEDBACK_DECISION_AMBIGUOUS"})
         decisions[product_id] = item
+
+    # In production every candidate must have an explicit, context-scoped CIL
+    # review. An empty/partial response is missing authorization, not neutrality.
+    missing_product_ids = set(product_ids) - set(decisions)
+    if missing_product_ids:
+        raise HTTPException(503, detail={"code": "CIL_CAL_FEEDBACK_DECISION_MISSING"})
     return decisions
 
 

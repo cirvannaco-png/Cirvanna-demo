@@ -97,7 +97,9 @@
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/audits/cal-cross-surface-acceptance-matrix-2026-11-22.md",
-        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md"
+        "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
+        "docs/release/evidence/2026-12-07-rel03-staging-schema-parity-promotion.md",
+        "docs/release/evidence/2026-12-08-rel07-cil-feedback-review-hardening.md"
       ],
       "verified_commit": null
     },

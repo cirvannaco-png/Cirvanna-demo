@@ -291,11 +291,14 @@ def _cil_review_bridge() -> tuple[str, str, str]:
 
 def _cil_cal_review_enforcement_required() -> bool:
     """Production decision service cannot opt out of final CIL feedback review vetoes."""
-    environment = os.getenv(
-        "CIRVANNA_ENVIRONMENT", os.getenv("COMMERCE_ENVIRONMENT", "development")
-    ).strip().lower()
+    # Either deployment marker can identify production. A conflicting
+    # lower-trust marker must never disable production authorization checks.
+    production = any(
+        os.getenv(name, "").strip().lower() == "production"
+        for name in ("CIRVANNA_ENVIRONMENT", "COMMERCE_ENVIRONMENT")
+    )
     configured = os.getenv("CIL_CAL_REVIEW_ENFORCEMENT_REQUIRED", "false").strip().lower()
-    return environment == "production" or configured == "true"
+    return production or configured == "true"
 
 
 def _cil_feedback_context_key(context: ContextIn) -> str:
@@ -342,7 +345,9 @@ def _load_cil_cal_feedback_decision(payload: "EligibilityRequest") -> dict | Non
     if len(matches) > 1:
         raise HTTPException(502, detail={"code": "CIL_CAL_FEEDBACK_DECISION_AMBIGUOUS"})
     if not matches:
-        return None
+        # Enforcement is mandatory here; absence of a matching review is not
+        # equivalent to an implicit SHOW or a neutral result.
+        raise HTTPException(503, detail={"code": "CIL_CAL_FEEDBACK_DECISION_MISSING"})
     item = matches[0]
     if (
         item.get("verdict") not in {"SHOW", "BLOCK"}
