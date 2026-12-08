@@ -302,8 +302,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T19:00:00Z",
-    "canonical_main_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+    "observed_at": "2026-12-08T20:50:00Z",
+    "canonical_main_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 10,
@@ -312,7 +312,7 @@
       "in_progress": 12,
       "blocked": 10
     },
-    "gate_movement": "REL-07, REL-08 and REL-12 promoted to in_progress on merged CAL fail-closed implementation, existing signed provider/FCI validation foundations, and an evidence-based capability-scope register. Independent provider, staging and product-owner acceptance remain outstanding.",
+    "gate_movement": "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -801,9 +801,9 @@
     },
     "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
   },
-  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked.",
+  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-07, REL-08, REL-09, REL-10, REL-12, REL-14 and REL-23 in_progress; 10 of 23 required gates remain blocked. Production release remains blocked.",
   "latest_verification": {
-    "canonical_main_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+    "canonical_main_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
     "fixed_denominator": 23,
     "gate_status_counts": {
       "passed": 1,
@@ -812,6 +812,35 @@
     },
     "blocked_count": 10,
     "passed_count": 1,
-    "gate_movement": "REL-07, REL-08 and REL-12 promoted to in_progress on merged CAL fail-closed implementation, existing signed provider/FCI validation foundations, and an evidence-based capability-scope register. Independent provider, staging and product-owner acceptance remain outstanding."
-  }
+    "gate_movement": "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
+    "observed_at": "2026-12-08T20:50:00Z",
+    "pull_requests": [
+      {
+        "pr": 450,
+        "head_sha": "73130a0b310e72e480bb5ef52f076e3cfe786af4",
+        "state": "merged",
+        "merge_commit": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+        "exact_head_workflows": "7/7 successful",
+        "exact_main_workflows": "Decision API, Decision tests, Architecture, Privacy Governance and Virtual Try-On successful; container image build still in progress at refresh",
+        "decision": "REL-07 fail-closed CIL review enforcement merged; gate in_progress only pending provider-backed staging and independent security review"
+      },
+      {
+        "pr": 452,
+        "head_sha": "4920056cd55eb03c9346fffc074ff46c0ecd48e5",
+        "state": "merged",
+        "merge_commit": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
+        "exact_head_workflows": "Architecture Validation successful",
+        "exact_main_workflows": "Architecture Validation successful",
+        "decision": "REL-07/08/12 implementation promotion ledger and evidence merged; REL-07, REL-08 and REL-12 in_progress only; no gate passed"
+      }
+    ]
+  },
+  "gate_status_counts": {
+    "passed": 1,
+    "in_progress": 12,
+    "blocked": 10
+  },
+  "notes": [
+    "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding."
+  ]
 }
