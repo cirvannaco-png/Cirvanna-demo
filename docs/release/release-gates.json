@@ -345,9 +345,9 @@
       "remote_branches": 429,
       "total_pull_requests": 402,
       "open_pull_requests": 9,
-      "pending_dispositions": 122,
+      "pending_dispositions": 177,
       "pending_branches_with_exact_commit_sha_sets": 26,
-      "pending_branches_remaining_for_sha_enumeration": 96,
+      "pending_branches_remaining_for_sha_enumeration": 151,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
       "open_pr_unique_commits": 138,
@@ -358,10 +358,10 @@
       "force_pushes": 0,
       "closed_unmerged_prs_total": 136,
       "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-      "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 114,
       "closed_pull_requests": 393,
       "merged_pull_requests": 257,
-      "last_inventory_observed_on": "2026-12-07",
+      "last_inventory_observed_on": "2026-12-08",
       "new_branches_added_to_register": 55,
       "new_branches_pending_commit_reconciliation": 55
     },
@@ -521,7 +521,8 @@
       "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f; REL-05 and REL-06 promoted to in_progress only with evidence-backed acceptance blockers retained. Exact-main Architecture Validation run 47908192073 passed. Stripe test-mode provider E2E and real merchant KYB/KYC/inventory acceptance remain outstanding. malibanks was mentioned for review but no formal review was recorded; merge proceeded under repository-owner authorization.",
       "2026-12-08 mainline promotion: REL-03 and REL-10 moved from blocked to in_progress in PR from current main 2e20715ac54651567ab1f1f953248fa09ba0d50a. REL-03 is staging parity evidence only; REL-10 is partial recovery progress only. Neither gate passed. Exact-main Architecture Validation run 47910795697 succeeded. Historical PITR, application recovery against isolated branch, live Supabase encrypted backup/restore, measured RPO/RTO, populated business-data reconciliation and independent approval remain outstanding.",
       "REL-09 and REL-23 are newly promoted to in_progress on merged code/evidence only. REL-09 is not a full security/privacy pass. REL-23 has code-level opt-in tracing only; the full container matrix was still running when PR #438 merged, and no production collector or alerting path was configured.",
-      "2026-12-08 live inventory refresh: paginated GitHub API returned 429 branches and 402 pull requests (9 open, 257 merged, 136 closed-unmerged). 55 previously unregistered branch names were added with exact head SHAs and known PR associations; unique-commit ancestry/disposition remains pending. No branch deletion or force-push occurred."
+      "2026-12-08 live inventory refresh: paginated GitHub API returned 429 branches and 402 pull requests (9 open, 257 merged, 136 closed-unmerged). 55 previously unregistered branch names were added with exact head SHAs and known PR associations; unique-commit ancestry/disposition remains pending. No branch deletion or force-push occurred.",
+      "Branch-register PR #440 reconciles the 2026-12-08 live inventory: 429 remote branches and 402 pull requests (9 open, 257 merged, 136 closed-unmerged). The 55 newly observed branch heads are recorded with exact SHAs and available PR associations, but remain pending unique-commit comparison and disposition. Pending branch dispositions are 177; closed-unmerged PR commit sets still require 114 additional reconciliations. No branch deletion or force-push occurred."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
