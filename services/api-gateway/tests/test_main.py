@@ -1398,3 +1398,10 @@ def test_required_cil_cal_review_fails_closed_when_candidate_review_is_missing(m
 
     assert exc.value.status_code == 503
     assert exc.value.detail["code"] == "CIL_CAL_FEEDBACK_DECISION_MISSING"
+
+
+def test_production_gateway_enforcement_cannot_be_downgraded_by_conflicting_environment_markers(monkeypatch):
+    monkeypatch.setenv("CIRVANNA_ENVIRONMENT", "development")
+    monkeypatch.setenv("COMMERCE_ENVIRONMENT", "production")
+    monkeypatch.setenv("CIL_CAL_REVIEW_ENFORCEMENT_REQUIRED", "false")
+    assert main._cil_cal_review_enforcement_required() is True
