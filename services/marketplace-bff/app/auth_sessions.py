@@ -293,6 +293,7 @@ async def _load_session(session_id: str) -> tuple[str, dict[str, Any]]:
 async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
     """Serialize refresh-token rotation per session to prevent concurrent reuse."""
     pool = await _db()
+    subject_mismatch = False
     async with pool.acquire() as conn:
         async with conn.transaction():
             row = await conn.fetchrow(
@@ -327,30 +328,35 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
                     raise HTTPException(502, detail={"code": "AUTH_REFRESH_RESPONSE_INVALID"})
                 claims = await asyncio.to_thread(_verify_jwt, new_access)
                 if claims.get("sub") != str(user_id):
+                    # Commit revocation before raising. Raising inside the transaction
+                    # would roll this UPDATE back and leave the mismatched session live.
                     await conn.execute(
                         "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                         _hash(session_id),
                     )
-                    raise HTTPException(401, detail={"code": "AUTH_REFRESH_SUBJECT_CHANGED"})
-                expires_in = tokens.get("expires_in")
-                if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
-                    raise HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
-                encrypted = _encrypt(json.dumps({
-                    "access_token": new_access,
-                    "refresh_token": new_refresh,
-                    "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
-                    "user_id": str(user_id),
-                    "app_role": claims.get("app_role", "customer"),
-                }, separators=(",", ":")))
-                session_ttl = _session_ttl()
-                await conn.execute(
-                    """UPDATE auth_private.sessions SET token_ciphertext=$2,
-                       expires_at=now()+($3 * interval '1 second'), updated_at=now()
-                       WHERE session_hash=$1 AND revoked_at IS NULL""",
-                    _hash(session_id), encrypted, session_ttl,
-                )
-                profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
-                rejected = False
+                    subject_mismatch = True
+                else:
+                    expires_in = tokens.get("expires_in")
+                    if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
+                        raise HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
+                    encrypted = _encrypt(json.dumps({
+                        "access_token": new_access,
+                        "refresh_token": new_refresh,
+                        "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
+                        "user_id": str(user_id),
+                        "app_role": claims.get("app_role", "customer"),
+                    }, separators=(",", ":")))
+                    session_ttl = _session_ttl()
+                    await conn.execute(
+                        """UPDATE auth_private.sessions SET token_ciphertext=$2,
+                           expires_at=now()+($3 * interval '1 second'), updated_at=now()
+                           WHERE session_hash=$1 AND revoked_at IS NULL""",
+                        _hash(session_id), encrypted, session_ttl,
+                    )
+                    profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
+                    rejected = False
+    if subject_mismatch:
+        raise HTTPException(401, detail={"code": "AUTH_REFRESH_SUBJECT_CHANGED"})
     if rejected:
         raise HTTPException(401, detail={"code": "AUTH_REFRESH_REJECTED"})
     return profile, session_ttl
