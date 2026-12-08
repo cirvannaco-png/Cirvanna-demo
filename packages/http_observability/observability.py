@@ -21,6 +21,11 @@ from typing import Iterable, TYPE_CHECKING
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import PlainTextResponse
+from contextlib import nullcontext
+
+from opentelemetry.trace import Status, StatusCode
+
+from .tracing import configure_tracing
 
 if TYPE_CHECKING:
     from fastapi import Response
@@ -171,6 +176,7 @@ def install_observability(
 
     metrics = RequestMetrics(service, dependency_names)
     app.state.request_metrics = metrics
+    tracer = configure_tracing(service)
 
     @app.middleware("http")
     async def request_telemetry(request: Request, call_next):
@@ -182,29 +188,37 @@ def install_observability(
         started = time.perf_counter()
         status_code = 500
         response = None
-        try:
-            response = await call_next(request)
-            status_code = response.status_code
-            response.headers.setdefault("X-Request-ID", request_id)
-            return response
-        finally:
-            elapsed = max(0.0, time.perf_counter() - started)
-            route_object = request.scope.get("route")
-            route = getattr(route_object, "path", None) or "unmatched"
-            method = request.method.upper()
-            if method not in _ALLOWED_METHODS:
-                method = "OTHER"
-            metrics.record(method, route, status_code, elapsed)
-            # Do not log full URLs, headers, payloads, exception text or principal data.
-            _LOG.info(json.dumps({
-                "event": "http_request",
-                "service": service,
-                "request_id": request_id,
-                "method": method,
-                "route": route,
-                "status_code": status_code,
-                "duration_ms": round(elapsed * 1000, 3),
-            }, separators=(",", ":"), sort_keys=True))
+        span_context = tracer.start_as_current_span("http.server.request") if tracer else nullcontext(None)
+        with span_context as span:
+            try:
+                response = await call_next(request)
+                status_code = response.status_code
+                response.headers.setdefault("X-Request-ID", request_id)
+                return response
+            finally:
+                elapsed = max(0.0, time.perf_counter() - started)
+                route_object = request.scope.get("route")
+                route = getattr(route_object, "path", None) or "unmatched"
+                method = request.method.upper()
+                if method not in _ALLOWED_METHODS:
+                    method = "OTHER"
+                metrics.record(method, route, status_code, elapsed)
+                if span is not None:
+                    span.set_attribute("http.request.method", method)
+                    span.set_attribute("http.route", route)
+                    span.set_attribute("http.response.status_code", status_code)
+                    if status_code >= 500:
+                        span.set_status(Status(StatusCode.ERROR))
+                # Do not log full URLs, headers, payloads, exception text or principal data.
+                _LOG.info(json.dumps({
+                    "event": "http_request",
+                    "service": service,
+                    "request_id": request_id,
+                    "method": method,
+                    "route": route,
+                    "status_code": status_code,
+                    "duration_ms": round(elapsed * 1000, 3),
+                }, separators=(",", ":"), sort_keys=True))
 
     @app.get("/internal/metrics", include_in_schema=False)
     def internal_metrics(request: Request) -> PlainTextResponse:
