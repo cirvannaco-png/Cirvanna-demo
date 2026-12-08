@@ -32,6 +32,7 @@ ALLOWED_APP_ROLES = {"customer", "merchant", "admin"}
 _pool: asyncpg.Pool | None = None
 _pool_lock = asyncio.Lock()
 _jwks_client: jwt.PyJWKClient | None = None
+_jwks_client_url: str | None = None
 
 
 def _required(name: str) -> str:
@@ -197,8 +198,21 @@ async def _exchange_code(code: str, verifier: str) -> dict[str, Any]:
     return data
 
 
+def _trusted_app_role(claims: dict[str, Any]) -> str:
+    """Resolve application authorization only from Supabase server-controlled metadata."""
+    app_metadata = claims.get("app_metadata")
+    if app_metadata is None:
+        app_metadata = {}
+    if not isinstance(app_metadata, dict):
+        raise HTTPException(403, detail={"code": "AUTH_APP_METADATA_INVALID"})
+    role = app_metadata.get("app_role", "customer")
+    if not isinstance(role, str) or role not in ALLOWED_APP_ROLES:
+        raise HTTPException(403, detail={"code": "AUTH_APP_ROLE_INVALID"})
+    return role
+
+
 def _verify_jwt(token: str) -> dict[str, Any]:
-    global _jwks_client
+    global _jwks_client, _jwks_client_url
     jwks_url = _required("SUPABASE_JWKS_URL")
     issuer = _required("SUPABASE_JWT_ISSUER")
     audience = os.getenv("SUPABASE_JWT_AUDIENCE", "authenticated").strip()
@@ -207,8 +221,12 @@ def _verify_jwt(token: str) -> dict[str, Any]:
         raise HTTPException(503, detail={"code": "SUPABASE_JWT_AUDIENCE_INVALID"})
     if jwks_url != supabase_url + "/auth/v1/.well-known/jwks.json" or issuer != supabase_url + "/auth/v1":
         raise HTTPException(503, detail={"code": "SUPABASE_JWT_TRUST_CONFIG_INVALID"})
-    if _jwks_client is None:
+    # Bind the cached key client to the exact configured issuer's JWKS URL.
+    # This prevents a live configuration rotation from reusing a prior project's
+    # signing-key cache during a rolling deployment or secret refresh.
+    if _jwks_client is None or _jwks_client_url != jwks_url:
         _jwks_client = jwt.PyJWKClient(jwks_url, cache_jwk_set=True, timeout=5)
+        _jwks_client_url = jwks_url
     try:
         signing_key = _jwks_client.get_signing_key_from_jwt(token)
         claims = jwt.decode(
@@ -222,9 +240,11 @@ def _verify_jwt(token: str) -> dict[str, Any]:
         )
     except Exception as exc:
         raise HTTPException(401, detail={"code": "AUTH_ACCESS_TOKEN_INVALID"}) from exc
-    role = claims.get("app_role", "customer")
-    if not isinstance(role, str) or role not in ALLOWED_APP_ROLES:
-        raise HTTPException(403, detail={"code": "AUTH_APP_ROLE_INVALID"})
+    # Only Supabase's server-controlled app_metadata may grant application roles.
+    # user_metadata is user-editable, and an unscoped custom app_role claim does
+    # not prove which metadata source populated it. Normalize the trusted role
+    # once here so every downstream session/profile path uses the same value.
+    claims["app_role"] = _trusted_app_role(claims)
     return claims
 
 
