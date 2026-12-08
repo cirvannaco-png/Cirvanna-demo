@@ -2953,6 +2953,12 @@ def _load_cil_feedback_decisions(product_ids: list[str], context_key: str) -> di
         if product_id in decisions:
             raise HTTPException(502, detail={"code": "CIL_CAL_FEEDBACK_DECISION_AMBIGUOUS"})
         decisions[product_id] = item
+
+    # In production every candidate must have an explicit, context-scoped CIL
+    # review. An empty/partial response is missing authorization, not neutrality.
+    missing_product_ids = set(product_ids) - set(decisions)
+    if missing_product_ids:
+        raise HTTPException(503, detail={"code": "CIL_CAL_FEEDBACK_DECISION_MISSING"})
     return decisions
 
 
