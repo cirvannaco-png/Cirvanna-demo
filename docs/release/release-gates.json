@@ -38,13 +38,14 @@
       "id": "REL-03",
       "name": "Managed database migrations and restore",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Database/reliability owner",
       "acceptance": "Catalog and Commerce managed PostgreSQL schemas are migrated; identity-learning migration is applied to its approved shared PostgreSQL database; exact schema versions are verified; encrypted backup restores to an isolated clean database and row/constraint/order/payment/inventory invariants pass. CAL purchase audit evidence is database-immutable: use distinct schema-owner and Commerce runtime credentials; the runtime role must not own the audit table or be able to disable/drop immutability guards, and UPDATE/DELETE/TRUNCATE attempts must be rejected and verified in PostgreSQL after migration.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
-        "docs/release/evidence/2026-12-07-rel03-staging-login-provisioning-preflight.md"
+        "docs/release/evidence/2026-12-07-rel03-staging-login-provisioning-preflight.md",
+        "docs/release/evidence/2026-12-07-rel03-staging-schema-parity-promotion.md"
       ],
       "verified_commit": null
     },
@@ -124,7 +125,7 @@
       "id": "REL-10",
       "name": "Operational readiness and recovery",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Service operations owner",
       "acceptance": "Dashboards, logs, latency/error alerts, on-call/contact ownership, support/refund/returns, fulfilment/shipping/tax procedures, incident response, backup schedule, rollback plan, timeout/dependency failure exercises, and incident/rollback drill are approved. Central metrics, structured logs and traces are collected privately for every production service; named alert routes are tested; service owners/on-call and incident commander are assigned; payment, provider, privacy and database recovery runbooks are exercised; RPO/RTO and restore evidence are recorded. The exercised rollback must be recorded in a rollback evidence record tied to exact candidate/rollback commit SHAs and per-service immutable image digests; it includes traffic-switch, schema compatibility, database strategy/backup/recovery, post-rollback critical-path, measured RTO/RPO, data-loss/reconciliation, named operator and independent-approver evidence. A runbook or unexecuted template is not evidence.",
       "evidence_refs": [
@@ -135,7 +136,10 @@
         "render.rel10-free.yaml",
         "tests/ops/test_neon_pitr_recovery_branch.sh",
         "tests/architecture/test_rel10_neon_pitr_recovery.py",
-        ".github/workflows/cirvanna-supabase-backup.yml"
+        ".github/workflows/cirvanna-supabase-backup.yml",
+        ".github/workflows/rel10-neon-staging-snapshot.yml",
+        "scripts/ops/create_neon_recovery_snapshot.sh",
+        "tests/ops/test_neon_recovery_snapshot.sh"
       ],
       "verified_commit": null
     },
@@ -284,17 +288,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-07T20:10:09Z",
-    "canonical_main_sha": "6bf01bc87fe919591c8178f96f8e665172d4709f",
+    "observed_at": "2026-12-08T04:08:00Z",
+    "canonical_main_sha": "2e20715ac54651567ab1f1f953248fa09ba0d50a",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 17,
+    "blocked_count": 15,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 3,
-      "blocked": 19
+      "in_progress": 7,
+      "blocked": 15
     },
-    "gate_movement": "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f. REL-05 and REL-06 are now in_progress with evidence references; REL-02, REL-04 and REL-14 remain in_progress. REL-01 remains the only passed gate. Exact-main Architecture Validation run 47908192073 passed. No gate acceptance or production readiness is implied.",
+    "gate_movement": "REL-03 promoted to in_progress on 11-database schema parity, 82/82 exact table row-count parity, matching Catalog/CIL/Commerce migration revisions, and isolated-restore audit-guard rejection evidence. REL-10 promoted to in_progress on a zero-write/zero-compute Neon recovery branch, schema/row-count parity, production-safe catalog readiness on main, and guarded recovery automation. Neither gate passed: historical PITR, isolated-branch application recovery, populated business-data reconciliation, live encrypted Supabase backup/restore, measured RPO/RTO, and independent incident approval remain outstanding. REL-01 remains the only passed gate.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -504,7 +508,8 @@
       "Live inventory totals refreshed 2026-12-07 from paginated GitHub API reads: 399 remote branches; 374 pull requests total (10 open, 364 closed, 235 merged). This refresh updates inventory totals only. Commit-level branch/PR disposition counts remain at the prior reconciliation checkpoint: 96 pending branch SHA sets and 103 closed-unmerged PR commit sets remain unresolved; full branch-to-main reconciliation is not complete.",
       "PR #414 merged to main as d7a26ceb904161be43d2fb81a26c1a9640fa8284. It adds the guarded encrypted Supabase Free-to-R2 backup workflow, a disposable PostgreSQL backup/restore CI harness, and an operator runbook. PR-head Architecture Validation run 47759617072 and backup/restore harness run 47759617140 passed; exact-main Architecture Validation run 47759747059 passed. No live R2 backup was executed, no provider credentials were configured, and REL-02 remains in_progress pending explicit owner approval of the no-cost baseline and real provider setup.",
       "PR #415 merged the REL-02 evidence and canonical ledger refresh as ae5bea4629f74357324285264c2944ccbeafbbab. PR-head Architecture Validation run 47759926046 and exact-main Architecture Validation run 47759986059 passed. REL-02 remains in_progress; no live R2 backup or Supabase-compatible restore has been executed.",
-      "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f; REL-05 and REL-06 promoted to in_progress only with evidence-backed acceptance blockers retained. Exact-main Architecture Validation run 47908192073 passed. Stripe test-mode provider E2E and real merchant KYB/KYC/inventory acceptance remain outstanding. malibanks was mentioned for review but no formal review was recorded; merge proceeded under repository-owner authorization."
+      "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f; REL-05 and REL-06 promoted to in_progress only with evidence-backed acceptance blockers retained. Exact-main Architecture Validation run 47908192073 passed. Stripe test-mode provider E2E and real merchant KYB/KYC/inventory acceptance remain outstanding. malibanks was mentioned for review but no formal review was recorded; merge proceeded under repository-owner authorization.",
+      "2026-12-08 mainline promotion: REL-03 and REL-10 moved from blocked to in_progress in PR from current main 2e20715ac54651567ab1f1f953248fa09ba0d50a. REL-03 is staging parity evidence only; REL-10 is partial recovery progress only. Neither gate passed. Exact-main Architecture Validation run 47910795697 succeeded. Historical PITR, application recovery against isolated branch, live Supabase encrypted backup/restore, measured RPO/RTO, populated business-data reconciliation and independent approval remain outstanding."
     ],
     "closed_pr_371": {
       "unique_commits": 1,
@@ -512,12 +517,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-07T20:10:09Z",
-      "canonical_main_sha": "6bf01bc87fe919591c8178f96f8e665172d4709f",
+      "observed_at": "2026-12-08T04:08:00Z",
+      "canonical_main_sha": "2e20715ac54651567ab1f1f953248fa09ba0d50a",
       "fixed_denominator": 23,
       "passed_count": 1,
-      "blocked_count": 17,
-      "gate_movement": "PR #430 merged to main as 6bf01bc87fe919591c8178f96f8e665172d4709f. REL-05 and REL-06 are now in_progress with evidence references; REL-02, REL-04 and REL-14 remain in_progress. REL-01 remains the only passed gate. Exact-main Architecture Validation run 47908192073 passed. No gate acceptance or production readiness is implied.",
+      "blocked_count": 15,
+      "gate_movement": "REL-03 promoted to in_progress on 11-database schema parity, 82/82 exact table row-count parity, matching Catalog/CIL/Commerce migration revisions, and isolated-restore audit-guard rejection evidence. REL-10 promoted to in_progress on a zero-write/zero-compute Neon recovery branch, schema/row-count parity, production-safe catalog readiness on main, and guarded recovery automation. Neither gate passed: historical PITR, isolated-branch application recovery, populated business-data reconciliation, live encrypted Supabase backup/restore, measured RPO/RTO, and independent incident approval remain outstanding. REL-01 remains the only passed gate.",
       "pull_requests": [
         {
           "number": 365,
@@ -669,7 +674,12 @@
           "decision": "REL-14 implementation promoted to in_progress only; acceptance remains unverified"
         }
       ],
-      "release_boundary": "REL-01 passed; REL-02, REL-04 and REL-14 in progress; 19 of 23 required gates remain blocked. Production release remains blocked."
+      "release_boundary": "REL-01 passed; REL-02, REL-04 and REL-14 in progress; 19 of 23 required gates remain blocked. Production release remains blocked.",
+      "gate_status_counts": {
+        "passed": 1,
+        "in_progress": 7,
+        "blocked": 15
+      }
     }
   }
 }
