@@ -1093,6 +1093,16 @@ def test_purge_retry_order_explicitly_prioritizes_unattempted_rows_on_postgresql
     assert "retention_until" in compiled
 
 
+def test_scheduled_purge_claim_uses_skip_locked_and_recoverable_lease_on_postgresql():
+    from sqlalchemy.dialects import postgresql
+
+    statement = main._pending_asset_purge_query(datetime.now(timezone.utc))
+    compiled = str(statement.compile(dialect=postgresql.dialect()))
+    assert "FOR UPDATE SKIP LOCKED" in compiled
+    assert "purge_claimed_until IS NULL" in compiled
+    assert "purge_claimed_until" in compiled
+
+
 
 def test_bulk_twin_delete_records_completion_and_replay_skips_provider_io(client):
     response, store = client
