@@ -1011,7 +1011,7 @@ def purge_expired_assets(
         .where(pending)
         # NULL-first attempt ordering prevents repeatedly failing old objects from
         # starving never-attempted tombstones when the batch limit is reached.
-        .order_by(AssetRow.purge_attempted_at, AssetRow.deleted_at, AssetRow.retention_until)
+        .order_by(AssetRow.purge_attempted_at.asc().nulls_first(), AssetRow.deleted_at, AssetRow.retention_until)
         .limit(1000)
     ).all())
     if not candidates:
