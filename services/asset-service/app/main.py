@@ -107,6 +107,8 @@ class AssetRow(Base):
     # Set only after the object-store provider confirms deletion; NULL means retry is required.
     purge_attempted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Lease scheduled purge work across provider I/O; expired leases recover crashed workers.
+    purge_claimed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 @lru_cache(maxsize=4)
@@ -1031,10 +1033,14 @@ def _pending_asset_purge_query(now: datetime):
     )
     return (
         select(AssetRow)
-        .where(pending)
-        # PostgreSQL sorts NULL last for ASC by default; make fairness explicit.
+        .where(
+            pending,
+            or_(AssetRow.purge_claimed_until.is_(None), AssetRow.purge_claimed_until <= now),
+        )
+        # Lock only rows this worker can claim; persisted lease protects them after commit.
         .order_by(AssetRow.purge_attempted_at.asc().nulls_first(), AssetRow.deleted_at, AssetRow.retention_until)
         .limit(1000)
+        .with_for_update(skip_locked=True)
     )
 
 
@@ -1060,6 +1066,7 @@ def purge_expired_assets(
             row.deleted_at = now
             _mark_publication_revoked(row, now)
         row.purge_attempted_at = now
+        row.purge_claimed_until = now + timedelta(minutes=5)
     try:
         db.commit()
     except SQLAlchemyError as exc:
@@ -1072,10 +1079,12 @@ def purge_expired_assets(
     for row in candidates:
         try:
             client.delete_object(Bucket=bucket, Key=row.object_key)
-            row.purge_completed_at = now
+            row.purge_completed_at = datetime.now(timezone.utc)
+            row.purge_claimed_until = None
             purged += 1
         except (BotoCoreError, ClientError):
-            # Keep purge_completed_at NULL so a later scheduled run retries.
+            # Release failed work for immediate retry; crashed workers expire after five minutes.
+            row.purge_claimed_until = None
             failed += 1
     try:
         db.commit()
