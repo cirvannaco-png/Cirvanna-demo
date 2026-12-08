@@ -91,7 +91,7 @@
       "id": "REL-07",
       "name": "CAL display gate and durable decision receipts",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Decision-platform owner",
       "acceptance": "Every surfaced candidate passes through the sole CAL authority; only SHOW is released; BLOCK and REVIEW details stay withheld; durable decision receipts are committed before response release and include policy, contract, candidate, and evidence source versions. In production, the Gateway and Decision Service require the latest context-scoped CIL CAL feedback review; BLOCK is an additional veto, SHOW cannot override ordinary gates, and missing/malformed/unavailable review evidence fails closed. Every cart_view, cart_add, cart_update and checkout action receives a fresh subject/action/candidate/offer-snapshot-bound signed purchase receipt, verified by Commerce and recorded in commerce_cal_purchase_audits. Database triggers reject audit UPDATE/DELETE and PostgreSQL TRUNCATE; the runtime role cannot disable the guards or mutate audit rows. Missing, stale, mismatched, expired or non-SHOW evidence fails closed.",
       "evidence_refs": [
@@ -99,7 +99,8 @@
         "docs/audits/cal-cross-surface-acceptance-matrix-2026-11-22.md",
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
         "docs/release/evidence/2026-12-07-rel03-staging-schema-parity-promotion.md",
-        "docs/release/evidence/2026-12-08-rel07-cil-feedback-review-hardening.md"
+        "docs/release/evidence/2026-12-08-rel07-cil-feedback-review-hardening.md",
+        "docs/release/evidence/2026-12-08-rel07-rel08-rel12-implementation-promotion.md"
       ],
       "verified_commit": null
     },
@@ -107,10 +108,12 @@
       "id": "REL-08",
       "name": "Independent safety and calibrated FCI providers",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Model/evidence validation owner",
       "acceptance": "Real safety and FCI providers are independently validated with representative evaluation corpora, signed reports, pinned model/report hashes, scope/freshness checks, calibration and subgroup analysis, drift policy, and provider failure tests. Mocked PASS fixtures do not count.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-08-rel07-rel08-rel12-implementation-promotion.md"
+      ],
       "verified_commit": null
     },
     {
@@ -165,10 +168,12 @@
       "id": "REL-12",
       "name": "Capability claims and scope sign-off",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Product owner / risk approver",
       "acceptance": "Each capability is labelled live, limited, unavailable, or deferred from actual evidence. Product owner signs off launch scope for FCI, safety, NPL/USI, CAL, DermalSight, Virtual Twin, Virtual Try-On, PNELLY, and all unresolved modules; no unsupported accuracy or production claims remain.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-08-rel07-rel08-rel12-implementation-promotion.md"
+      ],
       "verified_commit": null
     },
     {
@@ -298,16 +303,16 @@
   ],
   "execution_snapshot": {
     "observed_at": "2026-12-08T19:00:00Z",
-    "canonical_main_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612",
+    "canonical_main_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 13,
+    "blocked_count": 10,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 9,
-      "blocked": 13
+      "in_progress": 12,
+      "blocked": 10
     },
-    "gate_movement": "REL-04 received merged refresh-session revocation hardening in PR #447; REL-09 received durable tombstone/purge retry lifecycle improvements in PR #446; REL-14 received scheduled purge worker claim/lease concurrency control in PR #448. All remain in_progress; no acceptance criteria were met in full or downgraded. Exact-main post-merge CI passed for #446 and #447. PR #448 exact-head CI passed; post-merge main workflows were still running at this snapshot.",
+    "gate_movement": "REL-07, REL-08 and REL-12 promoted to in_progress on merged CAL fail-closed implementation, existing signed provider/FCI validation foundations, and an evidence-based capability-scope register. Independent provider, staging and product-owner acceptance remain outstanding.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -796,5 +801,17 @@
     },
     "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
   },
-  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
+  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked.",
+  "latest_verification": {
+    "canonical_main_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+    "fixed_denominator": 23,
+    "gate_status_counts": {
+      "passed": 1,
+      "in_progress": 12,
+      "blocked": 10
+    },
+    "blocked_count": 10,
+    "passed_count": 1,
+    "gate_movement": "REL-07, REL-08 and REL-12 promoted to in_progress on merged CAL fail-closed implementation, existing signed provider/FCI validation foundations, and an evidence-based capability-scope register. Independent provider, staging and product-owner acceptance remain outstanding."
+  }
 }
