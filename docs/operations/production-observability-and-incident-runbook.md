@@ -23,6 +23,7 @@ Set per service in the approved secret manager:
 - unique high-entropy `OBSERVABILITY_METRICS_TOKEN` (32+ random bytes; rotate independently per service);
 - `OTEL_SERVICE_NAME` matching the canonical service ID;
 - `OTEL_EXPORTER_OTLP_ENDPOINT` and approved protocol/headers only for the selected private telemetry collector;
+- `OTEL_EXPORTER_OTLP_ALLOWED_HOSTS` as a comma-separated list of exact approved collector DNS hostnames; wildcards, ports and URLs are rejected. The configured trace endpoint hostname must exactly match one of these entries or service startup fails closed;
 - `LOG_LEVEL=INFO` for normal operations; do not switch production logging to verbose body/debug capture.
 
 Scrape `/internal/metrics` over a private service network with a dedicated monitoring identity. Enforce this at the platform ingress/service-mesh layer; the path name and bearer token do not make a public listener private. Do not make the scrape route public, proxy it through the browser, add it to CORS, or store the scrape token in frontend configuration. Confirm that the collector strips or rejects sensitive labels and that log retention and access meet the approved privacy schedule.
