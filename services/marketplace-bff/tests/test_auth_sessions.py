@@ -459,3 +459,76 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
         auth_sessions._verify_jwt(token)
     assert exc.value.status_code == 403
     assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
+
+
+@pytest.mark.asyncio
+async def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
+    state = {"revoked": False, "committed": False}
+
+    class Transaction:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, traceback):
+            if exc_type is None:
+                state["committed"] = True
+            else:
+                # Model PostgreSQL transaction rollback for the regression.
+                state["revoked"] = False
+
+    class Connection:
+        def transaction(self):
+            return Transaction()
+
+        async def fetchrow(self, query, *args):
+            return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
+
+        async def execute(self, query, *args):
+            if "SET revoked_at=now()" in query:
+                state["revoked"] = True
+
+    class Acquire:
+        async def __aenter__(self):
+            return Connection()
+
+        async def __aexit__(self, *args):
+            return None
+
+    class Pool:
+        def acquire(self):
+            return Acquire()
+
+    class RefreshResponse:
+        status_code = 200
+
+        def json(self):
+            return {"access_token": "new-access", "refresh_token": "new-refresh"}
+
+    class HttpClient:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, *args, **kwargs):
+            return RefreshResponse()
+
+    monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
+    monkeypatch.setattr(auth_sessions, "_decrypt", lambda value: '{"refresh_token":"old-refresh"}')
+    monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "publishable"))
+    monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", HttpClient)
+    monkeypatch.setattr(
+        auth_sessions, "_verify_jwt",
+        lambda token: {"sub": "different-subject", "app_role": "customer"},
+    )
+
+    with pytest.raises(HTTPException) as exc:
+        await auth_sessions._rotate("opaque-session")
+    assert exc.value.status_code == 401
+    assert exc.value.detail["code"] == "AUTH_REFRESH_SUBJECT_CHANGED"
+    assert state["revoked"] is True
+    assert state["committed"] is True
