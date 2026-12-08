@@ -990,3 +990,65 @@ def test_parent_delete_retry_preserves_original_tombstone_timestamp(client):
         assert tombstone.deleted_at.isoformat() == original_deleted_at
         assert tombstone.revoked_at.isoformat() == original_revoked_at
     assert store.objects == {}
+
+
+
+def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before_storage_io(client, monkeypatch):
+    response, store = client
+    # A user-requested delete fails at the provider. The API has already committed
+    # the tombstone, so the scheduled reconciler must discover this pending purge.
+    pending_asset = upload(response).json()["asset_id"]
+    store.fail_delete = True
+    deletion = response.delete(
+        f"/v1/assets/{pending_asset}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-pending-001"},
+    )
+    assert deletion.status_code == 503
+
+    # Expiry-driven deletion must also revoke access before its first provider call.
+    expired_asset = upload(response, parent_id="twin-expired-001", retention_days="1").json()["asset_id"]
+    database_url = response.app.state.asset_test_database_url
+    with main._sessions(database_url)() as db:
+        expired_row = db.get(main.AssetRow, expired_asset)
+        expired_row.retention_until = datetime.now(timezone.utc) - timedelta(minutes=1)
+        db.commit()
+
+    monkeypatch.setenv("ASSET_CRON_TOKEN", "asset-cron-token-with-at-least-32-bytes")
+    headers = {**auth(), "X-Asset-Cron-Token": "asset-cron-token-with-at-least-32-bytes"}
+    failed = response.post("/internal/v1/assets/purge-expired", headers=headers)
+    assert failed.status_code == 200, failed.text
+    assert failed.json() == {"status": "partial", "purged_count": 0, "failed_count": 2}
+
+    for asset_id, parent_id in (
+        (pending_asset, "twin-001"),
+        (expired_asset, "twin-expired-001"),
+    ):
+        denied = response.get(
+            f"/internal/v1/assets/{asset_id}/content",
+            headers=auth(),
+            params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": parent_id},
+        )
+        assert denied.status_code == 404
+        with main._sessions(database_url)() as db:
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.deleted_at is not None
+            assert row.purge_completed_at is None
+
+    store.fail_delete = False
+    retried = response.post("/internal/v1/assets/purge-expired", headers=headers)
+    assert retried.status_code == 200, retried.text
+    assert retried.json() == {"status": "complete", "purged_count": 2, "failed_count": 0}
+    assert store.objects == {}
+
+    with main._sessions(database_url)() as db:
+        for asset_id in (pending_asset, expired_asset):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.purge_completed_at is not None
+
+    # Completed rows are not reprocessed on every scheduled run.
+    no_op = response.post("/internal/v1/assets/purge-expired", headers=headers)
+    assert no_op.status_code == 200
+    assert no_op.json() == {"status": "complete", "purged_count": 0, "failed_count": 0}
