@@ -461,8 +461,7 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
 
 
-@pytest.mark.asyncio
-async def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
+def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     state = {"revoked": False, "committed": False}
 
     class Transaction:
@@ -527,7 +526,7 @@ async def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     )
 
     with pytest.raises(HTTPException) as exc:
-        await auth_sessions._rotate("opaque-session")
+        asyncio.run(auth_sessions._rotate("opaque-session"))
     assert exc.value.status_code == 401
     assert exc.value.detail["code"] == "AUTH_REFRESH_SUBJECT_CHANGED"
     assert state["revoked"] is True
