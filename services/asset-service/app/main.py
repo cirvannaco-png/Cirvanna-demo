@@ -14,6 +14,7 @@ from typing import Annotated, Iterator, Literal
 
 import boto3
 import httpx
+from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import Response
@@ -155,7 +156,7 @@ def _storage_config() -> tuple[str, str, str, str]:
     bucket = os.getenv("ASSET_S3_BUCKET", "").strip()
     access = os.getenv("ASSET_S3_ACCESS_KEY_ID", "").strip()
     secret = os.getenv("ASSET_S3_SECRET_ACCESS_KEY", "").strip()
-    region = os.getenv("ASSET_S3_REGION", "us-east-1").strip()
+    region = os.getenv("ASSET_S3_REGION", "").strip() if provider == "supabase" else os.getenv("ASSET_S3_REGION", "us-east-1").strip()
     endpoint = os.getenv("ASSET_S3_ENDPOINT_URL", "").strip()
     if provider not in {"s3", "supabase"}:
         raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROVIDER_UNSUPPORTED"})
@@ -191,6 +192,9 @@ def _object_store():
     # Empty credentials use the cloud SDK's workload/IAM credential chain.
     if access and secret:
         options.update({"aws_access_key_id": access, "aws_secret_access_key": secret})
+    if os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower() == "supabase":
+        # Supabase Storage's S3 endpoint requires path-style bucket addressing.
+        options["config"] = Config(s3={"addressing_style": "path"})
     return boto3.client("s3", **options), bucket
 
 
