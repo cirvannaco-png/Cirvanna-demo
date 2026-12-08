@@ -58,7 +58,8 @@
       "owner_role": "Identity/security owner",
       "acceptance": "A real provider is configured for exact issuer/audience/JWKS and trusted role claims. Browser login, refresh, logout, expiry, key rotation, wrong issuer/audience and role isolation pass with provider-issued tokens. No shopper-pasted JWT flow.",
       "evidence_refs": [
-        "docs/release/evidence/2026-12-07-rel-04-in-progress-promotion.md"
+        "docs/release/evidence/2026-12-07-rel-04-in-progress-promotion.md",
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
       ],
       "verified_commit": null
     },
@@ -119,7 +120,8 @@
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
-        "docs/release/evidence/2026-12-08-rel09-asset-deletion-tombstone-progress.md"
+        "docs/release/evidence/2026-12-08-rel09-asset-deletion-tombstone-progress.md",
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
       ],
       "verified_commit": null
     },
@@ -186,7 +188,8 @@
       "acceptance": "Click It remains disabled until real purpose-bound consent and revocation, trusted jurisdiction policy, licensed pinned face-masking attestation, fail-closed uncertainty, zero public unmasked-face exposure, retention/purge and deletion propagation, photographed-person rights intake/review/quarantine, guardian verification where required, minor-specific restrictions and every public publish/restore/syndication/share/media-delivery route are exercised against real staging providers and immutable asset digests. An independent assessor verifies the exact deployed route inventory, detector artifact/dataset digest, subgroup false-negative confidence intervals, source-to-mask ordering, zero unmasked-media escape, consent revocation, urgent quarantine and deletion across source, derivatives, replicas, backups where applicable, caches, CDN, merchant surfaces and shared links. The assessor report is digest-bound to the release commit.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
-        "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md"
+        "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md",
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
       ],
       "verified_commit": null
     },
@@ -292,8 +295,8 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T07:12:47.999Z",
-    "canonical_main_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
+    "observed_at": "2026-12-08T19:00:00Z",
+    "canonical_main_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612",
     "fixed_denominator": 23,
     "passed_count": 1,
     "blocked_count": 13,
@@ -302,7 +305,7 @@
       "in_progress": 9,
       "blocked": 13
     },
-    "gate_movement": "REL-09 promoted from blocked to in_progress after PR #435 merged durable asset tombstones and retry-safe object deletion. REL-23 promoted from blocked to in_progress after PR #438 merged opt-in privacy-safe OTLP tracing for API Gateway and Marketplace BFF with exact-host HTTPS collector validation and bounded low-cardinality span attributes. These are partial implementation milestones only: no full security/privacy acceptance, collector delivery, dashboards, SLOs, alert routes, service-wide coverage, retention controls, on-call ownership, or incident exercise is claimed. REL-01 remains the only passed gate; no acceptance criterion was lowered.",
+    "gate_movement": "REL-04 received merged refresh-session revocation hardening in PR #447; REL-09 received durable tombstone/purge retry lifecycle improvements in PR #446; REL-14 received scheduled purge worker claim/lease concurrency control in PR #448. All remain in_progress; no acceptance criteria were met in full or downgraded. Exact-main post-merge CI passed for #446 and #447. PR #448 exact-head CI passed; post-merge main workflows were still running at this snapshot.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -539,12 +542,12 @@
       "disposition": "superseded_by_mainline; historical register content represented in PR #385"
     },
     "latest_verification": {
-      "observed_at": "2026-12-08T07:12:47.999Z",
-      "canonical_main_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
+      "observed_at": "2026-12-08T19:00:00Z",
+      "canonical_main_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612",
       "fixed_denominator": 23,
       "passed_count": 1,
       "blocked_count": 13,
-      "gate_movement": "REL-09 promoted from blocked to in_progress after PR #435 merged durable asset tombstones and retry-safe object deletion. REL-23 promoted from blocked to in_progress after PR #438 merged opt-in privacy-safe OTLP tracing for API Gateway and Marketplace BFF with exact-host HTTPS collector validation and bounded low-cardinality span attributes. These are partial implementation milestones only: no full security/privacy acceptance, collector delivery, dashboards, SLOs, alert routes, service-wide coverage, retention controls, on-call ownership, or incident exercise is claimed. REL-01 remains the only passed gate; no acceptance criterion was lowered. PR #442 merged the Supabase-filtered split logical-backup implementation, TLS downgrade guard, checksums, encryption packaging, and synthetic isolated restore harness; exact-head Architecture Validation, PostgreSQL provisioning contracts and backup/restore harness passed, and exact-main Architecture Validation passed. No live Supabase export, R2 upload, provider restore or RPO/RTO measurement is claimed. PR #443 merged the FastAPI/OpenTelemetry compatibility pin and regression evidence onto current main. Its exact-head Architecture Validation and Privacy Governance Service checks passed; the exact-head full container image matrix remained in progress at merge, while the original source candidate #395 had passed its exact-head container image build. The merged main commit's Architecture, Privacy Governance and container image workflows were still running at this ledger refresh. This is dependency compatibility evidence only and does not pass REL-09.",
+      "gate_movement": "REL-04 received merged refresh-session revocation hardening in PR #447; REL-09 received durable tombstone/purge retry lifecycle improvements in PR #446; REL-14 received scheduled purge worker claim/lease concurrency control in PR #448. All remain in_progress; no acceptance criteria were met in full or downgraded. Exact-main post-merge CI passed for #446 and #447. PR #448 exact-head CI passed; post-merge main workflows were still running at this snapshot.",
       "pull_requests": [
         {
           "number": 365,
@@ -753,6 +756,33 @@
           "source_candidate_validation": "PR #395 exact-head Architecture, Privacy Governance and Container image builds all successful",
           "exact_main_workflows": "Architecture Validation, Privacy Governance Service checks and Container image builds started on merge commit; pending at snapshot time",
           "decision": "FastAPI/OpenTelemetry dependency compatibility fix merged; code-level reliability improvement only; REL-09 acceptance unchanged"
+        },
+        {
+          "number": 447,
+          "head_sha": "4b3a2b953f6022b2ca7f4e7066c43709a16f9dc8",
+          "state": "merged",
+          "merge_commit": "4002dd08e8c3d40d7cdbf7a340e08d8f05ddcf78",
+          "exact_head_workflows": "Architecture, Marketplace BFF, Privacy Governance and container image builds passed",
+          "exact_main_workflows": "All four corresponding post-merge workflows passed",
+          "decision": "REL-04 session revocation hardening merged; real provider/browser lifecycle acceptance remains outstanding"
+        },
+        {
+          "number": 446,
+          "head_sha": "8d33960a4493fcd66b2ffec0a150428821c26abb",
+          "state": "merged",
+          "merge_commit": "9b64f37379268c84a69c235c43e85b70c13fbf66",
+          "exact_head_workflows": "Architecture, Privacy Governance, private asset/VTON and container image builds passed",
+          "exact_main_workflows": "All four corresponding post-merge workflows passed",
+          "decision": "REL-09/REL-14 deletion lifecycle hardening merged; real provider propagation and independent privacy acceptance remain outstanding"
+        },
+        {
+          "number": 448,
+          "head_sha": "4c3fc171c49400eaae617232d1d3cf17870572b7",
+          "state": "merged",
+          "merge_commit": "9cdaf1bbe05590fd543bd21c951e73164afba612",
+          "exact_head_workflows": "Appearance, Privacy Governance, private asset/VTON, Architecture and container image builds passed",
+          "exact_main_workflows": "Post-merge Architecture, Privacy Governance, private asset/VTON and container image workflows pending at ledger snapshot",
+          "decision": "REL-14 scheduled purge concurrency lease merged; staging migration, live provider execution and end-to-end privacy propagation remain outstanding"
         }
       ],
       "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked.",
@@ -763,5 +793,6 @@
       }
     },
     "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
-  }
+  },
+  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
 }
