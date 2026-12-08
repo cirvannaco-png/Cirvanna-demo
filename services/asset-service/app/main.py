@@ -208,6 +208,22 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
         if db is None:
             return False
         try:
+            bind_url = db.get_bind().url
+            db_host = (bind_url.host or "").lower()
+            db_user = (bind_url.username or "").lower()
+            if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
+                db_project_ref = db_host[len("db."):-len(".supabase.co")]
+            elif db_user.startswith("postgres.") and db_user.split(".", 1)[1]:
+                db_project_ref = db_user.split(".", 1)[1]
+            else:
+                return False
+            endpoint_host = (client.meta.endpoint_url or "").lower()
+            suffix = ".storage.supabase.co"
+            if not endpoint_host.endswith(suffix):
+                return False
+            endpoint_project_ref = endpoint_host.split("://", 1)[-1].split("/", 1)[0][:-len(suffix)]
+            if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
+                return False
             is_public = db.execute(
                 sql_text(
                     "SELECT public FROM storage.buckets "
