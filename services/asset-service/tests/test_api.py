@@ -1135,6 +1135,12 @@ def test_bulk_twin_delete_records_completion_and_replay_skips_provider_io(client
     assert store.delete_calls == calls_after_success
 
 
+class FakeSupabaseObjectStore:
+    meta = type("Meta", (), {
+        "endpoint_url": "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+    })()
+
+
 class FakeSupabaseBucketDatabase:
     def __init__(self, is_public):
         self.is_public = is_public
@@ -1167,7 +1173,7 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
 ):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     assert main._verify_private_bucket(
-        object(), "cirvanna-private-assets",
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
         FakeSupabaseBucketDatabase(is_public),
     ) is expected
 
@@ -1175,7 +1181,7 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
 def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     assert main._verify_private_bucket(
-        object(), "cirvanna-private-assets", None
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", None
     ) is False
 
 
