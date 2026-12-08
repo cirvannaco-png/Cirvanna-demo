@@ -834,18 +834,23 @@ def delete_asset(
     row = db.get(AssetRow, asset_id)
     if row is None or row.owner_user_id != owner_user_id.strip():
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    if row.status == "deleted":
-        return Response(status_code=204)
+    # Revoke authorization durably before touching object storage. If storage is
+    # unavailable, the asset remains unreadable and a retry can finish physical purge.
+    if row.status != "deleted":
+        now = datetime.now(timezone.utc)
+        row.status = "deleted"
+        row.deleted_at = now
+        _mark_publication_revoked(row, now)
+        try:
+            db.commit()
+        except SQLAlchemyError as exc:
+            db.rollback()
+            raise HTTPException(503, detail={"code": "ASSET_DELETION_TOMBSTONE_FAILED"}) from exc
     client, bucket = _object_store()
     try:
         client.delete_object(Bucket=bucket, Key=row.object_key)
     except (BotoCoreError, ClientError) as exc:
-        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_FAILED"}) from exc
-    now = datetime.now(timezone.utc)
-    row.status = "deleted"
-    row.deleted_at = now
-    _mark_publication_revoked(row, now)
-    db.commit()
+        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING"}) from exc
     return Response(status_code=204)
 
 
@@ -887,27 +892,34 @@ def delete_assets(
     }
     if any(row.purpose not in allowed_purposes for row in parent_rows):
         raise HTTPException(409, detail={"code": "ASSET_PARENT_CONTAINS_UNRELATED_PURPOSE"})
-    client, bucket = _object_store()
+    # Commit tombstones for the whole owner/parent set before external I/O. This
+    # prevents reads while object deletion is pending or the provider is unavailable.
     now = datetime.now(timezone.utc)
+    for row in parent_rows:
+        if row.status == "active":
+            row.status = "deleted"
+            row.deleted_at = now
+            _mark_publication_revoked(row, now)
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_PARENT_DELETE_TOMBSTONE_FAILED"}) from exc
+
+    client, bucket = _object_store()
     deleted_ids: list[str] = []
     failed_ids: list[str] = []
     for row in parent_rows:
-        if row.status == "deleted":
-            deleted_ids.append(row.asset_id)
-            continue
-        if row.status != "active":
+        if row.status != "deleted":
             failed_ids.append(row.asset_id)
             continue
         try:
+            # DeleteObject is idempotent for the private, non-versioned bucket
+            # contract; retries must revisit tombstoned rows until purge succeeds.
             client.delete_object(Bucket=bucket, Key=row.object_key)
+            deleted_ids.append(row.asset_id)
         except (BotoCoreError, ClientError):
             failed_ids.append(row.asset_id)
-            continue
-        row.status = "deleted"
-        row.deleted_at = now
-        _mark_publication_revoked(row, now)
-        deleted_ids.append(row.asset_id)
-    db.commit()
     if failed_ids or not set(requested).issubset(set(deleted_ids)):
         raise HTTPException(503, detail={
             "code": "ASSET_PARENT_DELETE_INCOMPLETE",
@@ -931,25 +943,41 @@ def delete_parent_assets(
     rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
-        AssetRow.status == "active",
+        AssetRow.status.in_({"active", "deleted"}),
     )).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
-    client, bucket = _object_store()
+    # Persist the access-revoking state before attempting provider deletion.
     now = datetime.now(timezone.utc)
+    for row in rows:
+        # Preserve the first durable deletion timestamp across retries. A legacy
+        # tombstone missing publication revocation is still repaired fail-closed.
+        if row.status != "deleted":
+            row.status = "deleted"
+            row.deleted_at = now
+        if row.publication_state != "revoked":
+            _mark_publication_revoked(row, now)
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_PARENT_DELETE_TOMBSTONE_FAILED"}) from exc
+
+    client, bucket = _object_store()
     deleted = 0
+    failed = 0
     for row in rows:
         try:
             client.delete_object(Bucket=bucket, Key=row.object_key)
+            deleted += 1
         except (BotoCoreError, ClientError):
-            continue
-        row.status = "deleted"
-        row.deleted_at = now
-        _mark_publication_revoked(row, now)
-        deleted += 1
-    db.commit()
-    if deleted != len(rows):
-        raise HTTPException(503, detail={"code": "ASSET_PARENT_DELETE_INCOMPLETE", "deleted_count": deleted})
+            failed += 1
+    if failed:
+        raise HTTPException(503, detail={
+            "code": "ASSET_PARENT_DELETE_INCOMPLETE",
+            "deleted_count": deleted,
+            "failed_count": failed,
+        })
     return {"status": "deleted", "deleted_count": deleted}
 
 
