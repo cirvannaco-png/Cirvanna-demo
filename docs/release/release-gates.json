@@ -113,11 +113,12 @@
       "id": "REL-09",
       "name": "Security, privacy, consent, and deletion",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Security/privacy owner",
       "acceptance": "Threat/security review, least-privilege service credentials, HTTPS/private networking, CORS/CSP/rate limits, secret scanning/rotation, log redaction, consent revocation, retention purge, export/deletion, tenant isolation, and privacy verification pass.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-staging-database-security-verification.md"
+        "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
+        "docs/release/evidence/2026-12-08-rel09-asset-deletion-tombstone-progress.md"
       ],
       "verified_commit": null
     },
@@ -288,17 +289,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T04:08:00Z",
-    "canonical_main_sha": "2e20715ac54651567ab1f1f953248fa09ba0d50a",
+    "observed_at": "2026-12-08T04:33:30.517Z",
+    "canonical_main_sha": "19c105d777c52bd9f0ea255989dc8c5ebb567602",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 15,
+    "blocked_count": 14,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 7,
-      "blocked": 15
+      "in_progress": 8,
+      "blocked": 14
     },
-    "gate_movement": "REL-03 promoted to in_progress on 11-database schema parity, 82/82 exact table row-count parity, matching Catalog/CIL/Commerce migration revisions, and isolated-restore audit-guard rejection evidence. REL-10 promoted to in_progress on a zero-write/zero-compute Neon recovery branch, schema/row-count parity, production-safe catalog readiness on main, and guarded recovery automation. Neither gate passed: historical PITR, isolated-branch application recovery, populated business-data reconciliation, live encrypted Supabase backup/restore, measured RPO/RTO, and independent incident approval remain outstanding. REL-01 remains the only passed gate.",
+    "gate_movement": "REL-09 promoted from blocked to in_progress after PR #435 merged the asset-service tombstone-before-object-delete and retry implementation. Targeted asset lifecycle, PostgreSQL migration/restore, privacy and architecture checks passed on exact PR head. This is code-level deletion progress only; threat review, consent, retention, tenant isolation, provider/CDN/cache/backup propagation and independent privacy verification remain outstanding. REL-01 remains the only passed gate; no acceptance criterion was lowered.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -331,7 +332,8 @@
         "compare": "77 ahead / 0 behind; 136 paths",
         "exact_head_ci": "24/24 successful",
         "classification": "code/contract CI only; no licensed provider or real inference"
-      }
+      },
+      "PR #435 merged to main as 19c105d777c52bd9f0ea255989dc8c5ebb567602. Exact PR-head Architecture Validation 47986640753, Private asset and Virtual Try-On checks 47986640655, Privacy Governance 47986640610, and Appearance look-session checks 47986640613 passed. Asset-service lifecycle tests, PostgreSQL migration/isolated-restore checks and private asset container build passed. REL-09 promoted to in_progress only; no external CDN/cache/backup deletion or full privacy acceptance is claimed."
     ],
     "branch_reconciliation": {
       "remote_branches": 399,
@@ -680,6 +682,7 @@
         "in_progress": 7,
         "blocked": 15
       }
-    }
+    },
+    "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10 and REL-14 in progress; 14 of 23 required gates remain blocked. Production release remains blocked."
   }
 }
