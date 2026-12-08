@@ -1,6 +1,6 @@
 # REL-10 free-tier recovery branch verification — 2026-12-07
 
-**Disposition: PARTIAL / BLOCKED. No release-gate pass is claimed.**  
+**Disposition: IN_PROGRESS / PARTIAL. No release-gate pass is claimed.**  
 **Repository:** `cirvanna-catalog-staging`  
 **Code main SHA observed:** `a4fc011ead2565a4e3126bef2d5d6da405b41766`  
 **Provider:** Neon project `twilight-leaf-50209271`, AWS `eu-central-1`, PostgreSQL 17, plan `free_v3`.  
@@ -122,4 +122,4 @@ A fail-closed historical restore workflow was merged to `main`:
 7. Exercise dependency timeout/provider outage, incident containment, support/refund/returns and fulfilment escalation procedures.
 8. Activate and verify the existing encrypted Supabase-to-R2 backup workflow: confirm account-wide R2 usage leaves the 10 GB Standard free allowance intact; set `CIRVANNA_BACKUP_ENABLED=true` and the six required repository secrets; obtain one real backup object; then restore that actual artifact into an isolated PostgreSQL/Supabase-compatible target and compare schema, RLS, migration history and data. The PR-only synthetic restore harness already passes, but the live backup job has not run.
 
-**Gate decision: REL-10 remains BLOCKED.** The Neon current-head recovery clone has verified schema/row-count parity, and the catalog service is live on `main` with a passing production-safe readiness probe. Neither a historical PITR restore nor application recovery against the isolated clone has been demonstrated. RPO 15 minutes and RTO 1 hour remain approved objectives, not measured results. No acceptance criterion has been lowered.
+**Gate decision: REL-10 is IN_PROGRESS, with release acceptance still BLOCKED.** The promotion records real staging progress: a zero-write/zero-compute Neon recovery branch, exact schema and row-count parity, a live catalog readiness probe, and guarded recovery automation now present on main. It does not claim a historical PITR restore, application recovery against the isolated clone, measured RPO/RTO, populated business-data reconciliation, live encrypted Supabase backup/restore, or independent incident approval. RPO 15 minutes and RTO 1 hour remain approved objectives, not measured results. No acceptance criterion has been lowered.
