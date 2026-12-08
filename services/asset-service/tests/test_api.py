@@ -1235,3 +1235,44 @@ def test_supabase_bucket_privacy_rejects_cross_project_endpoint(monkeypatch):
         "cirvanna-private-assets",
         WrongProjectDatabase(False),
     ) is False
+
+
+def test_supabase_storage_config_requires_explicit_region(monkeypatch):
+    from fastapi import HTTPException
+
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.delenv("ASSET_S3_REGION", raising=False)
+    monkeypatch.setenv(
+        "ASSET_S3_ENDPOINT_URL",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+    with pytest.raises(HTTPException) as error:
+        main._storage_config()
+    assert error.value.detail["code"] == "ASSET_OBJECT_STORAGE_NOT_CONFIGURED"
+
+
+def test_supabase_s3_client_uses_path_style_addressing(monkeypatch):
+    captured = {}
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv(
+        "ASSET_S3_ENDPOINT_URL",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+    sentinel = object()
+    def fake_client(service, **kwargs):
+        captured["service"] = service
+        captured.update(kwargs)
+        return sentinel
+    monkeypatch.setattr(main.boto3, "client", fake_client)
+    client, bucket = main._object_store()
+    assert client is sentinel
+    assert bucket == "cirvanna-private-assets"
+    assert captured["service"] == "s3"
+    assert captured["config"].s3["addressing_style"] == "path"
