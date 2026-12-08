@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-01",
+  "snapshot_date": "2026-12-08",
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
-    "head_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e"
+    "head_sha": "e3dad6df6717e71f9b821a33fa978e9e608f6a38"
   },
   "inventory": {
-    "branch_count": 374,
-    "pull_request_count": 349,
-    "open_pull_requests": 4,
-    "closed_pull_requests": 345,
-    "merged_pull_requests": 220,
-    "closed_unmerged_pull_requests": 125,
+    "branch_count": 429,
+    "pull_request_count": 402,
+    "open_pull_requests": 9,
+    "closed_pull_requests": 393,
+    "merged_pull_requests": 257,
+    "closed_unmerged_pull_requests": 136,
     "issue_count": 37,
     "open_issues": 34,
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 374,
+    "total_branches": 429,
     "main_branches": 1,
     "merged_into_main": 205,
     "incorporated_into_active_pr": 6,
     "archived_after_preservation": 13,
-    "pending_disposition": 122,
+    "pending_disposition": 177,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -421,6 +421,30 @@
       "review_required": false
     },
     {
+      "branch": "audit/acceptance-ledger-23gate-2026-12-01-evening",
+      "head_sha": "1217625f6d872b3f385a4f69bccba37ef4801523",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 387,
+          "title": "docs(audit): reconcile evening branch inventory and fixed 23-gate ledger",
+          "state": "closed",
+          "draft": true,
+          "base": "main",
+          "head_sha": "6dd941d6d69bc8bfd9d325f72ac1ffe4afa4d9fc",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/387"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "audit/branch-register-371-current-main-2026-11-30",
       "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
       "last_activity_at": "2026-12-01T10:05:03Z",
@@ -774,6 +798,30 @@
         "Fetched each historical branch-register JSON: all 356 branch records exist in the newer canonical mainline register; no branch-name/head entry is missing.",
         "The 371-branch register is the current reconciliation artifact in PR #385; this branch's historical snapshot adds no unique runtime implementation."
       ]
+    },
+    {
+      "branch": "audit/rel03-live-branch-pr-inventory-2026-12-07",
+      "head_sha": "f18050c58b496613e63178348e5eff1c366182ba",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 412,
+          "title": "audit(release): refresh live branch and PR inventory totals",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "f18050c58b496613e63178348e5eff1c366182ba",
+          "merged_at": "2026-12-07T05:48:52Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/412"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
     },
     {
       "branch": "audit/remaining-critical-branch-review-2026-11-30",
@@ -1554,6 +1602,19 @@
       "review_required": false
     },
     {
+      "branch": "docs/promote-rel03-rel10-2026-12-07",
+      "head_sha": "2e20715ac54651567ab1f1f953248fa09ba0d50a",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "docs/readme-pnelly-eepl-merged-2026-11-22",
       "head_sha": "79342fb787f6f5422c4969288f6ecaf034a31737",
       "last_activity_at": "2026-11-22T16:50:57Z",
@@ -1679,6 +1740,30 @@
       "review_required": false
     },
     {
+      "branch": "docs/refresh-ledger-after-pr430-2026-12-07",
+      "head_sha": "a4143f5eeb9a6f980d912a144a77d37b02030487",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 431,
+          "title": "docs(release): refresh canonical ledger after PR 430 merge",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "a4143f5eeb9a6f980d912a144a77d37b02030487",
+          "merged_at": "2026-12-07T20:23:17Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/431"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "docs/refresh-master-checklist-2026-11-08",
       "head_sha": "c802386f0b4aeeeeda9967dd5e71a2816792030d",
       "last_activity_at": "2026-11-08T20:11:13Z",
@@ -1727,6 +1812,222 @@
       "active_pr": null,
       "disposition_reason": "Associated merged PR chain terminates at main.",
       "review_required": false
+    },
+    {
+      "branch": "docs/rel01-exact-main-ci-evidence-2026-12-06",
+      "head_sha": "7d5ecf9ffded53e36b519c72668ab724c3eaa229",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 399,
+          "title": "docs(release): accept REL-01 exact-candidate CI evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "7d5ecf9ffded53e36b519c72668ab724c3eaa229",
+          "merged_at": "2026-12-06T19:56:00Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/399"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel02-exact-main-snapshot-2026-12-07",
+      "head_sha": "b5e5f0728bcb7fd6247684dd11cf4a4d4aa20fd8",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 407,
+          "title": "docs(release): refresh REL-02 exact-main snapshot",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "b5e5f0728bcb7fd6247684dd11cf4a4d4aa20fd8",
+          "merged_at": "2026-12-07T05:25:41Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/407"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel02-final-main-snapshot-2026-12-07",
+      "head_sha": "fdb80c472c2116821e72e17b12da0cc945ce47ff",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 417,
+          "title": "docs(release): refresh REL-02 exact-main snapshot",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "fdb80c472c2116821e72e17b12da0cc945ce47ff",
+          "merged_at": "2026-12-07T05:57:50Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/417"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel02-infrastructure-ownership-audit-2026-12-06",
+      "head_sha": "07f96de2eeeeb205918ae6edec59f87d1efeaf12",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 400,
+          "title": "docs(release): record REL-02 infrastructure and ownership audit",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "07f96de2eeeeb205918ae6edec59f87d1efeaf12",
+          "merged_at": "2026-12-06T20:01:37Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/400"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel02-r2-ledger-refresh-2026-12-07",
+      "head_sha": "380630f92a6bf3cda224685b7b2bcedefea76768",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 415,
+          "title": "docs(rel02): record merged Free-tier backup evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "380630f92a6bf3cda224685b7b2bcedefea76768",
+          "merged_at": "2026-12-07T05:56:35Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/415"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel02-snapshot-refresh-2026-12-06",
+      "head_sha": "089660e9c675256c31e1772e26ebdd080f54b384",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 402,
+          "title": "Refresh REL-02 execution snapshot on verified main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "089660e9c675256c31e1772e26ebdd080f54b384",
+          "merged_at": "2026-12-06T20:28:54Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/402"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/rel03-ledger-postmerge-refresh-2026-12-07",
+      "head_sha": "3c148081b8051ce998edc8ca941970b0ee45ed6e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 411,
+          "title": "docs(release): refresh REL-03 post-merge acceptance ledger",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "3c148081b8051ce998edc8ca941970b0ee45ed6e",
+          "merged_at": "2026-12-07T05:48:02Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/411"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/release-ledger-refresh-2026-12-02",
+      "head_sha": "4f7ae61c76f2381cc1c92d396ce0d3d13b9628d9",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 392,
+          "title": "Refresh production evidence ledger for December 2",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4f7ae61c76f2381cc1c92d396ce0d3d13b9628d9",
+          "merged_at": "2026-12-02T17:35:32Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/392"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "docs/release-ledger-refresh-2026-12-02-evening",
+      "head_sha": "c2b87979dcbd51871623044c7429fef6baecc613",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 393,
+          "title": "Record evening exact-head verification and staging boundary",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "c2b87979dcbd51871623044c7429fef6baecc613",
+          "merged_at": "2026-12-02T19:12:55Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/393"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
     },
     {
       "branch": "docs/release-progress-evidence-2026-11-22",
@@ -6351,6 +6652,43 @@
       "review_required": false
     },
     {
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02",
+      "head_sha": "8bf550e4fbd9730cb54b654cb782e337800da3b5",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 390,
+          "title": "Authenticate CVI Try-On uploads before multipart parsing",
+          "state": "open",
+          "draft": false,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
+          "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 390,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "fix/decision-service-unverified-age-evidence",
       "head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
       "last_activity_at": "2026-11-28T18:13:04Z",
@@ -6634,6 +6972,30 @@
       "review_required": false
     },
     {
+      "branch": "fix/privacy-governance-otel-api-compat-2026-12-04",
+      "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 395,
+          "title": "fix(privacy): pin compatible OpenTelemetry API for FastAPI",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "96e38afbf0319fc5449a14a5028a72d822bbd40e",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/395"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 395,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "fix/privacy-static-media-boundary-2026-11-09",
       "head_sha": "10900a39d2bdd96660f4f0576c95d40c537eb644",
       "last_activity_at": "2026-11-10T13:06:09Z",
@@ -6656,6 +7018,102 @@
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel01-generic-uri-credential-scan-2026-12-06",
+      "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 398,
+          "title": "fix(security): scan credentialed URIs across all schemes",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "5e32ce1484ffe6bf6964a1feff4f022b5a387b9a",
+          "merged_at": "2026-12-06T19:50:57Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/398"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel02-backup-tls-guard-2026-12-07",
+      "head_sha": "eda86ee29603f847ca9fe75a2dc13900481aa448",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 428,
+          "title": "fix(ops): use Supabase-filtered restorable logical backups",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "eda86ee29603f847ca9fe75a2dc13900481aa448",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/428"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 428,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel04-jwks-client-binding-2026-12-07",
+      "head_sha": "c2e22cafa9ba68fbb38a354ec9c32b07a874f4bf",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 425,
+          "title": "fix(auth): bind issuer keys and trust server-side roles",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "c2e22cafa9ba68fbb38a354ec9c32b07a874f4bf",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/425"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel14-tombstone-before-object-delete-2026-12-07",
+      "head_sha": "b202cb1747663aa1df6b896aa4b55a70b0b889c6",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 426,
+          "title": "fix(privacy): tombstone assets before storage deletion",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "b202cb1747663aa1df6b896aa4b55a70b0b889c6",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/426"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
       "review_required": true
     },
     {
@@ -6917,6 +7375,20 @@
       "active_pr": null,
       "disposition_reason": "Associated merged PR chain terminates at main.",
       "review_required": false
+    },
+    {
+      "branch": "fix/shopify-redaction-preserve-compensation-state-2026-12-01",
+      "head_sha": "c4b45e81bfee857114eaf4b9b5a3787dfb1b7875",
+      "last_activity_at": "2026-12-01T05:49:48Z",
+      "last_activity_source": "branch-head commit timestamp from GitHub API",
+      "associated_prs": [],
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 0,
+      "disposition": "archived_after_preservation",
+      "active_pr": null,
+      "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
+      "review_required": false,
+      "comparison_status": "no_unique_diff_after_revert"
     },
     {
       "branch": "fix/shopify-reservation-expiry-verification",
@@ -7253,6 +7725,30 @@
         "3d9617348de88319cac07ee4f6842e57bb865b33"
       ],
       "commit_set_status": "enumerated_vs_main_pending_review"
+    },
+    {
+      "branch": "fix/vton-live-dependency-readiness-2026-12-01",
+      "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 391,
+          "title": "fix(vton): require authenticated live dependency readiness",
+          "state": "closed",
+          "draft": true,
+          "base": "feat/visual-privacy-drafts-2026-11-28",
+          "head_sha": "47c8e0892f8d5535a30c1bfb0aae49e3f0d66ee3",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/391"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
     },
     {
       "branch": "fix/vton-worker-real-readiness-current-main",
@@ -8573,6 +9069,558 @@
       "review_required": true
     },
     {
+      "branch": "ops/rel02-approved-recovery-policy-2026-12-06",
+      "head_sha": "b412bed8244dd6ac9c79d33c3a5150f99e7209af",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 401,
+          "title": "Record approved REL-02 recovery policy and infrastructure target",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "b412bed8244dd6ac9c79d33c3a5150f99e7209af",
+          "merged_at": "2026-12-06T20:27:11Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/401"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel02-free-tier-backup-automation-2026-12-07",
+      "head_sha": "b976b33a67ef29ba8c3d1bfd7f9d2f08b5221e4f",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 410,
+          "title": "ops(rel02): add encrypted Free-tier Supabase to R2 backups",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "b976b33a67ef29ba8c3d1bfd7f9d2f08b5221e4f",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/410"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel02-provider-billing-blocker-2026-12-07",
+      "head_sha": "444a771532e4210bad91d9f13265765c67289260",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 406,
+          "title": "docs(release): record REL-02 provider billing blocker",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "444a771532e4210bad91d9f13265765c67289260",
+          "merged_at": "2026-12-07T05:24:39Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/406"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel02-r2-backup-main-reconciled-2026-12-07",
+      "head_sha": "bef8e77d1f4488112178bac7b4291b9b87ce2323",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 414,
+          "title": "ops(rel02): add encrypted Free-tier Supabase to R2 backups",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "bef8e77d1f4488112178bac7b4291b9b87ce2323",
+          "merged_at": "2026-12-07T05:54:35Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/414"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel02-render-paid-plan-2026-12-07",
+      "head_sha": "42bbdb547fa8c4d2ec2b6fb14d29cb0983b0579e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 404,
+          "title": "ops(render): define paid Frankfurt catalog target",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "42bbdb547fa8c4d2ec2b6fb14d29cb0983b0579e",
+          "merged_at": "2026-12-07T05:22:54Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/404"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel03-authenticated-deletion-recovery-2026-12-06",
+      "head_sha": "9558823cb7682825b865ee18dacf86acdfa8c2b1",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 403,
+          "title": "docs(release): record REL-03 authenticated deletion and recovery execution",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9558823cb7682825b865ee18dacf86acdfa8c2b1",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/403"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 403,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel03-staging-login-guard-current-main-2026-12-07",
+      "head_sha": "e45d8448909222cc872a869480abfc75ed03437d",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 408,
+          "title": "ops(rel03): provision guarded Supabase staging runtime logins",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "e45d8448909222cc872a869480abfc75ed03437d",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/408"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel03-staging-login-guard-main-sync-2026-12-07",
+      "head_sha": "9f4de3f7213463ed028b1ba2eb5e5627d35c2964",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 409,
+          "title": "ops(rel03): guarded Supabase staging runtime login provisioning",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9f4de3f7213463ed028b1ba2eb5e5627d35c2964",
+          "merged_at": "2026-12-07T05:46:54Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/409"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel03-staging-login-guard-mainline-2026-12-07",
+      "head_sha": "385d2db444d8b48f2b6cacbd7a6be777aa61342d",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 405,
+          "title": "ops(supabase): add staging runtime login provisioning guard",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "385d2db444d8b48f2b6cacbd7a6be777aa61342d",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/405"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel03-staging-schema-parity-promotion-2026-12-07",
+      "head_sha": "9591f4a95b1959657dc11edef07b41182718e65f",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 429,
+          "title": "docs(release): promote REL-03 on staging schema parity evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9591f4a95b1959657dc11edef07b41182718e65f",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/429"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel05-rel06-evidence-promotion-2026-12-07",
+      "head_sha": "2d00a390d88dd46bfc6f63fe3e92c4c7ed30086e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 430,
+          "title": "docs(release): promote REL-05 and REL-06 with evidence-backed blockers",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "2d00a390d88dd46bfc6f63fe3e92c4c7ed30086e",
+          "merged_at": "2026-12-07T20:10:09Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/430"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-evidence-final-state-2026-12-07",
+      "head_sha": "3d6fdb812dec97246cb380975fc05f3905357eb5",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 423,
+          "title": "docs(release): update REL-10 recovery evidence and blockers",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "3d6fdb812dec97246cb380975fc05f3905357eb5",
+          "merged_at": "2026-12-07T06:08:45Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/423"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-neon-pitr-restore-drill-2026-12-07",
+      "head_sha": "0bc1b4399d5352b37930e01511445f96e06ae73e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 419,
+          "title": "ops(recovery): add zero-compute Neon historical PITR drill",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "0bc1b4399d5352b37930e01511445f96e06ae73e",
+          "merged_at": "2026-12-07T06:01:33Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/419"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-neon-recovery-readiness-evidence-2026-12-05",
+      "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 396,
+          "title": "docs(operations): record current REL-10 staging recovery blockers",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "50dbcd2e614dcac4aee49c9cd794d046026a8ccb",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/396"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 396,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-production-readiness-contract-2026-12-07",
+      "head_sha": "2df023eb3104da90dcf9a02c378bcb97d9866d5a",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 422,
+          "title": "test(ops): assert redacted production readiness contract",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "2df023eb3104da90dcf9a02c378bcb97d9866d5a",
+          "merged_at": "2026-12-07T06:07:24Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/422"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-readiness-probe-contract-2026-12-07",
+      "head_sha": "354c2dad1dd04168e969f67a495f948a303da421",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 421,
+          "title": "test(ops): harden Render readiness probe diagnostics",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "354c2dad1dd04168e969f67a495f948a303da421",
+          "merged_at": "2026-12-07T06:06:34Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/421"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-render-blueprint-resource-match-2026-12-07",
+      "head_sha": "05fc78cb69a3edad1746c5414c2cb9893045c3ac",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 418,
+          "title": "infra(render): align REL-10 free blueprint with existing service",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "05fc78cb69a3edad1746c5414c2cb9893045c3ac",
+          "merged_at": "2026-12-07T05:58:34Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/418"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-render-free-mainline-recovery-2026-12-07",
+      "head_sha": "efe5feff22f91a867ed492cbd2bf2c9f56ef513c",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 416,
+          "title": "infra(render): prepare free catalog recovery deployment from main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "efe5feff22f91a867ed492cbd2bf2c9f56ef513c",
+          "merged_at": "2026-12-07T05:57:44Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/416"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-render-readiness-probe-2026-12-07",
+      "head_sha": "dd8cbcd1e2f7b0bf8cdb49aa1a43059a51da770a",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 420,
+          "title": "ci(ops): add external catalog readiness verification",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "dd8cbcd1e2f7b0bf8cdb49aa1a43059a51da770a",
+          "merged_at": "2026-12-07T06:04:50Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/420"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-supabase-backup-workflow-evidence-2026-12-07",
+      "head_sha": "eab7348099c86a26cdf94a6b1c1c84ae37881ec4",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 424,
+          "title": "docs(release): record Supabase encrypted backup path and blockers",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "eab7348099c86a26cdf94a6b1c1c84ae37881ec4",
+          "merged_at": "2026-12-07T06:13:20Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/424"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel10-zero-cost-recovery-verification-2026-12-07",
+      "head_sha": "a6be00b7f59530e131ae2d81fad1341536ee1eab",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 413,
+          "title": "docs(release): record REL-10 free-tier recovery branch verification",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "a6be00b7f59530e131ae2d81fad1341536ee1eab",
+          "merged_at": "2026-12-07T05:53:30Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/413"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/rel23-private-otel-tracing-2026-12-05",
+      "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 397,
+          "title": "feat(telemetry): export privacy-safe OTLP request traces",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "7e2c4ef937c57f9fef67c877ec1ae850520490b2",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/397"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "ops/supabase-runtime-login-provisioning-2026-12-02",
+      "head_sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 389,
+          "title": "Add secure Supabase staging service LOGIN provisioning",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "dcfec6b57595d453f9eece65e9950d4d2f844d90",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/389"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 389,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "perf/api-gateway-latency-telemetry",
       "head_sha": "f62b7c784afa95bd2fb26042fc50e6003f032ec3",
       "last_activity_at": "2026-11-27T19:55:25Z",
@@ -9137,6 +10185,102 @@
       "review_required": true
     },
     {
+      "branch": "release/promote-rel03-rel10-2026-12-08",
+      "head_sha": "cf4cbfb566d75d171652453b3d168c140ab92170",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 432,
+          "title": "docs(release): promote REL-03 and REL-10 on staging evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "cf4cbfb566d75d171652453b3d168c140ab92170",
+          "merged_at": "2026-12-08T04:10:56Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/432"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/promote-rel04-rel14-in-progress-2026-12-07",
+      "head_sha": "49d20b868e7de061eb602715f7bbf0abd35d2835",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 427,
+          "title": "docs(release): promote REL-04 and REL-14 to in progress",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "49d20b868e7de061eb602715f7bbf0abd35d2835",
+          "merged_at": "2026-12-07T18:47:41Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/427"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/promote-rel09-deletion-progress-2026-12-08",
+      "head_sha": "a9692e864eccfdb99f22fe2c0440efba1888e61a",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 437,
+          "title": "docs(release): promote REL-09 on merged deletion safeguards",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "a9692e864eccfdb99f22fe2c0440efba1888e61a",
+          "merged_at": "2026-12-08T04:34:21Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/437"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/promote-rel23-telemetry-progress-2026-12-08",
+      "head_sha": "077e6f9c2640a5e1a6512876e54e0a1db1342510",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 439,
+          "title": "docs(release): promote REL-23 on privacy-safe tracing",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "077e6f9c2640a5e1a6512876e54e0a1db1342510",
+          "merged_at": "2026-12-08T04:39:58Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/439"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "release/readiness-remediation-2026-11-14",
       "head_sha": "a8980f99bde0af77d28b92039f3f20062d746919",
       "last_activity_at": "2026-11-21T19:50:01Z",
@@ -9159,6 +10303,126 @@
       "disposition": null,
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "review_required": true
+    },
+    {
+      "branch": "release/rel04-auth-hardening-current-main-2026-12-08",
+      "head_sha": "fd4f3ba5bca8d7ab741aca9c77241d4d8d4e9f1b",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 433,
+          "title": "fix(auth): rebase REL-04 JWKS and trusted-role hardening",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "fd4f3ba5bca8d7ab741aca9c77241d4d8d4e9f1b",
+          "merged_at": "2026-12-08T04:26:18Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/433"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/rel14-tombstone-current-main-2026-12-08",
+      "head_sha": "a0a568e4c2097e4e3d7d08ea163a157e351eb49d",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 434,
+          "title": "fix(privacy): rebase REL-14 tombstone-before-delete hardening",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "a0a568e4c2097e4e3d7d08ea163a157e351eb49d",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/434"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/rel14-tombstone-current-main-r2-2026-12-08",
+      "head_sha": "98bcb2e9862c807f6bf3395389db7ea2d8a63f41",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 435,
+          "title": "fix(privacy): reconcile REL-14 tombstone hardening with main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "98bcb2e9862c807f6bf3395389db7ea2d8a63f41",
+          "merged_at": "2026-12-08T04:28:28Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/435"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/rel23-private-otel-tracing-current-main-2026-12-08",
+      "head_sha": "1fef31b0d57d628ec1d7010d68ead370284867e9",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 436,
+          "title": "feat(telemetry): reconcile privacy-safe OTLP tracing with main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "1fef31b0d57d628ec1d7010d68ead370284867e9",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/436"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
+      "branch": "release/rel23-private-otel-tracing-current-main-r2-2026-12-08",
+      "head_sha": "9ca536a7ceba1f78faf83c7c6e80d8bb2786a84c",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 438,
+          "title": "feat(telemetry): rebase privacy-safe OTLP tracing on latest main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9ca536a7ceba1f78faf83c7c6e80d8bb2786a84c",
+          "merged_at": "2026-12-08T04:38:25Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/438"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
       "review_required": true
     },
     {
@@ -9378,6 +10642,30 @@
       "active_pr": null,
       "disposition_reason": "Associated merged PR chain terminates at main.",
       "review_required": false
+    },
+    {
+      "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
+      "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [
+        {
+          "number": 394,
+          "title": "docs(research): map model mechanisms to existing Cirvanna gaps",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+          "merged_at": null,
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": 394,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
     },
     {
       "branch": "research/retrieval-lock-integrity-gate",
@@ -9877,6 +11165,19 @@
       "review_required": true
     },
     {
+      "branch": "test/rel02-uri-parser-edge-cases-2026-12-07",
+      "head_sha": "90b96ebdc660048a6a95c797744f930a15b3a1c1",
+      "last_activity_at": null,
+      "last_activity_source": "Live GitHub branch API snapshot on 2026-12-08; branch activity timestamp not separately verified.",
+      "associated_prs": [],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Newly observed in the complete 2026-12-08 live branch inventory. Exact head SHA captured; unique-commit comparison against canonical main and final branch disposition remain pending.",
+      "review_required": true
+    },
+    {
       "branch": "test/secret-scan-regressions",
       "head_sha": "0d2bf52b1281d2fd75410748a8c92c8ef85e823f",
       "last_activity_at": "2026-10-15T07:07:10Z",
@@ -9975,20 +11276,6 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
-    },
-    {
-      "branch": "fix/shopify-redaction-preserve-compensation-state-2026-12-01",
-      "head_sha": "c4b45e81bfee857114eaf4b9b5a3787dfb1b7875",
-      "last_activity_at": "2026-12-01T05:49:48Z",
-      "last_activity_source": "branch-head commit timestamp from GitHub API",
-      "associated_prs": [],
-      "unique_commits_vs_main": 4,
-      "changed_files_count": 0,
-      "disposition": "archived_after_preservation",
-      "active_pr": null,
-      "disposition_reason": "The four commits were fully reverted to current main; GitHub compare now reports ahead_by=4, behind_by=0 and files=[]. The proposed change was rejected after tracing the downstream Stripe refund worker: skipping a compensated case during shop/redact without preserving its durable refund eligibility would strand the order after provider-case deletion. Current fail-closed manual-review behavior is retained. Branch and commit history are preserved; no unique content remains.",
-      "review_required": false,
-      "comparison_status": "no_unique_diff_after_revert"
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -10186,15 +11473,15 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-01T17:28:03Z",
-    "canonical_main_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+    "observed_at": "2026-12-08T04:43:21.681Z",
+    "canonical_main_sha": "e3dad6df6717e71f9b821a33fa978e9e608f6a38",
     "inventory": {
-      "branches": 374,
-      "pull_requests": 349,
-      "open_pull_requests": 4,
-      "pending_branch_dispositions": 122
+      "branches": 429,
+      "pull_requests": 402,
+      "open_pull_requests": 9,
+      "pending_branch_dispositions": 177
     },
-    "disposition_totals_reconcile": true,
+    "disposition_totals_reconcile": false,
     "closed_unmerged_prs": 125,
     "closed_pr_367": {
       "unique_commits": 9,
@@ -10219,7 +11506,7 @@
     ],
     "branch_reconciliation": {
       "pending_branches_with_exact_commit_sha_sets": 26,
-      "pending_branches_remaining_for_sha_enumeration": 96,
+      "pending_branches_remaining_for_sha_enumeration": 151,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
       "open_pr_unique_commits": 138,
@@ -10227,7 +11514,15 @@
       "known_distinct_shas": 930,
       "pending_commits_overlapping_open_prs": 2,
       "branches_deleted": 0,
-      "force_pushes": 0
+      "force_pushes": 0,
+      "newly_observed_branches_pending_disposition": 55,
+      "live_branch_inventory_source": "GitHub REST /branches, paginated to completion on 2026-12-08; exact head SHA captured for every returned branch.",
+      "live_pr_inventory": {
+        "total": 402,
+        "open": 9,
+        "merged": 257,
+        "closed_unmerged": 136
+      }
     },
     "main_protection": {
       "protected": false,
@@ -10359,7 +11654,8 @@
       "The Catalog staging network allowlist is open to 0.0.0.0/0; intended exposure and endpoint authorization require a separate review.",
       "The 24-hour Render metrics query returned no request, latency, CPU, memory or instance datapoints.",
       "No provider-backed Twin/Try-On/Click It/Look It inference, quality, privacy or deletion acceptance was executed.",
-      "The remaining 96 pending branch dispositions retain exact branch heads and reasons but still need unique-commit SHA enumeration; no branch was discarded."
+      "The remaining 96 pending branch dispositions retain exact branch heads and reasons but still need unique-commit SHA enumeration; no branch was discarded.",
+      "55 branches were newly observed on 2026-12-08 and appended with exact head SHAs and available PR associations; their unique-commit comparisons and final dispositions remain pending. The register now contains 429 branch records; no branch was deleted or force-pushed."
     ],
     "code_validation_not_acceptance": [
       {
