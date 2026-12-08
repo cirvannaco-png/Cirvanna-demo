@@ -14,7 +14,7 @@ This service is the sole private binary boundary for Twin source images, Twin re
 - `GET /internal/v1/assets/{asset_id}/content`: returns image or GLB bytes only when owner, purpose and parent all match. Responses are private and `no-store`; GLB reads are SHA-256 checked and rechecked for container validity.
 - `DELETE /v1/assets/{asset_id}`: idempotent owner-checked deletion. Compatible with Wardrobe's existing deletion outbox worker.
 - `POST /internal/v1/assets/delete`: parent-bound Twin deletion contract. It verifies all requested assets belong to the same owner and exact parent, then deletes all Twin source/representation and derived try-on assets under that parent. Replays return the same deleted asset set.
-- `GET /ready`: verifies database connectivity, object-store access and privacy controls. Bucket versioning must be absent/disabled; Enabled or Suspended versioning fails readiness because the current delete path does not remove historical object versions.
+- `GET /ready`: verifies database connectivity, object-store access and privacy controls. Bucket versioning must be absent/disabled; Enabled or Suspended versioning fails readiness because the current delete path does not remove historical object versions. Supabase Storage does not support S3 versioning, and the Supabase-specific readiness path verifies the bucket's private flag directly from the same Postgres database.
 
 ### Lifecycle provenance contract
 
@@ -36,7 +36,7 @@ Every operation is private and requires `ASSET_SERVICE_TOKEN`. Cross-tenant or w
 - `ASSET_DATABASE_URL`: existing managed PostgreSQL URL (SQLite test-only).
 - `ASSET_SERVICE_TOKEN`: unique internal bearer token, at least 32 bytes.
 - `ASSET_S3_BUCKET`, `ASSET_S3_ACCESS_KEY_ID`, `ASSET_S3_SECRET_ACCESS_KEY`, `ASSET_S3_REGION`.
-- `ASSET_S3_ENDPOINT_URL`: optional S3-compatible endpoint; non-local endpoints must use HTTPS.
+- `ASSET_S3_ENDPOINT_URL`: optional S3-compatible endpoint; non-local endpoints must use HTTPS. For Supabase, set `ASSET_STORAGE_PROVIDER=supabase`, use the project S3 endpoint (`https://<project-ref>.storage.supabase.co/storage/v1/s3`), the project's exact region, and server-only generated S3 access keys. `ASSET_DATABASE_URL` must connect to that same Supabase project so readiness can verify the exact `storage.buckets` row is private (`public=false`). Supabase does not support S3 versioning; its S3 compatibility implementation supports `DeleteObject`. Unknown providers and unverifiable bucket metadata remain not-ready.
 - The service's runtime object-store identity must be able to read bucket public-access, bucket policy status, encryption, ownership controls and versioning state. In particular, it needs `s3:GetBucketVersioning`; missing/unsupported control reads fail readiness.
 - `ASSET_AUTO_CREATE_SCHEMA`: local/test only. Apply `migrations/0001_asset_objects.sql`, `migrations/0002_asset_lifecycle_provenance.sql`, and `migrations/0003_asset_purge_completion.sql` in order in staging/production.
 
