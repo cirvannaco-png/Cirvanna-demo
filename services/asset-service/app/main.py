@@ -105,6 +105,7 @@ class AssetRow(Base):
     retention_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Set only after the object-store provider confirms deletion; NULL means retry is required.
+    purge_attempted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
@@ -1008,7 +1009,9 @@ def purge_expired_assets(
     candidates = list(db.scalars(
         select(AssetRow)
         .where(pending)
-        .order_by(AssetRow.deleted_at, AssetRow.retention_until)
+        # NULL-first attempt ordering prevents repeatedly failing old objects from
+        # starving never-attempted tombstones when the batch limit is reached.
+        .order_by(AssetRow.purge_attempted_at, AssetRow.deleted_at, AssetRow.retention_until)
         .limit(1000)
     ).all())
     if not candidates:
@@ -1021,6 +1024,7 @@ def purge_expired_assets(
             row.status = "deleted"
             row.deleted_at = now
             _mark_publication_revoked(row, now)
+        row.purge_attempted_at = now
     try:
         db.commit()
     except SQLAlchemyError as exc:
