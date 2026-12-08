@@ -1019,6 +1019,25 @@ def delete_parent_assets(
     return {"status": "deleted", "deleted_count": deleted}
 
 
+def _pending_asset_purge_query(now: datetime):
+    """Return bounded, fair work for expired assets and incomplete tombstone purges."""
+    pending = or_(
+        and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
+        and_(
+            AssetRow.status == "active",
+            AssetRow.retention_until.is_not(None),
+            AssetRow.retention_until <= now,
+        ),
+    )
+    return (
+        select(AssetRow)
+        .where(pending)
+        # PostgreSQL sorts NULL last for ASC by default; make fairness explicit.
+        .order_by(AssetRow.purge_attempted_at.asc().nulls_first(), AssetRow.deleted_at, AssetRow.retention_until)
+        .limit(1000)
+    )
+
+
 @app.post("/internal/v1/assets/purge-expired", dependencies=[Depends(require_internal_token)])
 def purge_expired_assets(
     cron_token: Annotated[str, Header(alias="X-Asset-Cron-Token", min_length=32)],
@@ -1029,25 +1048,7 @@ def purge_expired_assets(
     if len(expected.encode("utf-8")) < 32 or not hmac.compare_digest(cron_token, expected):
         raise HTTPException(401, detail={"code": "ASSET_CRON_AUTH_REQUIRED"})
     now = datetime.now(timezone.utc)
-    # Reconcile both expired active assets and previously tombstoned assets whose
-    # provider deletion has not been durably acknowledged. Never select completed
-    # tombstones again: this makes retries bounded and avoids needless provider calls.
-    pending = or_(
-        and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
-        and_(
-            AssetRow.status == "active",
-            AssetRow.retention_until.is_not(None),
-            AssetRow.retention_until <= now,
-        ),
-    )
-    candidates = list(db.scalars(
-        select(AssetRow)
-        .where(pending)
-        # NULL-first attempt ordering prevents repeatedly failing old objects from
-        # starving never-attempted tombstones when the batch limit is reached.
-        .order_by(AssetRow.purge_attempted_at.asc().nulls_first(), AssetRow.deleted_at, AssetRow.retention_until)
-        .limit(1000)
-    ).all())
+    candidates = list(db.scalars(_pending_asset_purge_query(now)).all())
     if not candidates:
         return {"status": "complete", "purged_count": 0, "failed_count": 0}
 
