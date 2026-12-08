@@ -21,6 +21,7 @@ class FakeObjectStore:
         self.private_controls_valid = True
         self.versioning_status = None
         self.fail_delete = False
+        self.delete_calls = 0
 
     def put_object(self, *, Bucket, Key, Body, ContentType, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
@@ -31,6 +32,7 @@ class FakeObjectStore:
         return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
 
     def delete_object(self, *, Bucket, Key):
+        self.delete_calls += 1
         if self.fail_delete:
             from botocore.exceptions import ClientError
             raise ClientError({"Error": {"Code": "AccessDenied", "Message": "denied"}}, "DeleteObject")
@@ -921,6 +923,17 @@ def test_single_asset_delete_tombstones_before_provider_failure_and_retry_purges
     )
     assert retried.status_code == 204
     assert store.objects == {}
+    database_url = response.app.state.asset_test_database_url
+    with main._sessions(database_url)() as db:
+        row = db.get(main.AssetRow, asset_id)
+        assert row.purge_completed_at is not None
+    calls_after_success = store.delete_calls
+    repeated = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+    )
+    assert repeated.status_code == 204
+    assert store.delete_calls == calls_after_success
 
 
 def test_parent_delete_tombstones_all_assets_before_provider_failure_and_retry(client):
@@ -954,6 +967,17 @@ def test_parent_delete_tombstones_all_assets_before_provider_failure_and_retry(c
     assert retried.status_code == 200
     assert retried.json()["deleted_count"] == 2
     assert store.objects == {}
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        assert all(db.get(main.AssetRow, asset_id).purge_completed_at is not None for asset_id in (first, second))
+    calls_after_success = store.delete_calls
+    repeated = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert repeated.status_code == 200
+    assert repeated.json()["deleted_count"] == 2
+    assert store.delete_calls == calls_after_success
 
 def test_parent_delete_retry_preserves_original_tombstone_timestamp(client):
     response, store = client
@@ -1064,3 +1088,35 @@ def test_purge_retry_order_explicitly_prioritizes_unattempted_rows_on_postgresql
     )
     compiled = str(statement.compile(dialect=postgresql.dialect()))
     assert "purge_attempted_at ASC NULLS FIRST" in compiled
+
+
+
+def test_bulk_twin_delete_records_completion_and_replay_skips_provider_io(client):
+    response, store = client
+    first = upload(response).json()["asset_id"]
+    second = upload(response, purpose="try_on_output").json()["asset_id"]
+    payload = {
+        "subject_id": "subject-001",
+        "asset_ids": [first, second],
+        "purpose": "virtual_twin_deletion",
+        "cascade_derived_assets": True,
+        "parent_id": "twin-001",
+        "idempotency_key": "bulk-delete-001",
+    }
+    result = response.post("/internal/v1/assets/delete", headers=auth(), json=payload)
+    assert result.status_code == 200, result.text
+    assert result.json()["deleted_asset_ids"] == sorted([first, second])
+    assert store.objects == {}
+    calls_after_success = store.delete_calls
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        for asset_id in (first, second):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.purge_attempted_at is not None
+            assert row.purge_completed_at is not None
+
+    replay = response.post("/internal/v1/assets/delete", headers=auth(), json=payload)
+    assert replay.status_code == 200, replay.text
+    assert replay.json()["deleted_asset_ids"] == sorted([first, second])
+    assert store.delete_calls == calls_after_success
