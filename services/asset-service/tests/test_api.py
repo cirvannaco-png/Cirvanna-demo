@@ -1139,6 +1139,14 @@ class FakeSupabaseBucketDatabase:
     def __init__(self, is_public):
         self.is_public = is_public
 
+    def get_bind(self):
+        class Url:
+            host = "db.opmfudcofezmatqqsfho.supabase.co"
+            username = "postgres"
+        class Bind:
+            url = Url()
+        return Bind()
+
     def execute(self, statement, params):
         assert params == {"bucket": "cirvanna-private-assets"}
         class Result:
@@ -1201,3 +1209,23 @@ def test_supabase_storage_config_rejects_wrong_endpoint(monkeypatch):
     with pytest.raises(HTTPException) as error:
         main._storage_config()
     assert error.value.detail["code"] == "ASSET_SUPABASE_ENDPOINT_INVALID"
+
+
+def test_supabase_bucket_privacy_rejects_cross_project_endpoint(monkeypatch):
+    class WrongProjectDatabase(FakeSupabaseBucketDatabase):
+        def get_bind(self):
+            class Url:
+                host = "db.otherproject.supabase.co"
+                username = "postgres"
+            class Bind:
+                url = Url()
+            return Bind()
+
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        type("Client", (), {"meta": type("Meta", (), {
+            "endpoint_url": "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+        })()})(),
+        "cirvanna-private-assets",
+        WrongProjectDatabase(False),
+    ) is False
