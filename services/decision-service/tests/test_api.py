@@ -688,3 +688,52 @@ def test_durable_receipt_requires_strict_positive_catalog_version(client):
     assert client.post("/v1/eligibility/evaluate", json=coerced, headers=headers()).status_code == 422
     invalid = request_body(catalog_version=0)
     assert client.post("/v1/eligibility/evaluate", json=invalid, headers=headers()).status_code == 422
+
+
+def test_required_cil_feedback_review_fails_closed_when_candidate_review_is_missing(client, monkeypatch):
+    monkeypatch.setenv("CIL_CAL_REVIEW_ENFORCEMENT_REQUIRED", "true")
+    monkeypatch.setenv("CIL_SERVICE_URL", "https://cil.internal")
+    monkeypatch.setenv("CIL_SERVICE_TOKEN", "cil-service-token-that-is-at-least-32-bytes")
+    monkeypatch.setenv("CIL_CAL_SERVICE_TOKEN", "cil-cal-service-token-that-is-at-least-32-bytes")
+
+    class FakeResponse:
+        status_code = 200
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"context_key": "warm-everyday", "decisions": []}
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def post(self, url, json, headers):
+            assert url == "https://cil.internal/cal/feedback-decisions"
+            assert json == {
+                "product_ids": ["catalog-product-001"],
+                "context_key": "warm-everyday",
+            }
+            assert headers["Authorization"].startswith("Bearer cil-cal-service-token")
+            return FakeResponse()
+
+    persisted = []
+    monkeypatch.setattr(main.httpx, "Client", FakeClient)
+    monkeypatch.setattr(main, "persist_decision_receipt", lambda receipt: persisted.append(receipt))
+
+    response = client.post(
+        "/v1/eligibility/evaluate",
+        json=request_body(),
+        headers=headers(),
+    )
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "CIL_CAL_FEEDBACK_DECISION_MISSING"
+    assert persisted == []
