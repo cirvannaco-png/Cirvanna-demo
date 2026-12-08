@@ -93,7 +93,7 @@ def test_jwt_verifier_accepts_only_valid_supabase_es256_claims(monkeypatch):
             "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4",
             "iat": now,
             "exp": now + 300,
-            "app_role": "customer",
+            "app_metadata": {"app_role": "customer"},
         },
         private_key,
         algorithm="ES256",
@@ -351,3 +351,111 @@ def test_api_session_refresh_marks_cookie_for_sliding_expiry(monkeypatch):
     token = asyncio.run(auth_sessions.session_access_token(request))
     assert token == "access"
     assert request.state.auth_session_refresh_max_age == 86400
+
+
+
+def test_trusted_application_role_ignores_user_metadata_and_unscoped_claims():
+    claims = {
+        "app_role": "admin",
+        "user_metadata": {"app_role": "admin"},
+        "app_metadata": {"app_role": "merchant"},
+    }
+    assert auth_sessions._trusted_app_role(claims) == "merchant"
+
+
+def test_trusted_application_role_defaults_to_customer_without_server_metadata():
+    claims = {"app_role": "admin", "user_metadata": {"app_role": "admin"}}
+    assert auth_sessions._trusted_app_role(claims) == "customer"
+
+
+def test_trusted_application_role_rejects_malformed_app_metadata():
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._trusted_app_role({"app_metadata": ["admin"], "app_role": "admin"})
+    assert exc.value.status_code == 403
+    assert exc.value.detail["code"] == "AUTH_APP_METADATA_INVALID"
+
+
+def test_jwks_client_is_recreated_when_configured_issuer_changes(monkeypatch):
+    from types import SimpleNamespace
+
+    clients = []
+
+    class FakeJwks:
+        def __init__(self, url, **kwargs):
+            self.url = url
+            clients.append(url)
+
+        def get_signing_key_from_jwt(self, token):
+            return SimpleNamespace(key=object())
+
+    monkeypatch.setattr(auth_sessions.jwt, "PyJWKClient", FakeJwks)
+    monkeypatch.setattr(auth_sessions.jwt, "decode", lambda *args, **kwargs: {
+        "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4",
+        "app_role": "customer",
+    })
+    monkeypatch.setattr(auth_sessions, "_jwks_client", None)
+    monkeypatch.setattr(auth_sessions, "_jwks_client_url", None)
+
+    for project in ("first-project", "rotated-project"):
+        base = f"https://{project}.supabase.co"
+        monkeypatch.setenv("SUPABASE_URL", base)
+        monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test")
+        monkeypatch.setenv("SUPABASE_JWKS_URL", base + "/auth/v1/.well-known/jwks.json")
+        monkeypatch.setenv("SUPABASE_JWT_ISSUER", base + "/auth/v1")
+        monkeypatch.setenv("SUPABASE_JWT_AUDIENCE", "authenticated")
+        assert auth_sessions._verify_jwt("signed-provider-token")["app_role"] == "customer"
+
+    assert clients == [
+        "https://first-project.supabase.co/auth/v1/.well-known/jwks.json",
+        "https://rotated-project.supabase.co/auth/v1/.well-known/jwks.json",
+    ]
+    assert auth_sessions._jwks_client_url == clients[-1]
+
+
+def test_jwt_verifier_rejects_wrong_audience(monkeypatch):
+    private_key = ec.generate_private_key(ec.SECP256R1())
+    now = int(time.time())
+    token = jwt.encode(
+        {"iss": "https://project.supabase.co/auth/v1", "aud": "another-service", "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4", "iat": now, "exp": now + 300},
+        private_key, algorithm="ES256", headers={"kid": "audience-test-key"},
+    )
+    class FakeJwks:
+        def __init__(self, *args, **kwargs):
+            pass
+        def get_signing_key_from_jwt(self, supplied):
+            return SimpleNamespace(key=private_key.public_key())
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test")
+    monkeypatch.setenv("SUPABASE_JWKS_URL", "https://project.supabase.co/auth/v1/.well-known/jwks.json")
+    monkeypatch.setenv("SUPABASE_JWT_ISSUER", "https://project.supabase.co/auth/v1")
+    monkeypatch.setenv("SUPABASE_JWT_AUDIENCE", "authenticated")
+    monkeypatch.setattr(auth_sessions.jwt, "PyJWKClient", FakeJwks)
+    monkeypatch.setattr(auth_sessions, "_jwks_client", None)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._verify_jwt(token)
+    assert exc.value.status_code == 401
+
+
+def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
+    private_key = ec.generate_private_key(ec.SECP256R1())
+    now = int(time.time())
+    token = jwt.encode(
+        {"iss": "https://project.supabase.co/auth/v1", "aud": "authenticated", "sub": "3f44c3f7-9b9d-44d8-8a56-ef25ab86d5b4", "iat": now, "exp": now + 300, "app_metadata": {"app_role": "superuser"}},
+        private_key, algorithm="ES256", headers={"kid": "role-test-key"},
+    )
+    class FakeJwks:
+        def __init__(self, *args, **kwargs):
+            pass
+        def get_signing_key_from_jwt(self, supplied):
+            return SimpleNamespace(key=private_key.public_key())
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test")
+    monkeypatch.setenv("SUPABASE_JWKS_URL", "https://project.supabase.co/auth/v1/.well-known/jwks.json")
+    monkeypatch.setenv("SUPABASE_JWT_ISSUER", "https://project.supabase.co/auth/v1")
+    monkeypatch.setenv("SUPABASE_JWT_AUDIENCE", "authenticated")
+    monkeypatch.setattr(auth_sessions.jwt, "PyJWKClient", FakeJwks)
+    monkeypatch.setattr(auth_sessions, "_jwks_client", None)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._verify_jwt(token)
+    assert exc.value.status_code == 403
+    assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
