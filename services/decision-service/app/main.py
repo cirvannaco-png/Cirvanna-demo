@@ -342,7 +342,9 @@ def _load_cil_cal_feedback_decision(payload: "EligibilityRequest") -> dict | Non
     if len(matches) > 1:
         raise HTTPException(502, detail={"code": "CIL_CAL_FEEDBACK_DECISION_AMBIGUOUS"})
     if not matches:
-        return None
+        # Enforcement is mandatory here; absence of a matching review is not
+        # equivalent to an implicit SHOW or a neutral result.
+        raise HTTPException(503, detail={"code": "CIL_CAL_FEEDBACK_DECISION_MISSING"})
     item = matches[0]
     if (
         item.get("verdict") not in {"SHOW", "BLOCK"}
