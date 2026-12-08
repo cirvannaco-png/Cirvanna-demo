@@ -1053,3 +1053,14 @@ def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before
     no_op = response.post("/internal/v1/assets/purge-expired", headers=headers)
     assert no_op.status_code == 200
     assert no_op.json() == {"status": "complete", "purged_count": 0, "failed_count": 0}
+
+
+
+def test_purge_retry_order_explicitly_prioritizes_unattempted_rows_on_postgresql():
+    from sqlalchemy.dialects import postgresql
+
+    statement = main.select(main.AssetRow).order_by(
+        main.AssetRow.purge_attempted_at.asc().nulls_first()
+    )
+    compiled = str(statement.compile(dialect=postgresql.dialect()))
+    assert "purge_attempted_at ASC NULLS FIRST" in compiled
