@@ -1034,6 +1034,7 @@ def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before
             assert row.status == "deleted"
             assert row.publication_state == "revoked"
             assert row.deleted_at is not None
+            assert row.purge_attempted_at is not None
             assert row.purge_completed_at is None
 
     store.fail_delete = False
