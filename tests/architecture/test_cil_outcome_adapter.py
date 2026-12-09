@@ -66,7 +66,7 @@ class CILOutcomeAdapterTests(unittest.TestCase):
     def test_one_contributor_cannot_repeat_within_same_cohort(self):
         consent, cal, report = fixtures()
         first = append(CILOutcomeLedger(), consent, cal, report)
-        second = ExplicitSuitabilityReport(**{**report.__dict__, "event_id": "event-2", "candidate_id": "candidate-2", "cal_receipt_id": "cal-2"})
+        second = ExplicitSuitabilityReport(**{**report.__dict__, "event_id": "event-2", "candidate_id": "candidate-2", "product_id": "product-2", "cal_receipt_id": "cal-2"})
         cal2 = CalShowEvidence("cal-2", TOKEN, "candidate-2", "product-2", report.context_digest, "SHOW", NOW-timedelta(minutes=1), NOW+timedelta(minutes=10))
         with self.assertRaisesRegex(ValueError, "once per cohort"):
             append(first, consent, cal2, second)
