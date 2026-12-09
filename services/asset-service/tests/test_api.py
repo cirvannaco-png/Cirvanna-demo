@@ -1133,3 +1133,159 @@ def test_bulk_twin_delete_records_completion_and_replay_skips_provider_io(client
     assert replay.status_code == 200, replay.text
     assert replay.json()["deleted_asset_ids"] == sorted([first, second])
     assert store.delete_calls == calls_after_success
+
+
+class FakeSupabaseObjectStore:
+    meta = type("Meta", (), {
+        "endpoint_url": "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+    })()
+
+
+class FakeSupabaseBucketDatabase:
+    def __init__(self, is_public, policy_count=0):
+        self.is_public = is_public
+        self.policy_count = policy_count
+
+    def get_bind(self):
+        class Url:
+            host = "db.opmfudcofezmatqqsfho.supabase.co"
+            username = "postgres"
+        class Bind:
+            url = Url()
+        return Bind()
+
+    def execute(self, statement, params=None):
+        class Result:
+            def __init__(self, value):
+                self.value = value
+
+            def scalar_one_or_none(self):
+                return self.value
+        if "pg_policies" in str(statement):
+            return Result(self.policy_count)
+        assert params == {"bucket": "cirvanna-private-assets"}
+        return Result(self.is_public)
+
+
+@pytest.mark.parametrize(
+    ("is_public", "expected"),
+    [(False, True), (True, False), (None, False)],
+)
+def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
+    monkeypatch, is_public, expected
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
+        FakeSupabaseBucketDatabase(is_public),
+    ) is expected
+
+
+def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", None
+    ) is False
+
+@pytest.mark.parametrize("policy_count", [1, 2, 7])
+def test_supabase_bucket_privacy_fails_closed_when_client_read_policy_exists(
+    monkeypatch, policy_count
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
+        FakeSupabaseBucketDatabase(False, policy_count=policy_count),
+    ) is False
+
+
+def test_supabase_storage_config_requires_server_s3_credentials_and_endpoint(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv(
+        "ASSET_S3_ENDPOINT_URL",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+    assert main._storage_config() == (
+        "cirvanna-private-assets",
+        "supabase-access-key",
+        "supabase-secret-key-long-enough",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+
+
+def test_supabase_storage_config_rejects_wrong_endpoint(monkeypatch):
+    from fastapi import HTTPException
+
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv("ASSET_S3_ENDPOINT_URL", "https://example.invalid/storage/v1/s3")
+    with pytest.raises(HTTPException) as error:
+        main._storage_config()
+    assert error.value.detail["code"] == "ASSET_SUPABASE_ENDPOINT_INVALID"
+
+
+def test_supabase_bucket_privacy_rejects_cross_project_endpoint(monkeypatch):
+    class WrongProjectDatabase(FakeSupabaseBucketDatabase):
+        def get_bind(self):
+            class Url:
+                host = "db.otherproject.supabase.co"
+                username = "postgres"
+            class Bind:
+                url = Url()
+            return Bind()
+
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        type("Client", (), {"meta": type("Meta", (), {
+            "endpoint_url": "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+        })()})(),
+        "cirvanna-private-assets",
+        WrongProjectDatabase(False),
+    ) is False
+
+
+def test_supabase_storage_config_requires_explicit_region(monkeypatch):
+    from fastapi import HTTPException
+
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.delenv("ASSET_S3_REGION", raising=False)
+    monkeypatch.setenv(
+        "ASSET_S3_ENDPOINT_URL",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+    with pytest.raises(HTTPException) as error:
+        main._storage_config()
+    assert error.value.detail["code"] == "ASSET_OBJECT_STORAGE_NOT_CONFIGURED"
+
+
+def test_supabase_s3_client_uses_path_style_addressing(monkeypatch):
+    captured = {}
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "supabase-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "supabase-secret-key-long-enough")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv(
+        "ASSET_S3_ENDPOINT_URL",
+        "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3",
+    )
+    sentinel = object()
+    def fake_client(service, **kwargs):
+        captured["service"] = service
+        captured.update(kwargs)
+        return sentinel
+    monkeypatch.setattr(main.boto3, "client", fake_client)
+    client, bucket = main._object_store()
+    assert client is sentinel
+    assert bucket == "cirvanna-private-assets"
+    assert captured["service"] == "s3"
+    assert captured["config"].s3["addressing_style"] == "path"
