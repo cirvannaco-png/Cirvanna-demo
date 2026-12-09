@@ -1142,8 +1142,9 @@ class FakeSupabaseObjectStore:
 
 
 class FakeSupabaseBucketDatabase:
-    def __init__(self, is_public):
+    def __init__(self, is_public, policy_count=0):
         self.is_public = is_public
+        self.policy_count = policy_count
 
     def get_bind(self):
         class Url:
@@ -1153,14 +1154,16 @@ class FakeSupabaseBucketDatabase:
             url = Url()
         return Bind()
 
-    def execute(self, statement, params):
-        assert params == {"bucket": "cirvanna-private-assets"}
+    def execute(self, statement, params=None):
         class Result:
             def __init__(self, value):
                 self.value = value
 
             def scalar_one_or_none(self):
                 return self.value
+        if "pg_policies" in str(statement):
+            return Result(self.policy_count)
+        assert params == {"bucket": "cirvanna-private-assets"}
         return Result(self.is_public)
 
 
@@ -1182,6 +1185,16 @@ def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     assert main._verify_private_bucket(
         FakeSupabaseObjectStore(), "cirvanna-private-assets", None
+    ) is False
+
+@pytest.mark.parametrize("policy_count", [1, 2, 7])
+def test_supabase_bucket_privacy_fails_closed_when_client_read_policy_exists(
+    monkeypatch, policy_count
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
+        FakeSupabaseBucketDatabase(False, policy_count=policy_count),
     ) is False
 
 

@@ -236,7 +236,22 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 ),
                 {"bucket": bucket},
             ).scalar_one_or_none()
-            return is_public is False
+            if is_public is not False:
+                return False
+            # The Asset Service is the only supported read boundary. Any client-
+            # applicable SELECT/ALL policy on storage.objects could bypass its
+            # owner/purpose/parent checks, even while the bucket remains private.
+            # Do not attempt to parse arbitrary SQL policy expressions: fail
+            # closed until direct client reads are independently reviewed.
+            client_read_policies = db.execute(
+                sql_text(
+                    "SELECT COUNT(*) FROM pg_policies "
+                    "WHERE schemaname = 'storage' AND tablename = 'objects' "
+                    "AND cmd IN ('SELECT', 'ALL') "
+                    "AND roles && ARRAY['public', 'anon', 'authenticated']::name[]"
+                )
+            ).scalar_one_or_none()
+            return client_read_policies == 0
         except (SQLAlchemyError, AttributeError, TypeError, ValueError):
             return False
     if provider != "s3":
