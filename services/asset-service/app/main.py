@@ -14,13 +14,14 @@ from typing import Annotated, Iterator, Literal
 
 import boto3
 import httpx
+from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select
+from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select, text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -151,14 +152,18 @@ def require_internal_token(
 
 
 def _storage_config() -> tuple[str, str, str, str]:
+    provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
     bucket = os.getenv("ASSET_S3_BUCKET", "").strip()
     access = os.getenv("ASSET_S3_ACCESS_KEY_ID", "").strip()
     secret = os.getenv("ASSET_S3_SECRET_ACCESS_KEY", "").strip()
-    region = os.getenv("ASSET_S3_REGION", "us-east-1").strip()
+    region = os.getenv("ASSET_S3_REGION", "").strip() if provider == "supabase" else os.getenv("ASSET_S3_REGION", "us-east-1").strip()
     endpoint = os.getenv("ASSET_S3_ENDPOINT_URL", "").strip()
+    if provider not in {"s3", "supabase"}:
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROVIDER_UNSUPPORTED"})
     if (
         not bucket or not region or bool(access) != bool(secret)
         or (access and len(secret) < 16)
+        or (provider == "supabase" and (not access or not secret or not endpoint))
     ):
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_STORAGE_NOT_CONFIGURED"})
     if endpoint:
@@ -170,6 +175,11 @@ def _storage_config() -> tuple[str, str, str, str]:
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_INVALID"})
         if parts.scheme != "https" and not (parts.scheme == "http" and local):
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_MUST_USE_HTTPS"})
+        if provider == "supabase" and (
+            not host.endswith(".storage.supabase.co")
+            or parts.path.rstrip("/") != "/storage/v1/s3"
+        ):
+            raise HTTPException(503, detail={"code": "ASSET_SUPABASE_ENDPOINT_INVALID"})
     return bucket, access, secret, endpoint
 
 
@@ -182,15 +192,70 @@ def _object_store():
     # Empty credentials use the cloud SDK's workload/IAM credential chain.
     if access and secret:
         options.update({"aws_access_key_id": access, "aws_secret_access_key": secret})
+    if os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower() == "supabase":
+        # Supabase Storage's S3 endpoint requires path-style bucket addressing.
+        options["config"] = Config(s3={"addressing_style": "path"})
     return boto3.client("s3", **options), bucket
 
 
-def _verify_private_bucket(client, bucket: str) -> bool:
-    """Require provider-reported controls that prevent anonymous/public bucket reads.
+def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bool:
+    """Verify provider-specific privacy controls; unknown providers fail closed.
 
-    Reachability alone is not a privacy check. Providers that cannot report these
-    controls remain not-ready; CDN/origin and deployment-level checks are separate.
+    Supabase does not implement several AWS bucket-control APIs and does not support
+    S3 versioning. For Supabase, require an exact bucket-row match in the same
+    PostgreSQL database used by the asset service and require public=false. The
+    service still serves bytes only through its authenticated, owner-bound routes.
+    CDN/origin and deployment-level checks remain separate acceptance evidence.
     """
+    provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
+    if provider == "supabase":
+        if db is None:
+            return False
+        try:
+            bind_url = db.get_bind().url
+            db_host = (bind_url.host or "").lower()
+            db_user = (bind_url.username or "").lower()
+            if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
+                db_project_ref = db_host[len("db."):-len(".supabase.co")]
+            elif db_user.startswith("postgres.") and db_user.split(".", 1)[1]:
+                db_project_ref = db_user.split(".", 1)[1]
+            else:
+                return False
+            from urllib.parse import urlsplit
+            endpoint_host = (urlsplit(client.meta.endpoint_url or "").hostname or "").lower()
+            suffix = ".storage.supabase.co"
+            if not endpoint_host.endswith(suffix):
+                return False
+            endpoint_project_ref = endpoint_host.split("://", 1)[-1].split("/", 1)[0][:-len(suffix)]
+            if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
+                return False
+            is_public = db.execute(
+                sql_text(
+                    "SELECT public FROM storage.buckets "
+                    "WHERE id = :bucket AND name = :bucket"
+                ),
+                {"bucket": bucket},
+            ).scalar_one_or_none()
+            if is_public is not False:
+                return False
+            # The Asset Service is the only supported read boundary. Any client-
+            # applicable SELECT/ALL policy on storage.objects could bypass its
+            # owner/purpose/parent checks, even while the bucket remains private.
+            # Do not attempt to parse arbitrary SQL policy expressions: fail
+            # closed until direct client reads are independently reviewed.
+            client_read_policies = db.execute(
+                sql_text(
+                    "SELECT COUNT(*) FROM pg_policies "
+                    "WHERE schemaname = 'storage' AND tablename = 'objects' "
+                    "AND cmd IN ('SELECT', 'ALL') "
+                    "AND roles && ARRAY['public', 'anon', 'authenticated']::name[]"
+                )
+            ).scalar_one_or_none()
+            return client_read_policies == 0
+        except (SQLAlchemyError, AttributeError, TypeError, ValueError):
+            return False
+    if provider != "s3":
+        return False
     try:
         access = client.get_public_access_block(Bucket=bucket).get(
             "PublicAccessBlockConfiguration", {}
@@ -496,7 +561,7 @@ def ready(db: Annotated[Session, Depends(get_db)]):
         db.execute(select(AssetRow.asset_id).limit(1))
         client, bucket = _object_store()
         client.head_bucket(Bucket=bucket)
-        if not _verify_private_bucket(client, bucket):
+        if not _verify_private_bucket(client, bucket, db):
             raise HTTPException(
                 503,
                 detail={
@@ -515,7 +580,11 @@ def ready(db: Annotated[Session, Depends(get_db)]):
         "service": SERVICE,
         "database": "reachable",
         "object_storage": "reachable",
-        "object_versioning": "disabled",
+        "object_versioning": (
+            "not_supported" if os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower() == "supabase"
+            else "disabled"
+        ),
+        "storage_provider": os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower(),
         "private_access": "verified",
         "ready": True,
     }
