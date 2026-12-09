@@ -106,6 +106,8 @@ def calibrate_models_on_holdout(
     holdout_subjects = {row.subject_key for row in holdout_rows}
     if calibration_subjects & holdout_subjects:
         raise ValueError("calibration and holdout participants must be disjoint")
+    if any(row.observed_at > holdout_after for row in calibration_rows):
+        raise ValueError("calibration observations must not cross the frozen time boundary")
     if any(row.observed_at <= holdout_after for row in holdout_rows):
         raise ValueError("holdout observations must be strictly after the frozen time boundary")
     calibration_models = {row.model_id for row in calibration_rows}
@@ -114,11 +116,15 @@ def calibrate_models_on_holdout(
         raise ValueError("every model must have both calibration and holdout rows")
     def candidate_keys(rows):
         return {(row.case_key, row.candidate_key) for row in rows}
-    expected = candidate_keys(holdout_rows)
-    for model in holdout_models:
-        actual = {(row.case_key, row.candidate_key) for row in holdout_rows if row.model_id == model}
-        if actual != expected:
-            raise ValueError("all models must be evaluated on the identical holdout candidate pool")
+    for label, rows, models in (
+        ("calibration", calibration_rows, calibration_models),
+        ("holdout", holdout_rows, holdout_models),
+    ):
+        expected = candidate_keys(rows)
+        for model in models:
+            actual = {(row.case_key, row.candidate_key) for row in rows if row.model_id == model}
+            if actual != expected:
+                raise ValueError(f"all models must be evaluated on the identical {label} candidate pool")
     reports = {}
     for model in sorted(calibration_models):
         calibrator = _fit_isotonic(tuple(row for row in calibration_rows if row.model_id == model))

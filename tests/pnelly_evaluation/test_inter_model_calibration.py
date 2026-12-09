@@ -45,3 +45,16 @@ def test_duplicate_model_case_candidate_rows_are_rejected():
     calibration = rows("cal", BOUNDARY-timedelta(days=1))
     with pytest.raises(ValueError, match="duplicate"):
         calibrate_models_on_holdout(calibration_rows=calibration+(calibration[0],), holdout_rows=rows("hold", BOUNDARY+timedelta(days=1)), holdout_after=BOUNDARY)
+
+
+def test_calibration_rows_must_not_cross_frozen_time_boundary():
+    calibration = rows("cal", BOUNDARY + timedelta(seconds=1))
+    with pytest.raises(ValueError, match="calibration observations must not cross"):
+        calibrate_models_on_holdout(calibration_rows=calibration, holdout_rows=rows("hold", BOUNDARY+timedelta(days=1)), holdout_after=BOUNDARY)
+
+
+def test_calibration_models_must_share_identical_candidate_pool():
+    calibration = rows("cal", BOUNDARY-timedelta(days=1))
+    calibration = tuple(row for row in calibration if not (row.model_id == "baseline" and row.candidate_key == "candidate-0"))
+    with pytest.raises(ValueError, match="identical calibration candidate pool"):
+        calibrate_models_on_holdout(calibration_rows=calibration, holdout_rows=rows("hold", BOUNDARY+timedelta(days=1)), holdout_after=BOUNDARY)
