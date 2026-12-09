@@ -204,10 +204,12 @@
       "id": "REL-15",
       "name": "Decision quality and inter-model recommendation calibration",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Decision / model-risk owner",
       "acceptance": "Every released item has a durable pre-response CAL receipt with exact candidate/catalog version, verdict, gate results/reasons, provider/model/policy versions and timestamps. A monitoring path reports non-SHOW display leaks, missing evidence, provider failures, latency, verdict distribution and genuinely observed fit outcomes with privacy-safe retention and alert ownership. PNELLY, Complementer, future rankers and baseline are separately calibrated on a participant/time-disjoint calibration split and compared on identical human-reviewed untouched holdout pools, with market/category slices, uncertainty, sample counts and zero hard-exclusion violations.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-09-rel15-inter-model-calibration-implementation.md"
+      ],
       "verified_commit": null
     },
     {
@@ -260,21 +262,24 @@
       "id": "REL-20",
       "name": "CIL recommendation-outcome event adapter",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Identity / CAL / CIL data-governance owner",
       "acceptance": "A trusted server-side adapter issues purpose-bound recommendation_outcome_learning consent evidence, keyed contributor pseudonyms and exact product/candidate/context-bound CAL SHOW receipts; it records only explicit customer suitability reports and controlled reasons. The current Wardrobe feedback path to Identity Learning/NPL is not treated as a CIL outcome feed. Clicks, saves and purchases are not assumed to mean suitable/unsuitable. Consent revocation, replay/idempotency, expiry, 30-distinct-contributor suppression, aggregate quality checks and CIL-to-CAL review retrieval are tested end-to-end with real service identities.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-09-rel20-cil-outcome-intake-implementation.md"
+      ],
       "verified_commit": null
     },
     {
       "id": "REL-21",
       "name": "PNELLY conversational discovery and integrated wardrobe loop",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Product / recommendation / identity owner",
       "acceptance": "Authenticated conversational discovery uses the active subject's wardrobe and only consented style-learning/profile signals, with current user-provided or trusted context, bounded conversation state, explicit reset/export/deletion and no cross-user memory. PNELLY's three daily looks are sourced from active wardrobe items and persistent rotation state; Complementer remains a separately authenticated advisory and cannot grant product authority. Catalog/Commerce candidates are surfaced only after CAL SHOW and CIL rights/evidence approval. Explicit look/item feedback reaches the appropriate consented Identity Learning/NPL path, and only explicit, receipt-bound suitability reports enter the CIL cohort pipeline.",
       "evidence_refs": [
-        "docs/release/evidence/2026-11-26-pnelly-wardrobe-code-integration.md"
+        "docs/release/evidence/2026-11-26-pnelly-wardrobe-code-integration.md",
+        "docs/release/evidence/2026-12-09-rel21-pnelly-wardrobe-loop-implementation.md"
       ],
       "verified_commit": null
     },
@@ -302,17 +307,17 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T20:50:00Z",
-    "canonical_main_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
+    "observed_at": "2026-12-09T10:20:00Z",
+    "canonical_main_sha": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70",
     "fixed_denominator": 23,
     "passed_count": 1,
-    "blocked_count": 10,
+    "blocked_count": 7,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 12,
-      "blocked": 10
+      "in_progress": 15,
+      "blocked": 7
     },
-    "gate_movement": "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
+    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -801,19 +806,19 @@
     },
     "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
   },
-  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-07, REL-08, REL-09, REL-10, REL-12, REL-14 and REL-23 in_progress; 10 of 23 required gates remain blocked. Production release remains blocked.",
+  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-07, REL-08, REL-09, REL-10, REL-14, REL-15, REL-20, REL-21 and REL-23 in progress; 7 of 23 required gates remain blocked. Production release remains blocked.",
   "latest_verification": {
-    "canonical_main_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
+    "canonical_main_sha": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70",
     "fixed_denominator": 23,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 12,
-      "blocked": 10
+      "in_progress": 15,
+      "blocked": 7
     },
-    "blocked_count": 10,
+    "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
-    "observed_at": "2026-12-08T20:50:00Z",
+    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed.",
+    "observed_at": "2026-12-09T10:20:00Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -832,15 +837,46 @@
         "exact_head_workflows": "Architecture Validation successful",
         "exact_main_workflows": "Architecture Validation successful",
         "decision": "REL-07/08/12 implementation promotion ledger and evidence merged; REL-07, REL-08 and REL-12 in_progress only; no gate passed"
+      },
+      {
+        "number": 455,
+        "head_sha": "10b773bfaa5bcf6cf465e94fa4790df71dd3e766",
+        "state": "merged",
+        "merge_commit": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "exact_head_workflows": "Architecture and evaluator passed",
+        "decision": "REL-15 calibration implementation merged; IN_PROGRESS only; human-reviewed dataset and monitoring still absent"
+      },
+      {
+        "number": 457,
+        "head_sha": "b21936a5a0bf0aa12a590f6adc9bd0082ad18a69",
+        "state": "merged",
+        "merge_commit": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70",
+        "exact_head_workflows": "Architecture and evaluator passed",
+        "decision": "REL-15 temporal leakage and calibration candidate-pool parity fix merged; IN_PROGRESS only"
+      },
+      {
+        "number": 454,
+        "head_sha": "ef880275de69af79d056004e82338bc8b727ee5d",
+        "state": "closed_unmerged",
+        "exact_head_workflows": "Decision tests, virtual try-on, release contracts, architecture and decision API passed",
+        "decision": "Closed as redundant: did not implement the missing first-party BFF-to-CIL adapter; REL-20 remains in_progress based on existing CIL service implementation only"
+      },
+      {
+        "number": 456,
+        "head_sha": "ab09576e3271b4d8a14ac435a17b2672125dd4c7",
+        "state": "closed_unmerged",
+        "exact_head_workflows": "Architecture, Decision API, Complementer and Privacy Governance passed; image matrix remained in progress",
+        "decision": "Closed as redundant: current BFF already persists subject-scoped Wardrobe rotation with CAS; no new gate credit"
       }
     ]
   },
   "gate_status_counts": {
     "passed": 1,
-    "in_progress": 12,
-    "blocked": 10
+    "in_progress": 15,
+    "blocked": 7
   },
   "notes": [
-    "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding."
+    "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
+    "2026-12-09: REL-15, REL-20 and REL-21 moved from blocked to in_progress on evidence-backed implementation slices. REL-15 has merged calibration code and temporal/pool leakage protections; REL-20 has signed-receipt CIL ingestion, durable idempotency and 30-contributor CAL-review logic but no trusted BFF adapter; REL-21 has authenticated wardrobe discovery, persistent rotation CAS and export/deletion but no receipt-bound CIL feedback. None is passed. PRs #454 and #456 were closed after live-main reconciliation showed they duplicated existing code or failed to integrate the missing path."
   ]
 }
