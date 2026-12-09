@@ -1145,6 +1145,7 @@ class FakeSupabaseBucketDatabase:
     def __init__(self, is_public, policy_count=0):
         self.is_public = is_public
         self.policy_count = policy_count
+        self.statements = []
 
     def get_bind(self):
         class Url:
@@ -1155,6 +1156,7 @@ class FakeSupabaseBucketDatabase:
         return Bind()
 
     def execute(self, statement, params=None):
+        self.statements.append(str(statement))
         class Result:
             def __init__(self, value):
                 self.value = value
@@ -1196,6 +1198,18 @@ def test_supabase_bucket_privacy_fails_closed_when_client_read_policy_exists(
         FakeSupabaseObjectStore(), "cirvanna-private-assets",
         FakeSupabaseBucketDatabase(False, policy_count=policy_count),
     ) is False
+
+
+def test_supabase_bucket_privacy_checks_inherited_client_roles(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is True
+    policy_query = next(statement for statement in database.statements if "pg_policies" in statement)
+    assert "'public' = ANY(roles)" in policy_query
+    assert "pg_has_role('anon', policy_roles.role_name, 'MEMBER')" in policy_query
+    assert "pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')" in policy_query
 
 
 def test_supabase_storage_config_requires_server_s3_credentials_and_endpoint(monkeypatch):
