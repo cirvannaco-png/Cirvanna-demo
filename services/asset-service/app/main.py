@@ -248,7 +248,17 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                     "SELECT COUNT(*) FROM pg_policies "
                     "WHERE schemaname = 'storage' AND tablename = 'objects' "
                     "AND cmd IN ('SELECT', 'ALL') "
-                    "AND roles && ARRAY['public', 'anon', 'authenticated']::name[]"
+                    "AND (
+                        'public' = ANY(roles)
+                        OR EXISTS (
+                            SELECT 1 FROM unnest(roles) AS policy_roles(role_name)
+                            WHERE policy_roles.role_name <> 'public'
+                              AND (
+                                  pg_has_role('anon', policy_roles.role_name, 'MEMBER')
+                                  OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')
+                              )
+                        )
+                    )"
                 )
             ).scalar_one_or_none()
             return client_read_policies == 0
