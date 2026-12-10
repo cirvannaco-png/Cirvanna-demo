@@ -65,7 +65,7 @@ async def _db() -> asyncpg.Pool:
     if _pool is None:
         async with _pool_lock:
             if _pool is None:
-                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl="require")
+                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl=True)
     return _pool
 
 
