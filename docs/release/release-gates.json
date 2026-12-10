@@ -59,7 +59,8 @@
       "acceptance": "A real provider is configured for exact issuer/audience/JWKS and trusted role claims. Browser login, refresh, logout, expiry, key rotation, wrong issuer/audience and role isolation pass with provider-issued tokens. No shopper-pasted JWT flow.",
       "evidence_refs": [
         "docs/release/evidence/2026-12-07-rel-04-in-progress-promotion.md",
-        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md",
+        "docs/release/evidence/2026-12-10-rel04-verified-postgres-tls.md"
       ],
       "verified_commit": null
     },
