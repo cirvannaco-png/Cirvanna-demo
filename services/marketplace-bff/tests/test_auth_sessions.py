@@ -461,6 +461,33 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
 
 
+
+def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
+    captured = {}
+
+    async def create_pool(**kwargs):
+        captured.update(kwargs)
+        return object()
+
+    monkeypatch.setenv(
+        "AUTH_SESSION_DATABASE_URL",
+        "postgresql://bff:test-password@db.example.supabase.co:5432/postgres",
+    )
+    monkeypatch.setattr(auth_sessions.asyncpg, "create_pool", create_pool)
+    monkeypatch.setattr(auth_sessions, "_pool", None)
+
+    async def exercise():
+        monkeypatch.setattr(auth_sessions, "_pool_lock", asyncio.Lock())
+        await auth_sessions._db()
+
+    asyncio.run(exercise())
+    assert captured["ssl"] is True
+    assert captured["min_size"] == 1
+    assert captured["max_size"] == 5
+    assert captured["command_timeout"] == 5
+
+
+
 def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     state = {"revoked": False, "committed": False}
 
