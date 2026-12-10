@@ -471,7 +471,7 @@ def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
 
     monkeypatch.setenv(
         "AUTH_SESSION_DATABASE_URL",
-        "postgresql://bff:test-password@db.example.supabase.co:5432/postgres",
+        "postgresql://bff@db.example.supabase.co:5432/postgres",
     )
     monkeypatch.setattr(auth_sessions.asyncpg, "create_pool", create_pool)
     monkeypatch.setattr(auth_sessions, "_pool", None)
