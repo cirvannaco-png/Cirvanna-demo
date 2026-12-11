@@ -22,6 +22,36 @@ def make_client():
     return TestClient(app)
 
 
+
+
+@pytest.mark.parametrize("key", ["sb_secret_test", "not-a-supabase-key"])
+def test_supabase_rejects_secret_and_malformed_api_keys(monkeypatch, key):
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_rejects_legacy_service_role_jwt(monkeypatch):
+    privileged_key = jwt.encode({"role": "service_role"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", privileged_key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_accepts_modern_publishable_and_legacy_anon_keys(monkeypatch):
+    legacy_anon_key = jwt.encode({"role": "anon"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    for key in ("sb_publishable_test", legacy_anon_key):
+        monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+        assert auth_sessions._supabase() == ("https://project.supabase.co", key)
+
+
 def test_pkce_challenge_uses_sha256_base64url_without_padding():
     verifier = "a" * 64
     expected = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
