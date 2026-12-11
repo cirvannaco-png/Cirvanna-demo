@@ -521,7 +521,10 @@ def test_expiry_sweeper_cascades_expired_source_to_longer_lived_cross_parent_der
         source_row = db.get(main.AssetRow, source)
         source_row.retention_until = datetime.now(timezone.utc) - timedelta(minutes=1)
         derivative_row = db.get(main.AssetRow, derivative)
-        assert derivative_row.retention_until > datetime.now(timezone.utc)
+        derivative_retention = derivative_row.retention_until
+        if derivative_retention.tzinfo is None:  # SQLite drops timezone metadata on round-trip.
+            derivative_retention = derivative_retention.replace(tzinfo=timezone.utc)
+        assert derivative_retention > datetime.now(timezone.utc)
         assert derivative_row.source_asset_id == source
         db.commit()
 
