@@ -54,3 +54,13 @@ Review of every deletion entry point found that the authenticated single-asset e
 - Exact-head Architecture and Virtual Try-On passed; Privacy Governance passed; Appearance tests passed and its PostgreSQL restore/image steps were still running; full container image matrix remained in progress.
 
 The CI is not yet fully green. The Asset Service API tests ran in the hosted workflow; no local test run is claimed. The code-level lock behavior has not yet been exercised with concurrent transactions against PostgreSQL.
+
+## Final observed CI state for code commit `35f6814085d259049bfa354a661ed8bf08036e62`
+
+- Architecture Validation: success.
+- Privacy Governance: success.
+- Private Asset / Virtual Try-On: success, including Asset Service API/lifecycle tests, PostgreSQL migration/default verification, isolated PostgreSQL dump/restore and Asset Service container build.
+- Appearance: success, including look-session/privacy tests, migration/isolated restore and private appearance image build.
+- Full multi-service container image matrix: still in progress at the final poll, currently building the Vision Intelligence image; no failure observed.
+
+The latest PR branch head also includes documentation-only ledger/evidence commits after the tested code commit. No application code or test changes were made after `35f6814085d259049bfa354a661ed8bf08036e62`. Exact latest-head CI is therefore still not fully closed until the remaining container matrix completes and the final branch SHA is checked.
