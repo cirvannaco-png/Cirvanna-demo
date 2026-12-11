@@ -7,7 +7,6 @@ services:
     region: frankfurt
     plan: free
     autoDeploy: false
-    healthCheckPath: /ready
     dockerfilePath: services/asset-service/Dockerfile
     dockerContext: .
     envVars:
