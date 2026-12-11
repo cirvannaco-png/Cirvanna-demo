@@ -1276,3 +1276,21 @@ def test_supabase_s3_client_uses_path_style_addressing(monkeypatch):
     assert bucket == "cirvanna-private-assets"
     assert captured["service"] == "s3"
     assert captured["config"].s3["addressing_style"] == "path"
+
+
+
+def test_asset_service_runtime_role_migration_is_non_login_and_least_privilege():
+    from pathlib import Path
+
+    migration = (
+        Path(__file__).resolve().parents[1]
+        / "migrations"
+        / "0004_runtime_role_grants.sql"
+    ).read_text(encoding="utf-8")
+
+    assert "CREATE ROLE asset_service_service NOLOGIN" in migration
+    assert "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.asset_objects TO asset_service_service" in migration
+    assert "REVOKE ALL ON TABLE public.asset_objects FROM PUBLIC, anon, authenticated" in migration
+    assert "CREATE POLICY asset_service_private_all" in migration
+    assert "TO asset_service_service" in migration
+    assert "CREATE ROLE asset_service_service LOGIN" not in migration
