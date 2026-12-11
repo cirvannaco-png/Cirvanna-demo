@@ -457,6 +457,34 @@ def test_delete_is_owner_scoped_and_idempotent(client):
     assert read.status_code == 404
 
 
+def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="render-session-single-delete",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+    headers = {
+        **auth(), "X-Asset-Owner-ID": "subject-001",
+        "Idempotency-Key": "delete-source-command-002",
+    }
+
+    deleted = response.delete(f"/v1/assets/{source}", headers=headers)
+    replay = response.delete(f"/v1/assets/{source}", headers=headers)
+    assert deleted.status_code == 204
+    assert replay.status_code == 204
+    assert fake.objects == {}
+
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.purge_completed_at is not None
+
+
 def test_unsupported_and_invalid_image_data_are_rejected(client):
     response, _ = client
     bad_type = response.post(
