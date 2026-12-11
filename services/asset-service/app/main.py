@@ -604,6 +604,7 @@ async def upload_asset(
     parent_id: Annotated[str, Form(min_length=3, max_length=160)],
     file: Annotated[UploadFile, File()],
     retention_days: Annotated[int | None, Form(ge=1, le=3650)] = None,
+    source_asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
     db: Session = Depends(get_db),
 ):
     owner = owner_user_id.strip()
@@ -611,6 +612,19 @@ async def upload_asset(
     if purpose == "twin_representation":
         await file.close()
         raise HTTPException(422, detail={"code": "MESH_UPLOAD_REQUIRES_GLB_ENDPOINT"})
+    source_row = None
+    if source_asset_id is not None:
+        if _asset_role(purpose) != "derivative":
+            await file.close()
+            raise HTTPException(422, detail={"code": "SOURCE_ASSET_NOT_ALLOWED_FOR_PURPOSE"})
+        source_row = db.get(AssetRow, source_asset_id.strip())
+        if (
+            source_row is None or source_row.owner_user_id != owner
+            or source_row.status != "active" or source_row.asset_role not in {"source", "derivative"}
+            or (source_row.retention_until is not None and source_row.retention_until <= datetime.now(timezone.utc))
+        ):
+            await file.close()
+            raise HTTPException(404, detail={"code": "SOURCE_ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
     try:
         raw = await file.read(MAX_IMAGE_BYTES + 1)
     finally:
@@ -634,7 +648,9 @@ async def upload_asset(
     row = AssetRow(
         asset_id=asset_id, owner_user_id=owner, purpose=purpose, parent_id=parent,
         object_key=object_key, content_type="image/png", byte_size=len(normalized),
-        sha256=digest, source_sha256=source_digest, asset_role=_asset_role(purpose),
+        sha256=digest, source_sha256=source_row.sha256 if source_row is not None else source_digest,
+        source_asset_id=source_row.asset_id if source_row is not None else None,
+        asset_role=_asset_role(purpose),
         publication_scope="private_only", publication_state="private_only",
         status="active", created_at=now, retention_until=retention_until,
     )
@@ -652,7 +668,8 @@ async def upload_asset(
         "asset_id": asset_id, "owner_user_id": owner, "purpose": purpose,
         "parent_id": parent, "content_type": row.content_type,
         "byte_size": row.byte_size, "sha256": row.sha256,
-        "asset_role": row.asset_role, "source_sha256": row.source_sha256,
+        "asset_role": row.asset_role, "source_asset_id": row.source_asset_id,
+        "source_sha256": row.source_sha256,
         "publication_scope": row.publication_scope, "publication_state": row.publication_state,
         "status": row.status, "retention_until": retention_until.isoformat() if retention_until else None,
     }
@@ -986,9 +1003,29 @@ def delete_assets(
     )).all())
     allowed_purposes = {
         "twin_source_image", "twin_person_image", "twin_representation", "try_on_output",
+        "appearance_source_image", "appearance_render_output",
     }
     if any(row.purpose not in allowed_purposes for row in parent_rows):
         raise HTTPException(409, detail={"code": "ASSET_PARENT_CONTAINS_UNRELATED_PURPOSE"})
+
+    # Follow explicit source_asset_id edges as well as same-parent membership.
+    # Every hop is constrained to the same owner; never cascade across tenants.
+    cascade_rows = {row.asset_id: row for row in parent_rows}
+    frontier = {row.asset_id for row in parent_rows}
+    while frontier:
+        children = list(db.scalars(select(AssetRow).where(
+            AssetRow.owner_user_id == owner.strip(),
+            AssetRow.source_asset_id.in_(frontier),
+        )).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id in cascade_rows:
+                continue
+            if child.purpose not in allowed_purposes:
+                raise HTTPException(409, detail={"code": "ASSET_DERIVATIVE_CONTAINS_UNRELATED_PURPOSE"})
+            cascade_rows[child.asset_id] = child
+            frontier.add(child.asset_id)
+    parent_rows = list(cascade_rows.values())
 
     now = datetime.now(timezone.utc)
     pending_rows: list[AssetRow] = []
