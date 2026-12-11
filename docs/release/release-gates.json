@@ -892,11 +892,14 @@
     ],
     "live_inventory_observation": {
       "observed_at": "2026-12-11T16:44:00Z",
-      "remote_branch_names": 355,
-      "branch_search_pages": "fully paginated; names only",
-      "prior_register_branch_count": 429,
-      "difference": -74,
-      "branch_head_sha_enumeration": "not available from current branch-search response; 74-count discrepancy and all per-branch commit dispositions remain unresolved",
+      "branch_search_results": 355,
+      "branch_search_pages": "fully paginated search results; endpoint returned names only",
+      "prior_full_paginated_inventory_reported_in_PR_comment": {
+        "observed_at": "2026-12-11T03:59:32Z",
+        "branch_refs": 453
+      },
+      "historical_register_branch_count": 429,
+      "interpretation": "These three counts are not comparable scopes. The current search endpoint did not expose a branch-list page/total or head SHAs. Do not treat 355 as the complete remote branch count and do not infer branch deletions. Full branch-head and commit disposition reconciliation remains open.",
       "pull_requests_total": 426,
       "open_pull_requests": 9,
       "merged_pull_requests": 274,
@@ -914,6 +917,7 @@
     "2026-12-09: PR #451 merged to main as 77e01144ff97116ce0f996607400e346e7cb5eed after all six exact-head CI checks passed. Supabase private-bucket readiness support is implementation evidence only; REL-14 remains in_progress pending deployed provider verification, end-to-end deletion propagation and independent privacy assessment.",
     "2026-12-11: REL-14 expiry cascade implementation and regression are recorded in docs/release/evidence/2026-12-11-rel14-expiry-derivative-cascade.md. PR #459 remains open and unmerged. Exact-head CI after test harness correction is pending; no independent PR review is recorded; staging Asset Service is not deployed. REL-14 remains in_progress; Click It remains disabled.",
     "2026-12-11 live branch-name search returned 355 unique remote branch names across all pages, while the prior register snapshot records 429. The connector response does not include branch head SHAs; the 74-count discrepancy and commit-level disposition remain unresolved and no branch deletion is attributed to this session. Paginated PR inventory returned 426 total: 9 open, 274 merged, 143 closed-unmerged.",
-    "2026-12-11 final session refresh: PR #459 remains open, unmerged, 30 commits ahead/0 behind main before the last documentation-only evidence commit. Exact code SHA 35f6814085d259049bfa354a661ed8bf08036e62 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance workflows; Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and service image passed. The separate full container matrix remained in progress on the Vision Intelligence image. No provider lifecycle test or independent security approval is claimed."
+    "2026-12-11 final session refresh: PR #459 remains open, unmerged, 30 commits ahead/0 behind main before the last documentation-only evidence commit. Exact code SHA 35f6814085d259049bfa354a661ed8bf08036e62 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance workflows; Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and service image passed. The separate full container matrix remained in progress on the Vision Intelligence image. No provider lifecycle test or independent security approval is claimed.",
+    "Inventory qualification 2026-12-11: a prior full branch-list pagination report in PR #459 records 453 refs at 03:59 EAT; the current search-branches endpoint returned 355 names across its pages but does not expose SHAs or a branch-list total. The historical branch register records 429. These counts are not reconciled; do not infer deletion or treat 355 as a complete remote count. PR inventory is currently 426 total (9 open, 274 merged, 143 closed-unmerged)."
   ]
 }
