@@ -456,6 +456,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
             )
         )
         twin = db.get(main.TwinRecord, "twin-123")
+        outbox_id = outbox.outbox_id
         assert outbox.status == "pending"
         assert outbox.attempts == 1
         assert outbox.last_error_code == "ASSET_PURGE_TEMPORARILY_UNAVAILABLE"
@@ -469,7 +470,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
     retried = client.post("/internal/v1/twins/deletions/dispatch", headers=deletion_auth())
     assert retried.status_code == 200
     assert retried.json() == {"processed": 1, "completed": 1, "failed": 0}
-    assert idempotency_keys == ["twin-delete:" + outbox.outbox_id] * 2
+    assert idempotency_keys == ["twin-delete:" + outbox_id] * 2
 
     with main._session_factory() as db:
         outbox = db.scalar(
