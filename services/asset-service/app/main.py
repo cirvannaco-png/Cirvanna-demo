@@ -23,7 +23,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select, text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, aliased, mapped_column, sessionmaker
 
 SERVICE = "cirvanna-asset-service"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -1161,6 +1161,7 @@ def delete_parent_assets(
 
 def _pending_asset_purge_query(now: datetime):
     """Return bounded, fair work for expired assets and incomplete tombstone purges."""
+    deleted_source = aliased(AssetRow)
     pending = or_(
         and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
         and_(
@@ -1168,12 +1169,15 @@ def _pending_asset_purge_query(now: datetime):
             AssetRow.retention_until.is_not(None),
             AssetRow.retention_until <= now,
         ),
-        # A child whose source was tombstoned by another worker (or a prior
-        # bounded batch) is itself pending even when its own retention is longer.
+        # A same-owner child whose source was tombstoned by another worker (or
+        # prior bounded batch) is pending even when its own retention is longer.
         and_(
             AssetRow.status == "active",
             AssetRow.source_asset_id.in_(
-                select(AssetRow.asset_id).where(AssetRow.status == "deleted")
+                select(deleted_source.asset_id).where(
+                    deleted_source.status == "deleted",
+                    deleted_source.owner_user_id == AssetRow.owner_user_id,
+                )
             ),
         ),
     )
