@@ -423,7 +423,7 @@ def test_twin_deletion_dispatch_claim_skips_rows_locked_by_other_workers():
     assert "ORDER BY twin_registry_deletion_outbox.created_at, twin_registry_deletion_outbox.outbox_id" in compiled
     assert "status = %(status_1)s" in compiled
 
-def test_deletion_dispatch_retries_provider_failure_without_completing_twin(client, monkeypatch):
+def test_deletion_dispatch_retries_provider_failure_without_completing_twin(client, monkeypatch, tmp_path):
     assert create(client).status_code == 200
     queued = client.post(
         "/internal/v1/twins/deactivate",
@@ -436,6 +436,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
     assert queued.status_code == 202
 
     idempotency_keys = []
+    database_url = "sqlite:///" + str(tmp_path / "registry.db")
 
     async def provider_unavailable(subject_id, twin_id, asset_ids, idempotency_key):
         idempotency_keys.append(idempotency_key)
@@ -449,7 +450,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
     assert failed.status_code == 200
     assert failed.json() == {"processed": 1, "completed": 0, "failed": 1}
 
-    with main._session_factory() as db:
+    with main._session_factory(database_url) as db:
         outbox = db.scalar(
             main.select(main.TwinDeletionOutbox).where(
                 main.TwinDeletionOutbox.command_id == "delete-twin-command-retry-0001"
