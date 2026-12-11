@@ -626,7 +626,8 @@ async def upload_asset(
     try:
         client.put_object(
             Bucket=bucket, Key=object_key, Body=normalized,
-            ContentType="image/png", Metadata={"sha256": digest, "asset-id": asset_id},
+            ContentType="image/png", CacheControl="private, no-store, max-age=0",
+            Metadata={"sha256": digest, "asset-id": asset_id},
         )
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
@@ -683,7 +684,8 @@ async def upload_twin_mesh(
     try:
         client.put_object(
             Bucket=bucket, Key=object_key, Body=validated,
-            ContentType=GLB_CONTENT_TYPE, Metadata={"sha256": digest, "asset-id": asset_id},
+            ContentType=GLB_CONTENT_TYPE, CacheControl="private, no-store, max-age=0",
+            Metadata={"sha256": digest, "asset-id": asset_id},
         )
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
