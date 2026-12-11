@@ -34,3 +34,12 @@ The expiry worker previously selected expired assets independently and did not t
 5. Obtain an independent privacy/security assessment tied to the release digest.
 
 Click It remains disabled. Look It remains separate. No merge or gate promotion is authorized by this evidence note.
+
+## Read-only staging provider observation (2026-12-11)
+
+Supabase project `opmfudcofezmatqqsfho` was queried read-only:
+- `storage.buckets` reports `cirvanna-private-assets` with `public=false`.
+- `pg_policies` reports no policies on `storage.objects`.
+- Supabase project checks reported security, performance and health checks complete with no warning findings at the queried severity.
+
+This confirms only current bucket visibility and absence of object-table policies. It does not prove that S3 credentials work, that the Asset Service is deployed, or that object uploads, reads, deletes, derivatives, cache/CDN invalidation, replicas or backups are correctly handled. No object data was created or deleted.
