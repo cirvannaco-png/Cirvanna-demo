@@ -817,8 +817,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-11 REL-14 implementation continuation only. Expiry sweeper now cascades same-owner source-linked derivatives; authenticated single-asset deletion now locks the source and tombstones/revokes all same-owner descendants before provider deletion. Exact-head Asset Service API/lifecycle tests and PostgreSQL migration/default checks passed on code commit 35f6814085d259049bfa354a661ed8bf08036e62; PostgreSQL restore and image builds were still in progress at snapshot. Architecture, VTON and Privacy Governance passed; Appearance and container matrix pending. Supabase read-only staging confirms private bucket metadata and no storage.objects policies. No provider-backed upload/delete transaction, CDN/cache/replica/backup purge, deployed Asset Service or independent security approval. REL-14 remains IN_PROGRESS; no gate passed.",
-    "observed_at": "2026-12-11T16:46:00Z",
+    "gate_movement": "2026-12-11 REL-14 implementation continuation only. Source expiry and authenticated single-asset deletion now cascade through same-owner derivative lineage with row locking and tombstone-before-provider-I/O. Exact code-head Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and Asset Service image passed. Architecture, Privacy Governance, VTON and Appearance passed. Full multi-service image matrix remained in progress. Read-only Supabase staging confirms private bucket metadata, no storage.objects policies and zero existing objects. Render has no Asset Service resource; Blueprint has zero managed resources. REL-14 remains IN_PROGRESS; no release gate passed.",
+    "observed_at": "2026-12-11T16:49:00Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -883,10 +883,11 @@
         "head_sha": "35f6814085d259049bfa354a661ed8bf08036e62",
         "documentation_commit": "fc884d3a8444fc022866e177d19261622ecf9624",
         "state": "open",
-        "compare": "28 commits ahead / 0 behind main at last compare",
-        "exact_head_workflows": "Code SHA 35f6814085d259049bfa354a661ed8bf08036e62: Architecture, Privacy Governance and Virtual Try-On successful; Asset Service API/lifecycle tests and PostgreSQL migration checks successful; isolated restore and image build pending; Appearance tests successful with restore/image pending; container matrix pending",
+        "compare": "30 commits ahead / 0 behind main at final compare before latest documentation-only evidence commit",
+        "exact_head_workflows": "Code commit 35f6814085d259049bfa354a661ed8bf08036e62: Architecture, Privacy Governance, Private Asset/VTON, Appearance and Asset Service all successful. Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and Asset Service image passed. Appearance tests/restore/image passed. Full container matrix still running on Vision Intelligence image.",
         "independent_review": false,
-        "decision": "hold; user reports Mali reviewed, but GitHub review API returns zero submitted reviews. Require independent assessment bound to release candidate, complete exact-head CI, staging provider deletion and derivative/CDN/cache/replica/backup purge evidence."
+        "decision": "hold; no gate promotion. User reports Mali review, but GitHub review API returns zero submissions. Provider-backed object lifecycle, authenticated cross-user denial, CDN/cache/replica/backup purge and independent privacy assessment remain unverified. Latest branch head is documentation-only beyond tested code commit.",
+        "latest_documentation_commit": "e7993e01ec09736f23d9f3d383b982d0175b2033"
       }
     ],
     "live_inventory_observation": {
@@ -912,6 +913,7 @@
     "2026-12-09: REL-15, REL-20 and REL-21 moved from blocked to in_progress on evidence-backed implementation slices. REL-15 has merged calibration code and temporal/pool leakage protections; REL-20 has signed-receipt CIL ingestion, durable idempotency and 30-contributor CAL-review logic but no trusted BFF adapter; REL-21 has authenticated wardrobe discovery, persistent rotation CAS and export/deletion but no receipt-bound CIL feedback. None is passed. PRs #454 and #456 were closed after live-main reconciliation showed they duplicated existing code or failed to integrate the missing path.",
     "2026-12-09: PR #451 merged to main as 77e01144ff97116ce0f996607400e346e7cb5eed after all six exact-head CI checks passed. Supabase private-bucket readiness support is implementation evidence only; REL-14 remains in_progress pending deployed provider verification, end-to-end deletion propagation and independent privacy assessment.",
     "2026-12-11: REL-14 expiry cascade implementation and regression are recorded in docs/release/evidence/2026-12-11-rel14-expiry-derivative-cascade.md. PR #459 remains open and unmerged. Exact-head CI after test harness correction is pending; no independent PR review is recorded; staging Asset Service is not deployed. REL-14 remains in_progress; Click It remains disabled.",
-    "2026-12-11 live branch-name search returned 355 unique remote branch names across all pages, while the prior register snapshot records 429. The connector response does not include branch head SHAs; the 74-count discrepancy and commit-level disposition remain unresolved and no branch deletion is attributed to this session. Paginated PR inventory returned 426 total: 9 open, 274 merged, 143 closed-unmerged."
+    "2026-12-11 live branch-name search returned 355 unique remote branch names across all pages, while the prior register snapshot records 429. The connector response does not include branch head SHAs; the 74-count discrepancy and commit-level disposition remain unresolved and no branch deletion is attributed to this session. Paginated PR inventory returned 426 total: 9 open, 274 merged, 143 closed-unmerged.",
+    "2026-12-11 final session refresh: PR #459 remains open, unmerged, 30 commits ahead/0 behind main before the last documentation-only evidence commit. Exact code SHA 35f6814085d259049bfa354a661ed8bf08036e62 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance workflows; Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and service image passed. The separate full container matrix remained in progress on the Vision Intelligence image. No provider lifecycle test or independent security approval is claimed."
   ]
 }
