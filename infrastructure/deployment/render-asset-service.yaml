@@ -30,7 +30,3 @@ services:
         value: https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3
       - key: ASSET_AUTO_CREATE_SCHEMA
         value: "false"
-      - key: PRIVACY_GOVERNANCE_API_URL
-        sync: false
-      - key: PRIVACY_GOVERNANCE_API_TOKEN
-        sync: false
