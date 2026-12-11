@@ -410,3 +410,80 @@ def test_twin_list_fails_closed_on_consent_dependency_outage(client, monkeypatch
 def test_twin_list_requires_internal_authentication(client):
     response = client.get("/internal/v1/twins?subject_id=customer-123")
     assert response.status_code == 401
+
+
+
+def test_twin_deletion_dispatch_claim_skips_rows_locked_by_other_workers():
+    from sqlalchemy.dialects import postgresql
+
+    statement = main._pending_twin_deletions_query(20)
+    compiled = str(statement.compile(dialect=postgresql.dialect()))
+
+    assert "FOR UPDATE SKIP LOCKED" in compiled
+    assert "ORDER BY twin_registry_deletion_outbox.created_at, twin_registry_deletion_outbox.outbox_id" in compiled
+    assert "status = %(status_1)s" in compiled
+
+def test_deletion_dispatch_retries_provider_failure_without_completing_twin(client, monkeypatch, tmp_path):
+    assert create(client).status_code == 200
+    queued = client.post(
+        "/internal/v1/twins/deactivate",
+        headers=auth(),
+        json={
+            "subject_id": "customer-123", "twin_id": "twin-123",
+            "expected_version": 1, "command_id": "delete-twin-command-retry-0001",
+        },
+    )
+    assert queued.status_code == 202
+
+    idempotency_keys = []
+    database_url = "sqlite:///" + str(tmp_path / "registry.db")
+
+    async def provider_unavailable(subject_id, twin_id, asset_ids, idempotency_key):
+        idempotency_keys.append(idempotency_key)
+        raise main.HTTPException(
+            status_code=503,
+            detail={"code": "ASSET_PURGE_TEMPORARILY_UNAVAILABLE"},
+        )
+
+    monkeypatch.setattr(main, "_delete_assets", provider_unavailable)
+    failed = client.post("/internal/v1/twins/deletions/dispatch", headers=deletion_auth())
+    assert failed.status_code == 200
+    assert failed.json() == {"processed": 1, "completed": 0, "failed": 1}
+
+    with main._session_factory(database_url)() as db:
+        outbox = db.scalar(
+            main.select(main.TwinDeletionOutbox).where(
+                main.TwinDeletionOutbox.command_id == "delete-twin-command-retry-0001"
+            )
+        )
+        twin = db.get(main.TwinRecord, "twin-123")
+        outbox_id = outbox.outbox_id
+        assert outbox.status == "pending"
+        assert outbox.attempts == 1
+        assert outbox.last_error_code == "ASSET_PURGE_TEMPORARILY_UNAVAILABLE"
+        assert twin.state == "deletion_pending"
+        assert twin.deleted_at is None
+
+    async def provider_recovers(subject_id, twin_id, asset_ids, idempotency_key):
+        idempotency_keys.append(idempotency_key)
+
+    monkeypatch.setattr(main, "_delete_assets", provider_recovers)
+    retried = client.post("/internal/v1/twins/deletions/dispatch", headers=deletion_auth())
+    assert retried.status_code == 200
+    assert retried.json() == {"processed": 1, "completed": 1, "failed": 0}
+    assert idempotency_keys == ["twin-delete:" + outbox_id] * 2
+
+    with main._session_factory(database_url)() as db:
+        outbox = db.scalar(
+            main.select(main.TwinDeletionOutbox).where(
+                main.TwinDeletionOutbox.command_id == "delete-twin-command-retry-0001"
+            )
+        )
+        twin = db.get(main.TwinRecord, "twin-123")
+        assert outbox.status == "complete"
+        assert outbox.attempts == 1
+        assert outbox.last_error_code is None
+        assert outbox.completed_at is not None
+        assert twin.state == "deleted"
+        assert twin.deleted_at is not None
+
