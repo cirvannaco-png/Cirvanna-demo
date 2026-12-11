@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
+from sqlalchemy import event
 from sqlalchemy.exc import IntegrityError
 
 from app import main
@@ -529,6 +530,82 @@ def test_parent_delete_removes_all_assets_for_one_owner_and_parent(client):
             params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-batch-001"},
         )
         assert not_found.status_code == 404
+
+
+
+def test_virtual_twin_delete_locks_parent_and_derivative_lineage(client):
+    response, fake = client
+    source = upload(response, parent_id="twin-delete-lock-001").json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="separate-render-lock-001",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+
+    locked_statements = []
+    def capture_lock(state):
+        if getattr(state.statement, "_for_update_arg", None) is not None:
+            locked_statements.append(state.statement)
+    event.listen(main.Session, "do_orm_execute", capture_lock)
+    try:
+        deleted = response.post(
+            "/internal/v1/assets/delete",
+            headers=auth(),
+            json={
+                "subject_id": "subject-001",
+                "asset_ids": [source],
+                "purpose": "virtual_twin_deletion",
+                "cascade_derived_assets": True,
+                "idempotency_key": "delete-lineage-lock-001",
+                "parent_id": "twin-delete-lock-001",
+            },
+        )
+    finally:
+        event.remove(main.Session, "do_orm_execute", capture_lock)
+
+    assert deleted.status_code == 200, deleted.text
+    assert set(deleted.json()["deleted_asset_ids"]) == {source, derivative}
+    assert fake.objects == {}
+    assert len(locked_statements) >= 3
+
+
+def test_parent_delete_locks_source_and_cross_parent_derivatives(client):
+    response, fake = client
+    source = upload(response, parent_id="twin-parent-lock-001").json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="separate-render-parent-lock-001",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+    other_owner = upload(
+        response, owner_user_id="subject-002", parent_id="twin-parent-lock-001",
+    ).json()["asset_id"]
+
+    locked_statements = []
+    def capture_lock(state):
+        if getattr(state.statement, "_for_update_arg", None) is not None:
+            locked_statements.append(state.statement)
+    event.listen(main.Session, "do_orm_execute", capture_lock)
+    try:
+        deleted = response.delete(
+            "/internal/v1/assets/by-parent/twin-parent-lock-001",
+            headers=auth(),
+            params={"owner_user_id": "subject-001"},
+        )
+    finally:
+        event.remove(main.Session, "do_orm_execute", capture_lock)
+
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()["deleted_count"] == 2
+    assert len(fake.objects) == 1
+    assert len(locked_statements) >= 2
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.purge_completed_at is not None
 
 
 def test_expiry_sweeper_cascades_expired_source_to_longer_lived_cross_parent_derivative(client, monkeypatch):

@@ -1034,7 +1034,10 @@ def delete_assets(
     ):
         raise HTTPException(422, detail={"code": "ASSET_DELETION_INPUT_INVALID"})
     requested = sorted(x.strip() for x in asset_ids)
-    rows = list(db.scalars(select(AssetRow).where(AssetRow.asset_id.in_(requested))).all())
+    rows = list(db.scalars(
+        select(AssetRow).where(AssetRow.asset_id.in_(requested))
+        .order_by(AssetRow.asset_id).with_for_update()
+    ).all())
     if len(rows) != len(requested) or any(row.owner_user_id != owner.strip() for row in rows):
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
     parents = {row.parent_id for row in rows}
@@ -1043,7 +1046,7 @@ def delete_assets(
     parent_id = parent_id.strip()
     parent_rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner.strip(), AssetRow.parent_id == parent_id,
-    )).all())
+    ).order_by(AssetRow.asset_id).with_for_update()).all())
     allowed_purposes = {
         "twin_source_image", "twin_person_image", "twin_representation", "try_on_output",
         "appearance_source_image", "appearance_render_output",
@@ -1059,7 +1062,7 @@ def delete_assets(
         children = list(db.scalars(select(AssetRow).where(
             AssetRow.owner_user_id == owner.strip(),
             AssetRow.source_asset_id.in_(frontier),
-        )).all())
+        ).order_by(AssetRow.asset_id).with_for_update()).all())
         frontier = set()
         for child in children:
             if child.asset_id in cascade_rows:
@@ -1130,7 +1133,7 @@ def delete_parent_assets(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
         AssetRow.status.in_({"active", "deleted"}),
-    )).all())
+    ).order_by(AssetRow.asset_id).with_for_update()).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
 
@@ -1142,7 +1145,7 @@ def delete_parent_assets(
         descendants = list(db.scalars(select(AssetRow).where(
             AssetRow.owner_user_id == owner_user_id.strip(),
             AssetRow.source_asset_id.in_(frontier),
-        )).all())
+        ).order_by(AssetRow.asset_id).with_for_update()).all())
         frontier = set()
         for descendant in descendants:
             if descendant.asset_id not in by_id:
