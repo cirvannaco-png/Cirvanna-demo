@@ -8,7 +8,10 @@ BEGIN
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END
-$$;
+$;
+
+-- Normalize a pre-existing role to a non-login, non-privileged group role.
+ALTER ROLE asset_service_service NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
 
 GRANT USAGE ON SCHEMA public TO asset_service_service;
 -- Supabase's service_role bypasses RLS. It must not retain a direct path to private
