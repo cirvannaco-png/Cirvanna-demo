@@ -503,6 +503,56 @@ def test_parent_delete_removes_all_assets_for_one_owner_and_parent(client):
         assert not_found.status_code == 404
 
 
+def test_expiry_sweeper_cascades_expired_source_to_longer_lived_cross_parent_derivative(client, monkeypatch):
+    response, fake = client
+    source = upload(response, parent_id="twin-expiry-cascade-001").json()["asset_id"]
+    derivative_response = upload(
+        response,
+        purpose="try_on_output",
+        parent_id="separate-render-parent-001",
+        retention_days="30",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+
+    database_url = response.app.state.asset_test_database_url
+    with main._sessions(database_url)() as db:
+        source_row = db.get(main.AssetRow, source)
+        source_row.retention_until = datetime.now(timezone.utc) - timedelta(minutes=1)
+        derivative_row = db.get(main.AssetRow, derivative)
+        assert derivative_row.retention_until > datetime.now(timezone.utc)
+        assert derivative_row.source_asset_id == source
+        db.commit()
+
+    monkeypatch.setenv("ASSET_CRON_TOKEN", "asset-cron-token-with-at-least-32-bytes")
+    purged = response.post(
+        "/internal/v1/assets/purge-expired",
+        headers={**auth(), "X-Asset-Cron-Token": "asset-cron-token-with-at-least-32-bytes"},
+    )
+    assert purged.status_code == 200, purged.text
+    assert purged.json() == {"status": "complete", "purged_count": 2, "failed_count": 0}
+    assert fake.objects == {}
+
+    with main._sessions(database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.purge_completed_at is not None
+
+    denied = response.get(
+        f"/internal/v1/assets/{derivative}/content",
+        headers=auth(),
+        params={
+            "subject_id": "subject-001",
+            "purpose": "try_on_output",
+            "parent_id": "separate-render-parent-001",
+        },
+    )
+    assert denied.status_code == 404
+
+
 def test_expiry_sweeper_physically_deletes_expired_output_assets(client, monkeypatch):
     response, fake = client
     created = upload(
