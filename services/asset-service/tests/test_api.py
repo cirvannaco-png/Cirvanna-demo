@@ -18,13 +18,15 @@ TOKEN = "asset-service-test-token-with-more-than-32-bytes"
 class FakeObjectStore:
     def __init__(self):
         self.objects = {}
+        self.cache_control = {}
         self.private_controls_valid = True
         self.versioning_status = None
         self.fail_delete = False
         self.delete_calls = 0
 
-    def put_object(self, *, Bucket, Key, Body, ContentType, Metadata):
+    def put_object(self, *, Bucket, Key, Body, ContentType, CacheControl, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
+        self.cache_control[(Bucket, Key)] = CacheControl
 
     def get_object(self, *, Bucket, Key):
         if (Bucket, Key) not in self.objects:
@@ -37,6 +39,7 @@ class FakeObjectStore:
             from botocore.exceptions import ClientError
             raise ClientError({"Error": {"Code": "AccessDenied", "Message": "denied"}}, "DeleteObject")
         self.objects.pop((Bucket, Key), None)
+        self.cache_control.pop((Bucket, Key), None)
 
     def head_bucket(self, *, Bucket):
         return {}
@@ -184,6 +187,7 @@ def test_upload_normalizes_and_returns_only_opaque_asset_metadata(client):
     assert len(data["sha256"]) == 64
     assert "object_key" not in data
     assert len(fake.objects) == 1
+    assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
 
 
 def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(client):
@@ -203,6 +207,7 @@ def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(clien
     stored = next(iter(fake.objects.values()))
     assert stored == raw
     assert stored.startswith(b"glTF")
+    assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
 
 
 def test_twin_mesh_upload_rejects_non_glb_and_external_buffer_references(client):
