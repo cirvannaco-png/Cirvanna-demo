@@ -196,7 +196,8 @@
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
         "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md",
-        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md",
+        "docs/release/evidence/2026-12-11-rel14-evening-execution.md"
       ],
       "verified_commit": null
     },
@@ -817,8 +818,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-11 REL-14 implementation continuation only. Source expiry and authenticated single-asset deletion now cascade through same-owner derivative lineage with row locking and tombstone-before-provider-I/O. Exact code-head Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and Asset Service image passed. Architecture, Privacy Governance, VTON and Appearance passed. Full multi-service image matrix remained in progress. Read-only Supabase staging confirms private bucket metadata, no storage.objects policies and zero existing objects. Render has no Asset Service resource; Blueprint has zero managed resources. REL-14 remains IN_PROGRESS; no release gate passed.",
-    "observed_at": "2026-12-11T16:49:00Z",
+    "gate_movement": "2026-12-11 evening REL-14 continuation: added deterministic row locking to the remaining owner/parent Twin deletion paths to serialize them against source-linked derivative uploads; added regression tests for lock-bearing deletion queries, cross-parent cascade and cross-owner isolation. Exact code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance. Asset Service API/lifecycle tests, PostgreSQL migration/default checks for migrations 0001-0003, isolated dump/restore and Asset Service image passed. Container matrix still running on Vision Intelligence. Supabase staging read-only confirms ACTIVE_HEALTHY Frankfurt project, one private bucket (0 objects), no storage.objects policies, and one informational RLS-enabled/no-policy finding on public.asset_objects. S3 access keys bypass RLS and grant access across all buckets. PR #463 REL-17 overlaps workflow/tests and adds a conflicting 0004 migration; do not promote until reconciled. No staging deployment, real object transaction, CDN/cache/backup purge, independent review or gate acceptance.",
+    "observed_at": "2026-12-11T17:10:15Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -880,31 +881,50 @@
       },
       {
         "pr": 459,
-        "head_sha": "35f6814085d259049bfa354a661ed8bf08036e62",
-        "documentation_commit": "fc884d3a8444fc022866e177d19261622ecf9624",
+        "head_sha": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8",
+        "documentation_commit": null,
         "state": "open",
-        "compare": "30 commits ahead / 0 behind main at final compare before latest documentation-only evidence commit",
-        "exact_head_workflows": "Code commit 35f6814085d259049bfa354a661ed8bf08036e62: Architecture, Privacy Governance, Private Asset/VTON, Appearance and Asset Service all successful. Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and Asset Service image passed. Appearance tests/restore/image passed. Full container matrix still running on Vision Intelligence image.",
+        "compare": "34 commits ahead / 0 behind current main",
+        "exact_head_workflows": "Code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8: Architecture, Privacy Governance, Private Asset/VTON and Appearance passed. Asset Service API/lifecycle tests, PostgreSQL migrations 0001-0003, isolated dump/restore and Asset Service image passed. Container image matrix still running on Vision Intelligence image.",
         "independent_review": false,
-        "decision": "hold; no gate promotion. User reports Mali review, but GitHub review API returns zero submissions. Provider-backed object lifecycle, authenticated cross-user denial, CDN/cache/replica/backup purge and independent privacy assessment remain unverified. Latest branch head is documentation-only beyond tested code commit.",
-        "latest_documentation_commit": "e7993e01ec09736f23d9f3d383b982d0175b2033"
+        "decision": "hold; no gate promotion. PR #463 REL-17 overlaps virtual-try-on workflow and Asset Service tests and adds conflicting migration number 0004_runtime_role_grants.sql. PR #459's 0004_asset_objects_rls.sql is not yet applied by its workflow. Reconcile migration order and least-privilege runtime role before promotion. No provider-backed object lifecycle or independent privacy assessment.",
+        "latest_documentation_commit": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8"
       }
     ],
     "live_inventory_observation": {
-      "observed_at": "2026-12-11T16:44:00Z",
-      "branch_search_results": 355,
-      "branch_search_pages": "fully paginated search results; endpoint returned names only",
-      "prior_full_paginated_inventory_reported_in_PR_comment": {
-        "observed_at": "2026-12-11T03:59:32Z",
-        "branch_refs": 453
-      },
-      "historical_register_branch_count": 429,
-      "interpretation": "These three counts are not comparable scopes. The current search endpoint did not expose a branch-list page/total or head SHAs. Do not treat 355 as the complete remote branch count and do not infer branch deletions. Full branch-head and commit disposition reconciliation remains open.",
+      "observed_at": "2026-12-11T17:10:15Z",
+      "branch_refs": 455,
+      "branch_pages": [
+        100,
+        100,
+        100,
+        100,
+        55
+      ],
+      "unique_branch_head_shas": 451,
+      "protected_branch_count": 0,
+      "main_protected": false,
+      "branch_commit_disposition": "All 455 refs and head SHAs enumerated. Full per-branch unique-commit comparison/disposition against current main remains incomplete; no branch deleted, closed or force-pushed.",
       "pull_requests_total": 426,
       "open_pull_requests": 9,
       "merged_pull_requests": 274,
-      "closed_unmerged_pull_requests": 143
-    }
+      "closed_unmerged_pull_requests": 143,
+      "open_pr_numbers": [
+        463,
+        462,
+        461,
+        459,
+        403,
+        394,
+        390,
+        388,
+        365
+      ]
+    },
+    "schedule_owner": "evening",
+    "owned_gate": "REL-14",
+    "last_verified_sha": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8",
+    "next_action": "Reconcile PR #459 with REL-17 PR #463 migration and workflow changes, then continue zero-cost staging authenticated source/derivative deletion and purge verification."
   },
   "gate_status_counts": {
     "passed": 1,
@@ -918,6 +938,7 @@
     "2026-12-11: REL-14 expiry cascade implementation and regression are recorded in docs/release/evidence/2026-12-11-rel14-expiry-derivative-cascade.md. PR #459 remains open and unmerged. Exact-head CI after test harness correction is pending; no independent PR review is recorded; staging Asset Service is not deployed. REL-14 remains in_progress; Click It remains disabled.",
     "2026-12-11 live branch-name search returned 355 unique remote branch names across all pages, while the prior register snapshot records 429. The connector response does not include branch head SHAs; the 74-count discrepancy and commit-level disposition remain unresolved and no branch deletion is attributed to this session. Paginated PR inventory returned 426 total: 9 open, 274 merged, 143 closed-unmerged.",
     "2026-12-11 final session refresh: PR #459 remains open, unmerged, 30 commits ahead/0 behind main before the last documentation-only evidence commit. Exact code SHA 35f6814085d259049bfa354a661ed8bf08036e62 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance workflows; Asset Service API/lifecycle tests, PostgreSQL migration/default checks, isolated dump/restore and service image passed. The separate full container matrix remained in progress on the Vision Intelligence image. No provider lifecycle test or independent security approval is claimed.",
-    "Inventory qualification 2026-12-11: a prior full branch-list pagination report in PR #459 records 453 refs at 03:59 EAT; the current search-branches endpoint returned 355 names across its pages but does not expose SHAs or a branch-list total. The historical branch register records 429. These counts are not reconciled; do not infer deletion or treat 355 as a complete remote count. PR inventory is currently 426 total (9 open, 274 merged, 143 closed-unmerged)."
+    "Inventory qualification 2026-12-11: a prior full branch-list pagination report in PR #459 records 453 refs at 03:59 EAT; the current search-branches endpoint returned 355 names across its pages but does not expose SHAs or a branch-list total. The historical branch register records 429. These counts are not reconciled; do not infer deletion or treat 355 as a complete remote count. PR inventory is currently 426 total (9 open, 274 merged, 143 closed-unmerged).",
+    "2026-12-11 evening: REL-14 remains in_progress. PR #459 code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8 adds row-lock serialization to the bulk Twin and by-parent deletion paths with hosted regression coverage. Four of five workflow groups passed; full image matrix still running. PR #463 REL-17 must be reconciled before promotion because it edits overlapping workflow/tests and adds a conflicting 0004 migration. Staging has one private bucket and zero objects; S3 keys are project-wide and bypass RLS. No gate passed."
   ]
 }
