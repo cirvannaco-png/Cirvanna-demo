@@ -939,39 +939,75 @@ def delete_asset(
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
     db: Annotated[Session, Depends(get_db)],
 ):
-    row = db.get(AssetRow, asset_id)
-    if row is None or row.owner_user_id != owner_user_id.strip():
+    """Idempotently delete an owner-scoped asset and every source-linked descendant."""
+    owner = owner_user_id.strip()
+    row = db.execute(
+        select(AssetRow).where(
+            AssetRow.asset_id == asset_id,
+            AssetRow.owner_user_id == owner,
+        ).with_for_update()
+    ).scalar_one_or_none()
+    if row is None:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    if row.purge_completed_at is not None:
-        return Response(status_code=204)
 
-    # Commit access revocation and retry state before touching object storage.
+    # Lock the source first. Derivative uploads take the same lock through their
+    # metadata commit, so this query sees every derivative committed before us;
+    # uploads arriving later will observe the tombstone and fail closed.
+    by_id = {row.asset_id: row}
+    frontier = {row.asset_id}
+    while frontier:
+        children = list(db.scalars(
+            select(AssetRow)
+            .where(
+                AssetRow.owner_user_id == owner,
+                AssetRow.source_asset_id.in_(frontier),
+            )
+            .order_by(AssetRow.asset_id)
+            .with_for_update()
+        ).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id not in by_id:
+                by_id[child.asset_id] = child
+                frontier.add(child.asset_id)
+    rows = [by_id[key] for key in sorted(by_id)]
+
     now = datetime.now(timezone.utc)
-    if row.status != "deleted":
-        row.status = "deleted"
-        row.deleted_at = now
-    if row.publication_state != "revoked":
-        _mark_publication_revoked(row, now)
-    row.purge_attempted_at = now
+    pending_rows = []
+    for item in rows:
+        if item.status != "deleted":
+            item.status = "deleted"
+            item.deleted_at = now
+        if item.publication_state != "revoked":
+            _mark_publication_revoked(item, now)
+        if item.purge_completed_at is None:
+            item.purge_attempted_at = now
+            pending_rows.append(item)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
         raise HTTPException(503, detail={"code": "ASSET_DELETION_TOMBSTONE_FAILED"}) from exc
 
+    if not pending_rows:
+        return Response(status_code=204)
     client, bucket = _object_store()
-    try:
-        client.delete_object(Bucket=bucket, Key=row.object_key)
-    except (BotoCoreError, ClientError) as exc:
-        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING"}) from exc
-    row.purge_completed_at = datetime.now(timezone.utc)
+    failed = []
+    for item in pending_rows:
+        try:
+            client.delete_object(Bucket=bucket, Key=item.object_key)
+            item.purge_completed_at = datetime.now(timezone.utc)
+        except (BotoCoreError, ClientError):
+            failed.append(item.asset_id)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
-        # The provider may already have deleted the object. Leave completion NULL
+        # Provider deletion may already have succeeded. Leave completion NULL
         # so the scheduled reconciler safely retries the idempotent DeleteObject.
         raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
+    if failed:
+        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING", "failed_asset_ids": failed})
     return Response(status_code=204)
 
 
