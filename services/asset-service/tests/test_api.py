@@ -365,6 +365,45 @@ def test_bulk_twin_deletion_cascades_derived_assets_and_is_idempotent(client):
     assert set(first.json()["deleted_asset_ids"]) == {source, mesh, output}
     assert first.json()["deleted_asset_ids"] == replay.json()["deleted_asset_ids"]
     assert fake.objects == {}
+def test_source_linked_derivative_with_separate_parent_is_purged_on_source_delete(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    linked = upload(
+        response, purpose="try_on_output", parent_id="render-session-009",
+        source_asset_id=source,
+    )
+    assert linked.status_code == 201, linked.text
+    derivative = linked.json()["asset_id"]
+    assert linked.json()["source_asset_id"] == source
+    assert linked.json()["source_sha256"]
+
+    payload = {
+        "subject_id": "subject-001", "asset_ids": [source],
+        "parent_id": "twin-001", "purpose": "virtual_twin_deletion",
+        "cascade_derived_assets": True, "idempotency_key": "delete-source-lineage-009",
+    }
+    deleted = response.post("/internal/v1/assets/delete", headers=auth(), json=payload)
+    assert deleted.status_code == 200, deleted.text
+    assert set(deleted.json()["deleted_asset_ids"]) == {source, derivative}
+    assert fake.objects == {}
+
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        assert db.get(main.AssetRow, source).status == "deleted"
+        assert db.get(main.AssetRow, derivative).status == "deleted"
+
+
+def test_derivative_source_link_rejects_cross_owner_and_non_derivative(client):
+    response, _ = client
+    source = upload(response).json()["asset_id"]
+    cross_owner = upload(
+        response, purpose="try_on_output", owner_user_id="subject-002",
+        source_asset_id=source,
+    )
+    wrong_purpose = upload(response, purpose="twin_source_image", source_asset_id=source)
+    assert cross_owner.status_code == 404
+    assert wrong_purpose.status_code == 422
+
+
 def test_asset_bytes_are_returned_only_with_owner_and_resource_binding(client):
     response, _ = client
     asset_id = upload(response).json()["asset_id"]
