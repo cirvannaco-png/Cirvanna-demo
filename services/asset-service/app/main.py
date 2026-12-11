@@ -1091,6 +1091,22 @@ def delete_parent_assets(
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
 
+    # Include source-linked derivatives even when they were stored under a
+    # different parent (for example, a separate try-on render session).
+    by_id = {row.asset_id: row for row in rows}
+    frontier = set(by_id)
+    while frontier:
+        descendants = list(db.scalars(select(AssetRow).where(
+            AssetRow.owner_user_id == owner_user_id.strip(),
+            AssetRow.source_asset_id.in_(frontier),
+        )).all())
+        frontier = set()
+        for descendant in descendants:
+            if descendant.asset_id not in by_id:
+                by_id[descendant.asset_id] = descendant
+                frontier.add(descendant.asset_id)
+    rows = list(by_id.values())
+
     now = datetime.now(timezone.utc)
     pending_rows: list[AssetRow] = []
     completed = 0
