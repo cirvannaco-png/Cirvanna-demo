@@ -8,7 +8,7 @@ BEGIN
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END
-$;
+$$;
 
 -- Normalize a pre-existing role to a non-login, non-privileged group role.
 ALTER ROLE asset_service_service NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
