@@ -22,6 +22,36 @@ def make_client():
     return TestClient(app)
 
 
+
+
+@pytest.mark.parametrize("key", ["sb_secret_test", "not-a-supabase-key"])
+def test_supabase_rejects_secret_and_malformed_api_keys(monkeypatch, key):
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_rejects_legacy_service_role_jwt(monkeypatch):
+    privileged_key = jwt.encode({"role": "service_role"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", privileged_key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_accepts_modern_publishable_and_legacy_anon_keys(monkeypatch):
+    legacy_anon_key = jwt.encode({"role": "anon"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    for key in ("sb_publishable_test", legacy_anon_key):
+        monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+        assert auth_sessions._supabase() == ("https://project.supabase.co", key)
+
+
 def test_pkce_challenge_uses_sha256_base64url_without_padding():
     verifier = "a" * 64
     expected = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
@@ -459,6 +489,33 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
         auth_sessions._verify_jwt(token)
     assert exc.value.status_code == 403
     assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
+
+
+
+def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
+    captured = {}
+
+    async def create_pool(**kwargs):
+        captured.update(kwargs)
+        return object()
+
+    monkeypatch.setenv(
+        "AUTH_SESSION_DATABASE_URL",
+        "postgresql://bff@db.example.supabase.co:5432/postgres",
+    )
+    monkeypatch.setattr(auth_sessions.asyncpg, "create_pool", create_pool)
+    monkeypatch.setattr(auth_sessions, "_pool", None)
+
+    async def exercise():
+        monkeypatch.setattr(auth_sessions, "_pool_lock", asyncio.Lock())
+        await auth_sessions._db()
+
+    asyncio.run(exercise())
+    assert captured["ssl"] is True
+    assert captured["min_size"] == 1
+    assert captured["max_size"] == 5
+    assert captured["command_timeout"] == 5
+
 
 
 def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):

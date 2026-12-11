@@ -42,12 +42,25 @@ def _required(name: str) -> str:
     return value
 
 
+def _is_publishable_key(key: str) -> bool:
+    """Accept only a Supabase publishable key or a legacy anon JWT."""
+    if key.startswith("sb_publishable_"):
+        return len(key) > len("sb_publishable_")
+    try:
+        claims = jwt.decode(key, options={"verify_signature": False, "verify_aud": False})
+    except (jwt.PyJWTError, TypeError, ValueError):
+        return False
+    return isinstance(claims, dict) and claims.get("role") == "anon"
+
+
 def _supabase() -> tuple[str, str]:
     base = _required("SUPABASE_URL").rstrip("/")
     key = _required("SUPABASE_PUBLISHABLE_KEY")
     parts = urlsplit(base)
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment or parts.path not in {"", "/"}:
         raise HTTPException(503, detail={"code": "SUPABASE_URL_INVALID"})
+    if not _is_publishable_key(key):
+        raise HTTPException(503, detail={"code": "SUPABASE_PUBLISHABLE_KEY_INVALID"})
     return base, key
 
 
@@ -65,7 +78,7 @@ async def _db() -> asyncpg.Pool:
     if _pool is None:
         async with _pool_lock:
             if _pool is None:
-                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl="require")
+                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl=True)
     return _pool
 
 
