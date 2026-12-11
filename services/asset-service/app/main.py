@@ -617,7 +617,14 @@ async def upload_asset(
         if _asset_role(purpose) != "derivative":
             await file.close()
             raise HTTPException(422, detail={"code": "SOURCE_ASSET_NOT_ALLOWED_FOR_PURPOSE"})
-        source_row = db.get(AssetRow, source_asset_id.strip())
+        # Serialize derivative creation against expiry/deletion workers. The source
+        # row lock is held through object upload and metadata commit, so a purge
+        # worker cannot tombstone the source between validation and child creation.
+        source_row = db.scalar(
+            select(AssetRow)
+            .where(AssetRow.asset_id == source_asset_id.strip(), AssetRow.owner_user_id == owner)
+            .with_for_update()
+        )
         if (
             source_row is None or source_row.owner_user_id != owner
             or source_row.status != "active" or source_row.asset_role not in {"source", "derivative"}
@@ -1161,6 +1168,14 @@ def _pending_asset_purge_query(now: datetime):
             AssetRow.retention_until.is_not(None),
             AssetRow.retention_until <= now,
         ),
+        # A child whose source was tombstoned by another worker (or a prior
+        # bounded batch) is itself pending even when its own retention is longer.
+        and_(
+            AssetRow.status == "active",
+            AssetRow.source_asset_id.in_(
+                select(AssetRow.asset_id).where(AssetRow.status == "deleted")
+            ),
+        ),
     )
     return (
         select(AssetRow)
@@ -1188,6 +1203,39 @@ def purge_expired_assets(
     candidates = list(db.scalars(_pending_asset_purge_query(now)).all())
     if not candidates:
         return {"status": "complete", "purged_count": 0, "failed_count": 0}
+
+    # Expand each claimed source/deleted asset to its same-owner derivative
+    # descendants. Lock and lease every discovered row in this transaction.
+    # The bounded batch may leave locked/capped descendants for a later run;
+    # _pending_asset_purge_query also discovers active children of tombstones.
+    seen_ids = {row.asset_id for row in candidates}
+    frontier = [(row.asset_id, row.owner_user_id) for row in candidates]
+    while frontier and len(candidates) < 1000:
+        next_frontier = []
+        owners = {}
+        for asset_id, owner_id in frontier:
+            owners.setdefault(owner_id, []).append(asset_id)
+        for owner_id, source_ids in owners.items():
+            remaining = 1000 - len(candidates)
+            children = list(db.scalars(
+                select(AssetRow)
+                .where(
+                    AssetRow.source_asset_id.in_(source_ids),
+                    AssetRow.owner_user_id == owner_id,
+                    AssetRow.status == "active",
+                    or_(AssetRow.purge_claimed_until.is_(None), AssetRow.purge_claimed_until <= now),
+                )
+                .order_by(AssetRow.created_at, AssetRow.asset_id)
+                .limit(remaining)
+                .with_for_update(skip_locked=True)
+            ).all())
+            for child in children:
+                if child.asset_id in seen_ids:
+                    continue
+                seen_ids.add(child.asset_id)
+                candidates.append(child)
+                next_frontier.append((child.asset_id, child.owner_user_id))
+        frontier = next_frontier
 
     # Access revocation is the durable first step for expiry-driven deletion too.
     # Commit before any provider I/O so a storage outage cannot leave expired data readable.
