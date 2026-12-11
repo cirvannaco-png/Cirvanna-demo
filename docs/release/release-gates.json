@@ -817,8 +817,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-11 REL-14 implementation continuation only: PR #459 adds owner-scoped source/derivative expiry cascade and source-row serialization. A PostgreSQL-backed CI regression initially exposed a SQLite-only timezone assertion defect (57 passed, 1 failed); corrected test harness commit 4da405d535fcffc2c54297c7c894850eee5c1b38. The ledger/evidence update is on focused branch head 4b3f9f95847a0cc1839acce0c1ee6f12e18c4333; exact-head CI for this head is pending. REL-14 remains IN_PROGRESS; no gate passed. No provider-backed deletion, CDN/cache/replica/backup purge, deployed runtime, or independent security assessment is evidenced.",
-    "observed_at": "2026-12-11T16:40:00Z",
+    "gate_movement": "2026-12-11 REL-14 implementation continuation only. Expiry sweeper now cascades same-owner source-linked derivatives; authenticated single-asset deletion now locks the source and tombstones/revokes all same-owner descendants before provider deletion. Exact-head Asset Service API/lifecycle tests and PostgreSQL migration/default checks passed on code commit 35f6814085d259049bfa354a661ed8bf08036e62; PostgreSQL restore and image builds were still in progress at snapshot. Architecture, VTON and Privacy Governance passed; Appearance and container matrix pending. Supabase read-only staging confirms private bucket metadata and no storage.objects policies. No provider-backed upload/delete transaction, CDN/cache/replica/backup purge, deployed Asset Service or independent security approval. REL-14 remains IN_PROGRESS; no gate passed.",
+    "observed_at": "2026-12-11T16:46:00Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -880,14 +880,27 @@
       },
       {
         "pr": 459,
-        "head_sha": "4b3f9f95847a0cc1839acce0c1ee6f12e18c4333",
+        "head_sha": "35f6814085d259049bfa354a661ed8bf08036e62",
+        "documentation_commit": "fc884d3a8444fc022866e177d19261622ecf9624",
         "state": "open",
-        "compare": "23 ahead / 0 behind main at last verified compare before ledger update; recheck exact current head",
-        "exact_head_workflows": "Architecture and VTON passed on preceding code head; Asset Service failed only in new SQLite timezone assertion; corrected harness and ledger commits pushed, final exact-head CI pending",
+        "compare": "28 commits ahead / 0 behind main at last compare",
+        "exact_head_workflows": "Code SHA 35f6814085d259049bfa354a661ed8bf08036e62: Architecture, Privacy Governance and Virtual Try-On successful; Asset Service API/lifecycle tests and PostgreSQL migration checks successful; isolated restore and image build pending; Appearance tests successful with restore/image pending; container matrix pending",
         "independent_review": false,
-        "decision": "hold; implementation is not release acceptance. Await exact-head CI, recorded independent review by Mali, real zero-cost staging provider lifecycle/deletion evidence, cache/CDN/replica/backup purge proof."
+        "decision": "hold; user reports Mali reviewed, but GitHub review API returns zero submitted reviews. Require independent assessment bound to release candidate, complete exact-head CI, staging provider deletion and derivative/CDN/cache/replica/backup purge evidence."
       }
-    ]
+    ],
+    "live_inventory_observation": {
+      "observed_at": "2026-12-11T16:44:00Z",
+      "remote_branch_names": 355,
+      "branch_search_pages": "fully paginated; names only",
+      "prior_register_branch_count": 429,
+      "difference": -74,
+      "branch_head_sha_enumeration": "not available from current branch-search response; 74-count discrepancy and all per-branch commit dispositions remain unresolved",
+      "pull_requests_total": 426,
+      "open_pull_requests": 9,
+      "merged_pull_requests": 274,
+      "closed_unmerged_pull_requests": 143
+    }
   },
   "gate_status_counts": {
     "passed": 1,
@@ -898,6 +911,7 @@
     "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
     "2026-12-09: REL-15, REL-20 and REL-21 moved from blocked to in_progress on evidence-backed implementation slices. REL-15 has merged calibration code and temporal/pool leakage protections; REL-20 has signed-receipt CIL ingestion, durable idempotency and 30-contributor CAL-review logic but no trusted BFF adapter; REL-21 has authenticated wardrobe discovery, persistent rotation CAS and export/deletion but no receipt-bound CIL feedback. None is passed. PRs #454 and #456 were closed after live-main reconciliation showed they duplicated existing code or failed to integrate the missing path.",
     "2026-12-09: PR #451 merged to main as 77e01144ff97116ce0f996607400e346e7cb5eed after all six exact-head CI checks passed. Supabase private-bucket readiness support is implementation evidence only; REL-14 remains in_progress pending deployed provider verification, end-to-end deletion propagation and independent privacy assessment.",
-    "2026-12-11: REL-14 expiry cascade implementation and regression are recorded in docs/release/evidence/2026-12-11-rel14-expiry-derivative-cascade.md. PR #459 remains open and unmerged. Exact-head CI after test harness correction is pending; no independent PR review is recorded; staging Asset Service is not deployed. REL-14 remains in_progress; Click It remains disabled."
+    "2026-12-11: REL-14 expiry cascade implementation and regression are recorded in docs/release/evidence/2026-12-11-rel14-expiry-derivative-cascade.md. PR #459 remains open and unmerged. Exact-head CI after test harness correction is pending; no independent PR review is recorded; staging Asset Service is not deployed. REL-14 remains in_progress; Click It remains disabled.",
+    "2026-12-11 live branch-name search returned 355 unique remote branch names across all pages, while the prior register snapshot records 429. The connector response does not include branch head SHAs; the 74-count discrepancy and commit-level disposition remain unresolved and no branch deletion is attributed to this session. Paginated PR inventory returned 426 total: 9 open, 274 merged, 143 closed-unmerged."
   ]
 }
