@@ -392,6 +392,24 @@ def test_source_linked_derivative_with_separate_parent_is_purged_on_source_delet
         assert db.get(main.AssetRow, derivative).status == "deleted"
 
 
+def test_by_parent_deletion_purges_cross_parent_source_linked_derivatives(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    derivative = upload(
+        response, purpose="try_on_output", parent_id="render-session-010",
+        source_asset_id=source,
+    ).json()["asset_id"]
+
+    deleted = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json() == {"status": "deleted", "deleted_count": 2}
+    assert fake.objects == {}
+
+
 def test_derivative_source_link_rejects_cross_owner_and_non_derivative(client):
     response, _ = client
     source = upload(response).json()["asset_id"]
