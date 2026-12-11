@@ -11,7 +11,9 @@ END
 $$;
 
 GRANT USAGE ON SCHEMA public TO asset_service_service;
-REVOKE ALL ON TABLE public.asset_objects FROM PUBLIC, anon, authenticated;
+-- Supabase's service_role bypasses RLS. It must not retain a direct path to private
+-- asset metadata; only the dedicated non-login service group receives table access.
+REVOKE ALL ON TABLE public.asset_objects FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.asset_objects TO asset_service_service;
 
 ALTER TABLE public.asset_objects ENABLE ROW LEVEL SECURITY;
