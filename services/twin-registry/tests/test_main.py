@@ -473,7 +473,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
     assert retried.json() == {"processed": 1, "completed": 1, "failed": 0}
     assert idempotency_keys == ["twin-delete:" + outbox_id] * 2
 
-    with main._session_factory() as db:
+    with main._session_factory(database_url)() as db:
         outbox = db.scalar(
             main.select(main.TwinDeletionOutbox).where(
                 main.TwinDeletionOutbox.command_id == "delete-twin-command-retry-0001"
