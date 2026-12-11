@@ -450,7 +450,7 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
     assert failed.status_code == 200
     assert failed.json() == {"processed": 1, "completed": 0, "failed": 1}
 
-    with main._session_factory(database_url) as db:
+    with main._session_factory(database_url)() as db:
         outbox = db.scalar(
             main.select(main.TwinDeletionOutbox).where(
                 main.TwinDeletionOutbox.command_id == "delete-twin-command-retry-0001"
