@@ -410,3 +410,15 @@ def test_twin_list_fails_closed_on_consent_dependency_outage(client, monkeypatch
 def test_twin_list_requires_internal_authentication(client):
     response = client.get("/internal/v1/twins?subject_id=customer-123")
     assert response.status_code == 401
+
+
+
+def test_twin_deletion_dispatch_claim_skips_rows_locked_by_other_workers():
+    from sqlalchemy.dialects import postgresql
+
+    statement = main._pending_twin_deletions_query(20)
+    compiled = str(statement.compile(dialect=postgresql.dialect()))
+
+    assert "FOR UPDATE SKIP LOCKED" in compiled
+    assert "ORDER BY twin_registry_deletion_outbox.created_at, twin_registry_deletion_outbox.outbox_id" in compiled
+    assert "status = %(status_1)s" in compiled
