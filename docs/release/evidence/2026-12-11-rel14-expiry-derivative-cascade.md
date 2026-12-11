@@ -43,3 +43,14 @@ Supabase project `opmfudcofezmatqqsfho` was queried read-only:
 - Supabase project checks reported security, performance and health checks complete with no warning findings at the queried severity.
 
 This confirms only current bucket visibility and absence of object-table policies. It does not prove that S3 credentials work, that the Asset Service is deployed, or that object uploads, reads, deletes, derivatives, cache/CDN invalidation, replicas or backups are correctly handled. No object data was created or deleted.
+
+## Additional hostile-review finding and remediation
+
+Review of every deletion entry point found that the authenticated single-asset endpoint `DELETE /v1/assets/{asset_id}` still deleted only the requested row and did not lock the source before deletion. That left a race with derivative creation and could leave cross-parent derivatives active after a source deletion.
+
+- `cfbdcaec95d99c2ca2c3e0ea1753dff2d4b7e7b2`: the single-asset endpoint now locks the owner-scoped source row, discovers and locks all same-owner source-linked descendants, tombstones/revokes the entire lineage before provider I/O, and records per-object purge completion for idempotent retries.
+- `35f6814085d259049bfa354a661ed8bf08036e62`: adds a regression proving authenticated single-source deletion removes a cross-parent derivative, revokes both rows and replays idempotently.
+- Exact-head Asset Service CI on `35f6814085d259049bfa354a661ed8bf08036e62`: API/lifecycle tests completed successfully; PostgreSQL migration/default checks completed successfully; isolated PostgreSQL dump/restore and Asset Service image build were still running at the last step poll.
+- Exact-head Architecture and Virtual Try-On passed; Privacy Governance passed; Appearance tests passed and its PostgreSQL restore/image steps were still running; full container image matrix remained in progress.
+
+The CI is not yet fully green. The Asset Service API tests ran in the hosted workflow; no local test run is claimed. The code-level lock behavior has not yet been exercised with concurrent transactions against PostgreSQL.
