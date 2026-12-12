@@ -1142,8 +1142,9 @@ class FakeSupabaseObjectStore:
 
 
 class FakeSupabaseBucketDatabase:
-    def __init__(self, is_public):
+    def __init__(self, is_public, storage_rls_enabled=True):
         self.is_public = is_public
+        self.storage_rls_enabled = storage_rls_enabled
 
     def get_bind(self):
         class Url:
@@ -1176,6 +1177,14 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
         FakeSupabaseObjectStore(), "cirvanna-private-assets",
         FakeSupabaseBucketDatabase(is_public),
     ) is expected
+
+
+def test_supabase_bucket_privacy_fails_closed_when_storage_rls_is_disabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
+        FakeSupabaseBucketDatabase(False, storage_rls_enabled=False),
+    ) is False
 
 
 def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
