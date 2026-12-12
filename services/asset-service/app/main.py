@@ -21,7 +21,7 @@ from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select, text as sql_text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String, and_, create_engine, func, or_, select, text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -60,6 +60,17 @@ class PublicationApprovalIn(StrictInput):
 class PublicationRevocationIn(StrictInput):
     subject_id: str = Field(min_length=3, max_length=128)
     reason_code: Literal["consent_revoked", "user_request", "policy_changed", "rights_request", "admin_action"]
+
+
+class AssetQuarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    reason_code: Literal["unmasked_face", "possible_minor", "nonconsensual"]
+    unpublish_required: Literal[True]
+
+
+class AssetUnquarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    resolution_code: str = Field(min_length=3, max_length=64)
 
 
 class AssetRow(Base):
@@ -110,6 +121,21 @@ class AssetRow(Base):
     purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Lease scheduled purge work across provider I/O; expired leases recover crashed workers.
     purge_claimed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AssetQuarantineHold(Base):
+    __tablename__ = "asset_quarantine_holds"
+    __table_args__ = (
+        Index("ix_asset_quarantine_holds_active", "asset_id", "released_at"),
+        Index("ix_asset_quarantine_holds_request", "request_id"),
+        CheckConstraint("reason_code IN ('unmasked_face','possible_minor','nonconsensual')", name="ck_asset_quarantine_reason"),
+    )
+    asset_id: Mapped[str] = mapped_column(ForeignKey("asset_objects.asset_id", ondelete="CASCADE"), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    reason_code: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolution_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 @lru_cache(maxsize=4)
@@ -524,6 +550,28 @@ def _owned_asset(db: Session, asset_id: str, owner: str, purpose: str, parent_id
         # 404 deliberately prevents cross-tenant and resource-existence probing.
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
     return row
+
+
+def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
+    """Lock the same-owner derivative tree in stable order for lifecycle transitions."""
+    by_id = {root.asset_id: root}
+    frontier = {root.asset_id}
+    while frontier:
+        children = list(db.scalars(
+            select(AssetRow)
+            .where(
+                AssetRow.owner_user_id == root.owner_user_id,
+                AssetRow.source_asset_id.in_(frontier),
+            )
+            .order_by(AssetRow.asset_id)
+            .with_for_update()
+        ).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id not in by_id:
+                by_id[child.asset_id] = child
+                frontier.add(child.asset_id)
+    return [by_id[key] for key in sorted(by_id)]
 
 
 @app.on_event("startup")
