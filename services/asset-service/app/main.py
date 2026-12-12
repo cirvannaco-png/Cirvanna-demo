@@ -230,6 +230,29 @@ def _object_store():
     return boto3.client("s3", **options), bucket
 
 
+def _delete_object_and_verify(client, bucket: str, key: str) -> None:
+    """Delete through the provider's Storage/S3 API and prove the origin no longer serves it."""
+    client.delete_object(Bucket=bucket, Key=key)
+    try:
+        client.head_object(Bucket=bucket, Key=key)
+    except ClientError as exc:
+        error_code = str(exc.response.get("Error", {}).get("Code", ""))
+        status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+        if status_code == 404 or error_code in {"404", "NoSuchKey", "NotFound"}:
+            return
+        raise
+    raise ClientError(
+        {
+            "Error": {
+                "Code": "ObjectStillPresent",
+                "Message": "Provider acknowledged DeleteObject but HEAD still returns the object",
+            },
+            "ResponseMetadata": {"HTTPStatusCode": 409},
+        },
+        "HeadObject",
+    )
+
+
 def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bool:
     """Verify provider-specific privacy controls; unknown providers fail closed.
 
@@ -911,7 +934,7 @@ async def upload_asset(
     except SQLAlchemyError as exc:
         db.rollback()
         try:
-            client.delete_object(Bucket=bucket, Key=object_key)
+            _delete_object_and_verify(client, bucket, object_key)
         except Exception:
             pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
@@ -1237,7 +1260,7 @@ def delete_asset(
     failed = []
     for item in pending_rows:
         try:
-            client.delete_object(Bucket=bucket, Key=item.object_key)
+            _delete_object_and_verify(client, bucket, item.object_key)
             item.purge_completed_at = datetime.now(timezone.utc)
         except (BotoCoreError, ClientError):
             failed.append(item.asset_id)
@@ -1340,7 +1363,7 @@ def delete_assets(
         client, bucket = _object_store()
         for row in pending_rows:
             try:
-                client.delete_object(Bucket=bucket, Key=row.object_key)
+                _delete_object_and_verify(client, bucket, row.object_key)
                 row.purge_completed_at = datetime.now(timezone.utc)
                 deleted_ids.append(row.asset_id)
             except (BotoCoreError, ClientError):
