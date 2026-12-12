@@ -597,7 +597,7 @@ def resolve_asset_reference(
             AssetRow.asset_id == reference,
             AssetRow.status == "active",
             AssetRow.content_type == "image/png",
-            AssetRow.asset_role != "representation",
+            AssetRow.asset_role.in_(("source", "derivative")),
             or_(AssetRow.retention_until.is_(None), AssetRow.retention_until > now),
         )
     )
