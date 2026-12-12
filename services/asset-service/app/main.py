@@ -579,12 +579,21 @@ async def _evaluate_publication_with_privacy_governance(payload: dict) -> dict:
         raise HTTPException(503, detail={"code": "PUBLICATION_PRIVACY_GATE_UNAVAILABLE"}) from exc
 
 
+def _utc_datetime(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def _owned_asset(db: Session, asset_id: str, owner: str, purpose: str, parent_id: str) -> AssetRow:
     row = db.get(AssetRow, asset_id)
+    retention_until = _utc_datetime(row.retention_until) if row is not None else None
     if (
         row is None or row.status != "active" or row.owner_user_id != owner
         or row.purpose != purpose or row.parent_id != parent_id
-        or (row.retention_until is not None and row.retention_until <= datetime.now(timezone.utc))
+        or (retention_until is not None and retention_until <= datetime.now(timezone.utc))
     ):
         # 404 deliberately prevents cross-tenant and resource-existence probing.
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
@@ -777,7 +786,7 @@ def unquarantine_asset(
             and item.publication_state != "revoked"
             and item.deleted_at is None
             and item.purge_completed_at is None
-            and (item.retention_until is None or item.retention_until > now)
+            and (_utc_datetime(item.retention_until) is None or _utc_datetime(item.retention_until) > now)
         ):
             item.status = "active"
 
@@ -863,7 +872,7 @@ async def upload_asset(
         if (
             source_row is None or source_row.owner_user_id != owner
             or source_row.status != "active" or source_row.asset_role not in {"source", "derivative"}
-            or (source_row.retention_until is not None and source_row.retention_until <= datetime.now(timezone.utc))
+            or (_utc_datetime(source_row.retention_until) is not None and _utc_datetime(source_row.retention_until) <= datetime.now(timezone.utc))
         ):
             await file.close()
             raise HTTPException(404, detail={"code": "SOURCE_ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
@@ -989,9 +998,7 @@ async def approve_asset_publication(
         select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
     ).scalar_one_or_none()
     now = datetime.now(timezone.utc)
-    retention_until = row.retention_until if row is not None else None
-    if retention_until is not None and retention_until.tzinfo is None:
-        retention_until = retention_until.replace(tzinfo=timezone.utc)
+    retention_until = _utc_datetime(row.retention_until) if row is not None else None
     if (
         row is None or row.owner_user_id != owner
         or row.status != "active" or row.content_type != "image/png"
