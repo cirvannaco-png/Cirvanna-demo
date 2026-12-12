@@ -614,6 +614,8 @@ def quarantine_asset(
         hold = db.get(AssetQuarantineHold, (item.asset_id, payload.request_id))
         if hold is not None and hold.reason_code != payload.reason_code:
             raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_CONFLICT"})
+        if hold is not None and hold.released_at is not None:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_ALREADY_RELEASED"})
         if hold is None:
             db.add(AssetQuarantineHold(
                 asset_id=item.asset_id,
@@ -678,6 +680,7 @@ def unquarantine_asset(
         if hold.released_at is None:
             hold.released_at = now
             hold.resolution_code = payload.resolution_code
+    db.flush()
 
     active_holds_by_asset: dict[str, int] = {}
     for item in affected:
