@@ -1285,7 +1285,7 @@ def test_asset_service_runtime_role_migration_is_non_login_and_least_privilege()
     migration = (
         Path(__file__).resolve().parents[1]
         / "migrations"
-        / "0004_runtime_role_grants.sql"
+        / "0005_runtime_role_grants.sql"
     ).read_text(encoding="utf-8")
 
     assert "CREATE ROLE asset_service_service NOLOGIN" in migration
