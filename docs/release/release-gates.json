@@ -197,7 +197,8 @@
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
         "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md",
         "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md",
-        "docs/release/evidence/2026-12-11-rel14-evening-execution.md"
+        "docs/release/evidence/2026-12-11-rel14-evening-execution.md",
+        "docs/release/evidence/2026-12-12-rel14-migration-chain-review.md"
       ],
       "verified_commit": null
     },
@@ -818,8 +819,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-11 evening REL-14 continuation: added deterministic row locking to the remaining owner/parent Twin deletion paths to serialize them against source-linked derivative uploads; added regression tests for lock-bearing deletion queries, cross-parent cascade and cross-owner isolation. Exact code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8 passed Architecture, Privacy Governance, Private Asset/VTON and Appearance. Asset Service API/lifecycle tests, PostgreSQL migration/default checks for migrations 0001-0003, isolated dump/restore and Asset Service image passed. Container matrix still running on Vision Intelligence. Supabase staging read-only confirms ACTIVE_HEALTHY Frankfurt project, one private bucket (0 objects), no storage.objects policies, and one informational RLS-enabled/no-policy finding on public.asset_objects. S3 access keys bypass RLS and grant access across all buckets. PR #463 REL-17 overlaps workflow/tests and adds a conflicting 0004 migration; do not promote until reconciled. No staging deployment, real object transaction, CDN/cache/backup purge, independent review or gate acceptance.",
-    "observed_at": "2026-12-11T17:10:15Z",
+    "gate_movement": "2026-12-12 REL-14 continuation: all five hosted PR workflow groups passed on code/evidence candidate 0e6aaf3744a218419d0f77adcad726882f225d64. Read-only Supabase checks confirmed public.asset_objects RLS enabled with no policy, anon/authenticated table grants absent, but broad service_role direct grants and BYPASSRLS remain; dedicated asset_service_service role absent. Hostile review found migration-version collision between PR #459 0004_asset_objects_rls.sql and PR #463 0004_runtime_role_grants.sql, and PR #459 workflow does not execute its 0004 migration. Recorded promotion hold on PR #459. Added exact evidence note; no code changed this session, no provider mutation/deployment, independent review, gate acceptance or merge. Gate counts unchanged.",
+    "observed_at": "2026-12-12T04:43:22Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -881,18 +882,18 @@
       },
       {
         "pr": 459,
-        "head_sha": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8",
-        "documentation_commit": null,
+        "head_sha": "a9708e973c7aefec1db990a4114ad38d7e60a11b",
+        "documentation_commit": "a9708e973c7aefec1db990a4114ad38d7e60a11b",
         "state": "open",
-        "compare": "34 commits ahead / 0 behind current main",
-        "exact_head_workflows": "Code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8: Architecture, Privacy Governance, Private Asset/VTON and Appearance passed. Asset Service API/lifecycle tests, PostgreSQL migrations 0001-0003, isolated dump/restore and Asset Service image passed. Container image matrix still running on Vision Intelligence image.",
+        "compare": "37 commits ahead / 0 behind current main",
+        "exact_head_workflows": "All five PR workflow groups passed on prior exact head 0e6aaf3744a218419d0f77adcad726882f225d64. Documentation-only commit a9708e973c7aefec1db990a4114ad38d7e60a11b has no checks reported yet.",
         "independent_review": false,
-        "decision": "hold; no gate promotion. PR #463 REL-17 overlaps virtual-try-on workflow and Asset Service tests and adds conflicting migration number 0004_runtime_role_grants.sql. PR #459's 0004_asset_objects_rls.sql is not yet applied by its workflow. Reconcile migration order and least-privilege runtime role before promotion. No provider-backed object lifecycle or independent privacy assessment.",
-        "latest_documentation_commit": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8"
+        "decision": "hold; migration 0004 collision with PR #463; PR #459's own migration not applied by current CI; staging service_role retains BYPASSRLS/direct grants; no provider-backed deletion, CDN/cache/backup purge or independent privacy assessment.",
+        "latest_documentation_commit": "a9708e973c7aefec1db990a4114ad38d7e60a11b"
       }
     ],
     "live_inventory_observation": {
-      "observed_at": "2026-12-11T17:10:15Z",
+      "observed_at": "2026-12-12T04:43:22Z",
       "branch_refs": 455,
       "branch_pages": [
         100,
@@ -904,7 +905,7 @@
       "unique_branch_head_shas": 451,
       "protected_branch_count": 0,
       "main_protected": false,
-      "branch_commit_disposition": "All 455 refs and head SHAs enumerated. Full per-branch unique-commit comparison/disposition against current main remains incomplete; no branch deleted, closed or force-pushed.",
+      "branch_commit_disposition": "All 455 branch refs and head SHAs enumerated; 451 unique head SHAs. Full per-branch unique-commit ancestry/disposition against current main remains incomplete. No branch deleted, closed or force-pushed.",
       "pull_requests_total": 426,
       "open_pull_requests": 9,
       "merged_pull_requests": 274,
@@ -923,8 +924,8 @@
     },
     "schedule_owner": "evening",
     "owned_gate": "REL-14",
-    "last_verified_sha": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8",
-    "next_action": "Reconcile PR #459 with REL-17 PR #463 migration and workflow changes, then continue zero-cost staging authenticated source/derivative deletion and purge verification."
+    "last_verified_sha": "a9708e973c7aefec1db990a4114ad38d7e60a11b",
+    "next_action": "After REL-17 owner resolves the shared migration chain, implement PostgreSQL CI that applies the unique ordered chain and verifies least-privilege role grants, then proceed to real zero-cost staging deletion/purge transactions."
   },
   "gate_status_counts": {
     "passed": 1,
