@@ -116,6 +116,7 @@ def test_quarantine_blocks_origin_and_derivatives_then_releases_only_to_review(c
     assert response.status_code == 200
     assert response.json()["quarantined"] is True
     assert response.json()["unpublished"] is True
+    assert response.json()["origin_unpublished"] is True
     assert response.json()["external_propagation_complete"] is False
     assert status(client, ROOT_ID).status == "quarantined"
     assert status(client, CHILD_ID).status == "quarantined"
