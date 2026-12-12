@@ -81,7 +81,7 @@ def test_rights_reference_resolution_hides_tombstoned_and_expired_assets(client)
 
 
 def test_rights_reference_resolution_rejects_invalid_or_unknown_references(client):
-    assert resolve(client, "not-a-uuid").status_code == 404
+    assert resolve(client, "not-a-uuid").status_code == 422
     assert resolve(client, ACTIVE_ID).status_code == 404
 
 
