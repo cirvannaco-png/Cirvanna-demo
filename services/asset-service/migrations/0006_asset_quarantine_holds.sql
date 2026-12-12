@@ -41,4 +41,16 @@ CREATE POLICY asset_service_quarantine_holds_private_all
     USING (true)
     WITH CHECK (true);
 
+-- The Asset Service must read only its own bucket's versioning state before
+-- writes/deletes. This prevents DeleteObject + HEAD 404 from being mistaken for
+-- permanent erasure when versioning is Enabled or Suspended.
+GRANT USAGE ON SCHEMA storage TO asset_service_service;
+GRANT SELECT ON TABLE storage.buckets TO asset_service_service;
+DROP POLICY IF EXISTS asset_service_private_bucket_config_read ON storage.buckets;
+CREATE POLICY asset_service_private_bucket_config_read
+    ON storage.buckets
+    FOR SELECT
+    TO asset_service_service
+    USING (id = 'cirvanna-private-assets');
+
 COMMIT;
