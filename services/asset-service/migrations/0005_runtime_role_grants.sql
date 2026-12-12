@@ -2,21 +2,21 @@
 -- A deployment-specific LOGIN principal must be created separately after security approval.
 BEGIN;
 
-DO $
+DO $asset_service_role$
 BEGIN
     CREATE ROLE asset_service_service NOLOGIN;
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END
-$;
+$asset_service_role$;
 
-DO $
+DO $asset_service_role$
 BEGIN
     CREATE ROLE asset_service_app NOLOGIN;
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END
-$;
+$asset_service_role$;
 
 -- Normalize a pre-existing role to a non-login, non-privileged group role.
 ALTER ROLE asset_service_service NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOREPLICATION NOBYPASSRLS;
