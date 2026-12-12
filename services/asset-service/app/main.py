@@ -238,6 +238,17 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
             ).scalar_one_or_none()
             if is_public is not False:
                 return False
+            # Client roles have SQL privileges on storage.objects in Supabase.
+            # Those grants are safe only while PostgreSQL RLS is enabled; without
+            # RLS, the absence of client policies does not deny direct table access.
+            storage_rls_enabled = db.execute(
+                sql_text(
+                    "SELECT relrowsecurity FROM pg_class "
+                    "WHERE oid = 'storage.objects'::regclass"
+                )
+            ).scalar_one_or_none()
+            if storage_rls_enabled is not True:
+                return False
             # The Asset Service is the only supported read boundary. Any client-
             # applicable SELECT/ALL policy on storage.objects could bypass its
             # owner/purpose/parent checks, even while the bucket remains private.
