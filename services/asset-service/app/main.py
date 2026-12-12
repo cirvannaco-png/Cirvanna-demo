@@ -705,6 +705,7 @@ def quarantine_asset(
     return {
         "quarantined": True,
         "unpublished": True,
+        "origin_unpublished": True,
         "quarantined_asset_count": quarantined_count,
         "origin_only": True,
         "external_propagation_complete": False,
