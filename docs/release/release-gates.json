@@ -311,7 +311,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-12T18:28:12Z",
+    "observed_at": "2026-12-12T18:36:10Z",
     "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "fixed_denominator": 23,
     "passed_count": 1,
@@ -321,7 +321,7 @@
       "in_progress": 15,
       "blocked": 7
     },
-    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement.",
+    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement. Origin deletion strengthened: all provider delete paths now require a subsequent HEAD request returning an explicit missing-object status before purge_completed_at is written; ambiguous/denied HEAD results remain pending for retry. New tests prove DeleteObject acknowledgement alone is insufficient. Exact code candidate 36235615efdce5aff6452bd9561346b9210a5677 passed 83 Asset Service tests and 83 dedicated quarantine tests (3 warnings each); PostgreSQL 17 migration/RLS/role assertions and Asset Service container builds passed. Supabase org plan verified tier_free; Smart CDN/manual purge Pro-only. Current code uses private S3-compatible object operations and authenticated no-store content delivery, but historical URL origin enumeration remains incomplete. No real staging object test or CDN/backup/merchant/shared-link proof.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -374,6 +374,13 @@
         "compare": "69 ahead / 0 behind main at tested candidate; PR branch now 72 ahead / 0 behind after evidence/register commits",
         "exact_head_ci": "81 Asset Service tests, 3 warnings; 81 quarantine lifecycle workflow tests, 3 warnings; PostgreSQL 17 migration 0006 and RLS/role assertions passed; Asset Service container build passed; Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global 17-service container matrix still in progress",
         "classification": "origin quarantine/unquarantine implementation and CI evidence only; external CDN/cache/merchant/shared-link/backup propagation, deployed staging E2E, independent review and gate acceptance remain outstanding"
+      },
+      {
+        "pr": 459,
+        "code_candidate_sha": "36235615efdce5aff6452bd9561346b9210a5677",
+        "compare": "76 ahead / 0 behind main at tested candidate; current PR branch 78 ahead / 0 behind after documentation commits",
+        "exact_head_ci": "83 Asset Service tests and 83 dedicated quarantine tests (3 warnings each); PostgreSQL 17 migration 0006 and RLS/role assertions passed; Asset Service container build passed; Architecture, Privacy Governance and Virtual Try-On passed; Appearance and 17-service container matrix pending at last poll",
+        "classification": "authenticated origin quarantine/unquarantine plus provider DeleteObject+HEAD absence verification; external cache/CDN/merchant/shared-link/backup propagation, deployed staging E2E, independent review and gate acceptance remain outstanding"
       }
     ],
     "branch_reconciliation": {
@@ -398,7 +405,8 @@
       "merged_pull_requests": 257,
       "last_inventory_observed_on": "2026-12-12",
       "new_branches_added_to_register": 55,
-      "new_branches_pending_commit_reconciliation": 55
+      "new_branches_pending_commit_reconciliation": 55,
+      "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908"
     },
     "provider_observations": {
       "render_workspace": "Cirvanna",
@@ -500,6 +508,9 @@
         "database_size_bytes": 12285619
       },
       "supabase_asset_service": {
+        "organization_id": "jxqdiqnuqougxgfpmzee",
+        "organization_plan": "free",
+        "organization_tier": "tier_free",
         "project": "cirvanna-staging",
         "project_id": "opmfudcofezmatqqsfho",
         "region": "eu-central-1",
@@ -510,13 +521,14 @@
         "authenticated_select": false,
         "service_role_select": true,
         "service_role_bypassrls": true,
-        "observation": "Read-only SQL metadata check on 2026-12-12. Migration 0006 is not deployed. Dedicated Asset Service role migration 0005 remains open in PR #463. No staging DDL/DML or role mutation."
+        "cache_qualification": "Smart CDN and manual CDN purge require Pro and above. Current application path uses S3-compatible object operations and authenticated no-store Asset Service delivery; legacy public/signed URL origin enumeration is still incomplete.",
+        "observation": "Read-only connected Supabase organization/project/SQL metadata checks on 2026-12-12. No staging DDL/DML, no storage object mutation, no plan upgrade."
       },
       "asset_service_render": {
         "checked_workspaces": 2,
         "asset_service_deployed": false,
         "blueprint_provisioned": false,
-        "cost_boundary": "No deployment or provisioning. Proposed private-service Free plan is unsupported by current Render free-tier terms; no paid resource authorized or created."
+        "cost_boundary": "No deployment or provisioning. Proposed private-service Free plan unsupported by current Render free-tier terms; no paid resource authorized or created."
       }
     },
     "provider_execution": {
@@ -542,10 +554,11 @@
         "recovery_objectives": "15-minute RPO and one-hour RTO remain unmeasured targets"
       },
       "asset_service_staging_deployment": "not run; no deployed service in either connected Render workspace",
-      "quarantine_provider_e2e": "not run; no staging object rows and no CDN/cache/merchant/shared-link purge evidence",
+      "quarantine_provider_e2e": "not run; no staging object rows and no external CDN/cache/merchant/shared-link purge proof",
       "staging_database_mutation": "not run",
       "production_database_mutation": "not run",
-      "live_payments": "not run"
+      "live_payments": "not run",
+      "staging_storage_object_mutation": "not run"
     },
     "main_protection": {
       "protected": false,
@@ -856,8 +869,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement.",
-    "observed_at": "2026-12-12T18:28:12Z",
+    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement. Origin deletion strengthened: all provider delete paths now require a subsequent HEAD request returning an explicit missing-object status before purge_completed_at is written; ambiguous/denied HEAD results remain pending for retry. New tests prove DeleteObject acknowledgement alone is insufficient. Exact code candidate 36235615efdce5aff6452bd9561346b9210a5677 passed 83 Asset Service tests and 83 dedicated quarantine tests (3 warnings each); PostgreSQL 17 migration/RLS/role assertions and Asset Service container builds passed. Supabase org plan verified tier_free; Smart CDN/manual purge Pro-only. Current code uses private S3-compatible object operations and authenticated no-store content delivery, but historical URL origin enumeration remains incomplete. No real staging object test or CDN/backup/merchant/shared-link proof.",
+    "observed_at": "2026-12-12T18:36:10Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -919,24 +932,26 @@
       },
       {
         "pr": 459,
-        "head_sha": "2ce81f168d03e321dd6d360c37d62abe8badfea1",
+        "head_sha": "e81fbf72902025385f651358d1aadea1e0dc28b0",
         "documentation_commit": "5c8c222c0b49a2ea38f340f752ddc6e3bead2583",
         "state": "open",
-        "compare": "72 commits ahead / 0 behind current main",
-        "exact_head_workflows": "Fresh CI is required on documentation head 2ce81f168d03e321dd6d360c37d62abe8badfea1; prior tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed the listed checks.",
+        "compare": "78 commits ahead / 0 behind current main",
+        "exact_head_workflows": "Fresh CI required on documentation head e81fbf72902025385f651358d1aadea1e0dc28b0. Tested implementation candidate 36235615efdce5aff6452bd9561346b9210a5677 passed both 83-test suites and the listed provider/build checks; Appearance and full image matrix remained pending at the last exact-head poll.",
         "independent_review": false,
-        "decision": "hold; REL-14 origin quarantine/unquarantine implementation and hosted tests are real code progress, not gate acceptance. External CDN/cache/merchant/shared-link/backup propagation is explicitly unverified. Supabase runtime-role migration 0005 remains in open PR #463 and must be reconciled before 0006 is applied in staging. No Asset Service deployment, staging mutation, independent review or merge.",
+        "decision": "hold; origin quarantine/unquarantine and verified origin DeleteObject+HEAD absence are implemented and hosted-tested, but no real staging object lifecycle, CDN/cache/merchant/shared-link/backup propagation, Asset Service deployment or independent review exists. Supabase organization is tier_free; Smart CDN/manual purge is Pro-only. S3-compatible object access is the current cache-avoiding path; legacy public URL origin inventory remains incomplete. Migration 0006 depends on runtime-role migration 0005 in open PR #463. PR #459 overlaps PR #463 on three shared files; do not merge until #463 owner reconciles those paths. No merge.",
         "latest_documentation_commit": "2ce81f168d03e321dd6d360c37d62abe8badfea1",
         "changed_paths": 20,
-        "code_candidate_sha": "9519bbdd97227ebe9e5fc088306cd86bc3b07548",
-        "code_candidate_ci": "Dedicated Asset quarantine lifecycle: 81 passed, 3 warnings; PostgreSQL 17 migrations 0001-0004 and 0006, status/hold-table/RLS/role assertions passed; Asset Service container build passed. Existing Asset Service API/lifecycle suite: 81 passed, 3 warnings; migrations 0001-0004, isolated dump/restore and Asset Service container build passed. Architecture, Privacy Governance, Virtual Try-On and Appearance checks passed. Full 17-service container matrix was still running at Vision Intelligence image.",
+        "code_candidate_sha": "36235615efdce5aff6452bd9561346b9210a5677",
+        "code_candidate_ci": "Asset Service: 83 passed, 3 warnings; PostgreSQL migrations 0001-0004, isolated dump/restore and private Asset Service container build passed. Dedicated quarantine lifecycle: 83 passed, 3 warnings; PostgreSQL 17 migration 0006, RLS/role privilege assertions and Asset Service container build passed. Architecture, Privacy Governance and Virtual Try-On passed. Appearance and full 17-service container matrix were still in progress at last poll.",
         "review_count": 0,
         "external_propagation_complete": false,
-        "deployed_asset_service": false
+        "deployed_asset_service": false,
+        "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
+        "evidence_note_commit": "e81fbf72902025385f651358d1aadea1e0dc28b0"
       }
     ],
     "live_inventory_observation": {
-      "observed_at": "2026-12-12T18:28:12Z",
+      "observed_at": "2026-12-12T18:36:10Z",
       "branch_refs": 456,
       "branch_pages": [
         100,
@@ -968,14 +983,14 @@
       "open_issues": 34,
       "closed_issues": 3,
       "branch_disposition_register": "docs/audits/branch-register-2026-11-30.json",
-      "branch_register_commit": "2ce81f168d03e321dd6d360c37d62abe8badfea1",
-      "branch_disposition_summary": "456 branch refs reconciled into 1 main, 224 merged_into_main, 10 incorporated_into_active_pr, 13 archived_after_preservation, 181 pending_disposition, 6 incorporated_into_main and 21 superseded_by_mainline. Counts reconcile to 456. The 27 newly observed refs were registered: 19 linked to merged PR merge commits verified as main ancestors; 4 in active PRs #459/#461/#462/#463; 4 remain pending (#441/#454/#456 and the REL-14 scratch branch).",
-      "branch_commit_disposition": "Branch refs were paginated fully. Exact unique-commit SHA enumeration remains incomplete: 155 pending branches still need SHA-level enumeration and 121 closed-unmerged PRs remain for commit reconciliation. The four new active PRs have ahead/behind counts but their unique SHA sets are not fully enumerated. No branch deleted or force-pushed."
+      "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
+      "branch_disposition_summary": "456 refs / 452 unique head SHAs / 4 duplicate refs. Dispositions reconcile: 1 main, 224 merged into main, 10 incorporated into active PRs, 13 archived after preservation, 181 pending disposition, 6 incorporated into main, 21 superseded by mainline. Nineteen newly observed refs are linked to merged PR merge commits verified as main ancestors; four in active PRs #459/#461/#462/#463; four pending (#441/#454/#456 and the REL-14 scratch branch).",
+      "branch_commit_disposition": "Paginated inventory complete. Unique commit SHA enumeration remains incomplete: 155 pending branches require SHA-level enumeration; 121 closed-unmerged PRs remain for commit reconciliation. Four newly active PRs have exact ahead/behind counts but unique SHA sets are not fully enumerated. No branch deletion or force-push."
     },
     "schedule_owner": "evening",
     "owned_gate": "REL-14",
-    "last_verified_sha": "9519bbdd97227ebe9e5fc088306cd86bc3b07548",
-    "next_action": "Implement the real external propagation slice for REL-14: qualify the zero-cost-capable provider path and add verifiable CDN/cache/merchant/shared-link invalidation with retry and idempotency evidence. Keep origin-only quarantine explicitly distinct from complete propagation."
+    "last_verified_sha": "36235615efdce5aff6452bd9561346b9210a5677",
+    "next_action": "Run a bounded real Supabase S3 lifecycle verification with one disposable staging object: upload, HEAD 200, DeleteObject, HEAD 404, and confirm the authenticated Asset Service route remains 404. Do this only after explicit staging-object mutation approval and after PR #463 runtime-role work is independently reviewed/reconciled."
   },
   "gate_status_counts": {
     "passed": 1,
@@ -993,6 +1008,9 @@
     "2026-12-11 evening: REL-14 remains in_progress. PR #459 code head 43dbb981fb0be4c7fdb0480e9fba4455c392ace8 adds row-lock serialization to the bulk Twin and by-parent deletion paths with hosted regression coverage. Four of five workflow groups passed; full image matrix still running. PR #463 REL-17 must be reconciled before promotion because it edits overlapping workflow/tests and adds a conflicting 0004 migration. Staging has one private bucket and zero objects; S3 keys are project-wide and bypass RLS. No gate passed.",
     "2026-12-12 evening: PR #459 adds authenticated image-rights asset-reference resolution with fail-closed active/expiry/image-only checks and regression coverage. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da had 5/6 hosted workflow groups successful at refresh; full container matrix remained in progress. Supabase service_role still bypasses RLS; no Asset Service runtime exists; no provider-backed quarantine/CDN/cache/backup deletion or independent privacy review. REL-14 remains in_progress; no gate passed.",
     "2026-12-12 REL-14 evening: PR #459 now includes authenticated per-request quarantine/unquarantine holds and origin-only fail-closed semantics. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service tests and 81 dedicated quarantine workflow tests (3 warnings each), PostgreSQL 17 migration/RLS/role checks and Asset Service container build. Existing Asset Service, Architecture, Privacy Governance, Virtual Try-On and Appearance workflows passed; global container matrix still running. External propagation is explicitly false/unverified; no staging mutation, deployment, independent review, merge or gate acceptance.",
-    "2026-12-12 branch inventory: five branch pages returned 456 refs / 452 unique heads / 4 duplicate refs. All 426 PRs paginated: 9 open, 274 merged, 143 closed unmerged. 27 new branch refs added to docs/audits/branch-register-2026-11-30.json; disposition counts reconcile to 456. Unique SHA enumeration remains incomplete for 155 pending branches and 121 closed-unmerged PRs."
+    "2026-12-12 branch inventory: five branch pages returned 456 refs / 452 unique heads / 4 duplicate refs. All 426 PRs paginated: 9 open, 274 merged, 143 closed unmerged. 27 new branch refs added to docs/audits/branch-register-2026-11-30.json; disposition counts reconcile to 456. Unique SHA enumeration remains incomplete for 155 pending branches and 121 closed-unmerged PRs.",
+    "2026-12-12 REL-14: added verified origin deletion (DeleteObject followed by HEAD; only explicit 404/NoSuchKey/NotFound marks purge complete) across user, bulk, parent/derivative and scheduled purge paths. Exact code candidate 36235615efdce5aff6452bd9561346b9210a5677 passed 83 Asset Service and 83 quarantine tests (3 warnings each), PostgreSQL 17 migrations/RLS/role checks and Asset Service container builds. Architecture, Privacy Governance and Virtual Try-On passed; Appearance and full image matrix remained pending at last poll.",
+    "2026-12-12 provider qualification: connected Supabase org is tier_free; project cirvanna-staging ACTIVE_HEALTHY in eu-central-1. Smart CDN/manual purge are Pro-only. Current code uses S3-compatible object operations plus private authenticated no-store delivery; historical URL origin inventory remains incomplete. No staging object mutation or CDN upgrade.",
+    "2026-12-12 cross-schedule boundary: PR #459 overlaps active PR #463 on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Do not further edit those shared paths until REL-17 owner reconciles/merges. PR #463 remains the runtime-role migration 0005 dependency."
   ]
 }
