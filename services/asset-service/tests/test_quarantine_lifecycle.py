@@ -12,6 +12,7 @@ ROOT_ID = "00000000-0000-4000-8000-000000000101"
 CHILD_ID = "00000000-0000-4000-8000-000000000102"
 REVOKED_ID = "00000000-0000-4000-8000-000000000103"
 EXPIRED_ID = "00000000-0000-4000-8000-000000000104"
+FOREIGN_CHILD_ID = "00000000-0000-4000-8000-000000000105"
 REQUEST_A = "10000000-0000-4000-8000-000000000001"
 REQUEST_B = "10000000-0000-4000-8000-000000000002"
 
@@ -45,12 +46,13 @@ def add_asset(
     publication_state: str = "private_only",
     revoked: bool = False,
     retention_until=None,
+    owner_user_id: str = "subject-001",
 ):
     now = datetime.now(timezone.utc)
     with main._sessions(url)() as db:
         db.add(main.AssetRow(
             asset_id=asset_id,
-            owner_user_id="subject-001",
+            owner_user_id=owner_user_id,
             purpose="appearance_source_image" if asset_role == "source" else "appearance_render_output",
             parent_id="look-root" if asset_id == ROOT_ID else "look-child",
             object_key="private/test/" + asset_id + ".png",
@@ -194,3 +196,34 @@ def test_expired_quarantined_assets_remain_eligible_for_physical_purge(client):
     with main._sessions(client.app.state.asset_test_database_url)() as db:
         candidates = list(db.scalars(main._pending_asset_purge_query(datetime.now(timezone.utc))).all())
     assert EXPIRED_ID in {row.asset_id for row in candidates}
+
+
+
+def test_quarantine_never_cascades_across_tenant_boundaries(client):
+    url = client.app.state.asset_test_database_url
+    add_asset(url, ROOT_ID)
+    add_asset(
+        url,
+        FOREIGN_CHILD_ID,
+        source_asset_id=ROOT_ID,
+        asset_role="derivative",
+        owner_user_id="subject-002",
+    )
+
+    assert quarantine(client, ROOT_ID).status_code == 200
+    assert status(client, ROOT_ID).status == "quarantined"
+    assert status(client, FOREIGN_CHILD_ID).status == "active"
+
+
+def test_unquarantine_does_not_restore_expired_asset(client):
+    expired = datetime.now(timezone.utc) - timedelta(seconds=1)
+    add_asset(
+        client.app.state.asset_test_database_url,
+        EXPIRED_ID,
+        retention_until=expired,
+    )
+    assert quarantine(client, EXPIRED_ID).status_code == 200
+    response = unquarantine(client, EXPIRED_ID)
+    assert response.status_code == 200
+    assert response.json()["asset_available"] is False
+    assert status(client, EXPIRED_ID).status == "quarantined"
