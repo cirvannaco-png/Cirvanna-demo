@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
+from sqlalchemy import event
 from sqlalchemy.exc import IntegrityError
 
 from app import main
@@ -18,13 +19,15 @@ TOKEN = "asset-service-test-token-with-more-than-32-bytes"
 class FakeObjectStore:
     def __init__(self):
         self.objects = {}
+        self.cache_control = {}
         self.private_controls_valid = True
         self.versioning_status = None
         self.fail_delete = False
         self.delete_calls = 0
 
-    def put_object(self, *, Bucket, Key, Body, ContentType, Metadata):
+    def put_object(self, *, Bucket, Key, Body, ContentType, CacheControl, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
+        self.cache_control[(Bucket, Key)] = CacheControl
 
     def get_object(self, *, Bucket, Key):
         if (Bucket, Key) not in self.objects:
@@ -37,6 +40,7 @@ class FakeObjectStore:
             from botocore.exceptions import ClientError
             raise ClientError({"Error": {"Code": "AccessDenied", "Message": "denied"}}, "DeleteObject")
         self.objects.pop((Bucket, Key), None)
+        self.cache_control.pop((Bucket, Key), None)
 
     def head_bucket(self, *, Bucket):
         return {}
@@ -184,6 +188,7 @@ def test_upload_normalizes_and_returns_only_opaque_asset_metadata(client):
     assert len(data["sha256"]) == 64
     assert "object_key" not in data
     assert len(fake.objects) == 1
+    assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
 
 
 def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(client):
@@ -203,6 +208,7 @@ def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(clien
     stored = next(iter(fake.objects.values()))
     assert stored == raw
     assert stored.startswith(b"glTF")
+    assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
 
 
 def test_twin_mesh_upload_rejects_non_glb_and_external_buffer_references(client):
@@ -360,6 +366,63 @@ def test_bulk_twin_deletion_cascades_derived_assets_and_is_idempotent(client):
     assert set(first.json()["deleted_asset_ids"]) == {source, mesh, output}
     assert first.json()["deleted_asset_ids"] == replay.json()["deleted_asset_ids"]
     assert fake.objects == {}
+def test_source_linked_derivative_with_separate_parent_is_purged_on_source_delete(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    linked = upload(
+        response, purpose="try_on_output", parent_id="render-session-009",
+        source_asset_id=source,
+    )
+    assert linked.status_code == 201, linked.text
+    derivative = linked.json()["asset_id"]
+    assert linked.json()["source_asset_id"] == source
+    assert linked.json()["source_sha256"]
+
+    payload = {
+        "subject_id": "subject-001", "asset_ids": [source],
+        "parent_id": "twin-001", "purpose": "virtual_twin_deletion",
+        "cascade_derived_assets": True, "idempotency_key": "delete-source-lineage-009",
+    }
+    deleted = response.post("/internal/v1/assets/delete", headers=auth(), json=payload)
+    assert deleted.status_code == 200, deleted.text
+    assert set(deleted.json()["deleted_asset_ids"]) == {source, derivative}
+    assert fake.objects == {}
+
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        assert db.get(main.AssetRow, source).status == "deleted"
+        assert db.get(main.AssetRow, derivative).status == "deleted"
+
+
+def test_by_parent_deletion_purges_cross_parent_source_linked_derivatives(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    derivative = upload(
+        response, purpose="try_on_output", parent_id="render-session-010",
+        source_asset_id=source,
+    ).json()["asset_id"]
+
+    deleted = response.delete(
+        "/internal/v1/assets/by-parent/twin-001",
+        headers=auth(),
+        params={"owner_user_id": "subject-001"},
+    )
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json() == {"status": "deleted", "deleted_count": 2}
+    assert fake.objects == {}
+
+
+def test_derivative_source_link_rejects_cross_owner_and_non_derivative(client):
+    response, _ = client
+    source = upload(response).json()["asset_id"]
+    cross_owner = upload(
+        response, purpose="try_on_output", owner_user_id="subject-002",
+        source_asset_id=source,
+    )
+    wrong_purpose = upload(response, purpose="twin_source_image", source_asset_id=source)
+    assert cross_owner.status_code == 404
+    assert wrong_purpose.status_code == 422
+
+
 def test_asset_bytes_are_returned_only_with_owner_and_resource_binding(client):
     response, _ = client
     asset_id = upload(response).json()["asset_id"]
@@ -393,6 +456,34 @@ def test_delete_is_owner_scoped_and_idempotent(client):
         params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-001"},
     )
     assert read.status_code == 404
+
+
+def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(client):
+    response, fake = client
+    source = upload(response).json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="render-session-single-delete",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+    headers = {
+        **auth(), "X-Asset-Owner-ID": "subject-001",
+        "Idempotency-Key": "delete-source-command-002",
+    }
+
+    deleted = response.delete(f"/v1/assets/{source}", headers=headers)
+    replay = response.delete(f"/v1/assets/{source}", headers=headers)
+    assert deleted.status_code == 204
+    assert replay.status_code == 204
+    assert fake.objects == {}
+
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.purge_completed_at is not None
 
 
 def test_unsupported_and_invalid_image_data_are_rejected(client):
@@ -439,6 +530,135 @@ def test_parent_delete_removes_all_assets_for_one_owner_and_parent(client):
             params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-batch-001"},
         )
         assert not_found.status_code == 404
+
+
+
+def test_virtual_twin_delete_locks_parent_and_derivative_lineage(client):
+    response, fake = client
+    source = upload(response, parent_id="twin-delete-lock-001").json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="separate-render-lock-001",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+
+    locked_statements = []
+    def capture_lock(state):
+        if getattr(state.statement, "_for_update_arg", None) is not None:
+            locked_statements.append(state.statement)
+    event.listen(main.Session, "do_orm_execute", capture_lock)
+    try:
+        deleted = response.post(
+            "/internal/v1/assets/delete",
+            headers=auth(),
+            json={
+                "subject_id": "subject-001",
+                "asset_ids": [source],
+                "purpose": "virtual_twin_deletion",
+                "cascade_derived_assets": True,
+                "idempotency_key": "delete-lineage-lock-001",
+                "parent_id": "twin-delete-lock-001",
+            },
+        )
+    finally:
+        event.remove(main.Session, "do_orm_execute", capture_lock)
+
+    assert deleted.status_code == 200, deleted.text
+    assert set(deleted.json()["deleted_asset_ids"]) == {source, derivative}
+    assert fake.objects == {}
+    assert len(locked_statements) >= 3
+
+
+def test_parent_delete_locks_source_and_cross_parent_derivatives(client):
+    response, fake = client
+    source = upload(response, parent_id="twin-parent-lock-001").json()["asset_id"]
+    derivative_response = upload(
+        response, purpose="try_on_output", parent_id="separate-render-parent-lock-001",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+    other_owner = upload(
+        response, owner_user_id="subject-002", parent_id="twin-parent-lock-001",
+    ).json()["asset_id"]
+
+    locked_statements = []
+    def capture_lock(state):
+        if getattr(state.statement, "_for_update_arg", None) is not None:
+            locked_statements.append(state.statement)
+    event.listen(main.Session, "do_orm_execute", capture_lock)
+    try:
+        deleted = response.delete(
+            "/internal/v1/assets/by-parent/twin-parent-lock-001",
+            headers=auth(),
+            params={"owner_user_id": "subject-001"},
+        )
+    finally:
+        event.remove(main.Session, "do_orm_execute", capture_lock)
+
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()["deleted_count"] == 2
+    assert len(fake.objects) == 1
+    assert len(locked_statements) >= 2
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.purge_completed_at is not None
+
+
+def test_expiry_sweeper_cascades_expired_source_to_longer_lived_cross_parent_derivative(client, monkeypatch):
+    response, fake = client
+    source = upload(response, parent_id="twin-expiry-cascade-001").json()["asset_id"]
+    derivative_response = upload(
+        response,
+        purpose="try_on_output",
+        parent_id="separate-render-parent-001",
+        retention_days="30",
+        source_asset_id=source,
+    )
+    assert derivative_response.status_code == 201, derivative_response.text
+    derivative = derivative_response.json()["asset_id"]
+
+    database_url = response.app.state.asset_test_database_url
+    with main._sessions(database_url)() as db:
+        source_row = db.get(main.AssetRow, source)
+        source_row.retention_until = datetime.now(timezone.utc) - timedelta(minutes=1)
+        derivative_row = db.get(main.AssetRow, derivative)
+        derivative_retention = derivative_row.retention_until
+        if derivative_retention.tzinfo is None:  # SQLite drops timezone metadata on round-trip.
+            derivative_retention = derivative_retention.replace(tzinfo=timezone.utc)
+        assert derivative_retention > datetime.now(timezone.utc)
+        assert derivative_row.source_asset_id == source
+        db.commit()
+
+    monkeypatch.setenv("ASSET_CRON_TOKEN", "asset-cron-token-with-at-least-32-bytes")
+    purged = response.post(
+        "/internal/v1/assets/purge-expired",
+        headers={**auth(), "X-Asset-Cron-Token": "asset-cron-token-with-at-least-32-bytes"},
+    )
+    assert purged.status_code == 200, purged.text
+    assert purged.json() == {"status": "complete", "purged_count": 2, "failed_count": 0}
+    assert fake.objects == {}
+
+    with main._sessions(database_url)() as db:
+        for asset_id in (source, derivative):
+            row = db.get(main.AssetRow, asset_id)
+            assert row.status == "deleted"
+            assert row.publication_state == "revoked"
+            assert row.purge_completed_at is not None
+
+    denied = response.get(
+        f"/internal/v1/assets/{derivative}/content",
+        headers=auth(),
+        params={
+            "subject_id": "subject-001",
+            "purpose": "try_on_output",
+            "parent_id": "separate-render-parent-001",
+        },
+    )
+    assert denied.status_code == 404
 
 
 def test_expiry_sweeper_physically_deletes_expired_output_assets(client, monkeypatch):
@@ -1142,8 +1362,11 @@ class FakeSupabaseObjectStore:
 
 
 class FakeSupabaseBucketDatabase:
-    def __init__(self, is_public):
+    def __init__(self, is_public, policy_count=0, storage_rls_enabled=True):
         self.is_public = is_public
+        self.policy_count = policy_count
+        self.storage_rls_enabled = storage_rls_enabled
+        self.statements = []
 
     def get_bind(self):
         class Url:
@@ -1153,14 +1376,19 @@ class FakeSupabaseBucketDatabase:
             url = Url()
         return Bind()
 
-    def execute(self, statement, params):
-        assert params == {"bucket": "cirvanna-private-assets"}
+    def execute(self, statement, params=None):
+        self.statements.append(str(statement))
         class Result:
             def __init__(self, value):
                 self.value = value
 
             def scalar_one_or_none(self):
                 return self.value
+        if "pg_policies" in str(statement):
+            return Result(self.policy_count)
+        if "pg_class" in str(statement) and "storage.objects" in str(statement):
+            return Result(self.storage_rls_enabled)
+        assert params == {"bucket": "cirvanna-private-assets"}
         return Result(self.is_public)
 
 
@@ -1178,11 +1406,41 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
     ) is expected
 
 
+def test_supabase_bucket_privacy_fails_closed_when_storage_rls_is_disabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False, storage_rls_enabled=False)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is False
+
+
 def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     assert main._verify_private_bucket(
         FakeSupabaseObjectStore(), "cirvanna-private-assets", None
     ) is False
+
+@pytest.mark.parametrize("policy_count", [1, 2, 7])
+def test_supabase_bucket_privacy_fails_closed_when_client_read_policy_exists(
+    monkeypatch, policy_count
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets",
+        FakeSupabaseBucketDatabase(False, policy_count=policy_count),
+    ) is False
+
+
+def test_supabase_bucket_privacy_checks_inherited_client_roles(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is True
+    policy_query = next(statement for statement in database.statements if "pg_policies" in statement)
+    assert "'public' = ANY(roles)" in policy_query
+    assert "pg_has_role('anon', policy_roles.role_name, 'MEMBER')" in policy_query
+    assert "pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')" in policy_query
 
 
 def test_supabase_storage_config_requires_server_s3_credentials_and_endpoint(monkeypatch):
