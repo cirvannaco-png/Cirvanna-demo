@@ -230,8 +230,41 @@ def _object_store():
     return boto3.client("s3", **options), bucket
 
 
-def _delete_object_and_verify(client, bucket: str, key: str) -> None:
-    """Delete through the provider's Storage/S3 API and prove the origin no longer serves it."""
+def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None:
+    """Fail closed unless the configured bucket has never enabled object versioning."""
+    provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
+    if provider == "supabase":
+        try:
+            row = db.execute(
+                sql_text(
+                    "SELECT public, versioning_status FROM storage.buckets "
+                    "WHERE id = :bucket AND name = :bucket"
+                ),
+                {"bucket": bucket},
+            ).mappings().first()
+        except SQLAlchemyError as exc:
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
+        if (
+            row is None
+            or row["public"] is not False
+            or str(row["versioning_status"] or "").upper() != "DISABLED"
+        ):
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        return
+    if provider == "s3":
+        try:
+            versioning = client.get_bucket_versioning(Bucket=bucket)
+        except (BotoCoreError, ClientError) as exc:
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
+        if versioning.get("Status") not in (None, "Disabled"):
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        return
+    raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROVIDER_UNSUPPORTED"})
+
+
+def _delete_object_and_verify(client, bucket: str, key: str, db: Session) -> None:
+    """Delete only from a non-versioned bucket, then prove the origin no longer serves it."""
+    _ensure_bucket_versioning_disabled(db, client, bucket)
     client.delete_object(Bucket=bucket, Key=key)
     try:
         client.head_object(Bucket=bucket, Key=key)
@@ -256,11 +289,11 @@ def _delete_object_and_verify(client, bucket: str, key: str) -> None:
 def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bool:
     """Verify provider-specific privacy controls; unknown providers fail closed.
 
-    Supabase does not implement several AWS bucket-control APIs and does not support
-    S3 versioning. For Supabase, require an exact bucket-row match in the same
-    PostgreSQL database used by the asset service and require public=false. The
-    service still serves bytes only through its authenticated, owner-bound routes.
-    CDN/origin and deployment-level checks remain separate acceptance evidence.
+    Supabase exposes bucket-level object versioning. Require public=false and
+    versioning_status=DISABLED on the exact bucket row; a suspended or unknown state
+    is unsafe because DeleteObject may leave recoverable prior versions. The runtime
+    deletion path rechecks this state before every upload and purge. The service
+    serves bytes only through authenticated, owner-bound, no-store routes.
     """
     provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
     if provider == "supabase":
@@ -284,14 +317,18 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
             endpoint_project_ref = endpoint_host.split("://", 1)[-1].split("/", 1)[0][:-len(suffix)]
             if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
                 return False
-            is_public = db.execute(
+            bucket_row = db.execute(
                 sql_text(
-                    "SELECT public FROM storage.buckets "
+                    "SELECT public, versioning_status FROM storage.buckets "
                     "WHERE id = :bucket AND name = :bucket"
                 ),
                 {"bucket": bucket},
-            ).scalar_one_or_none()
-            if is_public is not False:
+            ).mappings().first()
+            if (
+                bucket_row is None
+                or bucket_row["public"] is not False
+                or str(bucket_row["versioning_status"] or "").upper() != "DISABLED"
+            ):
                 return False
             # Client roles have SQL privileges on storage.objects in Supabase.
             # Those grants are safe only while PostgreSQL RLS is enabled; without
@@ -912,6 +949,7 @@ async def upload_asset(
     retention_until = now + timedelta(days=retention_days) if retention_days else None
     client, bucket = _object_store()
     try:
+        _ensure_bucket_versioning_disabled(db, client, bucket)
         client.put_object(
             Bucket=bucket, Key=object_key, Body=normalized,
             ContentType="image/png", CacheControl="private, no-store, max-age=0",
@@ -934,7 +972,7 @@ async def upload_asset(
     except SQLAlchemyError as exc:
         db.rollback()
         try:
-            _delete_object_and_verify(client, bucket, object_key)
+            _delete_object_and_verify(client, bucket, object_key, db)
         except Exception:
             pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
@@ -973,6 +1011,7 @@ async def upload_twin_mesh(
     now = datetime.now(timezone.utc)
     client, bucket = _object_store()
     try:
+        _ensure_bucket_versioning_disabled(db, client, bucket)
         client.put_object(
             Bucket=bucket, Key=object_key, Body=validated,
             ContentType=GLB_CONTENT_TYPE, CacheControl="private, no-store, max-age=0",
@@ -1260,7 +1299,7 @@ def delete_asset(
     failed = []
     for item in pending_rows:
         try:
-            _delete_object_and_verify(client, bucket, item.object_key)
+            _delete_object_and_verify(client, bucket, item.object_key, db)
             item.purge_completed_at = datetime.now(timezone.utc)
         except (BotoCoreError, ClientError):
             failed.append(item.asset_id)
@@ -1363,7 +1402,7 @@ def delete_assets(
         client, bucket = _object_store()
         for row in pending_rows:
             try:
-                _delete_object_and_verify(client, bucket, row.object_key)
+                _delete_object_and_verify(client, bucket, row.object_key, db)
                 row.purge_completed_at = datetime.now(timezone.utc)
                 deleted_ids.append(row.asset_id)
             except (BotoCoreError, ClientError):
@@ -1444,7 +1483,7 @@ def delete_parent_assets(
         client, bucket = _object_store()
         for row in pending_rows:
             try:
-                client.delete_object(Bucket=bucket, Key=row.object_key)
+                _delete_object_and_verify(client, bucket, row.object_key, db)
                 row.purge_completed_at = datetime.now(timezone.utc)
                 deleted += 1
             except (BotoCoreError, ClientError):
