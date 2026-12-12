@@ -12,6 +12,7 @@ ACTIVE_ID = "00000000-0000-4000-8000-000000000001"
 DELETED_ID = "00000000-0000-4000-8000-000000000002"
 EXPIRED_ID = "00000000-0000-4000-8000-000000000003"
 MESH_ID = "00000000-0000-4000-8000-000000000004"
+UNCLASSIFIED_ID = "00000000-0000-4000-8000-000000000005"
 
 
 @pytest.fixture
@@ -105,3 +106,12 @@ def test_rights_reference_resolution_never_resolves_twin_meshes(client):
         asset_role="representation",
     )
     assert resolve(client, MESH_ID).status_code == 404
+
+
+def test_rights_reference_resolution_rejects_unclassified_legacy_assets(client):
+    add_asset(
+        client.app.state.asset_test_database_url,
+        UNCLASSIFIED_ID,
+        asset_role="unclassified",
+    )
+    assert resolve(client, UNCLASSIFIED_ID).status_code == 404
