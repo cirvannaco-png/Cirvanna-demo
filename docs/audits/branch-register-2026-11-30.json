@@ -89,7 +89,8 @@
     "2026-12-01 closed-PR reconciliation: found PR #371 as the one closed-unmerged PR not previously attached to a branch row. Its one unique documentation commit and exact SHA are now recorded. The 356-entry historical register is fully represented in the newer 374-branch PR #385 register, so #371 is explicitly superseded rather than silently omitted. All 125 closed-unmerged PRs now have branch associations; 22 have commit-set SHA enumeration and 103 remain.",
     "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence.",
     "2026-12-12 full paginated refresh: 456 remote branch refs across five pages; 452 unique branch-head SHAs; 426 PRs (9 open, 274 merged, 143 closed-unmerged); 37 issues (34 open). Added 27 previously unregistered branch refs with exact head SHAs and PR associations. Nineteen new refs are tied to merged PR merge commits verified as ancestors of main; four are preserved in active PRs #459/#461/#462/#463; four remain pending disposition (#441/#454/#456 and the REL-14 scratch branch). Total disposition counts now reconcile to 456. Unique commit SHA enumeration remains incomplete for pending branches and the four newly active PRs; no branch was deleted or force-pushed.",
-    "PR #459 branch ref refreshed after REL-14 quarantine implementation/evidence updates: pre-register documentation head 5c8c222c0b49a2ea38f340f752ddc6e3bead2583; tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 (69 ahead / 0 behind). Subsequent branch-register and release-ledger documentation commits are preserved on the same active PR branch; final exact-head checks are required."
+    "PR #459 branch ref refreshed after REL-14 quarantine implementation/evidence updates: pre-register documentation head 5c8c222c0b49a2ea38f340f752ddc6e3bead2583; tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 (69 ahead / 0 behind). Subsequent branch-register and release-ledger documentation commits are preserved on the same active PR branch; final exact-head checks are required.",
+    "2026-12-12 PR #459 updated to code candidate 36235615efdce5aff6452bd9561346b9210a5677 (76 ahead / 0 behind). Exact-head checks: 83 Asset Service tests and 83 quarantine lifecycle tests passed (3 warnings each); PostgreSQL 17 migration/RLS/role checks and Asset Service container build passed; architecture, privacy and Virtual Try-On passed; Appearance and full image matrix still in progress. PR #459 and active PR #463 overlap on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Shared-file changes are frozen until PR #463 owner reconciles; no merge."
   ],
   "orphan_batch": [
     {
@@ -11648,9 +11649,9 @@
     },
     {
       "branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
-      "head_sha": "5c8c222c0b49a2ea38f340f752ddc6e3bead2583",
-      "last_activity_at": "2026-12-12T18:22:53Z",
-      "last_activity_source": "REL-14 quarantine evidence note commit; code implementation candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548",
+      "head_sha": "36235615efdce5aff6452bd9561346b9210a5677",
+      "last_activity_at": "2026-12-12T18:34:44Z",
+      "last_activity_source": "REL-14 origin deletion HEAD-verification implementation and 83-test exact-candidate CI",
       "associated_prs": [
         {
           "number": 459,
@@ -11663,11 +11664,11 @@
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/459"
         }
       ],
-      "unique_commits_vs_main": 69,
-      "changed_files_count": 18,
+      "unique_commits_vs_main": 76,
+      "changed_files_count": 20,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 459,
-      "disposition_reason": "Preserved in active PR #459; latest code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 is 69 ahead / 0 behind canonical main. Documentation and branch-register commits follow that tested code candidate. Exact-head hosted CI rerun required after final documentation refresh. Independent review and release-gate acceptance remain pending.",
+      "disposition_reason": "Preserved in active PR #459; exact implementation candidate 36235615efdce5aff6452bd9561346b9210a5677 is 76 ahead / 0 behind canonical main. Hosted Asset Service and quarantine suites each pass 83 tests (3 warnings); PostgreSQL migration/RLS/role assertions and Asset Service container build pass. Full 17-service container matrix and Appearance check are still running. Independent review and release-gate acceptance remain pending. PR #459 overlaps PR #463 on virtual-try-on workflow, migration 0004 and test_api.py; do not further edit those shared paths until REL-17 owner reconciles/merges.",
       "review_required": true,
       "compare_to_main": {
         "ahead_by": 69,
