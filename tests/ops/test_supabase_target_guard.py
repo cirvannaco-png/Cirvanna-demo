@@ -93,6 +93,10 @@ class SupabaseTargetGuardTests(unittest.TestCase):
         self.assertIn("membership.admin_option", sql)
         self.assertIn("relation.relowner = login_role.oid", sql)
         self.assertIn("Runtime LOGIN role has unexpected membership", sql)
+        self.assertIn("cirvanna_asset_service_login", sql)
+        self.assertIn("asset_service_app", sql)
+        self.assertIn("asset_service_service", sql)
+        self.assertIn("all four interactive password prompts succeed", sql)
 
     def test_removes_libpq_host_service_tls_and_session_overrides(self):
         env = self.valid_env()
