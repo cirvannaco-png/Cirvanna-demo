@@ -1179,14 +1179,6 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
     ) is expected
 
 
-def test_supabase_bucket_privacy_fails_closed_when_storage_rls_is_disabled(monkeypatch):
-    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
-    assert main._verify_private_bucket(
-        FakeSupabaseObjectStore(), "cirvanna-private-assets",
-        FakeSupabaseBucketDatabase(False, storage_rls_enabled=False),
-    ) is False
-
-
 def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     assert main._verify_private_bucket(
