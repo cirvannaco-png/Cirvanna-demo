@@ -1032,7 +1032,7 @@ async def upload_twin_mesh(
     except SQLAlchemyError as exc:
         db.rollback()
         try:
-            client.delete_object(Bucket=bucket, Key=object_key)
+            _delete_object_and_verify(client, bucket, object_key, db)
         except Exception:
             pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
@@ -1604,7 +1604,7 @@ def purge_expired_assets(
     failed = 0
     for row in candidates:
         try:
-            client.delete_object(Bucket=bucket, Key=row.object_key)
+            _delete_object_and_verify(client, bucket, row.object_key, db)
             row.purge_completed_at = datetime.now(timezone.utc)
             row.purge_claimed_until = None
             purged += 1
