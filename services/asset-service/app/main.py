@@ -134,6 +134,7 @@ class AssetQuarantineHold(Base):
         Index("ix_asset_quarantine_holds_active", "asset_id", "released_at"),
         Index("ix_asset_quarantine_holds_request", "request_id"),
         CheckConstraint("reason_code IN ('unmasked_face','possible_minor','nonconsensual')", name="ck_asset_quarantine_reason"),
+        CheckConstraint("released_at IS NULL OR resolution_code IS NOT NULL", name="ck_asset_quarantine_release_resolution"),
     )
     asset_id: Mapped[str] = mapped_column(ForeignKey("asset_objects.asset_id", ondelete="CASCADE"), primary_key=True)
     request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
