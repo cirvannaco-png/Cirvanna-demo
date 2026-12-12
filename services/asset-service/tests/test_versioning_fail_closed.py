@@ -1,0 +1,134 @@
+from __future__ import annotations
+
+from botocore.exceptions import ClientError
+from fastapi import HTTPException
+import pytest
+
+from app import main
+
+
+class _Mappings:
+    def __init__(self, row):
+        self.row = row
+
+    def first(self):
+        return self.row
+
+
+class _Result:
+    def __init__(self, row):
+        self.row = row
+
+    def mappings(self):
+        return _Mappings(self.row)
+
+
+class _DB:
+    def __init__(self, row):
+        self.row = row
+        self.queries = 0
+
+    def execute(self, *_args, **_kwargs):
+        self.queries += 1
+        return _Result(self.row)
+
+
+class _S3:
+    def __init__(self, versioning_status=None, *, keep_object=False, head_error=None):
+        self.versioning_status = versioning_status
+        self.keep_object = keep_object
+        self.head_error = head_error
+        self.delete_calls = 0
+        self.head_calls = 0
+
+    def get_bucket_versioning(self, *, Bucket):
+        return {"Status": self.versioning_status} if self.versioning_status else {}
+
+    def delete_object(self, *, Bucket, Key):
+        self.delete_calls += 1
+        if not self.keep_object:
+            self.exists = False
+        else:
+            self.exists = True
+
+    def head_object(self, *, Bucket, Key):
+        self.head_calls += 1
+        if self.head_error:
+            raise self.head_error
+        if getattr(self, "exists", False):
+            return {"ContentLength": 10}
+        raise ClientError(
+            {"Error": {"Code": "404", "Message": "Not Found"}, "ResponseMetadata": {"HTTPStatusCode": 404}},
+            "HeadObject",
+        )
+
+
+def _supabase_bucket(*, public=False, versioning="DISABLED"):
+    return _DB({"public": public, "versioning_status": versioning})
+
+
+def test_supabase_disabled_versioning_is_required_before_storage_mutation(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket()
+    client = _S3()
+    main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
+    assert db.queries == 1
+    assert client.delete_calls == 0
+
+
+@pytest.mark.parametrize("status", ["ENABLED", "SUSPENDED", "", None])
+def test_supabase_enabled_suspended_or_unknown_versioning_fails_closed(monkeypatch, status):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket(versioning=status)
+    with pytest.raises(HTTPException) as error:
+        main._ensure_bucket_versioning_disabled(db, _S3(), "cirvanna-private-assets")
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_BUCKET_VERSIONING_UNSAFE"
+
+
+def test_supabase_public_or_missing_bucket_fails_closed(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    for db in (_supabase_bucket(public=True), _DB(None)):
+        with pytest.raises(HTTPException) as error:
+            main._ensure_bucket_versioning_disabled(db, _S3(), "cirvanna-private-assets")
+        assert error.value.status_code == 503
+
+
+def test_s3_enabled_or_suspended_versioning_fails_closed(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "s3")
+    for status in ("Enabled", "Suspended"):
+        with pytest.raises(HTTPException) as error:
+            main._ensure_bucket_versioning_disabled(_DB(None), _S3(status), "cirvanna-private-assets")
+        assert error.value.status_code == 503
+
+
+def test_s3_unconfigured_versioning_is_accepted(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "s3")
+    main._ensure_bucket_versioning_disabled(_DB(None), _S3(None), "cirvanna-private-assets")
+
+
+def test_delete_is_not_attempted_when_bucket_versioning_is_enabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = _S3()
+    with pytest.raises(HTTPException):
+        main._delete_object_and_verify(client, "cirvanna-private-assets", "private/a.png", _supabase_bucket(versioning="ENABLED"))
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+
+def test_delete_requires_head_absence_after_versioning_check(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = _S3()
+    main._delete_object_and_verify(client, "cirvanna-private-assets", "private/a.png", _supabase_bucket())
+    assert client.delete_calls == 1
+    assert client.head_calls == 1
+
+
+def test_delete_does_not_accept_ambiguous_404_as_proof_of_absence(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = _S3(head_error=ClientError(
+        {"Error": {"Code": "AccessDenied", "Message": "masked"}, "ResponseMetadata": {"HTTPStatusCode": 404}},
+        "HeadObject",
+    ))
+    with pytest.raises(ClientError):
+        main._delete_object_and_verify(client, "cirvanna-private-assets", "private/a.png", _supabase_bucket())
