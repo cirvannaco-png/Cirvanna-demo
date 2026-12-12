@@ -11,6 +11,7 @@ TOKEN = "asset-service-rights-test-token-at-least-32-bytes"
 ACTIVE_ID = "00000000-0000-4000-8000-000000000001"
 DELETED_ID = "00000000-0000-4000-8000-000000000002"
 EXPIRED_ID = "00000000-0000-4000-8000-000000000003"
+MESH_ID = "00000000-0000-4000-8000-000000000004"
 
 
 @pytest.fixture
@@ -32,18 +33,19 @@ def auth():
     return {"Authorization": "Bearer " + TOKEN}
 
 
-def add_asset(url: str, asset_id: str, *, status: str = "active", retention_until=None):
+def add_asset(url: str, asset_id: str, *, status: str = "active", retention_until=None, content_type: str = "image/png", purpose: str = "appearance_source_image", asset_role: str = "source"):
     with main._sessions(url)() as db:
         db.add(main.AssetRow(
             asset_id=asset_id,
             owner_user_id="subject-001",
-            purpose="appearance_source_image",
+            purpose=purpose,
             parent_id="look-001",
             object_key="private/test/" + asset_id + ".png",
-            content_type="image/png",
+            content_type=content_type,
             byte_size=128,
             sha256="a" * 64,
             status=status,
+            asset_role=asset_role,
             retention_until=retention_until,
         ))
         db.commit()
@@ -92,3 +94,14 @@ def test_rights_reference_resolution_rejects_unrecognized_purpose(client):
         json={"asset_reference": ACTIVE_ID, "purpose": "arbitrary_lookup"},
     )
     assert response.status_code == 422
+
+
+def test_rights_reference_resolution_never_resolves_twin_meshes(client):
+    add_asset(
+        client.app.state.asset_test_database_url,
+        MESH_ID,
+        content_type="model/gltf-binary",
+        purpose="twin_representation",
+        asset_role="representation",
+    )
+    assert resolve(client, MESH_ID).status_code == 404
