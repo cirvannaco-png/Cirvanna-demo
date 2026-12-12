@@ -154,6 +154,7 @@ def test_multiple_rights_cases_hold_asset_until_every_request_is_released(client
     # A retry after a committed release is idempotent and does not reopen a hold.
     assert unquarantine(client, ROOT_ID, REQUEST_B).status_code == 200
     assert status(client, ROOT_ID).status == "active"
+    assert quarantine(client, ROOT_ID, REQUEST_B, "possible_minor").status_code == 409
 
 
 def test_unquarantine_never_reverses_permanent_consent_revocation(client):
