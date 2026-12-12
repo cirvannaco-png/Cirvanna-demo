@@ -1,4 +1,4 @@
--- One-time, operator-run provisioning for the three Supabase staging service identities.
+-- One-time, operator-run provisioning for the four Supabase staging service identities.
 -- Run only against the verified Cirvanna staging project, using its owner connection.
 -- Passwords are entered interactively by psql; never pass them as SQL, CLI args, or Git data.
 \set ON_ERROR_STOP on
@@ -118,7 +118,7 @@ $provision$;
 \password cirvanna_bff_auth_login
 \password cirvanna_asset_service_login
 
--- Only after all three interactive password prompts succeed, enable LOGIN atomically.
+-- Only after all four interactive password prompts succeed, enable LOGIN atomically.
 -- If the operator is interrupted above, every created principal remains NOLOGIN.
 BEGIN;
 ALTER ROLE cirvanna_identity_learning_login LOGIN;
@@ -192,7 +192,7 @@ FROM (VALUES
     ('cirvanna_identity_learning_login', 'identity_learning_app'),
     ('cirvanna_twin_registry_login', 'twin_registry_app'),
     ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app'),
-            ('cirvanna_asset_service_login', 'asset_service_app')
+    ('cirvanna_asset_service_login', 'asset_service_app')
 ) AS expected(login_role, group_role)
 JOIN pg_roles r ON r.rolname = expected.login_role
 JOIN pg_roles g ON g.rolname = expected.group_role
