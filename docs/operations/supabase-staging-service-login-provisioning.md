@@ -4,7 +4,7 @@
 
 ## Why this exists
 
-The staging audit found that the Identity Learning, Twin Registry, BFF Auth, and Asset Service privilege groups are NOLOGIN roles and that no dedicated Cirvanna LOGIN principals or deployed service connections were present. The application must not connect as Supabase's `postgres` owner role or a broad service role.
+The staging audit found that the existing Identity Learning, Twin Registry, and BFF Auth privilege groups are NOLOGIN roles and that no dedicated Cirvanna LOGIN principals or deployed service connections were present. The Asset Service groups are introduced by migration `0005_runtime_role_grants.sql` and are not yet present in staging. The application must not connect as Supabase's `postgres` owner role or a broad service role.
 
 The existing migration chains define these privilege groups:
 
