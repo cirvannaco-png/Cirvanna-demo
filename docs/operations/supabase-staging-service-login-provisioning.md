@@ -21,7 +21,7 @@ The intended membership chain is LOGIN → app group → service privilege group
 
 1. Confirm the target is the Cirvanna staging project `cirvanna-staging` in Frankfurt (`eu-central-1`), not production or another project.
 2. Confirm the service migrations are applied: Identity Learning `0010_runtime_role_grants.sql` and `0017_private_service_rls.sql`; Twin Registry `0004_runtime_role_grants.sql` and `0005_private_service_rls.sql`; Marketplace BFF `0001_auth_private_sessions.sql`; Asset Service `0004_asset_objects_rls.sql` and `0005_runtime_role_grants.sql`.
-3. Confirm all four expected app/group roles exist and are NOLOGIN. Confirm none of the four LOGIN names already exists. The script intentionally aborts rather than silently reusing or rotating an existing principal.
+3. Confirm all eight expected app/service group roles exist and are NOLOGIN. Confirm none of the four LOGIN names already exists. The script intentionally aborts rather than silently reusing or rotating an existing principal.
 4. Use an approved secret-manager or protected operator workstation. Do not paste the database URI or passwords into chat, Git, shell history, CI logs, or issue comments.
 
 ## Provision
