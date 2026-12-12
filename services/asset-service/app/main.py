@@ -237,8 +237,10 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
         try:
             row = db.execute(
                 sql_text(
-                    "SELECT public, versioning_status FROM storage.buckets "
-                    "WHERE id = :bucket AND name = :bucket"
+                    "SELECT b.public, b.versioning_status, c.relrowsecurity "
+                    "FROM storage.buckets AS b CROSS JOIN pg_class AS c "
+                    "WHERE b.id = :bucket AND b.name = :bucket "
+                    "AND c.oid = 'storage.buckets'::regclass"
                 ),
                 {"bucket": bucket},
             ).mappings().first()
@@ -248,6 +250,7 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
             row is None
             or row["public"] is not False
             or str(row["versioning_status"] or "").upper() != "DISABLED"
+            or row["relrowsecurity"] is not True
         ):
             raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
         return
@@ -319,8 +322,10 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 return False
             bucket_row = db.execute(
                 sql_text(
-                    "SELECT public, versioning_status FROM storage.buckets "
-                    "WHERE id = :bucket AND name = :bucket"
+                    "SELECT b.public, b.versioning_status, c.relrowsecurity "
+                    "FROM storage.buckets AS b CROSS JOIN pg_class AS c "
+                    "WHERE b.id = :bucket AND b.name = :bucket "
+                    "AND c.oid = 'storage.buckets'::regclass"
                 ),
                 {"bucket": bucket},
             ).mappings().first()
@@ -328,6 +333,7 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 bucket_row is None
                 or bucket_row["public"] is not False
                 or str(bucket_row["versioning_status"] or "").upper() != "DISABLED"
+                or bucket_row["relrowsecurity"] is not True
             ):
                 return False
             # Client roles have SQL privileges on storage.objects in Supabase.
