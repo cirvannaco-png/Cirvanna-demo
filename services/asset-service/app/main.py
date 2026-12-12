@@ -21,7 +21,7 @@ from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select, text as sql_text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String, and_, create_engine, func, or_, select, text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, aliased, mapped_column, sessionmaker
 
@@ -65,6 +65,17 @@ class PublicationRevocationIn(StrictInput):
 class AssetReferenceResolveIn(StrictInput):
     asset_reference: str = Field(min_length=36, max_length=36)
     purpose: Literal["image_rights_request"]
+
+
+class AssetQuarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    reason_code: Literal["unmasked_face", "possible_minor", "nonconsensual"]
+    unpublish_required: Literal[True]
+
+
+class AssetUnquarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    resolution_code: str = Field(min_length=3, max_length=64)
 
 
 class AssetRow(Base):
@@ -115,6 +126,21 @@ class AssetRow(Base):
     purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Lease scheduled purge work across provider I/O; expired leases recover crashed workers.
     purge_claimed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AssetQuarantineHold(Base):
+    __tablename__ = "asset_quarantine_holds"
+    __table_args__ = (
+        Index("ix_asset_quarantine_holds_active", "asset_id", "released_at"),
+        Index("ix_asset_quarantine_holds_request", "request_id"),
+        CheckConstraint("reason_code IN ('unmasked_face','possible_minor','nonconsensual')", name="ck_asset_quarantine_reason"),
+    )
+    asset_id: Mapped[str] = mapped_column(ForeignKey("asset_objects.asset_id", ondelete="CASCADE"), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    reason_code: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolution_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 @lru_cache(maxsize=4)
@@ -564,6 +590,28 @@ def _owned_asset(db: Session, asset_id: str, owner: str, purpose: str, parent_id
     return row
 
 
+def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
+    """Lock the same-owner derivative tree in stable order for lifecycle transitions."""
+    by_id = {root.asset_id: root}
+    frontier = {root.asset_id}
+    while frontier:
+        children = list(db.scalars(
+            select(AssetRow)
+            .where(
+                AssetRow.owner_user_id == root.owner_user_id,
+                AssetRow.source_asset_id.in_(frontier),
+            )
+            .order_by(AssetRow.asset_id)
+            .with_for_update()
+        ).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id not in by_id:
+                by_id[child.asset_id] = child
+                frontier.add(child.asset_id)
+    return [by_id[key] for key in sorted(by_id)]
+
+
 @app.on_event("startup")
 def startup() -> None:
     if os.getenv("ASSET_AUTO_CREATE_SCHEMA", "false").lower() == "true":
@@ -604,6 +652,135 @@ def resolve_asset_reference(
     if row is None:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
     return {"asset_id": row, "found": True, "active": True}
+
+
+@app.post("/internal/v1/assets/{asset_id}/quarantine", dependencies=[Depends(require_internal_token)])
+def quarantine_asset(
+    asset_id: str,
+    payload: AssetQuarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Persist an urgent rights hold and block origin reads/publication for its derivative tree."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if root.status == "deleted" or root.purge_completed_at is not None:
+        raise HTTPException(409, detail={"code": "ASSET_ALREADY_DELETED"})
+
+    now = datetime.now(timezone.utc)
+    affected = _lock_asset_descendants(db, root)
+    quarantined_count = 0
+    for item in affected:
+        if item.status == "deleted" or item.purge_completed_at is not None:
+            continue
+        hold = db.get(AssetQuarantineHold, (item.asset_id, payload.request_id))
+        if hold is not None and hold.reason_code != payload.reason_code:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_CONFLICT"})
+        if hold is not None and hold.released_at is not None:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_ALREADY_RELEASED"})
+        if hold is None:
+            db.add(AssetQuarantineHold(
+                asset_id=item.asset_id,
+                request_id=payload.request_id,
+                reason_code=payload.reason_code,
+                created_at=now,
+            ))
+        item.status = "quarantined"
+        # Publicly approved bytes return only to review; release never republishes them.
+        if item.publication_state in {"approved", "published"}:
+            item.publication_state = "pending_review"
+        quarantined_count += 1
+
+    if root.status != "quarantined":
+        raise HTTPException(409, detail={"code": "ASSET_QUARANTINE_NOT_APPLIED"})
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_QUARANTINE_COMMIT_FAILED"}) from exc
+    return {
+        "quarantined": True,
+        "unpublished": True,
+        "quarantined_asset_count": quarantined_count,
+        "origin_only": True,
+        "external_propagation_complete": False,
+    }
+
+
+@app.post("/internal/v1/assets/{asset_id}/unquarantine", dependencies=[Depends(require_internal_token)])
+def unquarantine_asset(
+    asset_id: str,
+    payload: AssetUnquarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Release one request's hold; never undo deletion, expiry, or consent revocation."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    affected = _lock_asset_descendants(db, root)
+    asset_ids = [item.asset_id for item in affected]
+    holds = list(db.scalars(
+        select(AssetQuarantineHold)
+        .where(
+            AssetQuarantineHold.request_id == payload.request_id,
+            AssetQuarantineHold.asset_id.in_(asset_ids),
+        )
+        .order_by(AssetQuarantineHold.asset_id)
+        .with_for_update()
+    ).all())
+    root_hold = next((hold for hold in holds if hold.asset_id == root.asset_id), None)
+    if root_hold is None:
+        raise HTTPException(404, detail={"code": "QUARANTINE_HOLD_NOT_FOUND"})
+
+    now = datetime.now(timezone.utc)
+    for hold in holds:
+        if hold.released_at is None:
+            hold.released_at = now
+            hold.resolution_code = payload.resolution_code
+    db.flush()
+
+    active_holds_by_asset: dict[str, int] = {}
+    for item in affected:
+        active_count = db.scalar(
+            select(func.count()).select_from(AssetQuarantineHold).where(
+                AssetQuarantineHold.asset_id == item.asset_id,
+                AssetQuarantineHold.released_at.is_(None),
+            )
+        ) or 0
+        active_holds_by_asset[item.asset_id] = active_count
+        if active_count > 0:
+            item.status = "quarantined"
+        elif (
+            item.status == "quarantined"
+            and item.publication_state != "revoked"
+            and item.deleted_at is None
+            and item.purge_completed_at is None
+            and (item.retention_until is None or item.retention_until > now)
+        ):
+            item.status = "active"
+
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
+
+    root_holds = active_holds_by_asset.get(root.asset_id, 0)
+    return {
+        "unquarantined": True,
+        "still_quarantined": root.status == "quarantined",
+        "active_quarantine_holds": root_holds,
+        "asset_available": root.status == "active",
+        "publication_state": root.publication_state,
+    }
 
 
 @app.get("/ready")
@@ -1176,7 +1353,7 @@ def delete_parent_assets(
     rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
-        AssetRow.status.in_({"active", "deleted"}),
+        AssetRow.status.in_({"active", "quarantined", "deleted"}),
     ).order_by(AssetRow.asset_id).with_for_update()).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
@@ -1248,14 +1425,14 @@ def _pending_asset_purge_query(now: datetime):
     pending = or_(
         and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
         and_(
-            AssetRow.status == "active",
+            AssetRow.status.in_({"active", "quarantined"}),
             AssetRow.retention_until.is_not(None),
             AssetRow.retention_until <= now,
         ),
         # A same-owner child whose source was tombstoned by another worker (or
         # prior bounded batch) is pending even when its own retention is longer.
         and_(
-            AssetRow.status == "active",
+            AssetRow.status.in_({"active", "quarantined"}),
             AssetRow.source_asset_id.in_(
                 select(deleted_source.asset_id).where(
                     deleted_source.status == "deleted",
