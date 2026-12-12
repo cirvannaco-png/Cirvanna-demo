@@ -62,6 +62,11 @@ class PublicationRevocationIn(StrictInput):
     reason_code: Literal["consent_revoked", "user_request", "policy_changed", "rights_request", "admin_action"]
 
 
+class AssetReferenceResolveIn(StrictInput):
+    asset_reference: str = Field(min_length=36, max_length=36)
+    purpose: Literal["image_rights_request"]
+
+
 class AssetRow(Base):
     __tablename__ = "asset_objects"
     __table_args__ = (
@@ -571,6 +576,32 @@ def startup() -> None:
 @app.get("/health")
 def health():
     return {"status": "alive", "service": SERVICE}
+
+
+@app.post("/internal/v1/assets/resolve", dependencies=[Depends(require_internal_token)])
+def resolve_asset_reference(
+    payload: AssetReferenceResolveIn,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """Resolve an opaque asset reference for the authenticated image-rights workflow.
+
+    Return no owner, purpose, parent, object key, or content metadata. Expired and
+    tombstoned assets are deliberately indistinguishable from unknown references.
+    """
+    reference = payload.asset_reference.strip().lower()
+    if not re.fullmatch(ASSET_ID_PATTERN, reference):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    now = datetime.now(timezone.utc)
+    row = db.scalar(
+        select(AssetRow.asset_id).where(
+            AssetRow.asset_id == reference,
+            AssetRow.status == "active",
+            or_(AssetRow.retention_until.is_(None), AssetRow.retention_until > now),
+        )
+    )
+    if row is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    return {"asset_id": row, "found": True, "active": True}
 
 
 @app.get("/ready")
