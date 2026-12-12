@@ -2,16 +2,26 @@
 -- A deployment-specific LOGIN principal must be created separately after security approval.
 BEGIN;
 
-DO $$
+DO $
 BEGIN
     CREATE ROLE asset_service_service NOLOGIN;
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END
-$$;
+$;
+
+DO $
+BEGIN
+    CREATE ROLE asset_service_app NOLOGIN;
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END
+$;
 
 -- Normalize a pre-existing role to a non-login, non-privileged group role.
 ALTER ROLE asset_service_service NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+ALTER ROLE asset_service_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOREPLICATION NOBYPASSRLS;
+GRANT asset_service_service TO asset_service_app WITH ADMIN FALSE, INHERIT TRUE, SET TRUE;
 
 GRANT USAGE ON SCHEMA public TO asset_service_service;
 -- Supabase's service_role bypasses RLS. It must not retain a direct path to private
