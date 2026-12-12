@@ -595,6 +595,7 @@ def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
     by_id = {root.asset_id: root}
     frontier = {root.asset_id}
     while frontier:
+        remaining = 1001 - len(by_id)
         children = list(db.scalars(
             select(AssetRow)
             .where(
@@ -602,6 +603,7 @@ def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
                 AssetRow.source_asset_id.in_(frontier),
             )
             .order_by(AssetRow.asset_id)
+            .limit(remaining)
             .with_for_update()
         ).all())
         frontier = set()
@@ -609,6 +611,8 @@ def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
             if child.asset_id not in by_id:
                 by_id[child.asset_id] = child
                 frontier.add(child.asset_id)
+        if len(by_id) > 1000:
+            raise HTTPException(409, detail={"code": "ASSET_DERIVATIVE_TREE_TOO_LARGE"})
     return [by_id[key] for key in sorted(by_id)]
 
 
@@ -746,7 +750,11 @@ def unquarantine_asset(
         if hold.released_at is None:
             hold.released_at = now
             hold.resolution_code = payload.resolution_code
-    db.flush()
+    try:
+        db.flush()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
 
     active_holds_by_asset: dict[str, int] = {}
     for item in affected:
@@ -1487,7 +1495,7 @@ def purge_expired_assets(
                 .where(
                     AssetRow.source_asset_id.in_(source_ids),
                     AssetRow.owner_user_id == owner_id,
-                    AssetRow.status == "active",
+                    AssetRow.status.in_({"active", "quarantined"}),
                     or_(AssetRow.purge_claimed_until.is_(None), AssetRow.purge_claimed_until <= now),
                 )
                 .order_by(AssetRow.created_at, AssetRow.asset_id)
