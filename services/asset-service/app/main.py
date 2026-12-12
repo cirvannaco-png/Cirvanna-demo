@@ -757,15 +757,19 @@ def unquarantine_asset(
         db.rollback()
         raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
 
-    active_holds_by_asset: dict[str, int] = {}
-    for item in affected:
-        active_count = db.scalar(
-            select(func.count()).select_from(AssetQuarantineHold).where(
-                AssetQuarantineHold.asset_id == item.asset_id,
+    active_holds_by_asset = {
+        asset_id: count
+        for asset_id, count in db.execute(
+            select(AssetQuarantineHold.asset_id, func.count())
+            .where(
+                AssetQuarantineHold.asset_id.in_(asset_ids),
                 AssetQuarantineHold.released_at.is_(None),
             )
-        ) or 0
-        active_holds_by_asset[item.asset_id] = active_count
+            .group_by(AssetQuarantineHold.asset_id)
+        ).all()
+    }
+    for item in affected:
+        active_count = active_holds_by_asset.get(item.asset_id, 0)
         if active_count > 0:
             item.status = "quarantined"
         elif (
