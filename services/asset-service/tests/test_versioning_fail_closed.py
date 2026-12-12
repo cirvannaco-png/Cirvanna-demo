@@ -63,8 +63,8 @@ class _S3:
         )
 
 
-def _supabase_bucket(*, public=False, versioning="DISABLED"):
-    return _DB({"public": public, "versioning_status": versioning})
+def _supabase_bucket(*, public=False, versioning="DISABLED", rls=True):
+    return _DB({"public": public, "versioning_status": versioning, "relrowsecurity": rls})
 
 
 def test_supabase_disabled_versioning_is_required_before_storage_mutation(monkeypatch):
@@ -132,3 +132,16 @@ def test_delete_does_not_accept_ambiguous_404_as_proof_of_absence(monkeypatch):
     ))
     with pytest.raises(ClientError):
         main._delete_object_and_verify(client, "cirvanna-private-assets", "private/a.png", _supabase_bucket())
+
+
+
+def test_supabase_bucket_metadata_rls_must_remain_enabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    with pytest.raises(HTTPException) as error:
+        main._ensure_bucket_versioning_disabled(
+            _supabase_bucket(rls=False),
+            _S3(),
+            "cirvanna-private-assets",
+        )
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_BUCKET_VERSIONING_UNSAFE"
