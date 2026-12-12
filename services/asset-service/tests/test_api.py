@@ -23,7 +23,10 @@ class FakeObjectStore:
         self.private_controls_valid = True
         self.versioning_status = None
         self.fail_delete = False
+        self.ignore_delete = False
+        self.fail_head = False
         self.delete_calls = 0
+        self.head_calls = 0
 
     def put_object(self, *, Bucket, Key, Body, ContentType, CacheControl, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
@@ -39,8 +42,21 @@ class FakeObjectStore:
         if self.fail_delete:
             from botocore.exceptions import ClientError
             raise ClientError({"Error": {"Code": "AccessDenied", "Message": "denied"}}, "DeleteObject")
-        self.objects.pop((Bucket, Key), None)
-        self.cache_control.pop((Bucket, Key), None)
+        if not self.ignore_delete:
+            self.objects.pop((Bucket, Key), None)
+            self.cache_control.pop((Bucket, Key), None)
+
+    def head_object(self, *, Bucket, Key):
+        self.head_calls += 1
+        from botocore.exceptions import ClientError
+        if self.fail_head:
+            raise ClientError({"Error": {"Code": "AccessDenied", "Message": "head denied"}}, "HeadObject")
+        if (Bucket, Key) in self.objects:
+            return {"ContentLength": len(self.objects[(Bucket, Key)])}
+        raise ClientError(
+            {"Error": {"Code": "404", "Message": "Not Found"}, "ResponseMetadata": {"HTTPStatusCode": 404}},
+            "HeadObject",
+        )
 
     def head_bucket(self, *, Bucket):
         return {}
@@ -1534,3 +1550,53 @@ def test_supabase_s3_client_uses_path_style_addressing(monkeypatch):
     assert bucket == "cirvanna-private-assets"
     assert captured["service"] == "s3"
     assert captured["config"].s3["addressing_style"] == "path"
+
+
+
+def test_single_asset_delete_requires_verified_origin_absence_before_completion(client):
+    response, store = client
+    asset_id = upload(response).json()["asset_id"]
+    store.ignore_delete = True
+
+    failed = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-check-001"},
+    )
+    assert failed.status_code == 503
+    assert failed.json()["detail"]["code"] == "ASSET_OBJECT_DELETE_PENDING"
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        row = db.get(main.AssetRow, asset_id)
+        assert row.status == "deleted"
+        assert row.purge_completed_at is None
+
+    store.ignore_delete = False
+    retried = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-check-001"},
+    )
+    assert retried.status_code == 204
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        assert db.get(main.AssetRow, asset_id).purge_completed_at is not None
+
+
+def test_storage_head_permission_failure_never_marks_purge_complete(client):
+    response, store = client
+    asset_id = upload(response).json()["asset_id"]
+    store.fail_head = True
+
+    failed = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-denied-001"},
+    )
+    assert failed.status_code == 503
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        row = db.get(main.AssetRow, asset_id)
+        assert row.status == "deleted"
+        assert row.purge_completed_at is None
+
+    store.fail_head = False
+    retried = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-denied-001"},
+    )
+    assert retried.status_code == 204
