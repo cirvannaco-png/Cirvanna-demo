@@ -75,3 +75,40 @@ Click It and Look It remain separate. No face identification/search was added. N
 ## Next implementation target
 
 Complete REL-14's real external propagation slice: qualify the already-used zero-cost-capable storage/CDN path and implement verifiable origin, derivative, CDN/cache and shared-link invalidation with retry/idempotency evidence. Do not mark the gate accepted until real provider E2E evidence and independent review exist.
+
+
+## Additional origin-deletion verification and Supabase plan qualification
+
+The Asset Service now uses `_delete_object_and_verify` for owner deletion, bulk deletion, parent/derivative deletion, scheduled expiry purge and upload-compensation cleanup:
+
+1. Call the provider's S3-compatible `DeleteObject`.
+2. Call `HeadObject` against the same bucket/key.
+3. Mark `purge_completed_at` only when HEAD returns an explicit missing-object status (`404`, `NoSuchKey`, or `NotFound` with HTTP 404).
+4. If the object remains or HEAD permission is denied/ambiguous, keep purge pending for retry.
+
+New tests prove that a provider's successful DeleteObject acknowledgement is insufficient if HEAD still finds the object, and that HEAD permission failure cannot mark purge complete. On candidate `36235615efdce5aff6452bd9561346b9210a5677`, both Asset Service and dedicated quarantine workflows passed **83 tests, 3 warnings** each.
+
+The connected Supabase organization was checked directly: organization `jxqdiqnuqougxgfpmzee` is on `tier_free`; project `cirvanna-staging` is ACTIVE_HEALTHY in `eu-central-1`. Supabase documentation states Smart CDN and manual CDN purge are Pro-and-above features; manual purge also requires a secret key. No upgrade or paid purge operation was attempted. See:
+
+- [Supabase Smart CDN](https://supabase.com/docs/guides/storage/cdn/smart-cdn)
+- [Supabase CDN cache purge](https://supabase.com/docs/guides/storage/cdn/purge-cdn-cache)
+- [Supabase object deletion](https://supabase.com/docs/guides/storage/management/delete-objects)
+- [Supabase private bucket caching troubleshooting](https://supabase.com/kb/troubleshooting/storage-private-bucket-files-still-accessible-after-remove-access-or-logout)
+
+The current Asset Service uses the Supabase S3-compatible endpoint for object upload/read/delete/HEAD, not public or presigned Storage URLs. The active delivery inventory records private authenticated `no-store` delivery, and the publication route-guard tests reject direct public/presigned URL publication. The S3-compatible path is the documented cache-avoiding route. However, `legacy_public_object_urls.all_origins_enumerated` remains false and there is no deployed Asset Service or real staging object; therefore this is not proof that every historical/third-party cache or merchant/shared-link surface is absent. The release response continues to report `external_propagation_complete=false`.
+
+No staging object was created/deleted, no staging migration was applied, no service was deployed, and no CDN plan upgrade was made.
+
+## Exact-head hosted CI refresh
+
+Candidate `36235615efdce5aff6452bd9561346b9210a5677`:
+
+- Asset Service: passed, 83 tests (3 warnings), PostgreSQL migrations 0001–0004, isolated dump/restore, Asset Service container build.
+- Quarantine lifecycle: passed, 83 tests (3 warnings), PostgreSQL 17 migration 0006, RLS/role privilege assertions and Asset Service container build.
+- Architecture: passed.
+- Privacy Governance: passed.
+- Virtual Try-On: passed.
+- Appearance: in progress at last poll.
+- Full 17-service container matrix: in progress at the Appearance Intelligence image step at last poll.
+
+No exact-head final success is claimed until the remaining Appearance and container-matrix checks complete.
