@@ -1362,9 +1362,10 @@ class FakeSupabaseObjectStore:
 
 
 class FakeSupabaseBucketDatabase:
-    def __init__(self, is_public, policy_count=0):
+    def __init__(self, is_public, policy_count=0, storage_rls_enabled=True):
         self.is_public = is_public
         self.policy_count = policy_count
+        self.storage_rls_enabled = storage_rls_enabled
         self.statements = []
 
     def get_bind(self):
@@ -1385,6 +1386,8 @@ class FakeSupabaseBucketDatabase:
                 return self.value
         if "pg_policies" in str(statement):
             return Result(self.policy_count)
+        if "pg_class" in str(statement) and "storage.objects" in str(statement):
+            return Result(self.storage_rls_enabled)
         assert params == {"bucket": "cirvanna-private-assets"}
         return Result(self.is_public)
 
@@ -1401,6 +1404,14 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
         FakeSupabaseObjectStore(), "cirvanna-private-assets",
         FakeSupabaseBucketDatabase(is_public),
     ) is expected
+
+
+def test_supabase_bucket_privacy_fails_closed_when_storage_rls_is_disabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False, storage_rls_enabled=False)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is False
 
 
 def test_supabase_bucket_privacy_fails_closed_without_database(monkeypatch):
