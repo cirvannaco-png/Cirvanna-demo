@@ -14,7 +14,8 @@ BEGIN
         WHERE rolname IN (
             'cirvanna_identity_learning_login',
             'cirvanna_twin_registry_login',
-            'cirvanna_bff_auth_login'
+            'cirvanna_bff_auth_login',
+            'cirvanna_asset_service_login'
         )
     ) THEN
         RAISE EXCEPTION
@@ -27,7 +28,8 @@ BEGIN
         SELECT * FROM (VALUES
             ('cirvanna_identity_learning_login', 'identity_learning_app', 'identity_learning_service'),
             ('cirvanna_twin_registry_login', 'twin_registry_app', 'twin_registry_service'),
-            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app', 'cirvanna_bff_auth')
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app', 'cirvanna_bff_auth'),
+            ('cirvanna_asset_service_login', 'asset_service_app', 'asset_service_service')
         ) AS v(login_role, app_role, service_role)
     LOOP
         SELECT * INTO app_role FROM pg_roles WHERE rolname = expected.app_role;
@@ -97,7 +99,8 @@ BEGIN
         SELECT * FROM (VALUES
             ('cirvanna_identity_learning_login', 'identity_learning_app'),
             ('cirvanna_twin_registry_login', 'twin_registry_app'),
-            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app'),
+            ('cirvanna_asset_service_login', 'asset_service_app')
         ) AS v(login_role, app_role)
     LOOP
         EXECUTE format(
@@ -113,6 +116,7 @@ $provision$;
 \password cirvanna_identity_learning_login
 \password cirvanna_twin_registry_login
 \password cirvanna_bff_auth_login
+\password cirvanna_asset_service_login
 
 -- Only after all three interactive password prompts succeed, enable LOGIN atomically.
 -- If the operator is interrupted above, every created principal remains NOLOGIN.
@@ -120,6 +124,7 @@ BEGIN;
 ALTER ROLE cirvanna_identity_learning_login LOGIN;
 ALTER ROLE cirvanna_twin_registry_login LOGIN;
 ALTER ROLE cirvanna_bff_auth_login LOGIN;
+ALTER ROLE cirvanna_asset_service_login LOGIN;
 COMMIT;
 
 -- Fail closed if the resulting principals do not match the intended least-privilege
@@ -134,7 +139,8 @@ BEGIN
         SELECT * FROM (VALUES
             ('cirvanna_identity_learning_login', 'identity_learning_app'),
             ('cirvanna_twin_registry_login', 'twin_registry_app'),
-            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+            ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app'),
+            ('cirvanna_asset_service_login', 'asset_service_app')
         ) AS v(login_role, app_role)
     LOOP
         SELECT * INTO login_role FROM pg_roles WHERE rolname = expected.login_role;
@@ -185,7 +191,8 @@ SELECT r.rolname, r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
 FROM (VALUES
     ('cirvanna_identity_learning_login', 'identity_learning_app'),
     ('cirvanna_twin_registry_login', 'twin_registry_app'),
-    ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+    ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app'),
+            ('cirvanna_asset_service_login', 'asset_service_app')
 ) AS expected(login_role, group_role)
 JOIN pg_roles r ON r.rolname = expected.login_role
 JOIN pg_roles g ON g.rolname = expected.group_role
