@@ -1200,7 +1200,7 @@ def delete_parent_assets(
     rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
-        AssetRow.status.in_({"active", "deleted"}),
+        AssetRow.status.in_({"active", "quarantined", "deleted"}),
     )).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
@@ -1255,7 +1255,7 @@ def _pending_asset_purge_query(now: datetime):
     pending = or_(
         and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
         and_(
-            AssetRow.status == "active",
+            AssetRow.status.in_({"active", "quarantined"}),
             AssetRow.retention_until.is_not(None),
             AssetRow.retention_until <= now,
         ),
