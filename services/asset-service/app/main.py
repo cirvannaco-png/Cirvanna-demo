@@ -588,6 +588,133 @@ def health():
     return {"status": "alive", "service": SERVICE}
 
 
+@app.post("/internal/v1/assets/{asset_id}/quarantine", dependencies=[Depends(require_internal_token)])
+def quarantine_asset(
+    asset_id: str,
+    payload: AssetQuarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Persist an urgent rights hold and block origin reads/publication for its derivative tree."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if root.status == "deleted" or root.purge_completed_at is not None:
+        raise HTTPException(409, detail={"code": "ASSET_ALREADY_DELETED"})
+
+    now = datetime.now(timezone.utc)
+    affected = _lock_asset_descendants(db, root)
+    quarantined_count = 0
+    for item in affected:
+        if item.status == "deleted" or item.purge_completed_at is not None:
+            continue
+        hold = db.get(AssetQuarantineHold, (item.asset_id, payload.request_id))
+        if hold is not None and hold.reason_code != payload.reason_code:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_CONFLICT"})
+        if hold is None:
+            db.add(AssetQuarantineHold(
+                asset_id=item.asset_id,
+                request_id=payload.request_id,
+                reason_code=payload.reason_code,
+                created_at=now,
+            ))
+        item.status = "quarantined"
+        # A rights hold must never silently restore publication after release.
+        # Previously public assets return only to pending review and need fresh approval.
+        if item.publication_state in {"approved", "published"}:
+            item.publication_state = "pending_review"
+        quarantined_count += 1
+
+    if root.status != "quarantined":
+        raise HTTPException(409, detail={"code": "ASSET_QUARANTINE_NOT_APPLIED"})
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_QUARANTINE_COMMIT_FAILED"}) from exc
+    return {
+        "quarantined": True,
+        "unpublished": True,
+        "quarantined_asset_count": quarantined_count,
+        "origin_only": True,
+        "external_propagation_complete": False,
+    }
+
+
+@app.post("/internal/v1/assets/{asset_id}/unquarantine", dependencies=[Depends(require_internal_token)])
+def unquarantine_asset(
+    asset_id: str,
+    payload: AssetUnquarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Release one request's hold; never undo deletion, expiry, or consent revocation."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    affected = _lock_asset_descendants(db, root)
+    asset_ids = [item.asset_id for item in affected]
+    holds = list(db.scalars(
+        select(AssetQuarantineHold)
+        .where(
+            AssetQuarantineHold.request_id == payload.request_id,
+            AssetQuarantineHold.asset_id.in_(asset_ids),
+        )
+        .order_by(AssetQuarantineHold.asset_id)
+        .with_for_update()
+    ).all())
+    root_hold = next((hold for hold in holds if hold.asset_id == root.asset_id), None)
+    if root_hold is None:
+        raise HTTPException(404, detail={"code": "QUARANTINE_HOLD_NOT_FOUND"})
+
+    now = datetime.now(timezone.utc)
+    for hold in holds:
+        if hold.released_at is None:
+            hold.released_at = now
+            hold.resolution_code = payload.resolution_code
+
+    active_holds_by_asset: dict[str, int] = {}
+    for item in affected:
+        active_count = db.scalar(
+            select(func.count()).select_from(AssetQuarantineHold).where(
+                AssetQuarantineHold.asset_id == item.asset_id,
+                AssetQuarantineHold.released_at.is_(None),
+            )
+        ) or 0
+        active_holds_by_asset[item.asset_id] = active_count
+        if active_count > 0:
+            item.status = "quarantined"
+        elif (
+            item.status == "quarantined"
+            and item.publication_state != "revoked"
+            and item.deleted_at is None
+            and item.purge_completed_at is None
+            and (item.retention_until is None or item.retention_until > now)
+        ):
+            item.status = "active"
+
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
+
+    root_holds = active_holds_by_asset.get(root.asset_id, 0)
+    return {
+        "unquarantined": True,
+        "still_quarantined": root.status == "quarantined",
+        "active_quarantine_holds": root_holds,
+        "asset_available": root.status == "active",
+        "publication_state": root.publication_state,
+    }
+
+
 @app.get("/ready")
 def ready(db: Annotated[Session, Depends(get_db)]):
     try:
