@@ -238,7 +238,7 @@ def _delete_object_and_verify(client, bucket: str, key: str) -> None:
     except ClientError as exc:
         error_code = str(exc.response.get("Error", {}).get("Code", ""))
         status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
-        if status_code == 404 or error_code in {"404", "NoSuchKey", "NotFound"}:
+        if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
             return
         raise
     raise ClientError(
