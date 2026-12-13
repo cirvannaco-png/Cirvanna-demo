@@ -132,14 +132,14 @@ def main() -> int:
     # Anonymous requests must be rejected before Commerce proxying. No cookie or
     # Authorization header is sent; the checkout probe sends only an empty object.
     status, headers, _ = request(base, "/api/commerce/marketplace/offers")
-    add("anonymous-marketplace-denied", status == 401 and "no-store" in headers.get("Cache-Control", "").lower(),
+    add("anonymous-marketplace-denied", status == 401 and "no-store" in headers.get("cache-control", "").lower(),
         status, "no bearer token accepted; response is private/no-store")
 
     status, headers, _ = request(base, "/api/commerce/cart")
     add("anonymous-cart-denied", status == 401, status, "cart access requires verified shopper identity")
 
     status, headers, _ = request(base, "/api/commerce/checkout", "POST", b"{}")
-    add("anonymous-checkout-denied", status == 401 and "no-store" in headers.get("Cache-Control", "").lower(),
+    add("anonymous-checkout-denied", status == 401 and "no-store" in headers.get("cache-control", "").lower(),
         status, "checkout rejected before purchase authorization or provider interaction")
 
     passed = all(bool(item["passed"]) for item in checks)
