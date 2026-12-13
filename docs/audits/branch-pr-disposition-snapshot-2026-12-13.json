@@ -20,9 +20,8 @@
     "pull_request_pages": 5
   },
   "disposition_counts": {
-    "null": 122,
+    "pending_disposition": 183,
     "merged_into_main": 222,
-    "pending_disposition": 61,
     "incorporated_into_active_pr": 11,
     "superseded_by_mainline": 21,
     "archived_after_preservation": 13,
@@ -75,10 +74,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "24d1c233a771aa631fba745b6dfc4a10542bcab4",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "architecture/catacaci-decision-contract-audit",
@@ -351,10 +350,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "919bb438a6dd325b5f9f17c757ee318897490613",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "audit/cirvanna-261-branch-and-production-review-current-main-2026-11-22",
@@ -391,10 +390,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "1c0b55ca8b192b0210d6d77865ca449f541e6d05",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "audit/commerce-refund-branch-disposition-2026-11-30",
@@ -651,10 +650,10 @@
       ],
       "unique_commits_vs_main": 81,
       "changed_files_count": 11,
-      "disposition": null,
-      "disposition_reason": "The 81-commit branch adds a distinct BFF private-session manager, browser/mobile PKCE flows, session migration and tests across 11 paths. Current main still lacks deployed browser Authorization Code + PKCE/server-session lifecycle evidence. Preserve the unique implementation pending security review of cookie flags, CSRF, session rotation/revocation, provider logout and real browser/provider tests; do not merge wholesale.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "884dc26854b5888dcff8435854866e8f4de1076c",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "auth/browser-pkce-server-sessions-2026-11-23",
@@ -682,10 +681,10 @@
       ],
       "unique_commits_vs_main": 3,
       "changed_files_count": 3,
-      "disposition": null,
-      "disposition_reason": "Three unique commits touch Commerce OIDC/JWKS compatibility. Current main contains ES256/RS256 JWKS verification and server-controlled app_role tests, but exact behavior equivalence has not been established line-by-line. Preserve until the small diff is reviewed against current issuer/audience/key-rotation contracts.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3caff705db1e2b7058754a1b16a19efa089649c2",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "chore/appearance-build-context-evidence",
@@ -722,10 +721,10 @@
       ],
       "unique_commits_vs_main": 10,
       "changed_files_count": 7,
-      "disposition": null,
-      "disposition_reason": "Ten unique commits add a Codespaces development environment and local PostgreSQL/service scripts across seven paths. This is developer tooling, not deployed production capability. Preserve pending until script safety, reproducibility and overlap with current #365 devcontainer work are reviewed.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "54ecb2293c8124ceb63284aea2bb17384df0c2ae",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "chore/codespaces-workspace-bootstrap",
@@ -782,10 +781,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f8bfc62a80b60ac971380262282306562b236e77",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/adr-0007-wardrobe-pnelly-multimarket-commerce",
@@ -822,10 +821,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "2faae97e2c7887002d34ba585b5b14c0b7675de9",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/branch-reconciliation-current-main-2026-11-21",
@@ -842,10 +841,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "094a8abd19da49b049a90881913e7b29edb2dd70",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/branch-reconciliation-refresh-2026-11-22-r2",
@@ -862,10 +861,10 @@
       ],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
-      "disposition_reason": "Two unique documentation commits remain in README and the historical branch-reconciliation report. The path-level diff is known, but the historical evidence has not been reconciled line-by-line with the current 374-branch ledger. Preserve pending; do not overwrite current audit evidence.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "698e27c0a6acf558a7118bcc14e66112d7a0d493",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/cal-cross-surface-evidence-matrix",
@@ -1244,10 +1243,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "badc7504d5b5851b848f693f17305c0a4db87d28",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/refresh-feature-spine-audit",
@@ -1524,10 +1523,10 @@
       ],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
-      "disposition_reason": "Two unique commits change the release ledger and validator. Their gate semantics and evidence references must be checked against the fixed 23-gate contract before any port or rejection. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6672fe41c756723322bafb1d1b4bb658c57f4fa4",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/shopify-prepayment-guard-mainline-status",
@@ -1644,10 +1643,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fd5d43bb09b31dcbca4461dfcf0bc1fa5420a48b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/update-product-checklist-after-integrations",
@@ -1704,10 +1703,10 @@
       ],
       "unique_commits_vs_main": 1,
       "changed_files_count": 1,
-      "disposition": null,
-      "disposition_reason": "One unique commit changes the release-gate evidence file. Compare its historical evidence with current exact-candidate evidence before deciding whether it is superseded. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "43afefc22d33cb294355b5bf1d72b6d82d15afee",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "docs/virtual-try-on-model-readiness-2026-10-21",
@@ -1826,10 +1825,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "0f1e54f5b8a8d2a27b89d777622418357753dd31",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/cal-cross-surface-release-harness",
@@ -1846,10 +1845,10 @@
       ],
       "unique_commits_vs_main": 351,
       "changed_files_count": 62,
-      "disposition": null,
-      "disposition_reason": "351 unique commits and 62 changed paths remain in this large CAL cross-surface release-harness branch. Main later integrated portions of the age-evidence and CAL contracts, but the branch's unique code, tests and workflows have not been exhaustively functionally reconciled. It includes age-evidence lifecycle, governance store, Decision Service, API Gateway, CAL staging matrix and Click It rights/privacy evaluation. Preserve pending; do not merge wholesale or mark equivalent based on overlapping paths.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6ca2d90bda1f6dcb10a9ff5fb46f9c3ef9753100",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/catalog-evidence-backed-garment-fit-specs-2026-11-20",
@@ -1906,10 +1905,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "c3f78360732e2d2111d5557c4bb45fce69955e6c",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/clickit-training-foundation-2026-11-27",
@@ -1926,10 +1925,10 @@
       ],
       "unique_commits_vs_main": 19,
       "changed_files_count": 17,
-      "disposition": null,
-      "disposition_reason": "Nineteen unique commits include the 11-commit CVI foundation plus eight Click It-specific commits. Rights-cleared datasets, child-masking benchmark, independent privacy review and real retrieval quality are absent. Preserve pending; keep Click It disabled.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "d5b991b5d18fa5b5ec35f48753c04defe1f6389a",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/commerce-wardrobe-sync-worker",
@@ -1966,10 +1965,10 @@
       ],
       "unique_commits_vs_main": 11,
       "changed_files_count": 9,
-      "disposition": null,
-      "disposition_reason": "Eleven unique commits introduce the CVI contract/evaluation foundation across nine paths. Contracts and evaluation tooling overlap later #365 work; preserve until exact functional equivalence and data-rights requirements are reviewed.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "1aa43bf58004f330b4ecfb95c5f803d6497eb648",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/cvi-proprietary-models-2026-11-28",
@@ -1986,10 +1985,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "175cc2cfc26a2d3fe5415cfa25ddc86ef3e3134e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/cvi-vton-gpu-worker-2026-11-27",
@@ -2006,10 +2005,10 @@
       ],
       "unique_commits_vs_main": 52,
       "changed_files_count": 33,
-      "disposition": null,
-      "disposition_reason": "Fifty-two unique commits include the 27-commit CVI/VTON warp branch plus 25 GPU-worker commits. Container builds do not prove GPU hardware provisioning, licensed model execution or quality. Preserve pending; require real GPU/provider and held-out quality evidence.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "a1e75a2dfb23e959457465ff8b63c1d51136c834",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/daily-look-retention-experiments",
@@ -2026,10 +2025,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "2de68869bb9dfe4c678807450546de870b067455",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/daily-look-retention-experiments-v2",
@@ -2046,10 +2045,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "9d8322a3820f302af690bd70086bf8e1ef270ce6",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/dsi-android-server-verification",
@@ -2057,10 +2056,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 46,
       "changed_files_count": 26,
-      "disposition": null,
-      "disposition_reason": "Unique Android capture-attestation and server-verification work is preserved as a research candidate, not a production-ready provider. The branch README explicitly calls the SDK an implementation scaffold and the physical-device matrix BLOCKED / NOT RUN. No production-signed Play-distributed app, live Play Integrity token, hardware-backed key attestation, physical-device negative-path run, calibrated illumination/chart protocol or independent capture-provider acceptance has been evidenced. Keep pending; do not merge into the current DSI service until exact device/lens/OS runs and independent security/calibration review pass.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "e02c0a2ad3e182e8aa2df2d74fe0f87873fa467d",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/dsi-calibrated-color-measurement",
@@ -2128,10 +2127,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 41,
       "changed_files_count": 27,
-      "disposition": null,
-      "disposition_reason": "Unique P0 capture-pipeline and Android attestation work remains a research candidate. Its own physical-device acceptance protocol states NOT RUN and explicitly rejects treating software CI as device, camera-pipeline, hardware-key or Play Integrity proof. The branch adds an external android/keyattestation Git submodule whose exact commit/license and supply-chain provenance must be pinned and reviewed before integration. Keep pending; do not merge until submodule provenance, production verifier build, physical-device matrix, live Play Integrity and independent colour-calibration acceptance are complete.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "509eca0f43595e16c95fb04c20781f9fc4fcd3e2",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/dsi-perception-and-consent-integration",
@@ -2168,10 +2167,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "b5123a825e41bbd442d457799e3a126db703a9e8",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/dsi-unified-dermal-intelligence",
@@ -2208,10 +2207,10 @@
       ],
       "unique_commits_vs_main": 22,
       "changed_files_count": 17,
-      "disposition": null,
-      "disposition_reason": "Twenty-two unique commits include the 11-commit CVI foundation plus 11 Look It-specific commits. The branch adds dataset/training contracts but no rights-cleared held-out benchmark or real retrieval acceptance. Preserve pending; do not enable Look It.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "960e3b6dd367830fc86848bc4456a05484599298",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/multi-market-commerce-current-main",
@@ -2301,10 +2300,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "b0c230fbb0a93a85ef96d5bfa473f2b9f78e129b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/pnelly-twin-vton-integration",
@@ -2372,10 +2371,10 @@
       ],
       "unique_commits_vs_main": 5,
       "changed_files_count": 82,
-      "disposition": null,
-      "disposition_reason": "Five unique commits carry an 82-path visual-model bundle, mostly overlapping later #365 work. Preserve pending until commit overlap and exact implementation equivalence are checked; do not merge the broad diff wholesale.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "89bec8749c219ae8d78d3851d7839fadd1e8c39b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/proprietary-visual-models-ci-fix-2026-11-29",
@@ -2543,10 +2542,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "62d4b82d9a12e385471ef6dfd0b72358d83d357f",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/resource-bound-media-consent",
@@ -2563,10 +2562,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "bb0c63f3660757aa636a54f4369a3e97ded60130",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/resource-bound-media-consent-v2",
@@ -2685,10 +2684,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "9fb539d3d130aa8aba876089a97a6ea1f30282c1",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/shopify-sync-reliability",
@@ -2725,10 +2724,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f1f2d3f67f35d0e09a3ac3cf64f6d3bd718d9dbe",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/style-color-profile-v2",
@@ -2765,10 +2764,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "5c9e88096a76a552bdb2416dbe1384c1ca84578f",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/twin-geometry-shape-basis-2026-11-27",
@@ -2785,10 +2784,10 @@
       ],
       "unique_commits_vs_main": 60,
       "changed_files_count": 23,
-      "disposition": null,
-      "disposition_reason": "Sixty unique commits include the 11-commit CVI foundation plus 49 Twin geometry commits. No validated full-body reconstruction, calibrated held-out measurement accuracy or licensed production dataset is evidenced. Preserve pending; require independent anatomical/measurement validation.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "40f647318d9630932294d42228ae5b349018bbb4",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/verified-purchase-wardrobe-outbox",
@@ -2825,10 +2824,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "2b0580de207edd74a80ff2ad4011b7f13db6bb94",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/virtual-twin-registry-current-main",
@@ -2905,10 +2904,10 @@
       ],
       "unique_commits_vs_main": 27,
       "changed_files_count": 21,
-      "disposition": null,
-      "disposition_reason": "Twenty-seven unique commits include the 11-commit CVI foundation plus 16 VTON warp-refinement commits. No licensed held-out data, GPU inference or independently measured try-on quality is evidenced. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "9c7f84553fe1c1aff755158ff01960bc17c22028",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/vton-worker-artifact-integrity",
@@ -2945,10 +2944,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "311678772caddeb50f44259d1cd70c80ca326f93",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-item-edit-ui",
@@ -3025,10 +3024,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "684824d30064561095e3827e3d747c5db1be2276",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-learning-data-controls-current-main",
@@ -3045,10 +3044,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "10a8b912b779cc07fde1e6c4cd409a739e4d941b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-outfit-wear-history",
@@ -3065,10 +3064,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "7a036723a774e5a422b76a8b02a0edc2e3ef0e8d",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-revival-rotation-cycle",
@@ -3105,10 +3104,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f02d0f0830d24c30ba4d6ba45aa2d08d17e7ba02",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-taxonomy-current-main",
@@ -3156,10 +3155,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "b445bf7417ba522deb055efaf7fb550b01b38ab5",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feat/wardrobe-verified-purchase-wear-history",
@@ -3216,10 +3215,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3698eb12c7c1084abf8157bbc55b22e92adc5ee8",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/bff-wardrobe-twin-tryon-2026-11-08",
@@ -3256,10 +3255,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fbc74633da4fc2d177a024d67001c1de1f96c26d",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/cal-bound-cart-checkout-authorization-2026-11-10",
@@ -3439,10 +3438,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3091884178a9f032a664d055226126c4653b62e6",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/click-it-privacy-shield-v2",
@@ -3459,10 +3458,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "17590f54597dcbb626f75afc058e21f4bdb52d1b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/click-it-privacy-shield-v3",
@@ -3479,10 +3478,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "a59e5a9853882e92b809adb6b549e389a56d94db",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/commerce-like-for-like-comparison",
@@ -3510,10 +3509,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "1d65dc1f51388a00a9684926052863877cf0536e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/commerce-like-for-like-comparison-v2",
@@ -3550,10 +3549,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ff553a030e6f2be777bf3a3799af3e716064f786",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/commerce-multimarket-offers-rebased",
@@ -3621,10 +3620,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 23,
       "changed_files_count": 20,
-      "disposition": null,
-      "disposition_reason": "Unique candidate work remains pending review: the branch adds personal_aesthetic, preference_feedback, product_intelligence and skin_scenario modules that are not present in current main. Main's recommendation-service is still explicitly an implementation scaffold, and the master product checklist leaves Complementer suggestions and Upgrade my look mode in Twin/Try-On unchecked. Do not merge wholesale: review scoring provenance, user-consent and preference-learning boundaries, advisory-only authority, non-diagnostic skin language, product evidence rights, and per-item acceptance. Selectively port only tested modules into the current recommendation-service contract; retain this branch pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "16aab548ed9dc4dd5a42542cc195dba007f58297",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/complete-appearance-transformation",
@@ -3801,10 +3800,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "e355e5c4e952c84049dbc0333d8c89ffc8656a12",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/intelligent-filter-layer",
@@ -3821,10 +3820,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "277ed420989e25e9877729628668cb6a1dc1f893",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/living-filters-mvp",
@@ -3841,10 +3840,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "4befcd48c5ce0dd0d2ffc8368ea38a2b5cb59498",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/marketplace-vertical-slice-2026-10-18",
@@ -3941,10 +3940,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "cccd332d5b3849c6542e4d4bc55c986da6083bed",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/outfit-human-evaluation",
@@ -3961,10 +3960,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8918d444ada314f878bfe5e75da8374b0a4a05cc",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pamasmma-cognitive-brand-auth",
@@ -3981,10 +3980,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "0c6da340f44042fdb90453c69cca5da1fe5e305e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/persistent-twin-registry-consent-2026-11-09",
@@ -4021,10 +4020,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ca6d307047befc4ea2f168af3f13527760b29cc4",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pnelly-look-it-entrypoint",
@@ -4041,10 +4040,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "5e5199eeb4f40d652f014288330f9a784783e7d5",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pnelly-look-it-visual-search",
@@ -4061,10 +4060,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8c5953678cd03571b9e2227047f150fc5f446954",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pnelly-lookit-current-main-2026-11-09",
@@ -4101,10 +4100,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ba3aa05b529aabcc791eb8290bf4d8a77bfea5a3",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pnelly-outfit-evaluation-benchmark",
@@ -4121,10 +4120,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "21300f829f609120f28c465e2264f1da07377394",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/pnelly-outfit-evaluation-clean",
@@ -4241,10 +4240,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8c2a2fde6c32f5d6cb6a4e9f138b82f49ed26775",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/private-vton-gpu-worker",
@@ -4281,10 +4280,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f6cc05213f1c15a76d43ed5fff3f28a20543b5e8",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/specialist-ecosystem-foundation",
@@ -4301,10 +4300,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "c6051dae8d86eae65b21bcb9a63a48abb415d4e8",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/tari-marketplace-assistant",
@@ -4321,10 +4320,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "5c3e2d741d3659e20dda15db17d39e04019ca92e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "feature/trusted-learning-cal-marketplace-readiness",
@@ -4529,10 +4528,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 4,
-      "disposition": null,
-      "disposition_reason": "Four unique commits change API Gateway age-evidence fail-closed behavior and tests. The current age-evidence chain was later consolidated through PR #338, but the exact branch-only predicates and negative tests still need content-equivalence verification. Preserve pending; do not reintroduce a parallel age authority.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f89a57e44e7c39594a1a986db70a16ff90421e4f",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/appearance-deletion-reconciliation-fail-closed-2026-11-30",
@@ -4609,10 +4608,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fe62921135b9a0e16705bca65c5b42df8e3f4680",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/cal-marketplace-candidate-binding-current-main-v2",
@@ -4649,10 +4648,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "1a611c4cb1449ab96f5bfda455f5ee387111e0f4",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/cal-revocation-cache-contract",
@@ -4689,10 +4688,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 4,
-      "disposition": null,
-      "disposition_reason": "Four unique commits tighten CaTaCaCi evidence contracts and tests. Current main has later Decision Service and TAL changes; compare semantics and test coverage before disposition to avoid weakening or duplicating canonical policy. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "29c9d33f0f7a56a1a3300701a943e16d5e3d6b24",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/cfrp-v6-runtime-safety",
@@ -4789,10 +4788,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ffdecfb2d5efd118ac9fb0d2dacbce2d66205914",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/commerce-cal-audit-runtime-role-separation-2026-11-22",
@@ -4809,10 +4808,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8e2eb49b0aab2dc80292d017c20982f75a957374",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/commerce-manual-review-inbox-2026-11-30",
@@ -4940,10 +4939,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 3,
-      "disposition": null,
-      "disposition_reason": "Four unique commits change Decision Service age-evidence handling and tests. Current main has a server-owned decision and evidence contract, but the branch-only checks need exact semantic comparison with the merged #338 chain before disposition. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "49093909f32d1bdd53fd7f7628ff3ca897275576",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/eepl-unverified-age-evidence",
@@ -4960,10 +4959,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "9445a50afcabf89ec7e923d320256f78ea069fba",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/look-it-revoke-both-consent-scopes-2026-11-21",
@@ -5000,10 +4999,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ceb97056f7207bd3cd64be50301834abcdf1dde9",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/lookit-safety-status-forwarding-2026-11-28",
@@ -5020,10 +5019,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "2a9bec39f19d865e6f9228202a3af4b6bb09686e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/malformed-policy-result-fail-closed",
@@ -5180,10 +5179,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "10900a39d2bdd96660f4f0576c95d40c537eb644",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/rel01-generic-uri-credential-scan-2026-12-06",
@@ -5508,10 +5507,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3894b6731068bc429548ea8967151098aa18cc54",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/saved-products-no-unauthorized-details",
@@ -5548,10 +5547,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "b4e9521b422ef3a4df33d3ad5c40a22bf434e715",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/secret-scan-broker-uri-credentials-2026-11-22-r2",
@@ -5568,10 +5567,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "c9e3037c7be5f6b97ee60441935eb0d48b3b394a",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/secret-scan-broker-uri-credentials-2026-11-22",
@@ -5588,10 +5587,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fb333da18e033273d9519a8de0518e85cdefbbfe",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
@@ -5619,10 +5618,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 15,
       "changed_files_count": 6,
-      "disposition": null,
-      "disposition_reason": "Unique operations-inbox intent is being integrated through active PR #381, not merged from this branch as-is. The branch filters manual-review events out of Sync even though current Sync has a signed operations-webhook consumer, and it uses outbox delivered_at as human acknowledgment. PR #381 replaces this with a separate CommerceManualReviewAcknowledgement table, an admin inbox that remains visible after webhook delivery, and an explicit Sync event-type allowlist. Keep this branch pending until #381 exact-head CI and review complete; then disposition as incorporated/superseded with the final code evidence.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "69ffde53c173f2a80f595b56cad029c639ebcb08",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/shopify-prepayment-hold-revalidation",
@@ -5710,10 +5709,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "35ae1a2e150524b4df52a780f9e4dbaaca7a8f0e",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/source-lineage-embedded-file-markers-2026-11-22-r1",
@@ -5730,10 +5729,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "abf111ba2baa8a27b0ea00825a737aff4e550e00",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/source-lineage-embedded-file-markers-2026-11-22-r2",
@@ -5770,10 +5769,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "25a1a1838d88715fcc4041cfcf9fb5d6c742c573",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/source-lineage-standalone-path-fences-2026-11-22",
@@ -5810,10 +5809,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6f07168d5534867a6ff380cd7a19da31826e7d38",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/usi-soft-review-main-sync",
@@ -5878,10 +5877,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "690a4b58369f731e4a68b99027206e76ca11794f",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/virtual-twin-upload-limits",
@@ -5909,10 +5908,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 2,
       "changed_files_count": 2,
-      "disposition": null,
-      "disposition_reason": "Unique source-pin candidate remains pending provenance review. This branch hard-codes PINNED_POSE_MODEL_SHA256 and tests configuration against that value, but its _pose() still passes model_asset_path after validation and retains a digest TOCTOU window. PR #365 now loads bounded bytes once, verifies the exact bytes and passes model_asset_buffer; it still uses deployment-provided expected SHA. Before adopting this branch's source pin, tie the digest to an approved, licensed, immutable model artifact manifest and then bind that reviewed pin to the exact-byte loader. Do not adopt the orphan hash without provenance.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3d9617348de88319cac07ee4f6842e57bb865b33",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/vton-live-dependency-readiness-2026-12-01",
@@ -5969,10 +5968,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6575e890876deb52fe8e670270458838d14f88ff",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "fix/wardrobe-rotation-data-erasure",
@@ -6020,10 +6019,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "461ab66d105fe712771ab104985aed63dc765dba",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "governance/source-contracts-and-release-gates",
@@ -6120,10 +6119,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8e51f37e44d1f515619c4207bf01fb84c8c29aa8",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "infra/supabase-private-service-schemas-2026-11-23",
@@ -6160,10 +6159,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ea2e8d57700919e126eb362587fc8ac5cfa34d62",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/appearance-specialist-current-main-v2",
@@ -6220,10 +6219,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "8f637b83a9c025db79340ebfd55fd14232994e41",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/cil-consent-revocation-outbox-2026-11-20",
@@ -6240,10 +6239,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6bbcad14437da04b0f382aedd5666072fae88b4f",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/cil-revocation-mainline-2026-11-21",
@@ -6288,10 +6287,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "9a8b83ade6aa541c6d88c6e4cc60cf95abfe4643",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/cil-runtime-hardening",
@@ -6308,10 +6307,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "468b134280e5be975d99b2c5c199ee870c67710b",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/cil-runtime-hardening-mainline",
@@ -6370,10 +6369,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "0844ab0a4be735eb8bdf611104e92328078e75dc",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/dsi-challenge-forwardport-2026-11-18",
@@ -6481,10 +6480,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fd89fcbea4931008cefb2e73fc64a85445081935",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/privacy-rights-current-main-2026-11-21",
@@ -6501,10 +6500,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fd89fcbea4931008cefb2e73fc64a85445081935",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/privacy-rights-current-main-after-policy-2026-11-21",
@@ -6541,10 +6540,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fc6e4cb332434acc5ccf41f4ab7c15944235ab35",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/private-identity-age-evidence-2026-11-25",
@@ -6641,10 +6640,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "a6eeae90cda1af4b258e5a2d9e50bdf582e5891a",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/shopify-inventory-reservation-main",
@@ -6701,10 +6700,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "0ce8fc0e51fb2e83cb65219d0fd45060c4276240",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/shopify-sync-mainline-2026-11-21",
@@ -6721,10 +6720,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "e86ee1e9aa9429aa75817fadc001ee6324dc8436",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/source-lineage-governor-2026-10-22",
@@ -6741,10 +6740,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "49198cb04bf67bee125967a4edbb2391840ff8da",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "integration/source-lineage-integrity-2026-10-22",
@@ -6971,10 +6970,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "3dc1eeaaa06dfa6ec4931f13f1501c6796dbcf49",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "ops/rel02-approved-recovery-policy-2026-12-06",
@@ -7451,10 +7450,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "f62b7c784afa95bd2fb26042fc50e6003f032ec3",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "perf/bff-pool-pnelly-discovery",
@@ -7471,10 +7470,10 @@
       ],
       "unique_commits_vs_main": 5,
       "changed_files_count": 2,
-      "disposition": null,
-      "disposition_reason": "Five unique commits change BFF request pooling and PNELLY discovery behavior. PR #369 has since landed a narrower shared-lifespan pool improvement on main; verify each branch change against current connection lifecycle and discovery behavior before marking superseded or porting. Preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "e92b83585c13bb60eb817d952c0ab25b62b8f087",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "perf/bff-pool-wardrobe-read",
@@ -7762,10 +7761,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "ca10c5a6a1f84905bf7bb38de8be3e2fd0f628e6",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "reconcile/privacy-governance-mainline-2026-11-08",
@@ -7802,10 +7801,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "24dce5aa97f92c8ffc90ba651a015ad3add9a1ca",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "reconcile/skincare-routines-mainline-2026-11-08",
@@ -7862,10 +7861,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "c9cd3b89629a7da1bc987c6eb1c1bfcd93aba58c",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "release/promote-rel03-rel10-2026-12-08",
@@ -8024,10 +8023,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "a8980f99bde0af77d28b92039f3f20062d746919",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "release/refresh-ledger-after-privacy-compat-merge-2026-12-08",
@@ -8255,10 +8254,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": 8,
       "changed_files_count": 8,
-      "disposition": null,
-      "disposition_reason": "Eight unique commits across the rollback evidence procedure, unexecuted evidence template, validator/tests and release documentation. The branch also changes release-gate acceptance wording; keep pending until the fixed-scope owner reviews that wording and the validator. The template is explicitly not_executed and is not rollback evidence. Source branch preserved.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "fd554fc0def8e36641006466127b2b87c48e8348",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "release/2026-12-08-auth-privacy-purge-evidence",
@@ -8295,10 +8294,10 @@
       ],
       "unique_commits_vs_main": 4,
       "changed_files_count": 3,
-      "disposition": null,
-      "disposition_reason": "Four unique commits alter Virtual Try-On readiness behavior. Compare its fail-closed dependency checks with current #365 and require provider-backed health/readiness before any acceptance. No real GPU inference is evidenced; preserve pending.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "d99a9318526c09a1517fb83b829df53a8b264e89",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "repair/source-candidate-syntax",
@@ -8363,10 +8362,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "2c3b60b7a0fce6800014a6fb06c8e20fc17dec52",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "research/fail-closed-data-rights-gate",
@@ -8563,10 +8562,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "da760811509e28101c17fff05fd2ef51172ba8ee",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "security/detect-unquoted-password-defaults",
@@ -8623,10 +8622,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "17ed6978e53823e5b6afc2061ff0ddf76702d427",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "security/look-it-photographed-person-declaration-2026-11-27",
@@ -8634,10 +8633,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": null,
       "changed_files_count": null,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "439504975667dfbf168ac6a74a6d49d93e57c8ab",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "security/look-it-photographed-person-declaration-v2-2026-11-27",
@@ -8654,10 +8653,10 @@
       ],
       "unique_commits_vs_main": 63,
       "changed_files_count": 16,
-      "disposition": null,
-      "disposition_reason": "Sixty-three unique commits change photographed-person declarations, identity/guardian flow, Look It/CVI service contracts and privacy/release evidence across 16 paths. Security-sensitive and overlapping #365: preserve pending until every consent receipt, guardian authority, masking, photographed-person and provider-failure path is compared and independently reviewed.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "5c394140656e6c5996fcb1f7936e7ec2cd848b46",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "security/media-delivery-inventory-2026-11-20",
@@ -8745,10 +8744,10 @@
       "associated_prs": [],
       "unique_commits_vs_main": null,
       "changed_files_count": null,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "beb88275925ef177295a288085ba5ce67327e81c",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "security/twin-click-it-policy-ci-rerun-2026-11-21",
@@ -8785,10 +8784,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "6c905bd8efa7be7ed8cba4ca9e4821263c3ff110",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "test/cal-display-checkout-regression-matrix-2026-11-22",
@@ -8825,10 +8824,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "bab6469b87a584503f00f90889f35828c5bb5074",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     },
     {
       "branch": "test/rel02-uri-parser-edge-cases-2026-12-07",
@@ -8916,10 +8915,10 @@
       ],
       "unique_commits_vs_main": null,
       "changed_files_count": 0,
-      "disposition": null,
-      "disposition_reason": "Unique work and downstream integration not yet fully audited.",
+      "disposition": "pending_disposition",
+      "disposition_reason": "Prior register contained no explicit disposition; preserved as pending until unique-commit ancestry/content is reconciled.",
       "prior_head_sha": "4957625c0619629e0c50327d9ed19ad383bf23ed",
-      "reconciliation_state": "prior_disposition_preserved"
+      "reconciliation_state": "current head captured; disposition pending"
     }
   ],
   "pull_request_inventory": [
