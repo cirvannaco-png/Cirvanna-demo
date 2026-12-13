@@ -588,3 +588,94 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_REFRESH_SUBJECT_CHANGED"
     assert state["revoked"] is True
     assert state["committed"] is True
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected_code"),
+    [
+        ("invalid_token", "AUTH_REFRESH_TOKEN_INVALID"),
+        ("malformed_response", "AUTH_REFRESH_RESPONSE_INVALID"),
+        ("invalid_expiry", "AUTH_REFRESH_EXPIRY_INVALID"),
+    ],
+)
+def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, failure, expected_code):
+    state = {"revoked": False, "committed": False}
+
+    class Transaction:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, traceback):
+            if exc_type is None:
+                state["committed"] = True
+            else:
+                state["revoked"] = False
+
+    class Connection:
+        def transaction(self):
+            return Transaction()
+
+        async def fetchrow(self, query, *args):
+            return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
+
+        async def execute(self, query, *args):
+            if "SET revoked_at=now()" in query:
+                state["revoked"] = True
+
+    class Acquire:
+        async def __aenter__(self):
+            return Connection()
+
+        async def __aexit__(self, *args):
+            return None
+
+    class Pool:
+        def acquire(self):
+            return Acquire()
+
+    class RefreshResponse:
+        status_code = 200
+
+        def json(self):
+            if failure == "malformed_response":
+                return {"access_token": "new-access"}
+            if failure == "invalid_expiry":
+                return {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": True}
+            return {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 3600}
+
+    class HttpClient:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, *args, **kwargs):
+            return RefreshResponse()
+
+    monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
+    monkeypatch.setattr(auth_sessions, "_decrypt", lambda value: '{"refresh_token":"old-refresh"}')
+    monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "publishable"))
+    monkeypatch.setattr(auth_sessions, "_session_ttl", lambda: 3600)
+    monkeypatch.setattr(auth_sessions, "_fernet", lambda: object())
+    monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", HttpClient)
+    if failure == "invalid_token":
+        def invalid_token(token):
+            raise HTTPException(401, detail={"code": "AUTH_ACCESS_TOKEN_INVALID"})
+        monkeypatch.setattr(auth_sessions, "_verify_jwt", invalid_token)
+    else:
+        monkeypatch.setattr(
+            auth_sessions, "_verify_jwt",
+            lambda token: {"sub": "expected-subject", "app_role": "customer"},
+        )
+
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(auth_sessions._rotate("opaque-session"))
+
+    assert exc.value.status_code in {401, 502}
+    assert exc.value.detail["code"] == expected_code
+    assert state["revoked"] is True
+    assert state["committed"] is True
