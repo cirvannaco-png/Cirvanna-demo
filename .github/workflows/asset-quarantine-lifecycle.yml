@@ -70,7 +70,7 @@ jobs:
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "CREATE SCHEMA storage; CREATE TABLE storage.buckets (id text PRIMARY KEY, name text NOT NULL, public boolean NOT NULL, versioning_status text NOT NULL); ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY; GRANT USAGE ON SCHEMA storage TO anon, authenticated, service_role; GRANT SELECT ON TABLE storage.buckets TO anon, authenticated, service_role; INSERT INTO storage.buckets (id,name,public,versioning_status) VALUES ('cirvanna-private-assets','cirvanna-private-assets',false,'DISABLED'), ('other-private-assets','other-private-assets',false,'ENABLED');"
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -f migrations/0006_asset_quarantine_holds.sql
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
+          DO $quarantine_assert$
           BEGIN
             IF NOT EXISTS (
               SELECT 1 FROM pg_constraint
@@ -114,11 +114,11 @@ jobs:
             IF (SELECT rolbypassrls FROM pg_roles WHERE rolname='asset_service_app') IS TRUE THEN
               RAISE EXCEPTION 'Asset Service app unexpectedly bypasses RLS';
             END IF;
-          END $;
+          END $quarantine_assert$;
           SQL
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 <<'SQL'
           SET ROLE asset_service_app;
-          DO $
+          DO $quarantine_assert$
           DECLARE visible_count integer;
           BEGIN
             SELECT count(*) INTO visible_count FROM storage.buckets;
@@ -126,23 +126,23 @@ jobs:
               SELECT 1 FROM storage.buckets
               WHERE id='cirvanna-private-assets' AND versioning_status='DISABLED'
             ) THEN RAISE EXCEPTION 'Asset Service app must see only its disabled-versioning private bucket'; END IF;
-          END $;
+          END $quarantine_assert$;
           RESET ROLE;
           SET ROLE anon;
-          DO $
+          DO $quarantine_assert$
           DECLARE visible_count integer;
           BEGIN
             SELECT count(*) INTO visible_count FROM storage.buckets;
             IF visible_count <> 0 THEN RAISE EXCEPTION 'anon must not see bucket metadata'; END IF;
-          END $;
+          END $quarantine_assert$;
           RESET ROLE;
           SET ROLE authenticated;
-          DO $
+          DO $quarantine_assert$
           DECLARE visible_count integer;
           BEGIN
             SELECT count(*) INTO visible_count FROM storage.buckets;
             IF visible_count <> 0 THEN RAISE EXCEPTION 'authenticated must not see bucket metadata'; END IF;
-          END $;
+          END $quarantine_assert$;
           RESET ROLE;
           SQL
       - name: Build Asset Service container
