@@ -231,10 +231,29 @@ def _object_store():
 
 
 def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None:
-    """Fail closed unless the configured bucket has never enabled object versioning."""
+    """Fail closed unless the configured storage bucket is safe and project-bound."""
     provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
     if provider == "supabase":
         try:
+            bind_url = db.get_bind().url
+            db_host = (bind_url.host or "").lower()
+            db_user = (bind_url.username or "").lower()
+            if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
+                db_project_ref = db_host[len("db."):-len(".supabase.co")]
+            elif db_user.startswith("postgres.") and db_user.split(".", 1)[1]:
+                db_project_ref = db_user.split(".", 1)[1]
+            else:
+                raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+
+            from urllib.parse import urlsplit
+            endpoint_host = (urlsplit(client.meta.endpoint_url or "").hostname or "").lower()
+            suffix = ".storage.supabase.co"
+            if not endpoint_host.endswith(suffix):
+                raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+            endpoint_project_ref = endpoint_host[:-len(suffix)]
+            if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
+                raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_MISMATCH"})
+
             row = db.execute(
                 sql_text(
                     "SELECT b.public, b.versioning_status, c.relrowsecurity "
@@ -244,7 +263,9 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
                 ),
                 {"bucket": bucket},
             ).mappings().first()
-        except SQLAlchemyError as exc:
+        except HTTPException:
+            raise
+        except (SQLAlchemyError, AttributeError, TypeError, ValueError) as exc:
             raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
         if (
             row is None
