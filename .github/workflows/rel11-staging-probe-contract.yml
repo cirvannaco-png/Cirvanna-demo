@@ -1,0 +1,34 @@
+name: REL-11 staging probe contract
+
+on:
+  pull_request:
+    paths:
+      - "scripts/release/rel11_staging_smoke.py"
+      - ".github/workflows/rel11-staging-preflight.yml"
+      - ".github/workflows/rel11-staging-probe-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile staging probe
+        run: python -m py_compile scripts/release/rel11_staging_smoke.py
+      - name: Require explicit staging target before any network request
+        shell: bash
+        run: |
+          set +e
+          output="$(python scripts/release/rel11_staging_smoke.py 2>&1)"
+          status=$?
+          set -e
+          printf '%s\n' "$output"
+          test "$status" -eq 2
+          grep -q "REL11_STAGING_BASE_URL must be an HTTPS origin" <<< "$output"
