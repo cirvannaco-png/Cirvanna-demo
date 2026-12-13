@@ -1378,10 +1378,15 @@ class FakeSupabaseObjectStore:
 
 
 class FakeSupabaseBucketDatabase:
-    def __init__(self, is_public, policy_count=0, storage_rls_enabled=True):
+    def __init__(
+        self, is_public, policy_count=0, storage_rls_enabled=True,
+        bucket_rls_enabled=True, versioning_status="DISABLED",
+    ):
         self.is_public = is_public
         self.policy_count = policy_count
         self.storage_rls_enabled = storage_rls_enabled
+        self.bucket_rls_enabled = bucket_rls_enabled
+        self.versioning_status = versioning_status
         self.statements = []
 
     def get_bind(self):
@@ -1418,8 +1423,8 @@ class FakeSupabaseBucketDatabase:
         assert params == {"bucket": "cirvanna-private-assets"}
         return MappingResult({
             "public": self.is_public,
-            "versioning_status": "DISABLED",
-            "relrowsecurity": True,
+            "versioning_status": self.versioning_status,
+            "relrowsecurity": self.bucket_rls_enabled,
         })
 
 
@@ -1435,6 +1440,22 @@ def test_supabase_bucket_privacy_requires_exact_private_catalog_row(
         FakeSupabaseObjectStore(), "cirvanna-private-assets",
         FakeSupabaseBucketDatabase(is_public),
     ) is expected
+
+
+def test_supabase_bucket_privacy_fails_closed_when_bucket_versioning_is_unknown(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False, versioning_status=None)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is False
+
+
+def test_supabase_bucket_privacy_fails_closed_when_bucket_rls_is_disabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    database = FakeSupabaseBucketDatabase(False, bucket_rls_enabled=False)
+    assert main._verify_private_bucket(
+        FakeSupabaseObjectStore(), "cirvanna-private-assets", database
+    ) is False
 
 
 def test_supabase_bucket_privacy_fails_closed_when_storage_rls_is_disabled(monkeypatch):
