@@ -40,7 +40,8 @@ def request(base: str, path: str, method: str = "GET", payload: bytes | None = N
 
 def has_no_store(headers: dict[str, str]) -> bool:
     """Check normalized HTTP response headers for the private cache boundary."""
-    return "no-store" in headers.get("cache-control", "").lower()
+    directives = headers.get("cache-control", "").split(",")
+    return any(item.strip().split("=", 1)[0].casefold() == "no-store" for item in directives)
 
 
 def main() -> int:
@@ -141,7 +142,8 @@ def main() -> int:
         status, "no bearer token accepted; response is private/no-store")
 
     status, headers, _ = request(base, "/api/commerce/cart")
-    add("anonymous-cart-denied", status == 401, status, "cart access requires verified shopper identity")
+    add("anonymous-cart-denied", status == 401 and has_no_store(headers), status,
+        "cart access requires verified shopper identity and a private/no-store response")
 
     status, headers, _ = request(base, "/api/commerce/checkout", "POST", b"{}")
     add("anonymous-checkout-denied", status == 401 and has_no_store(headers),
