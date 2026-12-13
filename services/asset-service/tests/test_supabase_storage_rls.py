@@ -29,9 +29,23 @@ class FakeSupabaseDatabase:
             def scalar_one_or_none(self):
                 return self.value
 
+        class MappingResult:
+            def __init__(self, row):
+                self.row = row
+
+            def mappings(self):
+                return self
+
+            def first(self):
+                return self.row
+
         if "storage.buckets" in sql:
             assert params == {"bucket": "cirvanna-private-assets"}
-            return Result(False)
+            return MappingResult({
+                "public": False,
+                "versioning_status": "DISABLED",
+                "relrowsecurity": True,
+            })
         if "pg_class" in sql and "storage.objects" in sql:
             return Result(self.rls_enabled)
         if "pg_policies" in sql and "storage" in sql:
