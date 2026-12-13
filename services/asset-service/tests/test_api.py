@@ -1400,12 +1400,27 @@ class FakeSupabaseBucketDatabase:
 
             def scalar_one_or_none(self):
                 return self.value
+
+        class MappingResult:
+            def __init__(self, row):
+                self.row = row
+
+            def mappings(self):
+                return self
+
+            def first(self):
+                return self.row
+
         if "pg_policies" in str(statement):
             return Result(self.policy_count)
         if "pg_class" in str(statement) and "storage.objects" in str(statement):
             return Result(self.storage_rls_enabled)
         assert params == {"bucket": "cirvanna-private-assets"}
-        return Result(self.is_public)
+        return MappingResult({
+            "public": self.is_public,
+            "versioning_status": "DISABLED",
+            "relrowsecurity": True,
+        })
 
 
 @pytest.mark.parametrize(
