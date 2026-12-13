@@ -38,6 +38,11 @@ def request(base: str, path: str, method: str = "GET", payload: bytes | None = N
         return 0, {}, str(exc).encode("utf-8", "replace")[:500]
 
 
+def has_no_store(headers: dict[str, str]) -> bool:
+    """Check normalized HTTP response headers for the private cache boundary."""
+    return "no-store" in headers.get("cache-control", "").lower()
+
+
 def main() -> int:
     raw = os.environ.get("REL11_STAGING_BASE_URL", "").strip()
     parsed = urlsplit(raw)
@@ -87,7 +92,7 @@ def main() -> int:
         and providers.get("microsoft_provider_id") == "azure"
     )
     add("auth-provider-contract", provider_ok, status, "email OTP and Google/Apple/Microsoft provider contract")
-    add("auth-provider-cache-boundary", "no-store" in headers.get("cache-control", "").lower(),
+    add("auth-provider-cache-boundary", has_no_store(headers),
         status, "authentication metadata is not cacheable")
 
     status, headers, body = request(base, "/")
@@ -100,7 +105,7 @@ def main() -> int:
         and 'data-auth-provider="microsoft"' in page
         and 'id="commerceToken"' not in page
         and "allowDeveloperTokenInput" not in page
-        and "no-store" in headers.get("cache-control", "").lower()
+        and has_no_store(headers)
         and "default-src 'self'" in headers.get("content-security-policy", "")
         and headers.get("x-content-type-options", "").lower() == "nosniff"
     )
@@ -132,14 +137,14 @@ def main() -> int:
     # Anonymous requests must be rejected before Commerce proxying. No cookie or
     # Authorization header is sent; the checkout probe sends only an empty object.
     status, headers, _ = request(base, "/api/commerce/marketplace/offers")
-    add("anonymous-marketplace-denied", status == 401 and "no-store" in headers.get("cache-control", "").lower(),
+    add("anonymous-marketplace-denied", status == 401 and has_no_store(headers),
         status, "no bearer token accepted; response is private/no-store")
 
     status, headers, _ = request(base, "/api/commerce/cart")
     add("anonymous-cart-denied", status == 401, status, "cart access requires verified shopper identity")
 
     status, headers, _ = request(base, "/api/commerce/checkout", "POST", b"{}")
-    add("anonymous-checkout-denied", status == 401 and "no-store" in headers.get("cache-control", "").lower(),
+    add("anonymous-checkout-denied", status == 401 and has_no_store(headers),
         status, "checkout rejected before purchase authorization or provider interaction")
 
     passed = all(bool(item["passed"]) for item in checks)
