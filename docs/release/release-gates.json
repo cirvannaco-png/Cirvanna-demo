@@ -819,8 +819,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed. REL-14 Supabase private-storage readiness implementation PR #451 merged as 77e01144ff97116ce0f996607400e346e7cb5eed after all 6 exact-head checks passed; post-merge container image build queued. REL-14 remains in_progress; no provider-backed deletion, CDN/cache/derivative propagation, or independent privacy assessment is claimed. 2026-12-13 REL-04 refresh: PR #461 implementation head 9f1526bdafcbfe75d962807487d71e3be1c0dfd8 compares 7 ahead/0 behind current main e15ad0717b1ac6635f0e249753f4025f9d0142f0; exact-head Architecture, Appearance, Marketplace BFF, Privacy Governance and Container image workflows all succeeded (5/5). Supabase staging is ACTIVE_HEALTHY; read-only catalog confirms auth group and app roles remain NOLOGIN. No independent review, OAuth provider/callback verification, runtime LOGIN, deployed BFF, or provider-issued browser E2E exists. REL-04 remains in_progress; no gate passed.",
-    "observed_at": "2026-12-13T10:38:00Z",
+    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed. REL-14 Supabase private-storage readiness implementation PR #451 merged as 77e01144ff97116ce0f996607400e346e7cb5eed after all 6 exact-head checks passed; post-merge container image build queued. REL-14 remains in_progress; no provider-backed deletion, CDN/cache/derivative propagation, or independent privacy assessment is claimed. 2026-12-13 REL-04 refresh: PR #461 implementation head 9f1526bdafcbfe75d962807487d71e3be1c0dfd8 compares 7 ahead/0 behind current main e15ad0717b1ac6635f0e249753f4025f9d0142f0; exact-head Architecture, Appearance, Marketplace BFF, Privacy Governance and Container image workflows all succeeded (5/5). Supabase staging is ACTIVE_HEALTHY; read-only catalog confirms auth group and app roles remain NOLOGIN. No independent review, OAuth provider/callback verification, runtime LOGIN, deployed BFF, or provider-issued browser E2E exists. REL-04 remains in_progress; no gate passed. 2026-12-13 REL-04 refresh-token lifecycle hardening: tested head 510d9c2776a0964960ba01bb85ed2b8f2f19366b is 15 commits ahead / 0 behind main; added commit-on-failure session revocation for invalid rotated JWT, malformed successful provider response and invalid expiry, plus preflight of TTL/Fernet and string token validation. Marketplace BFF checks passed (220 tests); Architecture, Privacy Governance and Appearance passed; Container image builds were still in progress (8/26 build steps). No gate moved; REL-04 remains in_progress and verified_commit remains null.",
+    "observed_at": "2026-12-13T11:14:28Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -882,15 +882,15 @@
       },
       {
         "number": 461,
-        "head_sha": "9f1526bdafcbfe75d962807487d71e3be1c0dfd8",
+        "head_sha": "510d9c2776a0964960ba01bb85ed2b8f2f19366b",
         "state": "open",
-        "compare": "7 ahead / 0 behind current main",
-        "changed_paths": 4,
-        "exact_head_workflows": "5/5 successful: Architecture validation, Appearance look-session checks, Marketplace BFF checks, Privacy Governance, Container image builds",
+        "compare": "15 ahead / 0 behind current main",
+        "changed_paths": 6,
+        "exact_head_workflows": "4/5 completed: Marketplace BFF (220 tests), Architecture, Privacy Governance and Appearance passed; Container image builds in progress (8/26 build steps at observation)",
         "independent_review": false,
         "local_tests": "not run in this execution environment",
-        "provider_evidence": "Supabase staging ACTIVE_HEALTHY; guarded BFF group/app roles NOLOGIN; OAuth provider/callback and deployed browser lifecycle unverified",
-        "decision": "hold; REL-04 remains in_progress pending independent security approval, authorized staging LOGIN provisioning, real OAuth provider/runtime and provider-issued browser E2E"
+        "provider_evidence": "Supabase staging ACTIVE_HEALTHY; auth group/app roles remain NOLOGIN; OAuth provider/callback and deployed BFF/browser lifecycle unverified; no Marketplace BFF Render service exists",
+        "decision": "hold; REL-04 remains in_progress pending independent security approval, guarded staging LOGIN, real OAuth provider/runtime, provider-issued browser E2E, complete container matrix and independent review"
       }
     ]
   },
@@ -903,6 +903,7 @@
     "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
     "2026-12-09: REL-15, REL-20 and REL-21 moved from blocked to in_progress on evidence-backed implementation slices. REL-15 has merged calibration code and temporal/pool leakage protections; REL-20 has signed-receipt CIL ingestion, durable idempotency and 30-contributor CAL-review logic but no trusted BFF adapter; REL-21 has authenticated wardrobe discovery, persistent rotation CAS and export/deletion but no receipt-bound CIL feedback. None is passed. PRs #454 and #456 were closed after live-main reconciliation showed they duplicated existing code or failed to integrate the missing path.",
     "2026-12-09: PR #451 merged to main as 77e01144ff97116ce0f996607400e346e7cb5eed after all six exact-head CI checks passed. Supabase private-bucket readiness support is implementation evidence only; REL-14 remains in_progress pending deployed provider verification, end-to-end deletion propagation and independent privacy assessment.",
-    "2026-12-13 REL-04 execution refresh: read-only staging preflight and exact-head CI evidence recorded in docs/release/evidence/2026-12-13-rel04-session-refresh.md. No gate status moved; no provider credentials or LOGIN principal provisioned; independent review remains outstanding."
+    "2026-12-13 REL-04 execution refresh: read-only staging preflight and exact-head CI evidence recorded in docs/release/evidence/2026-12-13-rel04-session-refresh.md. No gate status moved; no provider credentials or LOGIN principal provisioned; independent review remains outstanding.",
+    "2026-12-13 REL-04 refresh-token failure-path fix and daily matrix: evidence in docs/release/evidence/2026-12-13-rel04-session-refresh.md and docs/release/evidence/2026-12-13-daily-23-gate-matrix.md. Branch/PR inventory snapshot in docs/audits/branch-pr-disposition-snapshot-2026-12-13.json. REL-04 remains IMPLEMENTED-UNVERIFIED / in_progress; no gate passed."
   ]
 }
