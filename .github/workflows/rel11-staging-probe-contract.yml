@@ -29,7 +29,9 @@ jobs:
           has_no_store = runpy.run_path("scripts/release/rel11_staging_smoke.py")["has_no_store"]
           assert has_no_store({"cache-control": "no-store, private"})
           assert has_no_store({"cache-control": "private, no-store"})
+          assert has_no_store({"cache-control": "private, NO-STORE"})
           assert not has_no_store({"cache-control": "public, max-age=60"})
+          assert not has_no_store({"cache-control": "x-no-store, public"})
           assert not has_no_store({"Cache-Control": "no-store"})
           print("PASS: normalized response headers enforce no-store")
           PY
