@@ -100,7 +100,7 @@ def main() -> int:
         and 'data-auth-provider="microsoft"' in page
         and 'id="commerceToken"' not in page
         and "allowDeveloperTokenInput" not in page
-        and "no-store" in headers.get("Cache-Control", "").lower()
+        and "no-store" in headers.get("cache-control", "").lower()
         and "default-src 'self'" in headers.get("content-security-policy", "")
         and headers.get("x-content-type-options", "").lower() == "nosniff"
     )
