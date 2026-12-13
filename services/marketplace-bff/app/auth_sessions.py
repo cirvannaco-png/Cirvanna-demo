@@ -345,7 +345,7 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
                     tokens = None
                 new_access = tokens.get("access_token") if isinstance(tokens, dict) else None
                 new_refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
-                if not new_access or not new_refresh:
+                if not isinstance(new_access, str) or not new_access or not isinstance(new_refresh, str) or not new_refresh:
                     await conn.execute(
                         "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                         _hash(session_id),
