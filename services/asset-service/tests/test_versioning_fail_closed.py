@@ -3,6 +3,7 @@ from __future__ import annotations
 from botocore.exceptions import ClientError
 from fastapi import HTTPException
 import pytest
+from types import SimpleNamespace
 
 from app import main
 
@@ -24,9 +25,16 @@ class _Result:
 
 
 class _DB:
-    def __init__(self, row):
+    def __init__(self, row, project_ref="cirvanna-staging"):
         self.row = row
+        self.project_ref = project_ref
         self.queries = 0
+
+    def get_bind(self):
+        return SimpleNamespace(url=SimpleNamespace(
+            host=f"db.{self.project_ref}.supabase.co",
+            username=f"postgres.{self.project_ref}",
+        ))
 
     def execute(self, *_args, **_kwargs):
         self.queries += 1
@@ -34,8 +42,9 @@ class _DB:
 
 
 class _S3:
-    def __init__(self, versioning_status=None, *, keep_object=False, head_error=None):
+    def __init__(self, versioning_status=None, *, keep_object=False, head_error=None, project_ref="cirvanna-staging"):
         self.versioning_status = versioning_status
+        self.meta = SimpleNamespace(endpoint_url=f"https://{project_ref}.storage.supabase.co/storage/v1/s3")
         self.keep_object = keep_object
         self.head_error = head_error
         self.delete_calls = 0
@@ -63,8 +72,11 @@ class _S3:
         )
 
 
-def _supabase_bucket(*, public=False, versioning="DISABLED", rls=True):
-    return _DB({"public": public, "versioning_status": versioning, "relrowsecurity": rls})
+def _supabase_bucket(*, public=False, versioning="DISABLED", rls=True, project_ref="cirvanna-staging"):
+    return _DB(
+        {"public": public, "versioning_status": versioning, "relrowsecurity": rls},
+        project_ref=project_ref,
+    )
 
 
 def test_supabase_disabled_versioning_is_required_before_storage_mutation(monkeypatch):
@@ -145,3 +157,32 @@ def test_supabase_bucket_metadata_rls_must_remain_enabled(monkeypatch):
         )
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_BUCKET_VERSIONING_UNSAFE"
+
+
+
+def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket(project_ref="database-project")
+    client = _S3(project_ref="storage-project")
+
+    with pytest.raises(HTTPException) as error:
+        main._delete_object_and_verify(
+            client, "cirvanna-private-assets", "private/a.png", db
+        )
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_MISMATCH"
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+
+def test_supabase_storage_project_identity_must_be_verifiable(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _DB({"public": False, "versioning_status": "DISABLED", "relrowsecurity": True})
+    client = _S3(project_ref="cirvanna-staging")
+
+    with pytest.raises(HTTPException) as error:
+        main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"
