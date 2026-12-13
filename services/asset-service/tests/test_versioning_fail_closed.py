@@ -31,6 +31,11 @@ class _DB:
         self.queries = 0
 
     def get_bind(self):
+        if self.project_ref is None:
+            return SimpleNamespace(url=SimpleNamespace(
+                host="pooler.example.invalid",
+                username="asset_service_app",
+            ))
         return SimpleNamespace(url=SimpleNamespace(
             host=f"db.{self.project_ref}.supabase.co",
             username=f"postgres.{self.project_ref}",
@@ -172,13 +177,17 @@ def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatc
 
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_MISMATCH"
+    assert db.queries == 0
     assert client.delete_calls == 0
     assert client.head_calls == 0
 
 
 def test_supabase_storage_project_identity_must_be_verifiable(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
-    db = _DB({"public": False, "versioning_status": "DISABLED", "relrowsecurity": True})
+    db = _DB(
+        {"public": False, "versioning_status": "DISABLED", "relrowsecurity": True},
+        project_ref=None,
+    )
     client = _S3(project_ref="cirvanna-staging")
 
     with pytest.raises(HTTPException) as error:
