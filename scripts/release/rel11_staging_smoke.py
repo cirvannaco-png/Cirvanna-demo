@@ -31,9 +31,9 @@ def request(base: str, path: str, method: str = "GET", payload: bytes | None = N
     req = Request(base + path, data=payload, headers=headers, method=method)
     try:
         with build_opener(NoRedirect).open(req, timeout=15) as response:
-            return response.status, dict(response.headers.items()), response.read(2_000_001)
+            return response.status, {k.lower(): v for k, v in response.headers.items()}, response.read(2_000_001)
     except HTTPError as exc:
-        return exc.code, dict(exc.headers.items()), exc.read(2_000_001)
+        return exc.code, {k.lower(): v for k, v in exc.headers.items()}, exc.read(2_000_001)
     except (URLError, TimeoutError, OSError) as exc:
         return 0, {}, str(exc).encode("utf-8", "replace")[:500]
 
@@ -82,11 +82,12 @@ def main() -> int:
     provider_ok = (
         status == 200
         and providers.get("email_otp") is True
-        and set(providers.get("web", [])) == {"google", "apple", "microsoft"}
+        and isinstance(providers.get("web"), list)
+        and set(providers["web"]) == {"google", "apple", "microsoft"}
         and providers.get("microsoft_provider_id") == "azure"
     )
     add("auth-provider-contract", provider_ok, status, "email OTP and Google/Apple/Microsoft provider contract")
-    add("auth-provider-cache-boundary", "no-store" in headers.get("Cache-Control", "").lower(),
+    add("auth-provider-cache-boundary", "no-store" in headers.get("cache-control", "").lower(),
         status, "authentication metadata is not cacheable")
 
     status, headers, body = request(base, "/")
@@ -100,8 +101,8 @@ def main() -> int:
         and 'id="commerceToken"' not in page
         and "allowDeveloperTokenInput" not in page
         and "no-store" in headers.get("Cache-Control", "").lower()
-        and "default-src 'self'" in headers.get("Content-Security-Policy", "")
-        and headers.get("X-Content-Type-Options", "").lower() == "nosniff"
+        and "default-src 'self'" in headers.get("content-security-policy", "")
+        and headers.get("x-content-type-options", "").lower() == "nosniff"
     )
     add("marketplace-page-security-contract", page_ok, status,
         "same-origin page, no shopper-pasted token field, CSP, no-store and nosniff")
