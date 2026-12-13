@@ -576,6 +576,7 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
     monkeypatch.setattr(auth_sessions, "_decrypt", lambda value: '{"refresh_token":"old-refresh"}')
     monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "publishable"))
+    monkeypatch.setattr(auth_sessions, "_fernet", lambda: object())
     monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", HttpClient)
     monkeypatch.setattr(
         auth_sessions, "_verify_jwt",
