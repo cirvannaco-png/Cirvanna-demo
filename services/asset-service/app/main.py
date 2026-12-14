@@ -246,7 +246,19 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
                 raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
 
             from urllib.parse import urlsplit
-            endpoint_host = (urlsplit(client.meta.endpoint_url or "").hostname or "").lower()
+            endpoint = urlsplit(client.meta.endpoint_url or "")
+            # Storage credentials must never be sent to a cleartext, credential-bearing,
+            # or nonstandard-port endpoint, even when its hostname looks project-bound.
+            if (
+                endpoint.scheme.lower() != "https"
+                or endpoint.username is not None
+                or endpoint.password is not None
+                or endpoint.port not in (None, 443)
+                or endpoint.query
+                or endpoint.fragment
+            ):
+                raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+            endpoint_host = (endpoint.hostname or "").lower()
             suffix = ".storage.supabase.co"
             if not endpoint_host.endswith(suffix):
                 raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
