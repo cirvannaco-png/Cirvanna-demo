@@ -256,10 +256,14 @@ def _supabase_storage_project_ref(db: Session, client) -> str:
     ):
         raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
     endpoint_host = (endpoint.hostname or "").lower()
-    suffix = ".storage.supabase.co"
-    if not endpoint_host.endswith(suffix):
+    storage_suffix = ".storage.supabase.co"
+    project_suffix = ".supabase.co"
+    if endpoint_host.endswith(storage_suffix):
+        endpoint_project_ref = endpoint_host[:-len(storage_suffix)]
+    elif endpoint_host.endswith(project_suffix):
+        endpoint_project_ref = endpoint_host[:-len(project_suffix)]
+    else:
         raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
-    endpoint_project_ref = endpoint_host[:-len(suffix)]
     if not endpoint_project_ref:
         raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
     if endpoint_project_ref != db_project_ref:
