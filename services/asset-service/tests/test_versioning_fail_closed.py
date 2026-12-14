@@ -193,6 +193,23 @@ def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatc
         "http://cirvanna-staging.storage.supabase.co/storage/v1/s3",
         "https://user:secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
+    ],
+)
+def test_supabase_readiness_rejects_unsafe_endpoint_before_database_access(monkeypatch, endpoint_url):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket()
+    client = _S3(endpoint_url=endpoint_url)
+
+    assert main._verify_private_bucket(client, "cirvanna-private-assets", db) is False
+    assert db.queries == 0
+
+
+@pytest.mark.parametrize(
+    "endpoint_url",
+    [
+        "http://cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://user:secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3?redirect=1",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3#fragment",
     ],
