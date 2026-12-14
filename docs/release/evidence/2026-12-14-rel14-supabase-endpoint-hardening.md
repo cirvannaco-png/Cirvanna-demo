@@ -2,7 +2,7 @@
 
 **Observed:** 2026-12-14, Africa/Nairobi evening execution  
 **Canonical main:** `e15ad0717b1ac6635f0e249753f4025f9d0142f0`  
-**Candidate:** PR [#465](https://github.com/cirvannaco-png/Cirvanna-demo/pull/465), exact head `8a1d6e8cb56111593f05f8933863247ac812ea2d`, stacked on PR #459.  
+**Candidate:** PR [#465](https://github.com/cirvannaco-png/Cirvanna-demo/pull/465), code head `8a1d6e8cb56111593f05f8933863247ac812ea2d`, stacked on PR #459. The current PR head after adding this evidence and linking it in the ledger is `579712ec0e270b93d0167452d519866278a7f620`.  
 **Gate state:** IN PROGRESS. No release-gate acceptance or verified commit is claimed.
 
 ## Implemented on the focused candidate branch
@@ -25,9 +25,9 @@ Session commits:
 
 ## Exact-head CI and review
 
-- On head `8a1d6e8`, Asset quarantine lifecycle CI failed: **3 failed, 104 passed**. The three failures are existing Supabase catalog-fixture contract cases in `test_api.py` and `test_supabase_storage_rls.py`; the sibling PR #464 contains the fixture/migration correction and its exact head `f8e217957d8de9e42d6d9095d5091ac8c6193718` has 6/6 workflows green. PR #464 is not incorporated into #465 because both remain stacked on #459.
-- Privacy Governance CI passed on the #465 head.
-- Appearance and container image workflows were still running at the last poll.
+- On current PR head `579712ec0e270b93d0167452d519866278a7f620`, Asset quarantine lifecycle CI failed: **3 failed, 104 passed**. The three failures are existing Supabase catalog-fixture contract cases in `test_api.py` and `test_supabase_storage_rls.py`; the sibling PR #464 contains the fixture/migration correction and its exact head `f8e217957d8de9e42d6d9095d5091ac8c6193718` has 6/6 workflows green. PR #464 is not incorporated into #465 because both remain stacked on #459.
+- Privacy Governance and Appearance CI passed on the current #465 head.
+- Container image build was still running at the last poll.
 - PR #465 has no submitted independent review. The parent PR #459 has two failing workflows and no independent review. PR #464 has no independent review. No merge or branch promotion was attempted.
 
 ## Read-only Supabase staging evidence
@@ -47,7 +47,7 @@ No staging DDL/DML, role creation, object upload/deletion, deployment, CDN purge
 
 The fixed 23-gate ledger remains unchanged: **1 RELEASED, 15 IN PROGRESS, 7 BLOCKED**. REL-14 remains IN PROGRESS; no gate moved this session. Click It remains disabled. Look It remains separate. No public media delivery is enabled.
 
-The fully paginated GitHub inventory at this run contained **460 branches (456 unique branch-head SHAs), 430 PRs (13 open, 274 merged, 143 closed-unmerged), and 37 issues (34 open, 3 closed)**. No branch was deleted and no force-push was performed. The repository's branch/commit register snapshot still requires refresh from its 2026-12-12 baseline; exact commit-set reconciliation remains incomplete and is not represented as complete here.
+The fully paginated GitHub inventory at this run contained **460 branches (456 unique branch-head SHAs), 430 PRs (13 open, 274 merged, 143 closed-unmerged), and 37 issues (34 open, 3 closed)**. No branch was deleted and no force-push was performed. The repository's branch/commit register snapshot still requires refresh from its 2026-12-12 baseline. This run re-paginated the live inventory and recorded the exact counts above; the four new branch refs are the active PR branches #464–#467. The historical commit-disposition ledger is not yet fully reconciled against all 13 open PRs; no complete SHA disposition is claimed. No branch was deleted and no force-push occurred.
 
 ## Remaining acceptance evidence
 
