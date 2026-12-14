@@ -47,9 +47,14 @@ class _DB:
 
 
 class _S3:
-    def __init__(self, versioning_status=None, *, keep_object=False, head_error=None, project_ref="cirvanna-staging"):
+    def __init__(
+        self, versioning_status=None, *, keep_object=False, head_error=None,
+        project_ref="cirvanna-staging", endpoint_url=None,
+    ):
         self.versioning_status = versioning_status
-        self.meta = SimpleNamespace(endpoint_url=f"https://{project_ref}.storage.supabase.co/storage/v1/s3")
+        self.meta = SimpleNamespace(
+            endpoint_url=endpoint_url or f"https://{project_ref}.storage.supabase.co/storage/v1/s3"
+        )
         self.keep_object = keep_object
         self.head_error = head_error
         self.delete_calls = 0
@@ -177,6 +182,33 @@ def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatc
 
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_MISMATCH"
+    assert db.queries == 0
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+
+@pytest.mark.parametrize(
+    "endpoint_url",
+    [
+        "http://cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://user:secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
+        "https://cirvanna-staging.storage.supabase.co/storage/v1/s3?redirect=1",
+        "https://cirvanna-staging.storage.supabase.co/storage/v1/s3#fragment",
+    ],
+)
+def test_supabase_endpoint_requires_clean_https_origin_before_database_or_object_io(monkeypatch, endpoint_url):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket()
+    client = _S3(endpoint_url=endpoint_url)
+
+    with pytest.raises(HTTPException) as error:
+        main._delete_object_and_verify(
+            client, "cirvanna-private-assets", "private/a.png", db
+        )
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"
     assert db.queries == 0
     assert client.delete_calls == 0
     assert client.head_calls == 0
