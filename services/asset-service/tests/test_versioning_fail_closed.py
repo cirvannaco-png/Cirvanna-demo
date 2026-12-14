@@ -224,6 +224,7 @@ def test_supabase_readiness_rejects_unsafe_endpoint_before_database_access(monke
         "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3?redirect=1",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3#fragment",
+        "https://cirvanna-staging.supabase.co.attacker.invalid/storage/v1/s3",
     ],
 )
 def test_supabase_endpoint_requires_clean_https_origin_before_database_or_object_io(monkeypatch, endpoint_url):
