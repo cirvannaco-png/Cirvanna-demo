@@ -170,6 +170,18 @@ def test_supabase_bucket_metadata_rls_must_remain_enabled(monkeypatch):
 
 
 
+def test_supabase_canonical_project_endpoint_is_accepted(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket()
+    client = _S3(endpoint_url="https://cirvanna-staging.supabase.co/storage/v1/s3")
+
+    main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
+
+    assert db.queries == 1
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+
 def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatch):
     monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
     db = _supabase_bucket(project_ref="database-project")
