@@ -2,7 +2,7 @@
 
 **Observed:** 2026-12-14, Africa/Nairobi evening execution  
 **Canonical main:** `e15ad0717b1ac6635f0e249753f4025f9d0142f0`  
-**Candidate:** PR [#465](https://github.com/cirvannaco-png/Cirvanna-demo/pull/465), code head `8a1d6e8cb56111593f05f8933863247ac812ea2d`, stacked on PR #459. The current PR head after adding this evidence and linking it in the ledger is `579712ec0e270b93d0167452d519866278a7f620`.  
+**Candidate:** PR [#465](https://github.com/cirvannaco-png/Cirvanna-demo/pull/465), code changes through `8a1d6e8cb56111593f05f8933863247ac812ea2d`, stacked on PR #459. Later commits on the same branch update only the evidence and release ledger.  
 **Gate state:** IN PROGRESS. No release-gate acceptance or verified commit is claimed.
 
 ## Implemented on the focused candidate branch
@@ -25,9 +25,9 @@ Session commits:
 
 ## Exact-head CI and review
 
-- On current PR head `579712ec0e270b93d0167452d519866278a7f620`, Asset quarantine lifecycle CI failed: **3 failed, 104 passed**. The three failures are existing Supabase catalog-fixture contract cases in `test_api.py` and `test_supabase_storage_rls.py`; the sibling PR #464 contains the fixture/migration correction and its exact head `f8e217957d8de9e42d6d9095d5091ac8c6193718` has 6/6 workflows green. PR #464 is not incorporated into #465 because both remain stacked on #459.
-- Privacy Governance and Appearance CI passed on the current #465 head.
-- Container image build was still running at the last poll.
+- Exact-head CI on `579712ec0e270b93d0167452d519866278a7f620` (the code candidate plus the first evidence/ledger update) reported Asset quarantine lifecycle **3 failed, 104 passed**. The three failures are existing Supabase catalog-fixture contract cases in `test_api.py` and `test_supabase_storage_rls.py`; the sibling PR #464 contains the fixture/migration correction and its exact head `f8e217957d8de9e42d6d9095d5091ac8c6193718` has 6/6 workflows green. PR #464 is not incorporated into #465 because both remain stacked on #459.
+- Privacy Governance and Appearance CI passed on that same exact head.
+- Container image build remained in progress at the last poll. The later commit `17596bc3378ea1220d394a356eea819cda0cd328` changes only this evidence document; it does not alter executable code.
 - PR #465 has no submitted independent review. The parent PR #459 has two failing workflows and no independent review. PR #464 has no independent review. No merge or branch promotion was attempted.
 
 ## Read-only Supabase staging evidence
@@ -39,7 +39,7 @@ Project `cirvanna-staging` (`opmfudcofezmatqqsfho`) is ACTIVE_HEALTHY in Frankfu
 - `storage.objects` and `public.asset_objects` currently have zero rows.
 - Dedicated roles `asset_service_service`, `asset_service_app`, and `cirvanna_asset_service_login` are absent. Supabase `service_role` has `BYPASSRLS=true` and broad SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER grants on `public.asset_objects`.
 - Applied Asset Service migrations stop at `asset_objects_rls` (0004); runtime-role migration 0005 and quarantine-holds migration 0006 are not applied.
-- Supabase's current documentation places Smart CDN and manual CDN purge on Pro+; manual purge requires a secret key, may take up to 60 seconds to propagate, and does not clear browser caches. The connected Free plan cannot provide the required CDN-purge acceptance path.
+- Supabase Storage has a global CDN. Supabase documents Smart CDN automatic revalidation and manual CDN purge as Pro+ features. Deleting an object with Smart CDN enabled invalidates edge entries across tokens and transformations, with propagation taking up to 60 seconds; manual purge requires a server secret key and also does not clear browser caches. The connected organization is Free, so Smart CDN and manual purge are unavailable here. The behavior of any legacy CDN caching on this Free project was not tested; CDN deletion acceptance therefore remains unverified. References: [Smart CDN](https://supabase.com/docs/guides/storage/cdn/smart-cdn), [Purge CDN Cache](https://supabase.com/docs/guides/storage/cdn/purge-cdn-cache), [S3 compatibility](https://supabase.com/docs/guides/storage/s3/compatibility).
 
 No staging DDL/DML, role creation, object upload/deletion, deployment, CDN purge, credential disclosure, paid provisioning, or production mutation occurred.
 
