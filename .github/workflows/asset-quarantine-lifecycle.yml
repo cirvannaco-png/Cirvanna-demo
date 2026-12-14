@@ -1,8 +1,8 @@
 name: Asset quarantine lifecycle checks
 
 on:
+  # Run the asset security suite for stacked PRs as well as main-targeting PRs.
   pull_request:
-    branches: [main]
     paths:
       - "services/asset-service/**"
       - ".github/workflows/asset-quarantine-lifecycle.yml"
