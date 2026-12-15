@@ -552,14 +552,27 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
     if pending_cleanup is not None:
         if pending_cleanup["in_progress"]:
             raise HTTPException(409, detail={"code": "TRY_ON_ALREADY_IN_PROGRESS"})
+        cleanup_lease = pending_cleanup["lease_expires_at"]
         try:
             await _delete_output_asset(
                 payload.subject_id, payload.twin_id, pending_cleanup["asset_id"]
             )
         except Exception as exc:
+            try:
+                store.release_pending_cleanup(
+                    payload.subject_id, payload.request_id, cleanup_lease
+                )
+            except Exception:
+                pass
             raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
         try:
-            store.fail(payload.subject_id, payload.request_id)
+            completed = store.complete_pending_cleanup(
+                payload.subject_id, payload.request_id, cleanup_lease
+            )
+            if not completed:
+                raise HTTPException(409, detail={"code": "VTON_CLEANUP_LEASE_LOST"})
+        except HTTPException:
+            raise
         except Exception as exc:
             raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_STATE_UNAVAILABLE"}) from exc
         raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"})
@@ -601,15 +614,37 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
             )
             return _response_from_job(existing)
         if existing["status"] == "cleanup_pending" and existing.get("output_asset_id"):
-            # A concurrent worker may have lost its lease after the preflight check.
+            # Re-acquire after reservation: another request may have claimed cleanup
+            # between the preflight check and this reservation transaction.
             try:
-                await _delete_output_asset(
-                    payload.subject_id, payload.twin_id, existing["output_asset_id"]
+                cleanup_claim = store.claim_pending_cleanup(
+                    payload.subject_id, payload.request_id, digest
                 )
             except Exception as exc:
+                raise HTTPException(503, detail={"code": "VTON_CLEANUP_STATE_UNAVAILABLE"}) from exc
+            if cleanup_claim is None or cleanup_claim["in_progress"]:
+                raise HTTPException(409, detail={"code": "TRY_ON_ALREADY_IN_PROGRESS"})
+            cleanup_lease = cleanup_claim["lease_expires_at"]
+            try:
+                await _delete_output_asset(
+                    payload.subject_id, payload.twin_id, cleanup_claim["asset_id"]
+                )
+            except Exception as exc:
+                try:
+                    store.release_pending_cleanup(
+                        payload.subject_id, payload.request_id, cleanup_lease
+                    )
+                except Exception:
+                    pass
                 raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
             try:
-                store.fail(payload.subject_id, payload.request_id)
+                completed = store.complete_pending_cleanup(
+                    payload.subject_id, payload.request_id, cleanup_lease
+                )
+                if not completed:
+                    raise HTTPException(409, detail={"code": "VTON_CLEANUP_LEASE_LOST"})
+            except HTTPException:
+                raise
             except Exception as exc:
                 raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_STATE_UNAVAILABLE"}) from exc
             raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"})
