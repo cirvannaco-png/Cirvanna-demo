@@ -389,7 +389,6 @@ def test_output_id_is_reserved_before_asset_provider_upload(client, monkeypatch)
 
     # The provider upload never started, so the failure path cannot orphan an
     # object when the initial ID reservation itself fails.
-    monkeypatch.setattr(TryOnStore, "attach_output_asset", TryOnStore.attach_output_asset)
     persisted = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
         "subject-test-001", "request-test-0001"
     )
