@@ -37,7 +37,7 @@ This is a daily state snapshot, not a relaxation of acceptance criteria. A gate 
 ## Session acceptance and evidence
 
 - REL-04 implementation hardening: committed on the existing PR #461 branch.
-- Current PR head: `e8ed7f720631e4be567754f98cb203671ca897a4`; compare to main: 16 commits ahead / 0 behind; seven changed paths.
+- Implementation code head verified by hosted CI: `e8ed7f720631e4be567754f98cb203671ca897a4`. PR branch head after evidence updates: `f5b6b1c52b804676249f2a269a3126a4af1da80f` (20 commits ahead / 0 behind; nine changed paths).
 - All five exact-head hosted workflow groups passed: Marketplace BFF, Architecture, Privacy Governance, Appearance and Container image builds.
 - Local tests were not run: the execution container could not resolve `github.com`; no local pass is claimed.
 - Supabase staging is ACTIVE_HEALTHY; the BFF auth group/app roles remain NOLOGIN. No runtime LOGIN principal, OAuth provider, callback, or deployed BFF was verified.
