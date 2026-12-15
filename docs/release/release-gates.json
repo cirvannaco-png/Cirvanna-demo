@@ -201,7 +201,8 @@
         "docs/release/evidence/2026-12-12-rel14-migration-chain-review.md",
         "docs/release/evidence/2026-12-12-rel14-rights-reference-resolution.md",
         "docs/release/evidence/2026-12-12-rel14-quarantine-unquarantine.md",
-        "docs/release/evidence/2026-12-14-rel14-supabase-endpoint-hardening.md"
+        "docs/release/evidence/2026-12-14-rel14-supabase-endpoint-hardening.md",
+        "docs/release/evidence/2026-12-15-rel14-endpoint-read-and-integration.md"
       ],
       "verified_commit": null
     },

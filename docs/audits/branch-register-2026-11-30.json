@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-12",
+  "snapshot_date": "2026-12-15",
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
     "head_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0"
   },
   "inventory": {
-    "branch_count": 456,
-    "pull_request_count": 426,
-    "open_pull_requests": 9,
+    "branch_count": 461,
+    "pull_request_count": 431,
+    "open_pull_requests": 14,
     "closed_pull_requests": 417,
     "merged_pull_requests": 274,
     "closed_unmerged_pull_requests": 143,
@@ -18,10 +18,10 @@
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 456,
+    "total_branches": 461,
     "main_branches": 1,
     "merged_into_main": 224,
-    "incorporated_into_active_pr": 10,
+    "incorporated_into_active_pr": 15,
     "archived_after_preservation": 13,
     "pending_disposition": 181,
     "first_orphan_batch": {
@@ -90,7 +90,8 @@
     "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence.",
     "2026-12-12 full paginated refresh: 456 remote branch refs across five pages; 452 unique branch-head SHAs; 426 PRs (9 open, 274 merged, 143 closed-unmerged); 37 issues (34 open). Added 27 previously unregistered branch refs with exact head SHAs and PR associations. Nineteen new refs are tied to merged PR merge commits verified as ancestors of main; four are preserved in active PRs #459/#461/#462/#463; four remain pending disposition (#441/#454/#456 and the REL-14 scratch branch). Total disposition counts now reconcile to 456. Unique commit SHA enumeration remains incomplete for pending branches and the four newly active PRs; no branch was deleted or force-pushed.",
     "PR #459 branch ref refreshed after REL-14 quarantine implementation/evidence updates: pre-register documentation head 5c8c222c0b49a2ea38f340f752ddc6e3bead2583; tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 (69 ahead / 0 behind). Subsequent branch-register and release-ledger documentation commits are preserved on the same active PR branch; final exact-head checks are required.",
-    "2026-12-12 PR #459 updated to code candidate 36235615efdce5aff6452bd9561346b9210a5677 (76 ahead / 0 behind). Exact-head checks: 83 Asset Service tests and 83 quarantine lifecycle tests passed (3 warnings each); PostgreSQL 17 migration/RLS/role checks and Asset Service container build passed; architecture, privacy and Virtual Try-On passed; Appearance and full image matrix still in progress. PR #459 and active PR #463 overlap on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Shared-file changes are frozen until PR #463 owner reconciles; no merge."
+    "2026-12-12 PR #459 updated to code candidate 36235615efdce5aff6452bd9561346b9210a5677 (76 ahead / 0 behind). Exact-head checks: 83 Asset Service tests and 83 quarantine lifecycle tests passed (3 warnings each); PostgreSQL 17 migration/RLS/role checks and Asset Service container build passed; architecture, privacy and Virtual Try-On passed; Appearance and full image matrix still in progress. PR #459 and active PR #463 overlap on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Shared-file changes are frozen until PR #463 owner reconciles; no merge.",
+    "2026-12-15 complete paginated refresh: 461 remote branch refs (457 unique branch-head SHAs; 4 duplicate refs), 431 PRs (14 open, 274 merged, 143 closed-unmerged), and 37 non-PR issues (34 open, 3 closed). Added five newly observed branch refs (#464–#468) with exact heads and active-PR associations. No branches deleted, no force-pushes, no direct main commits. Open PR ahead counts sum to 423. Exact commit SHA sets enumerated for the REL-14 stack only: #459 (87), #464 (7), #465 (18), total 112 with no duplicate SHA across the three sequential PR diffs. The other 11 open PRs (311 ahead commits by compare count) remain preserved but require individual SHA enumeration and duplicate reconciliation. 121 of 143 closed-unmerged PRs and 100 of 181 pending branch dispositions remain unenumerated; no disposition is inferred from missing evidence."
   ],
   "orphan_batch": [
     {
@@ -12117,6 +12118,131 @@
         "merge_commit_sha": "81d3de713145b91096ee05d0247a075c879f6723",
         "merge_commit_ancestor_of_main": true
       }
+    },
+    {
+      "branch": "feat/rel11-staging-blackbox-smoke-2026-12-13",
+      "head_sha": "e4caa78291019401581d9ffc23ceecab85cddada",
+      "last_activity_at": "2026-12-13T19:13:38Z",
+      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "associated_prs": [
+        {
+          "number": 466,
+          "title": "test(rel11): add deployed staging black-box preflight",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "e4caa78291019401581d9ffc23ceecab85cddada",
+          "merged_at": null,
+          "updated_at": "2026-12-13T19:13:38Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/466"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 4,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 466,
+      "disposition_reason": "Preserved in active PR #466; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel10-pitr-explicit-policy-gate-2026-12-15",
+      "head_sha": "9cd86abb680ab47a4b64f17935565f7a0795890b",
+      "last_activity_at": "2026-12-15T05:35:10Z",
+      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "associated_prs": [
+        {
+          "number": 468,
+          "title": "fix(rel10): require explicit owner approval before Neon PITR execution",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9cd86abb680ab47a4b64f17935565f7a0795890b",
+          "merged_at": null,
+          "updated_at": "2026-12-15T05:35:10Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/468"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 4,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 468,
+      "disposition_reason": "Preserved in active PR #468; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
+      "head_sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+      "last_activity_at": "2026-12-15T05:37:58Z",
+      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "associated_prs": [
+        {
+          "number": 465,
+          "title": "fix(rel14): bind storage mutations to the database project",
+          "state": "open",
+          "draft": false,
+          "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+          "head_sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+          "merged_at": null,
+          "updated_at": "2026-12-15T05:37:58Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 5,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 465,
+      "disposition_reason": "Preserved in active PR #465; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+      "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+      "last_activity_at": "2026-12-13T04:49:23Z",
+      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "associated_prs": [
+        {
+          "number": 464,
+          "title": "test(rel14): align Supabase storage readiness fixtures with catalog contract",
+          "state": "open",
+          "draft": false,
+          "base": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+          "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+          "merged_at": null,
+          "updated_at": "2026-12-13T04:49:23Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 4,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 464,
+      "disposition_reason": "Preserved in active PR #464; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "review_required": true
+    },
+    {
+      "branch": "fix/rel18-pnelly-exact-consent-expiry-2026-12-13",
+      "head_sha": "4e0620ed80fb7d55177b9ec65099812047a3c75c",
+      "last_activity_at": "2026-12-13T19:36:45Z",
+      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "associated_prs": [
+        {
+          "number": 467,
+          "title": "fix(rel18): enforce exact PNELLY consent version and expiry",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4e0620ed80fb7d55177b9ec65099812047a3c75c",
+          "merged_at": null,
+          "updated_at": "2026-12-13T19:36:45Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/467"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 2,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 467,
+      "disposition_reason": "Preserved in active PR #467; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "review_required": true
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -12253,64 +12379,200 @@
   ],
   "open_pull_request_reconciliation": [
     {
-      "number": 386,
-      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "number": 468,
+      "branch": "fix/rel10-pitr-explicit-policy-gate-2026-12-15",
       "owner": "cirvannaco-png",
-      "status": "open; not independently approved; exact-head CI 4/4 passed",
-      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+      "status": "open; REL-10 owner-approval workstream; preserved; not touched by this schedule",
+      "head_sha": "9cd86abb680ab47a4b64f17935565f7a0795890b",
       "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 9,
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 12,
       "behind_by": 0,
-      "net_changed_paths": 2,
-      "tests": "Commerce API 184 passed, 3 warnings; PostgreSQL CAL immutability checks, offline migration SQL, schema compilation, portal contracts and JavaScript syntax passed; container image build 28/28 steps succeeded with local image-ID manifest",
-      "provider_validation": "simulated-provider race regression only; no live Shopify sandbox mutation or provider-state verification",
-      "next_action": "Obtain independent human review, then run the isolated Shopify two-worker lease-expiry/reclaim test and independently observe provider state before any merge."
+      "net_changed_paths": 4,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/468",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
     },
     {
-      "number": 381,
-      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "number": 467,
+      "branch": "fix/rel18-pnelly-exact-consent-expiry-2026-12-13",
       "owner": "cirvannaco-png",
-      "status": "open; not independently approved; exact-head CI 4/4 passed",
-      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "status": "open; REL-18 consent-expiry workstream; preserved; not touched by this schedule",
+      "head_sha": "4e0620ed80fb7d55177b9ec65099812047a3c75c",
       "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 32,
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/467",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 466,
+      "branch": "feat/rel11-staging-blackbox-smoke-2026-12-13",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-11 staging preflight workstream; preserved; not touched by this schedule",
+      "head_sha": "e4caa78291019401581d9ffc23ceecab85cddada",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 11,
+      "behind_by": 0,
+      "net_changed_paths": 4,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/466",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 465,
+      "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-14 child of #464; exact code-head CI: Asset quarantine 115 passed/3 warnings, Privacy Governance passed, Appearance passed, container image build in progress; no independent review; no provider deletion E2E",
+      "head_sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+      "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+      "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+      "ahead_by": 18,
+      "behind_by": 0,
+      "net_changed_paths": 5,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465",
+      "next_action": "Complete container image build, obtain independent human security review, then perform authorized staging deletion propagation only after least-privilege runtime approval."
+    },
+    {
+      "number": 464,
+      "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-14 child of #459; exact-head CI 6/6 workflows green on f8e217957d8de9e42d6d9095d5091ac8c6193718; no independent review",
+      "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+      "base_branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+      "base_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+      "ahead_by": 7,
+      "behind_by": 0,
+      "net_changed_paths": 4,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464",
+      "next_action": "Obtain independent review and retain as the immediate base of #465 until reviewed and merged safely."
+    },
+    {
+      "number": 463,
+      "branch": "fix/rel17-asset-service-runtime-role",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-17 runtime-role dependency; preserved; not touched by this schedule",
+      "head_sha": "e632ef2e266b673aab9da4b96d2d37197c4921d7",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 36,
       "behind_by": 0,
       "net_changed_paths": 9,
-      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
-      "provider_validation": "disposable CI PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
-      "next_action": "Obtain independent human review, then validate HTTPS alert delivery to a named operator and the on-call escalation procedure separately."
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/463",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
     },
     {
-      "number": 385,
-      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "number": 462,
+      "branch": "fix/rel17-deletion-outbox-worker-claim",
       "owner": "cirvannaco-png",
-      "status": "draft; documentation/audit PR; exact current head Architecture validation 1/1 passed; new Supabase evidence commit requires fresh CI",
-      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+      "status": "open; REL-17 deletion-outbox dependency; preserved; not touched by this schedule",
+      "head_sha": "a01ead9d903b83569af95743ff05920c084622ae",
       "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 20,
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "net_changed_paths": 3,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/462",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 461,
+      "branch": "fix/rel04-verified-postgres-tls-2026-12-10",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-04 authentication workstream; preserved; not touched by this schedule",
+      "head_sha": "e8ed7f720631e4be567754f98cb203671ca897a4",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 16,
+      "behind_by": 0,
+      "net_changed_paths": 7,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/461",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 459,
+      "branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-14 parent; 87 ahead/0 behind main; prior exact-head CI has 2 failing workflows; no independent review",
+      "head_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 87,
+      "behind_by": 0,
+      "net_changed_paths": 21,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/459",
+      "next_action": "Resolve failing exact-head checks, obtain independent security review, and reconcile the parent stack without weakening storage RLS."
+    },
+    {
+      "number": 403,
+      "branch": "ops/rel03-authenticated-deletion-recovery-2026-12-06",
+      "owner": "cirvannaco-png",
+      "status": "open; REL-03 documentation/recovery PR; 3 ahead/44 behind main; preserved; not touched by this schedule",
+      "head_sha": "9558823cb7682825b865ee18dacf86acdfa8c2b1",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 3,
+      "behind_by": 44,
+      "net_changed_paths": 1,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/403",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 394,
+      "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
+      "owner": "cirvannaco-png",
+      "status": "open; research PR; 1 ahead/49 behind main; preserved; not touched by this schedule",
+      "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 1,
+      "behind_by": 49,
+      "net_changed_paths": 1,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 390,
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "owner": "cirvannaco-png",
+      "status": "open; CVI worker-auth PR stacked on #365; 6 ahead/0 behind base; preserved; not touched by this schedule",
+      "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+      "base_branch": "feat/visual-privacy-drafts-2026-11-28",
+      "base_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+      "ahead_by": 6,
       "behind_by": 0,
       "net_changed_paths": 2,
-      "tests": "Architecture validation 1/1 passed on exact head fc0708034c70681f1707ef61097bc94ce0a5e82c; next evidence commit triggers fresh validation.",
-      "provider_validation": "no provider execution; branch and release evidence ledger only",
-      "next_action": "Review the refreshed 374-branch register and 23-gate evidence snapshot; obtain independent review before merge."
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
+    },
+    {
+      "number": 388,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "open; branch-register audit PR; 129 ahead/49 behind main; preserved; not touched by this schedule",
+      "head_sha": "6156c137a85d09595e3c585e57e410ebf4505ef8",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 129,
+      "behind_by": 49,
+      "net_changed_paths": 11,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
     },
     {
       "number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
       "owner": "cirvannaco-png",
-      "status": "draft; no independent privacy/security approval",
-      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "status": "open draft; visual privacy integration; 86 ahead/51 behind main; preserved; not touched by this schedule",
+      "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
       "base_branch": "main",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 77,
-      "behind_by": 0,
-      "net_changed_paths": 136,
-      "tests": "Exact-head hosted CI 24/24 passed",
-      "provider_validation": "no licensed detector, real GPU inference, held-out quality validation or deletion drill",
-      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before selective integration."
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 86,
+      "behind_by": 51,
+      "net_changed_paths": 137,
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+      "next_action": "Remain with its owning schedule; do not duplicate or modify its work."
     }
   ],
   "execution_snapshot": {
@@ -12655,746 +12917,763 @@
   },
   "open_pr_commit_ledger": [
     {
-      "pr_number": 386,
-      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
-      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 9,
+      "pr_number": 468,
+      "branch": "fix/rel10-pitr-explicit-policy-gate-2026-12-15",
+      "head_sha": "9cd86abb680ab47a4b64f17935565f7a0795890b",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 12,
       "behind_by": 0,
-      "changed_paths": 2,
-      "disposition": "active_reviewable_code_pr; independent review and sandbox provider acceptance pending",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
-      "unique_commits": [
-        {
-          "sha": "0ba8a01fdea425ea976a24a46fff385423be2b9a",
-          "message": "fix(shopify): reject expired compensation worker leases",
-          "authored_at": "2026-12-01T03:58:41Z"
-        },
-        {
-          "sha": "03ff29d98e758a5c0e3701d10a9423729964e437",
-          "message": "test(shopify): cover expired compensation lease fencing",
-          "authored_at": "2026-12-01T03:58:51Z"
-        },
-        {
-          "sha": "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
-          "message": "test(shopify): reject compensation workers without leases",
-          "authored_at": "2026-12-01T03:59:24Z"
-        },
-        {
-          "sha": "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
-          "message": "test(shopify): normalize persisted lease timestamp in regression",
-          "authored_at": "2026-12-01T04:04:06Z"
-        },
-        {
-          "sha": "c6670c2685130e1d636d3b573efe766ef9a8b523",
-          "message": "fix(shopify): reject expired lease during cancellation response write",
-          "authored_at": "2026-12-01T05:17:50Z"
-        },
-        {
-          "sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
-          "message": "test(shopify): cover expired and missing response leases",
-          "authored_at": "2026-12-01T05:17:53Z"
-        },
-        {
-          "sha": "748277afc6f52533eeaad12dc23aeb113902b5ba",
-          "message": "fix(shopify): preserve a reclaimed compensation lease on ambiguous cancel",
-          "authored_at": "2026-12-01T16:40:55Z"
-        },
-        {
-          "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
-          "message": "fix(shopify): fence compensation error cleanup by lease owner",
-          "authored_at": "2026-12-01T16:43:52Z"
-        },
-        {
-          "sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
-          "message": "test(shopify): cover compensation response lease loss",
-          "authored_at": "2026-12-01T17:08:36Z"
-        }
-      ]
+      "changed_paths": 4,
+      "unique_commits_count": 12,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
     },
     {
-      "pr_number": 381,
-      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
-      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 32,
+      "pr_number": 467,
+      "branch": "fix/rel18-pnelly-exact-consent-expiry-2026-12-13",
+      "head_sha": "4e0620ed80fb7d55177b9ec65099812047a3c75c",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "unique_commits_count": 2,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 466,
+      "branch": "feat/rel11-staging-blackbox-smoke-2026-12-13",
+      "head_sha": "e4caa78291019401581d9ffc23ceecab85cddada",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 11,
+      "behind_by": 0,
+      "changed_paths": 4,
+      "unique_commits_count": 11,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 465,
+      "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
+      "head_sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+      "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+      "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+      "ahead_by": 18,
+      "behind_by": 0,
+      "changed_paths": 5,
+      "unique_commits_count": 18,
+      "unique_commits": [
+        {
+          "sha": "709821dd65572c24314c6acb91a93a3e9c747056",
+          "message": "fix(rel14): bind storage mutations to database project",
+          "authored_at": "2026-12-13T17:16:14Z"
+        },
+        {
+          "sha": "ca5bc45b07fd72fef7086d74d296195cdab8523f",
+          "message": "test(rel14): reject cross-project storage deletion",
+          "authored_at": "2026-12-13T17:16:17Z"
+        },
+        {
+          "sha": "5f074be9170cc037c350c164a1f6daa14f0ac60e",
+          "message": "test(rel14): exercise unidentifiable database project",
+          "authored_at": "2026-12-13T17:20:07Z"
+        },
+        {
+          "sha": "66d982eff4168ea019348a0f6f040399edf59176",
+          "message": "fix(rel14): require secure project-bound Supabase endpoint",
+          "authored_at": "2026-12-14T16:19:11Z"
+        },
+        {
+          "sha": "5da9dee33494480a45da892e29d53b8248868931",
+          "message": "test(rel14): reject unsafe Supabase storage endpoints",
+          "authored_at": "2026-12-14T16:19:13Z"
+        },
+        {
+          "sha": "f9ce39d6498d597955e32d9d628e50211dd718cd",
+          "message": "fix(rel14): share secure storage endpoint readiness guard",
+          "authored_at": "2026-12-14T16:21:15Z"
+        },
+        {
+          "sha": "3e74520f200bcfea05c06f289e540864bb04d0d7",
+          "message": "test(rel14): enforce secure endpoint on storage readiness",
+          "authored_at": "2026-12-14T16:21:18Z"
+        },
+        {
+          "sha": "40640cc8dd1b34ee51e8677a5e38f455040f03dd",
+          "message": "ci(rel14): test asset lifecycle on stacked pull requests",
+          "authored_at": "2026-12-14T16:22:31Z"
+        },
+        {
+          "sha": "1caa9d728ecfe0114decad6c27295ab098d10cea",
+          "message": "fix(rel14): accept canonical Supabase S3 endpoint host",
+          "authored_at": "2026-12-14T16:23:49Z"
+        },
+        {
+          "sha": "439cfb8ebe7f1e1782aa88a28d3bf51790877743",
+          "message": "test(rel14): cover canonical Supabase S3 endpoint",
+          "authored_at": "2026-12-14T16:23:51Z"
+        },
+        {
+          "sha": "8a1d6e8cb56111593f05f8933863247ac812ea2d",
+          "message": "test(rel14): reject untrusted Supabase endpoint suffixes",
+          "authored_at": "2026-12-14T16:24:04Z"
+        },
+        {
+          "sha": "6f12ba64d2fb8b888136a1bcb060f07dacc7a529",
+          "message": "docs(rel14): record endpoint hardening and exact-head evidence",
+          "authored_at": "2026-12-14T16:31:18Z"
+        },
+        {
+          "sha": "579712ec0e270b93d0167452d519866278a7f620",
+          "message": "docs(release): link current REL-14 endpoint evidence",
+          "authored_at": "2026-12-14T16:31:20Z"
+        },
+        {
+          "sha": "17596bc3378ea1220d394a356eea819cda0cd328",
+          "message": "docs(rel14): refresh exact-head CI and inventory evidence",
+          "authored_at": "2026-12-14T16:33:05Z"
+        },
+        {
+          "sha": "a82a63bd5e139e9988bcd66407522a4debd44953",
+          "message": "docs(rel14): clarify Free-plan CDN deletion boundary",
+          "authored_at": "2026-12-14T16:33:53Z"
+        },
+        {
+          "sha": "76cd8e49bf9aea8f014e1b5b6528522c2fddbd8b",
+          "message": "Merge REL-14 catalog fixture and quarantine migration fixes into storage endpoint hardening",
+          "authored_at": "2026-12-15T05:34:33Z"
+        },
+        {
+          "sha": "73dfdceb66e03b169ed07edf962df7e20223e83b",
+          "message": "fix(rel14): accept documented Supabase S3 project endpoints",
+          "authored_at": "2026-12-15T05:35:48Z"
+        },
+        {
+          "sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+          "message": "fix(rel14): bind authenticated asset reads to storage project",
+          "authored_at": "2026-12-15T05:37:31Z"
+        }
+      ],
+      "commit_sha_enumeration_status": "complete",
+      "disposition": "active REL-14 implementation PR; 18 unique commits enumerated; independent review and staging provider acceptance pending"
+    },
+    {
+      "pr_number": 464,
+      "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+      "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+      "base_branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+      "base_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+      "ahead_by": 7,
+      "behind_by": 0,
+      "changed_paths": 4,
+      "unique_commits_count": 7,
+      "unique_commits": [
+        {
+          "sha": "ef4b5d9d6f5933a2e1bc5812b34dccc4af447d35",
+          "message": "test(asset-service): model Supabase catalog readiness rows",
+          "authored_at": "2026-12-13T04:40:05Z"
+        },
+        {
+          "sha": "11cf751345ee6d16f65f55239e603f527ef71314",
+          "message": "test(asset-service): model Supabase catalog readiness rows",
+          "authored_at": "2026-12-13T04:40:08Z"
+        },
+        {
+          "sha": "af4bec60f87f24af8bc5b0ed17e23f4860559d33",
+          "message": "fix(ci): preserve PostgreSQL dollar-quoted blocks in quarantine checks",
+          "authored_at": "2026-12-13T04:41:44Z"
+        },
+        {
+          "sha": "05c1b62074df9c2da49c5702e510309d82c66baf",
+          "message": "test(rel14): cover unknown bucket versioning and disabled bucket RLS",
+          "authored_at": "2026-12-13T04:42:38Z"
+        },
+        {
+          "sha": "20dd6394ce5c9aafceea85d5e8b4fa75a052d146",
+          "message": "fix(rel14): restore valid PostgreSQL dollar-quoted migration block",
+          "authored_at": "2026-12-13T04:43:42Z"
+        },
+        {
+          "sha": "66f6af23543697f1feb058445f5d5a2f45b620af",
+          "message": "fix(rel14): use named PostgreSQL dollar quote for bucket RLS guard",
+          "authored_at": "2026-12-13T04:45:02Z"
+        },
+        {
+          "sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+          "message": "fix(ci): use named PostgreSQL dollar tags in quarantine assertions",
+          "authored_at": "2026-12-13T04:46:30Z"
+        }
+      ],
+      "commit_sha_enumeration_status": "complete",
+      "disposition": "active REL-14 fixture/migration PR; 7 unique commits enumerated; independent review pending"
+    },
+    {
+      "pr_number": 463,
+      "branch": "fix/rel17-asset-service-runtime-role",
+      "head_sha": "e632ef2e266b673aab9da4b96d2d37197c4921d7",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 36,
       "behind_by": 0,
       "changed_paths": 9,
-      "disposition": "active_reviewable_code_pr; independent review and real alert delivery pending",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
-      "unique_commits": [
-        {
-          "sha": "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
-          "message": "feat(commerce): add durable admin manual-review inbox",
-          "authored_at": "2026-11-30T12:48:34Z"
-        },
-        {
-          "sha": "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
-          "message": "feat(commerce): migrate manual-review acknowledgment audit",
-          "authored_at": "2026-11-30T12:48:42Z"
-        },
-        {
-          "sha": "3f3514d9ee7f3746606eb28637c1b72a38516922",
-          "message": "test(commerce): cover admin manual-review inbox and acknowledgment",
-          "authored_at": "2026-11-30T12:48:57Z"
-        },
-        {
-          "sha": "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
-          "message": "docs(commerce): document admin operations alert inbox",
-          "authored_at": "2026-11-30T12:49:07Z"
-        },
-        {
-          "sha": "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
-          "message": "docs(shopify): clarify operations alert delivery and acknowledgment",
-          "authored_at": "2026-11-30T12:49:18Z"
-        },
-        {
-          "sha": "6ca8142691503d2728d1479b67744bbf9666080e",
-          "message": "docs(ops): document manual-review inbox and unresolved alert gates",
-          "authored_at": "2026-11-30T12:49:29Z"
-        },
-        {
-          "sha": "712b9913f22376302a3e875651b84229442358ba",
-          "message": "docs(release): require Commerce manual-review audit migration",
-          "authored_at": "2026-11-30T12:49:42Z"
-        },
-        {
-          "sha": "9b4a64046a03153d3d722f945ef7977ce71a33ec",
-          "message": "fix(commerce): restrict outbox claims to Sync-supported events",
-          "authored_at": "2026-11-30T12:50:18Z"
-        },
-        {
-          "sha": "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
-          "message": "test(commerce): restrict Sync outbox to supported event types",
-          "authored_at": "2026-11-30T12:50:31Z"
-        },
-        {
-          "sha": "9f97460cfced8cf05c4a81572ce828f4753a210d",
-          "message": "test(commerce): keep fulfillment blocked after alert acknowledgment",
-          "authored_at": "2026-11-30T12:51:05Z"
-        },
-        {
-          "sha": "67925ec400dbee9f61392499246e57f557f73a21",
-          "message": "perf(commerce): index operations alert inbox lookup",
-          "authored_at": "2026-11-30T12:51:12Z"
-        },
-        {
-          "sha": "fe33d736bd68f556e1e4f4b911538495ad28f936",
-          "message": "perf(commerce): index manual-review event inbox lookup",
-          "authored_at": "2026-11-30T12:51:19Z"
-        },
-        {
-          "sha": "43c107acb4bbb78f6973310e362e6227072cab9a",
-          "message": "test(commerce): assert webhook delivery remains recorded",
-          "authored_at": "2026-11-30T12:51:39Z"
-        },
-        {
-          "sha": "b7960a8593951260000ce50a6809435a5c0345f9",
-          "message": "test(commerce): close manual-review test sessions",
-          "authored_at": "2026-11-30T12:52:35Z"
-        },
-        {
-          "sha": "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
-          "message": "test(commerce): reference Shopify compensation model correctly",
-          "authored_at": "2026-11-30T12:53:40Z"
-        },
-        {
-          "sha": "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
-          "message": "ci(commerce): verify restored migration head 20261130_0017",
-          "authored_at": "2026-11-30T12:59:01Z"
-        },
-        {
-          "sha": "27e1ddeeaddced302e2872ab17752f18dc485a59",
-          "message": "docs(shopify): require latest Commerce migration head",
-          "authored_at": "2026-11-30T12:59:11Z"
-        },
-        {
-          "sha": "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
-          "message": "test(commerce): expect manual-review migration schema head",
-          "authored_at": "2026-11-30T12:59:27Z"
-        },
-        {
-          "sha": "0e9538af8120f9d6db60811512bb0de0d075ca48",
-          "message": "test(commerce): import Shopify compensation models in test",
-          "authored_at": "2026-11-30T13:01:23Z"
-        },
-        {
-          "sha": "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
-          "message": "merge: reconcile Commerce operations inbox with current main",
-          "authored_at": "2026-11-30T14:40:40Z"
-        },
-        {
-          "sha": "708e64093c04b44c47cbbaef9a8af492e8774867",
-          "message": "fix(commerce): enforce manual-review acknowledgement immutability",
-          "authored_at": "2026-12-01T04:26:49Z"
-        },
-        {
-          "sha": "8788727cec956a7c8ac58cb8e447a1259780712f",
-          "message": "test(commerce): verify restored manual-review audit guards",
-          "authored_at": "2026-12-01T04:27:17Z"
-        },
-        {
-          "sha": "289ff5fa28958252979e72d30f817a9683ba5532",
-          "message": "test(commerce): verify SQLite manual-review audit guards",
-          "authored_at": "2026-12-01T04:27:29Z"
-        },
-        {
-          "sha": "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
-          "message": "fix(commerce): paginate manual review operations inbox",
-          "authored_at": "2026-12-01T05:39:56Z"
-        },
-        {
-          "sha": "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
-          "message": "test(commerce): cover operations inbox pagination",
-          "authored_at": "2026-12-01T05:40:10Z"
-        },
-        {
-          "sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
-          "message": "docs(commerce): document operations inbox pagination",
-          "authored_at": "2026-12-01T05:40:25Z"
-        },
-        {
-          "sha": "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
-          "message": "fix(commerce): use stable cursor pagination for operations inbox",
-          "authored_at": "2026-12-01T05:54:03Z"
-        },
-        {
-          "sha": "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
-          "message": "test(commerce): cover stable operations inbox cursors",
-          "authored_at": "2026-12-01T05:54:24Z"
-        },
-        {
-          "sha": "351024d8a117d419d5666e917e51ed9299d3997b",
-          "message": "docs(commerce): document stable operations inbox cursors",
-          "authored_at": "2026-12-01T05:54:35Z"
-        },
-        {
-          "sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
-          "message": "fix(commerce): normalize operations cursor timestamps",
-          "authored_at": "2026-12-01T05:55:36Z"
-        },
-        {
-          "sha": "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
-          "message": "test(commerce): verify manual-review audit immutability after PostgreSQL restore",
-          "authored_at": "2026-12-01T16:49:25Z"
-        },
-        {
-          "sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
-          "message": "chore(commerce): annotate audit verifier types",
-          "authored_at": "2026-12-01T16:49:42Z"
-        }
-      ]
+      "unique_commits_count": 36,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
     },
     {
-      "pr_number": 385,
-      "branch": "audit/branch-register-371-current-main-2026-11-30",
-      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 20,
+      "pr_number": 462,
+      "branch": "fix/rel17-deletion-outbox-worker-claim",
+      "head_sha": "a01ead9d903b83569af95743ff05920c084622ae",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 9,
       "behind_by": 0,
-      "changed_paths": 2,
-      "disposition": "active_documentation_audit_pr; self-ledger records pre-update head",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
+      "changed_paths": 3,
+      "unique_commits_count": 9,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 461,
+      "branch": "fix/rel04-verified-postgres-tls-2026-12-10",
+      "head_sha": "e8ed7f720631e4be567754f98cb203671ca897a4",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 16,
+      "behind_by": 0,
+      "changed_paths": 7,
+      "unique_commits_count": 16,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 459,
+      "branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+      "head_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 87,
+      "behind_by": 0,
+      "changed_paths": 21,
+      "unique_commits_count": 87,
       "unique_commits": [
         {
-          "sha": "14d856d0724de167963d293d910b752d9f3fb124",
-          "message": "docs(audit): refresh branch register to 371 remote heads",
-          "authored_at": "2026-11-30T15:08:04Z"
+          "sha": "22ca3726d782bd11328118c89d319e7019b0234f",
+          "message": "fix(rel14): enforce Supabase storage client-read policy boundary",
+          "authored_at": "2026-12-09T18:18:15Z"
         },
         {
-          "sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
-          "message": "audit: disposition 14 superseded branch-register snapshots",
-          "authored_at": "2026-11-30T18:55:13Z"
+          "sha": "f5bde8dee6a75b6d805c86bf7303eb319048771c",
+          "message": "fix(rel14): enforce Supabase storage client-read policy boundary",
+          "authored_at": "2026-12-09T18:18:18Z"
         },
         {
-          "sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
-          "message": "docs(audit): refresh branch register to 373 remote heads",
-          "authored_at": "2026-12-01T05:20:32Z"
+          "sha": "5b145f101f9ecab857eb85eca1b668b66a44ddcf",
+          "message": "fix(rel14): enforce Supabase storage client-read policy boundary",
+          "authored_at": "2026-12-09T18:18:20Z"
         },
         {
-          "sha": "c6d4ad5428b251e2f73e70419f50c9deba063476",
-          "message": "docs(audit): record exact-head Shopify lease fix review state",
-          "authored_at": "2026-12-01T05:29:35Z"
+          "sha": "e7cca0e17538321e9c9e3ceec74876c6d34335e3",
+          "message": "Merge current main into REL-14 RLS readiness branch",
+          "authored_at": "2026-12-09T18:19:53Z"
         },
         {
-          "sha": "636bf69ef5836072154cc780ceee76c43dc16d7f",
-          "message": "docs(audit): refresh PR 381 branch head and validation",
-          "authored_at": "2026-12-01T05:42:22Z"
+          "sha": "22461161e5532027fee99b4bed14f1acd42029d4",
+          "message": "Merge latest main into REL-14 RLS readiness branch",
+          "authored_at": "2026-12-09T18:20:19Z"
         },
         {
-          "sha": "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
-          "message": "docs(audit): record rejected redaction experiment",
-          "authored_at": "2026-12-01T05:50:27Z"
+          "sha": "fb9578394896b3420ce9f18f8ffc51411e52bf3c",
+          "message": "fix(rel14): detect inherited client storage policy roles",
+          "authored_at": "2026-12-09T18:51:13Z"
         },
         {
-          "sha": "17ed49d905a1b28f5f3f5045d78e196981721e03",
-          "message": "docs(audit): reconcile latest PR heads and 374 branches",
-          "authored_at": "2026-12-01T05:51:17Z"
+          "sha": "00544a9b90fb95be886a172e1c83b7ade547e8aa",
+          "message": "test(rel14): cover inherited storage policy role detection",
+          "authored_at": "2026-12-09T18:51:16Z"
         },
         {
-          "sha": "a8d5680188a90c0f3af867f14a7478f56704ae93",
-          "message": "docs(audit): refresh PR 381 cursor-pagination head",
-          "authored_at": "2026-12-01T05:55:18Z"
+          "sha": "68b69f0cc8251c0fde434af437f8825a393bcc57",
+          "message": "fix(rel14): correct inherited-role SQL string construction",
+          "authored_at": "2026-12-09T18:52:56Z"
         },
         {
-          "sha": "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
-          "message": "docs(audit): record PR 381 final cursor head",
-          "authored_at": "2026-12-01T05:56:20Z"
+          "sha": "b5f1672c2170ca51991c41ebd38b2b9b0c6a5c5e",
+          "message": "test(asset): verify complete purge lifecycle migration and restore",
+          "authored_at": "2026-12-10T18:51:39Z"
         },
         {
-          "sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
-          "message": "docs(audit): refresh midday branch and PR evidence",
-          "authored_at": "2026-12-01T10:00:59Z"
+          "sha": "7a552b052ebe14473ec99ef3dab20c87ead48872",
+          "message": "fix(rel14): lock asset metadata to trusted service access",
+          "authored_at": "2026-12-11T04:05:10Z"
         },
         {
-          "sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
-          "message": "docs(audit): correct net branch deltas for open PRs",
-          "authored_at": "2026-12-01T10:03:38Z"
+          "sha": "41fe434e0e01ead006bc3f3c0280d321ea2ac2f0",
+          "message": "build(rel14): define private staging asset service deployment",
+          "authored_at": "2026-12-11T04:05:43Z"
         },
         {
-          "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
-          "message": "docs(audit): reconcile evening branch and acceptance evidence",
-          "authored_at": "2026-12-01T16:56:34Z"
+          "sha": "b44ad0221708721bd9be5a5c56c580bae82749b6",
+          "message": "fix(rel14): remove unsupported private service health check",
+          "authored_at": "2026-12-11T04:05:54Z"
         },
         {
-          "sha": "757d2bd7a4992043b2eeb6fd9999dfc72d811eca",
-          "message": "docs(audit): enumerate active and high-impact pending commit SHAs",
-          "authored_at": "2026-12-01T16:59:49Z"
+          "sha": "7f2a4a04e1a3dd08e18f2fd83ad2f10477c8a2c5",
+          "message": "fix(rel14): disable browser caching for private asset objects",
+          "authored_at": "2026-12-11T04:06:55Z"
         },
         {
-          "sha": "f482696343b47fb5c5d0902f32e386e6710e02d4",
-          "message": "docs(audit): enumerate three pending branch commit sets",
-          "authored_at": "2026-12-01T17:13:03Z"
+          "sha": "7a0e6c924e8132a56440b6df07b5906b3083d58e",
+          "message": "test(rel14): assert private asset cache policy",
+          "authored_at": "2026-12-11T04:06:58Z"
         },
         {
-          "sha": "f69eac4700824c95150247d74f82efebf6116e65",
-          "message": "docs(audit): enumerate six pending branch commit sets",
-          "authored_at": "2026-12-01T17:13:33Z"
+          "sha": "8d69feca2fe63d59218d8d865066ba1d13422d9c",
+          "message": "build(rel14): defer unavailable privacy provider settings",
+          "authored_at": "2026-12-11T04:07:48Z"
         },
         {
-          "sha": "d8d956378ccaaa662553d5a703fefd87afcca9d3",
-          "message": "docs(audit): enumerate CAL harness branch commit history",
-          "authored_at": "2026-12-01T17:13:54Z"
+          "sha": "cfb91436b2c8c95811b05d8b0634433d1c11bb5e",
+          "message": "fix(rel14): cascade deletion through explicit derivative lineage",
+          "authored_at": "2026-12-11T04:15:41Z"
         },
         {
-          "sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
-          "message": "docs(audit): enumerate ten visual and readiness branches",
-          "authored_at": "2026-12-01T17:16:19Z"
+          "sha": "4ce59de552587ff98eaf1a64de6b8184ee54daa3",
+          "message": "test(rel14): cover cross-parent derivative purge lineage",
+          "authored_at": "2026-12-11T04:15:56Z"
         },
         {
-          "sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
-          "message": "docs(audit): refresh evening branch and acceptance evidence",
-          "authored_at": "2026-12-01T17:20:10Z"
+          "sha": "9e2e7031e4e3220fe7cb0bc03644273e8351b2c4",
+          "message": "fix(rel14): cascade parent deletion through derivative lineage",
+          "authored_at": "2026-12-11T04:16:12Z"
         },
         {
-          "sha": "e62c9aea4703a8a34deb41668f0608013c730458",
-          "message": "docs(audit): record exact-head audit validation",
-          "authored_at": "2026-12-01T17:21:47Z"
+          "sha": "c8d05f3d50347c90ad636dd4214612b565e90db1",
+          "message": "test(rel14): verify parent deletion purges linked derivatives",
+          "authored_at": "2026-12-11T04:16:19Z"
         },
         {
-          "sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
-          "message": "docs(audit): reconcile final unassociated closed PR",
-          "authored_at": "2026-12-01T17:24:49Z"
+          "sha": "d36d1fb7a64416224aefbde1e544b081c442729b",
+          "message": "fix(asset-service): cascade expiry purge through derivative lineage",
+          "authored_at": "2026-12-11T05:49:43Z"
+        },
+        {
+          "sha": "c3b384d7abe718fc1bd02f4645ffd55c0bae61a9",
+          "message": "test(asset-service): cover expiry cascade for linked derivatives",
+          "authored_at": "2026-12-11T05:49:56Z"
+        },
+        {
+          "sha": "4e929b9d84e0dca578641538f4f3354c957d3492",
+          "message": "fix(asset-service): scope expiry cascade to source owner",
+          "authored_at": "2026-12-11T05:50:17Z"
+        },
+        {
+          "sha": "4da405d535fcffc2c54297c7c894850eee5c1b38",
+          "message": "test(asset-service): normalize SQLite retention timestamp in expiry cascade regression",
+          "authored_at": "2026-12-11T16:41:37Z"
+        },
+        {
+          "sha": "4b3f9f95847a0cc1839acce0c1ee6f12e18c4333",
+          "message": "docs(release): record REL-14 expiry cascade implementation evidence",
+          "authored_at": "2026-12-11T16:43:04Z"
+        },
+        {
+          "sha": "0e2c256e1eabfde4199feab7f1c53fec72338864",
+          "message": "docs(release): refresh REL-14 evidence and exact-head status",
+          "authored_at": "2026-12-11T16:43:12Z"
+        },
+        {
+          "sha": "2c5a91f6e53e23bcaafb61bead6442e477f85a9e",
+          "message": "docs(release): record read-only Supabase privacy observations",
+          "authored_at": "2026-12-11T16:44:12Z"
+        },
+        {
+          "sha": "cfbdcaec95d99c2ca2c3e0ea1753dff2d4b7e7b2",
+          "message": "fix(asset-service): cascade authenticated asset deletion to derivatives",
+          "authored_at": "2026-12-11T16:44:32Z"
+        },
+        {
+          "sha": "35f6814085d259049bfa354a661ed8bf08036e62",
+          "message": "test(asset-service): cover authenticated source deletion cascade",
+          "authored_at": "2026-12-11T16:44:39Z"
+        },
+        {
+          "sha": "fc884d3a8444fc022866e177d19261622ecf9624",
+          "message": "docs(release): record authenticated lineage deletion hardening",
+          "authored_at": "2026-12-11T16:45:51Z"
+        },
+        {
+          "sha": "afe2e76f664a51df618ddc140b7082da2b4a4bf5",
+          "message": "docs(release): record REL-14 lineage deletion and live inventory snapshot",
+          "authored_at": "2026-12-11T16:46:01Z"
+        },
+        {
+          "sha": "e7993e01ec09736f23d9f3d383b982d0175b2033",
+          "message": "docs(release): finalize REL-14 exact-code CI evidence",
+          "authored_at": "2026-12-11T16:46:53Z"
+        },
+        {
+          "sha": "b590de657ab82be48b65d249e3ea7ffa3da74e31",
+          "message": "docs(release): record final REL-14 session verification state",
+          "authored_at": "2026-12-11T16:47:00Z"
+        },
+        {
+          "sha": "72883bb358c382ae7b98ca64bc8d22b46d92e5d2",
+          "message": "docs(release): qualify branch inventory scope discrepancy",
+          "authored_at": "2026-12-11T16:47:55Z"
+        },
+        {
+          "sha": "43dbb981fb0be4c7fdb0480e9fba4455c392ace8",
+          "message": "fix(rel14): serialize all parent deletion paths against derivative uploads",
+          "authored_at": "2026-12-11T17:06:12Z"
+        },
+        {
+          "sha": "80a04981d49644083bbccdf58ea66fbabeec1fa1",
+          "message": "docs(release): record REL-14 evening execution evidence",
+          "authored_at": "2026-12-11T17:10:46Z"
+        },
+        {
+          "sha": "0e6aaf3744a218419d0f77adcad726882f225d64",
+          "message": "docs(release): record REL-14 exact-head and Supabase privilege recheck",
+          "authored_at": "2026-12-11T17:33:13Z"
+        },
+        {
+          "sha": "a9708e973c7aefec1db990a4114ad38d7e60a11b",
+          "message": "docs(release): record REL-14 migration chain review and provider recheck",
+          "authored_at": "2026-12-12T04:44:59Z"
+        },
+        {
+          "sha": "6bffe6afbbc6498bba4f51651f8d223ec0f0ca7d",
+          "message": "docs(release): refresh REL-14 evidence and live execution snapshot",
+          "authored_at": "2026-12-12T04:45:18Z"
+        },
+        {
+          "sha": "f806a07bbea57532d7091836ea44115391f5837d",
+          "message": "docs(release): correct stale release gate status summary",
+          "authored_at": "2026-12-12T04:46:59Z"
+        },
+        {
+          "sha": "c6ddde4f28b3e82379091a8edb4e6793aa374085",
+          "message": "fix(rel14): verify storage object RLS is enabled",
+          "authored_at": "2026-12-12T04:48:11Z"
+        },
+        {
+          "sha": "bdb91c33f08d8d0067ca31a523913b4bd57b08a9",
+          "message": "test(rel14): reject Supabase storage without object RLS",
+          "authored_at": "2026-12-12T04:48:18Z"
+        },
+        {
+          "sha": "c68b4d15c9c7eee06cb76bc2d374f28d126db972",
+          "message": "docs(release): record REL-14 storage RLS verification",
+          "authored_at": "2026-12-12T04:48:59Z"
+        },
+        {
+          "sha": "a1f84cadde86505d30cd15b6d380c0e3d6d5423e",
+          "message": "refactor(rel14): centralize asset role and RLS migration in REL-17",
+          "authored_at": "2026-12-12T05:01:01Z"
+        },
+        {
+          "sha": "374541b2241a9dd340ee05c790c1d33772923d6a",
+          "message": "fix(rel14): preserve applied asset RLS migration in source history",
+          "authored_at": "2026-12-12T05:01:57Z"
+        },
+        {
+          "sha": "c0acab44e847d39afead97b9df80bc3cbbb3ee9c",
+          "message": "ci(rel14): validate applied asset RLS migration in PostgreSQL 17",
+          "authored_at": "2026-12-12T05:01:59Z"
+        },
+        {
+          "sha": "f16020a01bd9dcbc9e702cadb8492294d73b48ff",
+          "message": "test(rel14): model Supabase storage RLS readiness checks",
+          "authored_at": "2026-12-12T05:10:11Z"
+        },
+        {
+          "sha": "acd6f3f6cd144c6541f4b632399829cf5e5de2f2",
+          "message": "ci(rel14): provision Supabase client roles before RLS migration test",
+          "authored_at": "2026-12-12T05:11:36Z"
+        },
+        {
+          "sha": "0937edb8d84c8595088a2a6dd6d48fbbcc137b48",
+          "message": "feat(rel14): resolve active opaque asset references for rights intake",
+          "authored_at": "2026-12-12T17:36:08Z"
+        },
+        {
+          "sha": "a9b902c2e8779d48b37fdeb95bf7da64ab20080e",
+          "message": "test(rel14): cover authenticated rights asset reference resolution",
+          "authored_at": "2026-12-12T17:36:10Z"
+        },
+        {
+          "sha": "b0cf1cd91480c4dac557b90d60e5e23999f14c7a",
+          "message": "test(rel14): complete rights reference resolution regression coverage",
+          "authored_at": "2026-12-12T17:36:25Z"
+        },
+        {
+          "sha": "bcf4107233ff28f8b6924c01be136eec7484b3eb",
+          "message": "test(rel14): assert validation response for malformed rights reference",
+          "authored_at": "2026-12-12T17:37:18Z"
+        },
+        {
+          "sha": "098b30a7299459bdece59ab4b94cb6670d928f30",
+          "message": "fix(rel14): restrict rights reference resolution to image assets",
+          "authored_at": "2026-12-12T17:38:48Z"
+        },
+        {
+          "sha": "eceb2c336f6052f5a85a656e6320ad2912fa57da",
+          "message": "test(rel14): prevent Twin mesh resolution in image-rights intake",
+          "authored_at": "2026-12-12T17:38:51Z"
+        },
+        {
+          "sha": "fff5c5760c5439d02f7afef003fcf48f82498d3f",
+          "message": "docs(rel14): refresh evening gate and branch evidence",
+          "authored_at": "2026-12-12T17:40:50Z"
+        },
+        {
+          "sha": "653f8547f335292582186b71cb3ca0c18c51a20c",
+          "message": "docs(rel14): record authenticated image-rights resolution evidence",
+          "authored_at": "2026-12-12T17:40:53Z"
+        },
+        {
+          "sha": "a1a85235ab3a4f6bf4be37b575d0f9559093a163",
+          "message": "fix(rel14): fail closed on unclassified rights assets",
+          "authored_at": "2026-12-12T17:58:30Z"
+        },
+        {
+          "sha": "f61fac42095907b6abd244ee3ddbfd1c35420671",
+          "message": "test(rel14): reject unclassified legacy assets in rights intake",
+          "authored_at": "2026-12-12T17:58:33Z"
+        },
+        {
+          "sha": "cdd9aa913ec34f4752865fdc6a1c549402e26442",
+          "message": "feat(rel14): implement authenticated quarantine and safe release",
+          "authored_at": "2026-12-12T18:08:14Z"
+        },
+        {
+          "sha": "d3a75397996122cb45ba0a19c4827c2f7d493a16",
+          "message": "test(rel14): cover urgent quarantine and safe release lifecycle",
+          "authored_at": "2026-12-12T18:09:16Z"
+        },
+        {
+          "sha": "e8462deba7a6b2e2d17713df6d2be9ec42cd73bc",
+          "message": "docs(rel14): distinguish origin quarantine from external purge",
+          "authored_at": "2026-12-12T18:09:18Z"
+        },
+        {
+          "sha": "c508294bd3100e4ee527699ac5013ecb1f42f627",
+          "message": "feat(rel14): persist per-request asset quarantine holds",
+          "authored_at": "2026-12-12T18:09:28Z"
+        },
+        {
+          "sha": "da5f1ad47b232212d7bda65bc47d86ea411ac402",
+          "message": "ci(rel14): verify quarantine lifecycle against PostgreSQL 17",
+          "authored_at": "2026-12-12T18:09:48Z"
+        },
+        {
+          "sha": "71541962f3001bea34edbe55d044ade4d2a25498",
+          "message": "fix(rel14): bound quarantine traversal and purge quarantined descendants",
+          "authored_at": "2026-12-12T18:11:19Z"
+        },
+        {
+          "sha": "780a7ece67b604a35368a156c30d3d32f54b09dc",
+          "message": "fix(rel14): align ORM quarantine hold release constraint",
+          "authored_at": "2026-12-12T18:11:55Z"
+        },
+        {
+          "sha": "041e686e40842cb1cd1ad8579e43a8052dc161d8",
+          "message": "test(rel14): assert origin-only quarantine evidence boundary",
+          "authored_at": "2026-12-12T18:11:58Z"
+        },
+        {
+          "sha": "c54a26957e4f4fa2904cc47989fcd5678e5e7c4a",
+          "message": "ci(rel14): assert quarantine hold role isolation in PostgreSQL",
+          "authored_at": "2026-12-12T18:12:01Z"
+        },
+        {
+          "sha": "df197934aa376e68644027fd90200222c0938ede",
+          "message": "perf(rel14): aggregate active quarantine holds in one query",
+          "authored_at": "2026-12-12T18:19:45Z"
+        },
+        {
+          "sha": "8ea821d62bdd6d72ea6d4c953027c61cdbf7739c",
+          "message": "test(rel14): prove tenant isolation and expiry-safe unquarantine",
+          "authored_at": "2026-12-12T18:20:01Z"
+        },
+        {
+          "sha": "9519bbdd97227ebe9e5fc088306cd86bc3b07548",
+          "message": "fix(rel14): normalize SQLite and PostgreSQL retention timestamps",
+          "authored_at": "2026-12-12T18:21:39Z"
+        },
+        {
+          "sha": "1d6913992d3e08bd009660acc83710f78d9375bd",
+          "message": "docs(audit): reconcile 27 newly observed branch refs on current main",
+          "authored_at": "2026-12-12T18:26:43Z"
+        },
+        {
+          "sha": "5c8c222c0b49a2ea38f340f752ddc6e3bead2583",
+          "message": "docs(rel14): record quarantine lifecycle implementation evidence",
+          "authored_at": "2026-12-12T18:27:29Z"
+        },
+        {
+          "sha": "2ce81f168d03e321dd6d360c37d62abe8badfea1",
+          "message": "docs(audit): refresh REL-14 branch head after evidence update",
+          "authored_at": "2026-12-12T18:28:09Z"
+        },
+        {
+          "sha": "a6293d670fd7d4ba76149ef07d70bef623fa7868",
+          "message": "docs(rel14): refresh quarantine evidence and 23-gate ledger",
+          "authored_at": "2026-12-12T18:29:37Z"
+        },
+        {
+          "sha": "a2c414f00e52e9e62a0240f3591849d90e1e317b",
+          "message": "feat(rel14): verify storage origin absence after object deletion",
+          "authored_at": "2026-12-12T18:32:32Z"
+        },
+        {
+          "sha": "0e01f23d09473321976dc30ca78faa69b4f3b05c",
+          "message": "test(rel14): require provider HEAD proof before purge completion",
+          "authored_at": "2026-12-12T18:32:44Z"
+        },
+        {
+          "sha": "36235615efdce5aff6452bd9561346b9210a5677",
+          "message": "fix(rel14): require explicit missing-object status for purge completion",
+          "authored_at": "2026-12-12T18:33:35Z"
+        },
+        {
+          "sha": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
+          "message": "docs(audit): refresh active REL-14 branch head and conflict boundary",
+          "authored_at": "2026-12-12T18:35:17Z"
+        },
+        {
+          "sha": "e81fbf72902025385f651358d1aadea1e0dc28b0",
+          "message": "docs(rel14): add verified origin purge and Supabase plan evidence",
+          "authored_at": "2026-12-12T18:35:31Z"
+        },
+        {
+          "sha": "841be773446a6eb94f942f333a2b944707e7f6d3",
+          "message": "docs(rel14): record origin deletion verification and provider cost boundary",
+          "authored_at": "2026-12-12T18:35:52Z"
+        },
+        {
+          "sha": "f51d858e5ab1c7732211b20d351adb0f8a84b980",
+          "message": "fix(rel14): fail closed on Supabase bucket versioning before writes and purges",
+          "authored_at": "2026-12-12T18:39:12Z"
+        },
+        {
+          "sha": "d348065020f34dfb20af2d571eeaf99c78fd6b65",
+          "message": "fix(rel14): route all purge workers and compensation through verified delete",
+          "authored_at": "2026-12-12T18:39:27Z"
+        },
+        {
+          "sha": "83d9622a2692fb104fa68bb1e88261cc02032ed9",
+          "message": "fix(rel14): grant scoped read of private bucket versioning state",
+          "authored_at": "2026-12-12T18:39:35Z"
+        },
+        {
+          "sha": "6c0740ed20a7336c5a42f79e57588620c2cbe280",
+          "message": "ci(rel14): verify least-privilege bucket versioning metadata access",
+          "authored_at": "2026-12-12T18:39:52Z"
+        },
+        {
+          "sha": "186e68a6df2cdede197154368277ab4387c2bea8",
+          "message": "test(rel14): fail closed on Supabase object versioning state",
+          "authored_at": "2026-12-12T18:40:05Z"
+        },
+        {
+          "sha": "c10d6500f997e931c76ef2a7622a4eae9aee828e",
+          "message": "fix(rel14): require bucket metadata RLS for versioning checks",
+          "authored_at": "2026-12-12T18:40:33Z"
+        },
+        {
+          "sha": "97a552c53f9102fd7266e6b3a847e4fafa63216c",
+          "message": "fix(rel14): require RLS on Supabase bucket configuration",
+          "authored_at": "2026-12-12T18:40:40Z"
+        },
+        {
+          "sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+          "message": "test(rel14): reject bucket versioning checks without RLS",
+          "authored_at": "2026-12-12T18:40:46Z"
         }
-      ]
+      ],
+      "commit_sha_enumeration_status": "complete",
+      "disposition": "active REL-14 parent PR; 87 unique commits enumerated; two failing workflows and independent review pending"
+    },
+    {
+      "pr_number": 403,
+      "branch": "ops/rel03-authenticated-deletion-recovery-2026-12-06",
+      "head_sha": "9558823cb7682825b865ee18dacf86acdfa8c2b1",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 3,
+      "behind_by": 44,
+      "changed_paths": 1,
+      "unique_commits_count": 3,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 394,
+      "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
+      "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 1,
+      "behind_by": 49,
+      "changed_paths": 1,
+      "unique_commits_count": 1,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 390,
+      "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+      "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+      "base_branch": "feat/visual-privacy-drafts-2026-11-28",
+      "base_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+      "ahead_by": 6,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "unique_commits_count": 6,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
+    },
+    {
+      "pr_number": 388,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "head_sha": "6156c137a85d09595e3c585e57e410ebf4505ef8",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 129,
+      "behind_by": 49,
+      "changed_paths": 11,
+      "unique_commits_count": 129,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
     },
     {
       "pr_number": 365,
       "branch": "feat/visual-privacy-drafts-2026-11-28",
-      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-      "ahead_by": 77,
-      "behind_by": 0,
-      "changed_paths": 136,
-      "disposition": "active_draft_visual-privacy integration; independent privacy/security review and provider acceptance pending",
-      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
-      "unique_commits": [
-        {
-          "sha": "4a9d4ec3a855f3ac4c717be00028629998663337",
-          "message": "feat(cvi): rebase proprietary visual model foundation onto current main",
-          "authored_at": "2026-11-28T17:54:06Z"
-        },
-        {
-          "sha": "55e651e45a09adc82bc38de451785628694354ed",
-          "message": "fix(eval): keep Try-On evaluator imports lightweight",
-          "authored_at": "2026-11-28T17:55:30Z"
-        },
-        {
-          "sha": "3586c5801975290592675c10d4c12e3461b66cc2",
-          "message": "Integrate Visual Intelligence and image-safety draft work",
-          "authored_at": "2026-11-28T18:07:14Z"
-        },
-        {
-          "sha": "22b49ff35080663de3ee12b7c14e24887f6efe12",
-          "message": "perf(bff): reuse pooled transport for PNELLY discovery",
-          "authored_at": "2026-11-28T18:09:07Z"
-        },
-        {
-          "sha": "3030f46734791fd386dfab384a09628e3e833155",
-          "message": "feat(twin): seal held-out scans for independent evaluation",
-          "authored_at": "2026-11-28T18:48:48Z"
-        },
-        {
-          "sha": "454c26223962a4f4dc12107b3da75b7220974390",
-          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
-          "authored_at": "2026-11-28T18:50:31Z"
-        },
-        {
-          "sha": "5548217199272b68f7e2f2b42c04e222fe33b7f1",
-          "message": "feat(look-it): add held-out detector inference and AP evaluation",
-          "authored_at": "2026-11-28T18:56:31Z"
-        },
-        {
-          "sha": "e8e3aeb8e9d5d80a3111c8216907b56791bec1b0",
-          "message": "fix(click-it): revalidate training corpus provenance at evaluation",
-          "authored_at": "2026-11-28T18:58:29Z"
-        },
-        {
-          "sha": "d8dc9ccafa6ebf0ae57a63d44ebc8449b83be684",
-          "message": "feat(vton): seal test split and add independent evaluation",
-          "authored_at": "2026-11-28T19:04:31Z"
-        },
-        {
-          "sha": "4378e7ac85af6f06974872382b1aa68b65f62121",
-          "message": "fix(vton): keep dataset validation lightweight for evaluator tests",
-          "authored_at": "2026-11-29T05:11:32Z"
-        },
-        {
-          "sha": "50b42bbe770e785c579d855295a2eebd62af27d1",
-          "message": "fix(twin): reserve held-out scans for independent evaluation",
-          "authored_at": "2026-11-29T05:15:08Z"
-        },
-        {
-          "sha": "607ffdfb58f4936cbda1301b9fa564a697a2479c",
-          "message": "feat(twin): add independent held-out geometry evaluator",
-          "authored_at": "2026-11-29T05:17:39Z"
-        },
-        {
-          "sha": "db20961601f0a7c8a8547e624a3ebb20b1aafaa9",
-          "message": "docs(twin): seal held-out evaluation and wire evaluator CI",
-          "authored_at": "2026-11-29T05:18:25Z"
-        },
-        {
-          "sha": "f564727d847f4786b0ffd111ba162e800876bb69",
-          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
-          "authored_at": "2026-11-29T05:19:25Z"
-        },
-        {
-          "sha": "6ef134bd931e4c5aa56333518709b40cf42ef40a",
-          "message": "ci(cvi): install pinned numpy for evaluation test suite",
-          "authored_at": "2026-11-29T05:20:55Z"
-        },
-        {
-          "sha": "c553ac663d9d528a0e152aa3440db8eab97a1bca",
-          "message": "ci(cvi): keep retrieval contract job dependency-light",
-          "authored_at": "2026-11-29T05:23:57Z"
-        },
-        {
-          "sha": "0cb570a725a523ed342130411a88739bbd236fb1",
-          "message": "feat(cvi): share canonical Ed25519 attestation verification",
-          "authored_at": "2026-11-29T05:28:49Z"
-        },
-        {
-          "sha": "5e0da9a79cdbefe0a23c718876f5f06034c4a0dd",
-          "message": "refactor(cvi): use shared attestation verifier in worker",
-          "authored_at": "2026-11-29T05:29:07Z"
-        },
-        {
-          "sha": "9d248fc7c06e524452d5715406316a55f49d3e2d",
-          "message": "build(cvi): package shared privacy attestation verifier",
-          "authored_at": "2026-11-29T05:29:20Z"
-        },
-        {
-          "sha": "7d82ada845b06f43c8c34f582c4817da2962af27",
-          "message": "build(cvi): package shared privacy attestation verifier",
-          "authored_at": "2026-11-29T05:29:22Z"
-        },
-        {
-          "sha": "d5a2d780172bc14806e9f0cd06af36d316edb25e",
-          "message": "build(cvi): package shared privacy attestation verifier",
-          "authored_at": "2026-11-29T05:29:24Z"
-        },
-        {
-          "sha": "4dee11061353a2ad2fe47da8286b57674c3b2758",
-          "message": "build(cvi): package shared privacy attestation verifier",
-          "authored_at": "2026-11-29T05:29:25Z"
-        },
-        {
-          "sha": "a27f4b4d5c9c8e04ea67c91664e63cbe057ca79d",
-          "message": "build(cvi): package shared privacy attestation verifier",
-          "authored_at": "2026-11-29T05:29:27Z"
-        },
-        {
-          "sha": "05c7b41f91ce9d5dd024c9b2b07a3022d4900f07",
-          "message": "security(vton): require signed per-sample masking attestations",
-          "authored_at": "2026-11-29T05:30:18Z"
-        },
-        {
-          "sha": "a202360ee8ccbfcac809e4f07da5fe2f9220126d",
-          "message": "security(vton): verify signed privacy receipts before training and evaluation",
-          "authored_at": "2026-11-29T05:30:35Z"
-        },
-        {
-          "sha": "fc6ae63916cee0b0a2bb638fd4025e0d37e50fac",
-          "message": "security(vton): verify signed privacy receipts before training and evaluation",
-          "authored_at": "2026-11-29T05:30:37Z"
-        },
-        {
-          "sha": "f643b4cb9fc3fc40ed77d415163316fa58dd645e",
-          "message": "test(vton): verify signed preprocessing consent and masking attestations",
-          "authored_at": "2026-11-29T05:31:42Z"
-        },
-        {
-          "sha": "c04f6e9ef9c6959cbd2546859c19cf27c227b3b7",
-          "message": "docs(vton): document signed preprocessing authorization",
-          "authored_at": "2026-11-29T05:32:15Z"
-        },
-        {
-          "sha": "7ccdc477b088f284d421e37dff8708ee75ecd1ec",
-          "message": "docs(vton): document signed preprocessing authorization",
-          "authored_at": "2026-11-29T05:32:17Z"
-        },
-        {
-          "sha": "7ab8f42837c38083c02b4c039a38bad7657b4887",
-          "message": "docs(vton): document signed preprocessing authorization",
-          "authored_at": "2026-11-29T05:32:19Z"
-        },
-        {
-          "sha": "fdc91e51af6373778ac54c8f25f9b67ec0503b73",
-          "message": "docs(vton): add signed preprocessing attestation template",
-          "authored_at": "2026-11-29T05:32:21Z"
-        },
-        {
-          "sha": "e903c2445aab6692ee3e55bc87737b10bcb6d5c3",
-          "message": "security(vton): bind held-out evaluation to signed preprocessing receipts",
-          "authored_at": "2026-11-29T05:33:29Z"
-        },
-        {
-          "sha": "daba80b53e1f4b6824009a84f1b2ce19562397aa",
-          "message": "ci(cvi): trigger validation when shared attestation code changes",
-          "authored_at": "2026-11-29T05:33:40Z"
-        },
-        {
-          "sha": "a9616a764f027d58cffb298535ae07a2655c7243",
-          "message": "ci(cvi): trigger validation when shared attestation code changes",
-          "authored_at": "2026-11-29T05:33:42Z"
-        },
-        {
-          "sha": "c083f8069d973f6ffe06d9fd6570d219a235b95e",
-          "message": "ci(cvi): trigger validation when shared attestation code changes",
-          "authored_at": "2026-11-29T05:33:44Z"
-        },
-        {
-          "sha": "2b2258384daade12d64d271e291f66b507e2575e",
-          "message": "build(vton): pin signed dataset contract test dependencies",
-          "authored_at": "2026-11-29T05:34:33Z"
-        },
-        {
-          "sha": "74e76d9ab19972c801e932b5da24ddfde5516b2f",
-          "message": "ci(vton): use pinned privacy contract test dependencies",
-          "authored_at": "2026-11-29T05:34:35Z"
-        },
-        {
-          "sha": "d7924da17b4ac2996e91351765ba0490ab6574f4",
-          "message": "security(vton): bind preprocessing receipts into dataset manifest",
-          "authored_at": "2026-11-29T05:35:49Z"
-        },
-        {
-          "sha": "c32ce629a8486f0e9508b298d05892d783382793",
-          "message": "test(vton): bind signed receipts in dataset fixture manifest",
-          "authored_at": "2026-11-29T05:35:58Z"
-        },
-        {
-          "sha": "407c7e19c601a2c7c523b90d2ae545cec58989dc",
-          "message": "docs(vton): bind preprocessing receipts in dataset manifest template",
-          "authored_at": "2026-11-29T05:36:05Z"
-        },
-        {
-          "sha": "fac727634c98b56879364b0747f82ea06ca34257",
-          "message": "security(vton): emit signed preprocessing provenance in evaluation report",
-          "authored_at": "2026-11-29T05:36:18Z"
-        },
-        {
-          "sha": "c57a8dd2cb8dee42b141067904c9655f3800855b",
-          "message": "security(vton): require training and evaluation receipt provenance match",
-          "authored_at": "2026-11-29T05:36:32Z"
-        },
-        {
-          "sha": "0461afed2df84ddb438c63676d87f2b3bec8c479",
-          "message": "test(vton): bind signed receipts through artifact qualification chain",
-          "authored_at": "2026-11-29T05:36:44Z"
-        },
-        {
-          "sha": "d037f6e099befdd0db100f749c0fae90fad6c9b5",
-          "message": "docs(vton): document signed receipt provenance chain",
-          "authored_at": "2026-11-29T05:37:02Z"
-        },
-        {
-          "sha": "33a54c1b32cdd97ccc3201ab221dbd2db4fca956",
-          "message": "test(vton): cover receipt digest and revocation fail-closed paths",
-          "authored_at": "2026-11-29T05:37:23Z"
-        },
-        {
-          "sha": "91c6a7eb5c8fb9b8f0e5bf5adb118255332f02f9",
-          "message": "refactor(vton): defer cryptographic validator import until evaluation",
-          "authored_at": "2026-11-29T05:38:34Z"
-        },
-        {
-          "sha": "97b403f57878d0fee93b70a3c789d8a63e6d90e3",
-          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
-          "authored_at": "2026-11-29T05:38:48Z"
-        },
-        {
-          "sha": "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
-          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
-          "authored_at": "2026-11-29T05:38:50Z"
-        },
-        {
-          "sha": "c7b5c5aa1b3863195231f42d7a92d323dfaf484a",
-          "message": "Integrate visual privacy drafts with identity CAL and guardian-gated minor masking",
-          "authored_at": "2026-11-29T05:45:00Z"
-        },
-        {
-          "sha": "c614b0fa3dd27b9a997a3e96187f9e640f302e75",
-          "message": "Merge proprietary visual model foundation into visual privacy integration",
-          "authored_at": "2026-11-29T05:56:31Z"
-        },
-        {
-          "sha": "d2e7dc678b9d15a9b94e14a6ce6ac17412a1c3b0",
-          "message": "Rename VTON training test to avoid pytest module collision",
-          "authored_at": "2026-11-29T05:58:44Z"
-        },
-        {
-          "sha": "3e5209f9189fec89bd4c4370c382e6442c9b9870",
-          "message": "reconcile: preserve unique visual model training runtime from PR #361",
-          "authored_at": "2026-11-30T06:29:13Z"
-        },
-        {
-          "sha": "6bcec79bce15a939999deabc91ae037cc0029d41",
-          "message": "reconcile: strengthen Twin held-out evaluation and model runtime contracts from PR #361",
-          "authored_at": "2026-11-30T06:32:14Z"
-        },
-        {
-          "sha": "a3697480f3d64a3c5c48987244159241646c1549",
-          "message": "fix(privacy): require guardian scope in BFF consent receipt validation",
-          "authored_at": "2026-11-30T06:34:51Z"
-        },
-        {
-          "sha": "f405766af4194391a8d92f9dbe4e4b63ef7c2a5f",
-          "message": "test(privacy): reject minor Look It when guardian scope is absent",
-          "authored_at": "2026-11-30T06:34:54Z"
-        },
-        {
-          "sha": "f90a2f50bc73bb66ffac17c240f79066a5be8d41",
-          "message": "fix(privacy): scale face blur radius for high-resolution images",
-          "authored_at": "2026-11-30T06:35:26Z"
-        },
-        {
-          "sha": "500afe59d6104c727b1e415983b85eff86b8b286",
-          "message": "test(privacy): verify face blur scales with detected region",
-          "authored_at": "2026-11-30T06:35:28Z"
-        },
-        {
-          "sha": "d0d72da94ae7344a46b1b51622803ef55011cd7c",
-          "message": "fix(ci): remove duplicate Twin geometry test module name",
-          "authored_at": "2026-11-30T06:38:26Z"
-        },
-        {
-          "sha": "0f329e598c529771882da334c7d99e268ee7ebb4",
-          "message": "fix(privacy): preserve fail-closed deletion reconciliation in visual consolidation",
-          "authored_at": "2026-11-30T06:44:25Z"
-        },
-        {
-          "sha": "4e99d0689d78bd207b98f9aed6392e472eeb41c2",
-          "message": "test(privacy): retain deletion reconciliation fail-closed regression",
-          "authored_at": "2026-11-30T06:44:28Z"
-        },
-        {
-          "sha": "8b791ab1fb40b2f9b7572dbc5805858a9f85024b",
-          "message": "test(privacy): correct scaled blur radius fixture expectation",
-          "authored_at": "2026-11-30T06:45:30Z"
-        },
-        {
-          "sha": "d833e04a31f93b07b4d1548ebddd84286c51c188",
-          "message": "test(privacy): align scaled blur fixture with padded face region",
-          "authored_at": "2026-11-30T06:47:42Z"
-        },
-        {
-          "sha": "58c1500a60392adecff585534fde81c7bc0104f8",
-          "message": "perf(bff): reconcile shopper transport pooling",
-          "authored_at": "2026-11-30T12:23:43Z"
-        },
-        {
-          "sha": "a9a04ea09b81a6b2106e40bceb29e96023c6361d",
-          "message": "test(bff): preserve visual privacy and shopper pooling contracts",
-          "authored_at": "2026-11-30T12:23:48Z"
-        },
-        {
-          "sha": "fa56ba398168968d565577a383e736b2a8470a65",
-          "message": "chore(visual): normalize reconciled source formatting",
-          "authored_at": "2026-11-30T12:25:21Z"
-        },
-        {
-          "sha": "e151a59e5a6adffa4832a61f8b3496e8c3936248",
-          "message": "chore(visual): normalize reconciled source formatting",
-          "authored_at": "2026-11-30T12:25:26Z"
-        },
-        {
-          "sha": "8a0950ff121743827ea66bf6a803e5ed949eb768",
-          "message": "chore(visual): normalize reconciled source formatting",
-          "authored_at": "2026-11-30T12:25:30Z"
-        },
-        {
-          "sha": "f2522ef4d862816686f10cf1ba35d3ae79e24dda",
-          "message": "chore(visual): normalize reconciled source formatting",
-          "authored_at": "2026-11-30T12:25:35Z"
-        },
-        {
-          "sha": "d5c01b67f35347752f3168985ab9c7f28c2badda",
-          "message": "Merge current main into visual privacy integration",
-          "authored_at": "2026-11-30T12:25:51Z"
-        },
-        {
-          "sha": "c4b8b5fe710f0011f5b1bf6ef4ddff3ce6109100",
-          "message": "fix(vision): load pose model from verified pinned bytes",
-          "authored_at": "2026-11-30T12:25:56Z"
-        },
-        {
-          "sha": "591685992bff52f858f2629f23f1ec06c0b2070c",
-          "message": "test(vision): reject pose model replacement after digest check",
-          "authored_at": "2026-11-30T12:26:04Z"
-        },
-        {
-          "sha": "a3aaf96991831dfe9826a939c1b029721ca8038e",
-          "message": "test(vision): assert pinned pose replacement fails closed",
-          "authored_at": "2026-11-30T12:26:11Z"
-        },
-        {
-          "sha": "b413381d3d1ef1216e0f501dbed3e1116048c32e",
-          "message": "test(vision): import digest and HTTP exception helpers",
-          "authored_at": "2026-11-30T12:26:35Z"
-        },
-        {
-          "sha": "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
-          "message": "test(vision): add required pose integrity test imports",
-          "authored_at": "2026-11-30T12:26:43Z"
-        },
-        {
-          "sha": "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
-          "message": "test(vision): exercise pose model replacement after readiness",
-          "authored_at": "2026-11-30T12:26:56Z"
-        },
-        {
-          "sha": "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
-          "message": "chore(visual): sync branch register with current main",
-          "authored_at": "2026-11-30T12:31:47Z"
-        },
-        {
-          "sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
-          "message": "merge: reconcile visual privacy integration with current main",
-          "authored_at": "2026-11-30T14:39:35Z"
-        }
-      ]
+      "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 86,
+      "behind_by": 51,
+      "changed_paths": 137,
+      "unique_commits_count": 86,
+      "unique_commits": [],
+      "commit_sha_enumeration_status": "pending; PR preserved and ahead count known, but individual commit SHAs not enumerated",
+      "disposition": "preserved in active PR; owning schedule responsible for implementation/review/acceptance"
     }
   ],
   "closed_pr_commit_ledger": [
@@ -18119,10 +18398,10 @@
   ],
   "commit_ledger_summary": {
     "observed_against_main": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
-    "open_prs": 9,
-    "open_pr_ahead_commits": 138,
-    "open_pr_unique_commits": 138,
-    "open_pr_duplicate_commits": 0,
+    "open_prs": 14,
+    "open_pr_ahead_commits": 423,
+    "open_pr_unique_commits": 112,
+    "open_pr_duplicate_commits": null,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
     "pending_branches_with_sha_enumeration": 26,
@@ -18132,11 +18411,1051 @@
     "known_distinct_commits_across_open_closed_and_selected_pending": 930,
     "pending_branch_dispositions_total": 181,
     "pending_branches_with_no_compare_count": 100,
-    "note": "The existing exact SHA ledger still covers the previously enumerated four open PRs, closed PRs #367/#371 and 26 pending branches. Current inventory is 9 open PRs and 143 closed-unmerged PRs; four additional active PRs (#459/#461/#462/#463) have exact ahead/behind counts but their unique commit SHA sets still require enumeration. Four newly registered branches remain pending unique-commit disposition. No work is presumed empty or discarded.",
+    "note": "Current open PR inventory is 14. Exact commit SHA sets were enumerated for the REL-14 stack only: #459 (87), #464 (7), and #465 (18), totaling 112 SHA entries; these are sequentially stacked and have no duplicate SHA across the three sets. The remaining 11 open PRs account for 311 ahead commits by compare count, but their individual SHA sets and cross-PR duplicate disposition remain pending. The prior 930 known-distinct aggregate is retained as the 2026-12-12 baseline; the 112 new REL-14 SHAs are recorded separately until cross-ledger deduplication is completed. Of 143 closed-unmerged PRs, 22 have SHA enumeration and 121 remain. Of 181 pending branch dispositions, 100 still lack compare-count/SHA enumeration. No branch deleted, no force-push, no direct main commit.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 143,
     "closed_unmerged_prs_with_commit_sha_enumeration": 22,
     "closed_unmerged_prs_remaining_for_commit_reconciliation": 121,
-    "closed_unmerged_prs_missing_branch_association": 0
+    "closed_unmerged_prs_missing_branch_association": 0,
+    "open_pr_commit_sets_enumerated": 3,
+    "open_pr_commit_sets_remaining": 11,
+    "open_pr_unique_commits_remaining_ahead_count": 311,
+    "additional_rel14_unique_commit_shas_enumerated": 112
+  },
+  "historical_open_pull_request_reconciliation_2026_12_12": [
+    {
+      "number": 386,
+      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "owner": "cirvannaco-png",
+      "status": "open; not independently approved; exact-head CI 4/4 passed",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "tests": "Commerce API 184 passed, 3 warnings; PostgreSQL CAL immutability checks, offline migration SQL, schema compilation, portal contracts and JavaScript syntax passed; container image build 28/28 steps succeeded with local image-ID manifest",
+      "provider_validation": "simulated-provider race regression only; no live Shopify sandbox mutation or provider-state verification",
+      "next_action": "Obtain independent human review, then run the isolated Shopify two-worker lease-expiry/reclaim test and independently observe provider state before any merge."
+    },
+    {
+      "number": 381,
+      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "open; not independently approved; exact-head CI 4/4 passed",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "net_changed_paths": 9,
+      "tests": "Commerce API 182 passed, 3 warnings; PostgreSQL manual-review acknowledgement and CAL audit UPDATE/DELETE/TRUNCATE protections passed before and after disposable pg_dump/pg_restore",
+      "provider_validation": "disposable CI PostgreSQL only; no managed Cirvanna DB or live on-call alert delivery",
+      "next_action": "Obtain independent human review, then validate HTTPS alert delivery to a named operator and the on-call escalation procedure separately."
+    },
+    {
+      "number": 385,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "owner": "cirvannaco-png",
+      "status": "draft; documentation/audit PR; exact current head Architecture validation 1/1 passed; new Supabase evidence commit requires fresh CI",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 20,
+      "behind_by": 0,
+      "net_changed_paths": 2,
+      "tests": "Architecture validation 1/1 passed on exact head fc0708034c70681f1707ef61097bc94ce0a5e82c; next evidence commit triggers fresh validation.",
+      "provider_validation": "no provider execution; branch and release evidence ledger only",
+      "next_action": "Review the refreshed 374-branch register and 23-gate evidence snapshot; obtain independent review before merge."
+    },
+    {
+      "number": 365,
+      "branch": "feat/visual-privacy-drafts-2026-11-28",
+      "owner": "cirvannaco-png",
+      "status": "draft; no independent privacy/security approval",
+      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "base_branch": "main",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 77,
+      "behind_by": 0,
+      "net_changed_paths": 136,
+      "tests": "Exact-head hosted CI 24/24 passed",
+      "provider_validation": "no licensed detector, real GPU inference, held-out quality validation or deletion drill",
+      "next_action": "Keep Click It disabled; complete independent privacy review and provider/model acceptance before selective integration."
+    }
+  ],
+  "historical_open_pr_commit_ledger_2026_12_12": [
+    {
+      "pr_number": 386,
+      "branch": "fix/shopify-compensation-expired-lease-fence-2026-12-01",
+      "head_sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "active_reviewable_code_pr; independent review and sandbox provider acceptance pending",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/386",
+      "unique_commits": [
+        {
+          "sha": "0ba8a01fdea425ea976a24a46fff385423be2b9a",
+          "message": "fix(shopify): reject expired compensation worker leases",
+          "authored_at": "2026-12-01T03:58:41Z"
+        },
+        {
+          "sha": "03ff29d98e758a5c0e3701d10a9423729964e437",
+          "message": "test(shopify): cover expired compensation lease fencing",
+          "authored_at": "2026-12-01T03:58:51Z"
+        },
+        {
+          "sha": "26d021d642b3640d4d58f3c33f8970c4b96aa8dd",
+          "message": "test(shopify): reject compensation workers without leases",
+          "authored_at": "2026-12-01T03:59:24Z"
+        },
+        {
+          "sha": "f21a080f6eca3a04928e9f33ad993f7ab1024d4b",
+          "message": "test(shopify): normalize persisted lease timestamp in regression",
+          "authored_at": "2026-12-01T04:04:06Z"
+        },
+        {
+          "sha": "c6670c2685130e1d636d3b573efe766ef9a8b523",
+          "message": "fix(shopify): reject expired lease during cancellation response write",
+          "authored_at": "2026-12-01T05:17:50Z"
+        },
+        {
+          "sha": "6576bfbcc5ef426b09239dd892d70e47bacf1485",
+          "message": "test(shopify): cover expired and missing response leases",
+          "authored_at": "2026-12-01T05:17:53Z"
+        },
+        {
+          "sha": "748277afc6f52533eeaad12dc23aeb113902b5ba",
+          "message": "fix(shopify): preserve a reclaimed compensation lease on ambiguous cancel",
+          "authored_at": "2026-12-01T16:40:55Z"
+        },
+        {
+          "sha": "7ba0b81bf6bbe54ce7f69c9ad0d74da1b9a0cd98",
+          "message": "fix(shopify): fence compensation error cleanup by lease owner",
+          "authored_at": "2026-12-01T16:43:52Z"
+        },
+        {
+          "sha": "a2a5e8944373e0c74e7f1efa1e6e694fe943a15c",
+          "message": "test(shopify): cover compensation response lease loss",
+          "authored_at": "2026-12-01T17:08:36Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 381,
+      "branch": "fix/commerce-manual-review-inbox-2026-11-30",
+      "head_sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "changed_paths": 9,
+      "disposition": "active_reviewable_code_pr; independent review and real alert delivery pending",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/381",
+      "unique_commits": [
+        {
+          "sha": "9715b1dd182c96fec6db905b9a3fa08c9b1350fc",
+          "message": "feat(commerce): add durable admin manual-review inbox",
+          "authored_at": "2026-11-30T12:48:34Z"
+        },
+        {
+          "sha": "08718408923b6c26a0dad7e8bb86fb4cac0b5bda",
+          "message": "feat(commerce): migrate manual-review acknowledgment audit",
+          "authored_at": "2026-11-30T12:48:42Z"
+        },
+        {
+          "sha": "3f3514d9ee7f3746606eb28637c1b72a38516922",
+          "message": "test(commerce): cover admin manual-review inbox and acknowledgment",
+          "authored_at": "2026-11-30T12:48:57Z"
+        },
+        {
+          "sha": "35014a53dd036acf5401562fc3eb8f9bd7c4d74f",
+          "message": "docs(commerce): document admin operations alert inbox",
+          "authored_at": "2026-11-30T12:49:07Z"
+        },
+        {
+          "sha": "09a446467e5e16deaaafdf43b1ae60fd0cdd3c0e",
+          "message": "docs(shopify): clarify operations alert delivery and acknowledgment",
+          "authored_at": "2026-11-30T12:49:18Z"
+        },
+        {
+          "sha": "6ca8142691503d2728d1479b67744bbf9666080e",
+          "message": "docs(ops): document manual-review inbox and unresolved alert gates",
+          "authored_at": "2026-11-30T12:49:29Z"
+        },
+        {
+          "sha": "712b9913f22376302a3e875651b84229442358ba",
+          "message": "docs(release): require Commerce manual-review audit migration",
+          "authored_at": "2026-11-30T12:49:42Z"
+        },
+        {
+          "sha": "9b4a64046a03153d3d722f945ef7977ce71a33ec",
+          "message": "fix(commerce): restrict outbox claims to Sync-supported events",
+          "authored_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "sha": "ac3375cc4fe4d036ce4d35242cc8e58c262b39c7",
+          "message": "test(commerce): restrict Sync outbox to supported event types",
+          "authored_at": "2026-11-30T12:50:31Z"
+        },
+        {
+          "sha": "9f97460cfced8cf05c4a81572ce828f4753a210d",
+          "message": "test(commerce): keep fulfillment blocked after alert acknowledgment",
+          "authored_at": "2026-11-30T12:51:05Z"
+        },
+        {
+          "sha": "67925ec400dbee9f61392499246e57f557f73a21",
+          "message": "perf(commerce): index operations alert inbox lookup",
+          "authored_at": "2026-11-30T12:51:12Z"
+        },
+        {
+          "sha": "fe33d736bd68f556e1e4f4b911538495ad28f936",
+          "message": "perf(commerce): index manual-review event inbox lookup",
+          "authored_at": "2026-11-30T12:51:19Z"
+        },
+        {
+          "sha": "43c107acb4bbb78f6973310e362e6227072cab9a",
+          "message": "test(commerce): assert webhook delivery remains recorded",
+          "authored_at": "2026-11-30T12:51:39Z"
+        },
+        {
+          "sha": "b7960a8593951260000ce50a6809435a5c0345f9",
+          "message": "test(commerce): close manual-review test sessions",
+          "authored_at": "2026-11-30T12:52:35Z"
+        },
+        {
+          "sha": "46a82c7fd63fee2dc4ce45c830226e0f92ed4268",
+          "message": "test(commerce): reference Shopify compensation model correctly",
+          "authored_at": "2026-11-30T12:53:40Z"
+        },
+        {
+          "sha": "7ee83428e6486f5601be1c3b4ff01c0ac8666f4f",
+          "message": "ci(commerce): verify restored migration head 20261130_0017",
+          "authored_at": "2026-11-30T12:59:01Z"
+        },
+        {
+          "sha": "27e1ddeeaddced302e2872ab17752f18dc485a59",
+          "message": "docs(shopify): require latest Commerce migration head",
+          "authored_at": "2026-11-30T12:59:11Z"
+        },
+        {
+          "sha": "9087913a2cd2db230c8e1a5d842a82b2dde9c883",
+          "message": "test(commerce): expect manual-review migration schema head",
+          "authored_at": "2026-11-30T12:59:27Z"
+        },
+        {
+          "sha": "0e9538af8120f9d6db60811512bb0de0d075ca48",
+          "message": "test(commerce): import Shopify compensation models in test",
+          "authored_at": "2026-11-30T13:01:23Z"
+        },
+        {
+          "sha": "f0c094a952b7a5a43dcd2c45e288cb686a67fa64",
+          "message": "merge: reconcile Commerce operations inbox with current main",
+          "authored_at": "2026-11-30T14:40:40Z"
+        },
+        {
+          "sha": "708e64093c04b44c47cbbaef9a8af492e8774867",
+          "message": "fix(commerce): enforce manual-review acknowledgement immutability",
+          "authored_at": "2026-12-01T04:26:49Z"
+        },
+        {
+          "sha": "8788727cec956a7c8ac58cb8e447a1259780712f",
+          "message": "test(commerce): verify restored manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:17Z"
+        },
+        {
+          "sha": "289ff5fa28958252979e72d30f817a9683ba5532",
+          "message": "test(commerce): verify SQLite manual-review audit guards",
+          "authored_at": "2026-12-01T04:27:29Z"
+        },
+        {
+          "sha": "ef71b6789b5c1e5ad95aa56a09268ac4be98f056",
+          "message": "fix(commerce): paginate manual review operations inbox",
+          "authored_at": "2026-12-01T05:39:56Z"
+        },
+        {
+          "sha": "1a2325aa7160e934addfa04ebf5fd187c1c04de0",
+          "message": "test(commerce): cover operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:10Z"
+        },
+        {
+          "sha": "466ff7ff12013d9dbd778d442be41f5d0992ed6c",
+          "message": "docs(commerce): document operations inbox pagination",
+          "authored_at": "2026-12-01T05:40:25Z"
+        },
+        {
+          "sha": "cdf17c0d528af4a693b1168ff9001f1284d9e70d",
+          "message": "fix(commerce): use stable cursor pagination for operations inbox",
+          "authored_at": "2026-12-01T05:54:03Z"
+        },
+        {
+          "sha": "0c4e53ee62f0357705024a5e6b546181dd3cfe04",
+          "message": "test(commerce): cover stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:24Z"
+        },
+        {
+          "sha": "351024d8a117d419d5666e917e51ed9299d3997b",
+          "message": "docs(commerce): document stable operations inbox cursors",
+          "authored_at": "2026-12-01T05:54:35Z"
+        },
+        {
+          "sha": "cc9cc1be5fd0fa6fde78ed52a493d8190b3e976e",
+          "message": "fix(commerce): normalize operations cursor timestamps",
+          "authored_at": "2026-12-01T05:55:36Z"
+        },
+        {
+          "sha": "5b21ecc76d0124087c63184f9ccbdfd8d8d9bf1b",
+          "message": "test(commerce): verify manual-review audit immutability after PostgreSQL restore",
+          "authored_at": "2026-12-01T16:49:25Z"
+        },
+        {
+          "sha": "5665273fb4a51eaaa21b6f24a7423b2dc40cb3f1",
+          "message": "chore(commerce): annotate audit verifier types",
+          "authored_at": "2026-12-01T16:49:42Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 385,
+      "branch": "audit/branch-register-371-current-main-2026-11-30",
+      "head_sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 20,
+      "behind_by": 0,
+      "changed_paths": 2,
+      "disposition": "active_documentation_audit_pr; self-ledger records pre-update head",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/385",
+      "unique_commits": [
+        {
+          "sha": "14d856d0724de167963d293d910b752d9f3fb124",
+          "message": "docs(audit): refresh branch register to 371 remote heads",
+          "authored_at": "2026-11-30T15:08:04Z"
+        },
+        {
+          "sha": "7eb654a248bf5c52c7b9b8095dce76a8e5d58d7f",
+          "message": "audit: disposition 14 superseded branch-register snapshots",
+          "authored_at": "2026-11-30T18:55:13Z"
+        },
+        {
+          "sha": "ea828c3272ab2018a085aff23d440800a9d49bfd",
+          "message": "docs(audit): refresh branch register to 373 remote heads",
+          "authored_at": "2026-12-01T05:20:32Z"
+        },
+        {
+          "sha": "c6d4ad5428b251e2f73e70419f50c9deba063476",
+          "message": "docs(audit): record exact-head Shopify lease fix review state",
+          "authored_at": "2026-12-01T05:29:35Z"
+        },
+        {
+          "sha": "636bf69ef5836072154cc780ceee76c43dc16d7f",
+          "message": "docs(audit): refresh PR 381 branch head and validation",
+          "authored_at": "2026-12-01T05:42:22Z"
+        },
+        {
+          "sha": "573e342e4265ffa0fcaa6f22ea0c9e41e6f369e1",
+          "message": "docs(audit): record rejected redaction experiment",
+          "authored_at": "2026-12-01T05:50:27Z"
+        },
+        {
+          "sha": "17ed49d905a1b28f5f3f5045d78e196981721e03",
+          "message": "docs(audit): reconcile latest PR heads and 374 branches",
+          "authored_at": "2026-12-01T05:51:17Z"
+        },
+        {
+          "sha": "a8d5680188a90c0f3af867f14a7478f56704ae93",
+          "message": "docs(audit): refresh PR 381 cursor-pagination head",
+          "authored_at": "2026-12-01T05:55:18Z"
+        },
+        {
+          "sha": "34a0f4300ef6c09e250d01ba1b428ddd0714f8e8",
+          "message": "docs(audit): record PR 381 final cursor head",
+          "authored_at": "2026-12-01T05:56:20Z"
+        },
+        {
+          "sha": "785e62b408a30b134bb20090eae09ca46c2b6765",
+          "message": "docs(audit): refresh midday branch and PR evidence",
+          "authored_at": "2026-12-01T10:00:59Z"
+        },
+        {
+          "sha": "a7e1c808ce82e02923ffdfef74439b95004a79ba",
+          "message": "docs(audit): correct net branch deltas for open PRs",
+          "authored_at": "2026-12-01T10:03:38Z"
+        },
+        {
+          "sha": "a9515ad3f1eca653ffd90a68ff46fbe3fa10913c",
+          "message": "docs(audit): reconcile evening branch and acceptance evidence",
+          "authored_at": "2026-12-01T16:56:34Z"
+        },
+        {
+          "sha": "757d2bd7a4992043b2eeb6fd9999dfc72d811eca",
+          "message": "docs(audit): enumerate active and high-impact pending commit SHAs",
+          "authored_at": "2026-12-01T16:59:49Z"
+        },
+        {
+          "sha": "f482696343b47fb5c5d0902f32e386e6710e02d4",
+          "message": "docs(audit): enumerate three pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:03Z"
+        },
+        {
+          "sha": "f69eac4700824c95150247d74f82efebf6116e65",
+          "message": "docs(audit): enumerate six pending branch commit sets",
+          "authored_at": "2026-12-01T17:13:33Z"
+        },
+        {
+          "sha": "d8d956378ccaaa662553d5a703fefd87afcca9d3",
+          "message": "docs(audit): enumerate CAL harness branch commit history",
+          "authored_at": "2026-12-01T17:13:54Z"
+        },
+        {
+          "sha": "11dbed704d6cd856729d5c70945747a0fe1d3509",
+          "message": "docs(audit): enumerate ten visual and readiness branches",
+          "authored_at": "2026-12-01T17:16:19Z"
+        },
+        {
+          "sha": "62261cb5d854a78f9bf85566f957671c0ff1fee5",
+          "message": "docs(audit): refresh evening branch and acceptance evidence",
+          "authored_at": "2026-12-01T17:20:10Z"
+        },
+        {
+          "sha": "e62c9aea4703a8a34deb41668f0608013c730458",
+          "message": "docs(audit): record exact-head audit validation",
+          "authored_at": "2026-12-01T17:21:47Z"
+        },
+        {
+          "sha": "fc0708034c70681f1707ef61097bc94ce0a5e82c",
+          "message": "docs(audit): reconcile final unassociated closed PR",
+          "authored_at": "2026-12-01T17:24:49Z"
+        }
+      ]
+    },
+    {
+      "pr_number": 365,
+      "branch": "feat/visual-privacy-drafts-2026-11-28",
+      "head_sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+      "base_sha": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
+      "ahead_by": 77,
+      "behind_by": 0,
+      "changed_paths": 136,
+      "disposition": "active_draft_visual-privacy integration; independent privacy/security review and provider acceptance pending",
+      "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365",
+      "unique_commits": [
+        {
+          "sha": "4a9d4ec3a855f3ac4c717be00028629998663337",
+          "message": "feat(cvi): rebase proprietary visual model foundation onto current main",
+          "authored_at": "2026-11-28T17:54:06Z"
+        },
+        {
+          "sha": "55e651e45a09adc82bc38de451785628694354ed",
+          "message": "fix(eval): keep Try-On evaluator imports lightweight",
+          "authored_at": "2026-11-28T17:55:30Z"
+        },
+        {
+          "sha": "3586c5801975290592675c10d4c12e3461b66cc2",
+          "message": "Integrate Visual Intelligence and image-safety draft work",
+          "authored_at": "2026-11-28T18:07:14Z"
+        },
+        {
+          "sha": "22b49ff35080663de3ee12b7c14e24887f6efe12",
+          "message": "perf(bff): reuse pooled transport for PNELLY discovery",
+          "authored_at": "2026-11-28T18:09:07Z"
+        },
+        {
+          "sha": "3030f46734791fd386dfab384a09628e3e833155",
+          "message": "feat(twin): seal held-out scans for independent evaluation",
+          "authored_at": "2026-11-28T18:48:48Z"
+        },
+        {
+          "sha": "454c26223962a4f4dc12107b3da75b7220974390",
+          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
+          "authored_at": "2026-11-28T18:50:31Z"
+        },
+        {
+          "sha": "5548217199272b68f7e2f2b42c04e222fe33b7f1",
+          "message": "feat(look-it): add held-out detector inference and AP evaluation",
+          "authored_at": "2026-11-28T18:56:31Z"
+        },
+        {
+          "sha": "e8e3aeb8e9d5d80a3111c8216907b56791bec1b0",
+          "message": "fix(click-it): revalidate training corpus provenance at evaluation",
+          "authored_at": "2026-11-28T18:58:29Z"
+        },
+        {
+          "sha": "d8dc9ccafa6ebf0ae57a63d44ebc8449b83be684",
+          "message": "feat(vton): seal test split and add independent evaluation",
+          "authored_at": "2026-11-28T19:04:31Z"
+        },
+        {
+          "sha": "4378e7ac85af6f06974872382b1aa68b65f62121",
+          "message": "fix(vton): keep dataset validation lightweight for evaluator tests",
+          "authored_at": "2026-11-29T05:11:32Z"
+        },
+        {
+          "sha": "50b42bbe770e785c579d855295a2eebd62af27d1",
+          "message": "fix(twin): reserve held-out scans for independent evaluation",
+          "authored_at": "2026-11-29T05:15:08Z"
+        },
+        {
+          "sha": "607ffdfb58f4936cbda1301b9fa564a697a2479c",
+          "message": "feat(twin): add independent held-out geometry evaluator",
+          "authored_at": "2026-11-29T05:17:39Z"
+        },
+        {
+          "sha": "db20961601f0a7c8a8547e624a3ebb20b1aafaa9",
+          "message": "docs(twin): seal held-out evaluation and wire evaluator CI",
+          "authored_at": "2026-11-29T05:18:25Z"
+        },
+        {
+          "sha": "f564727d847f4786b0ffd111ba162e800876bb69",
+          "message": "test(twin): isolate geometry evaluator tests from retrieval suite",
+          "authored_at": "2026-11-29T05:19:25Z"
+        },
+        {
+          "sha": "6ef134bd931e4c5aa56333518709b40cf42ef40a",
+          "message": "ci(cvi): install pinned numpy for evaluation test suite",
+          "authored_at": "2026-11-29T05:20:55Z"
+        },
+        {
+          "sha": "c553ac663d9d528a0e152aa3440db8eab97a1bca",
+          "message": "ci(cvi): keep retrieval contract job dependency-light",
+          "authored_at": "2026-11-29T05:23:57Z"
+        },
+        {
+          "sha": "0cb570a725a523ed342130411a88739bbd236fb1",
+          "message": "feat(cvi): share canonical Ed25519 attestation verification",
+          "authored_at": "2026-11-29T05:28:49Z"
+        },
+        {
+          "sha": "5e0da9a79cdbefe0a23c718876f5f06034c4a0dd",
+          "message": "refactor(cvi): use shared attestation verifier in worker",
+          "authored_at": "2026-11-29T05:29:07Z"
+        },
+        {
+          "sha": "9d248fc7c06e524452d5715406316a55f49d3e2d",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:20Z"
+        },
+        {
+          "sha": "7d82ada845b06f43c8c34f582c4817da2962af27",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:22Z"
+        },
+        {
+          "sha": "d5a2d780172bc14806e9f0cd06af36d316edb25e",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:24Z"
+        },
+        {
+          "sha": "4dee11061353a2ad2fe47da8286b57674c3b2758",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:25Z"
+        },
+        {
+          "sha": "a27f4b4d5c9c8e04ea67c91664e63cbe057ca79d",
+          "message": "build(cvi): package shared privacy attestation verifier",
+          "authored_at": "2026-11-29T05:29:27Z"
+        },
+        {
+          "sha": "05c7b41f91ce9d5dd024c9b2b07a3022d4900f07",
+          "message": "security(vton): require signed per-sample masking attestations",
+          "authored_at": "2026-11-29T05:30:18Z"
+        },
+        {
+          "sha": "a202360ee8ccbfcac809e4f07da5fe2f9220126d",
+          "message": "security(vton): verify signed privacy receipts before training and evaluation",
+          "authored_at": "2026-11-29T05:30:35Z"
+        },
+        {
+          "sha": "fc6ae63916cee0b0a2bb638fd4025e0d37e50fac",
+          "message": "security(vton): verify signed privacy receipts before training and evaluation",
+          "authored_at": "2026-11-29T05:30:37Z"
+        },
+        {
+          "sha": "f643b4cb9fc3fc40ed77d415163316fa58dd645e",
+          "message": "test(vton): verify signed preprocessing consent and masking attestations",
+          "authored_at": "2026-11-29T05:31:42Z"
+        },
+        {
+          "sha": "c04f6e9ef9c6959cbd2546859c19cf27c227b3b7",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:15Z"
+        },
+        {
+          "sha": "7ccdc477b088f284d421e37dff8708ee75ecd1ec",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:17Z"
+        },
+        {
+          "sha": "7ab8f42837c38083c02b4c039a38bad7657b4887",
+          "message": "docs(vton): document signed preprocessing authorization",
+          "authored_at": "2026-11-29T05:32:19Z"
+        },
+        {
+          "sha": "fdc91e51af6373778ac54c8f25f9b67ec0503b73",
+          "message": "docs(vton): add signed preprocessing attestation template",
+          "authored_at": "2026-11-29T05:32:21Z"
+        },
+        {
+          "sha": "e903c2445aab6692ee3e55bc87737b10bcb6d5c3",
+          "message": "security(vton): bind held-out evaluation to signed preprocessing receipts",
+          "authored_at": "2026-11-29T05:33:29Z"
+        },
+        {
+          "sha": "daba80b53e1f4b6824009a84f1b2ce19562397aa",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:40Z"
+        },
+        {
+          "sha": "a9616a764f027d58cffb298535ae07a2655c7243",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:42Z"
+        },
+        {
+          "sha": "c083f8069d973f6ffe06d9fd6570d219a235b95e",
+          "message": "ci(cvi): trigger validation when shared attestation code changes",
+          "authored_at": "2026-11-29T05:33:44Z"
+        },
+        {
+          "sha": "2b2258384daade12d64d271e291f66b507e2575e",
+          "message": "build(vton): pin signed dataset contract test dependencies",
+          "authored_at": "2026-11-29T05:34:33Z"
+        },
+        {
+          "sha": "74e76d9ab19972c801e932b5da24ddfde5516b2f",
+          "message": "ci(vton): use pinned privacy contract test dependencies",
+          "authored_at": "2026-11-29T05:34:35Z"
+        },
+        {
+          "sha": "d7924da17b4ac2996e91351765ba0490ab6574f4",
+          "message": "security(vton): bind preprocessing receipts into dataset manifest",
+          "authored_at": "2026-11-29T05:35:49Z"
+        },
+        {
+          "sha": "c32ce629a8486f0e9508b298d05892d783382793",
+          "message": "test(vton): bind signed receipts in dataset fixture manifest",
+          "authored_at": "2026-11-29T05:35:58Z"
+        },
+        {
+          "sha": "407c7e19c601a2c7c523b90d2ae545cec58989dc",
+          "message": "docs(vton): bind preprocessing receipts in dataset manifest template",
+          "authored_at": "2026-11-29T05:36:05Z"
+        },
+        {
+          "sha": "fac727634c98b56879364b0747f82ea06ca34257",
+          "message": "security(vton): emit signed preprocessing provenance in evaluation report",
+          "authored_at": "2026-11-29T05:36:18Z"
+        },
+        {
+          "sha": "c57a8dd2cb8dee42b141067904c9655f3800855b",
+          "message": "security(vton): require training and evaluation receipt provenance match",
+          "authored_at": "2026-11-29T05:36:32Z"
+        },
+        {
+          "sha": "0461afed2df84ddb438c63676d87f2b3bec8c479",
+          "message": "test(vton): bind signed receipts through artifact qualification chain",
+          "authored_at": "2026-11-29T05:36:44Z"
+        },
+        {
+          "sha": "d037f6e099befdd0db100f749c0fae90fad6c9b5",
+          "message": "docs(vton): document signed receipt provenance chain",
+          "authored_at": "2026-11-29T05:37:02Z"
+        },
+        {
+          "sha": "33a54c1b32cdd97ccc3201ab221dbd2db4fca956",
+          "message": "test(vton): cover receipt digest and revocation fail-closed paths",
+          "authored_at": "2026-11-29T05:37:23Z"
+        },
+        {
+          "sha": "91c6a7eb5c8fb9b8f0e5bf5adb118255332f02f9",
+          "message": "refactor(vton): defer cryptographic validator import until evaluation",
+          "authored_at": "2026-11-29T05:38:34Z"
+        },
+        {
+          "sha": "97b403f57878d0fee93b70a3c789d8a63e6d90e3",
+          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
+          "authored_at": "2026-11-29T05:38:48Z"
+        },
+        {
+          "sha": "0b6b6502c7bd420d41572af4a94c8ab885dd1938",
+          "message": "ci(cvi): install shared Ed25519 verifier for model training tests",
+          "authored_at": "2026-11-29T05:38:50Z"
+        },
+        {
+          "sha": "c7b5c5aa1b3863195231f42d7a92d323dfaf484a",
+          "message": "Integrate visual privacy drafts with identity CAL and guardian-gated minor masking",
+          "authored_at": "2026-11-29T05:45:00Z"
+        },
+        {
+          "sha": "c614b0fa3dd27b9a997a3e96187f9e640f302e75",
+          "message": "Merge proprietary visual model foundation into visual privacy integration",
+          "authored_at": "2026-11-29T05:56:31Z"
+        },
+        {
+          "sha": "d2e7dc678b9d15a9b94e14a6ce6ac17412a1c3b0",
+          "message": "Rename VTON training test to avoid pytest module collision",
+          "authored_at": "2026-11-29T05:58:44Z"
+        },
+        {
+          "sha": "3e5209f9189fec89bd4c4370c382e6442c9b9870",
+          "message": "reconcile: preserve unique visual model training runtime from PR #361",
+          "authored_at": "2026-11-30T06:29:13Z"
+        },
+        {
+          "sha": "6bcec79bce15a939999deabc91ae037cc0029d41",
+          "message": "reconcile: strengthen Twin held-out evaluation and model runtime contracts from PR #361",
+          "authored_at": "2026-11-30T06:32:14Z"
+        },
+        {
+          "sha": "a3697480f3d64a3c5c48987244159241646c1549",
+          "message": "fix(privacy): require guardian scope in BFF consent receipt validation",
+          "authored_at": "2026-11-30T06:34:51Z"
+        },
+        {
+          "sha": "f405766af4194391a8d92f9dbe4e4b63ef7c2a5f",
+          "message": "test(privacy): reject minor Look It when guardian scope is absent",
+          "authored_at": "2026-11-30T06:34:54Z"
+        },
+        {
+          "sha": "f90a2f50bc73bb66ffac17c240f79066a5be8d41",
+          "message": "fix(privacy): scale face blur radius for high-resolution images",
+          "authored_at": "2026-11-30T06:35:26Z"
+        },
+        {
+          "sha": "500afe59d6104c727b1e415983b85eff86b8b286",
+          "message": "test(privacy): verify face blur scales with detected region",
+          "authored_at": "2026-11-30T06:35:28Z"
+        },
+        {
+          "sha": "d0d72da94ae7344a46b1b51622803ef55011cd7c",
+          "message": "fix(ci): remove duplicate Twin geometry test module name",
+          "authored_at": "2026-11-30T06:38:26Z"
+        },
+        {
+          "sha": "0f329e598c529771882da334c7d99e268ee7ebb4",
+          "message": "fix(privacy): preserve fail-closed deletion reconciliation in visual consolidation",
+          "authored_at": "2026-11-30T06:44:25Z"
+        },
+        {
+          "sha": "4e99d0689d78bd207b98f9aed6392e472eeb41c2",
+          "message": "test(privacy): retain deletion reconciliation fail-closed regression",
+          "authored_at": "2026-11-30T06:44:28Z"
+        },
+        {
+          "sha": "8b791ab1fb40b2f9b7572dbc5805858a9f85024b",
+          "message": "test(privacy): correct scaled blur radius fixture expectation",
+          "authored_at": "2026-11-30T06:45:30Z"
+        },
+        {
+          "sha": "d833e04a31f93b07b4d1548ebddd84286c51c188",
+          "message": "test(privacy): align scaled blur fixture with padded face region",
+          "authored_at": "2026-11-30T06:47:42Z"
+        },
+        {
+          "sha": "58c1500a60392adecff585534fde81c7bc0104f8",
+          "message": "perf(bff): reconcile shopper transport pooling",
+          "authored_at": "2026-11-30T12:23:43Z"
+        },
+        {
+          "sha": "a9a04ea09b81a6b2106e40bceb29e96023c6361d",
+          "message": "test(bff): preserve visual privacy and shopper pooling contracts",
+          "authored_at": "2026-11-30T12:23:48Z"
+        },
+        {
+          "sha": "fa56ba398168968d565577a383e736b2a8470a65",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:21Z"
+        },
+        {
+          "sha": "e151a59e5a6adffa4832a61f8b3496e8c3936248",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:26Z"
+        },
+        {
+          "sha": "8a0950ff121743827ea66bf6a803e5ed949eb768",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:30Z"
+        },
+        {
+          "sha": "f2522ef4d862816686f10cf1ba35d3ae79e24dda",
+          "message": "chore(visual): normalize reconciled source formatting",
+          "authored_at": "2026-11-30T12:25:35Z"
+        },
+        {
+          "sha": "d5c01b67f35347752f3168985ab9c7f28c2badda",
+          "message": "Merge current main into visual privacy integration",
+          "authored_at": "2026-11-30T12:25:51Z"
+        },
+        {
+          "sha": "c4b8b5fe710f0011f5b1bf6ef4ddff3ce6109100",
+          "message": "fix(vision): load pose model from verified pinned bytes",
+          "authored_at": "2026-11-30T12:25:56Z"
+        },
+        {
+          "sha": "591685992bff52f858f2629f23f1ec06c0b2070c",
+          "message": "test(vision): reject pose model replacement after digest check",
+          "authored_at": "2026-11-30T12:26:04Z"
+        },
+        {
+          "sha": "a3aaf96991831dfe9826a939c1b029721ca8038e",
+          "message": "test(vision): assert pinned pose replacement fails closed",
+          "authored_at": "2026-11-30T12:26:11Z"
+        },
+        {
+          "sha": "b413381d3d1ef1216e0f501dbed3e1116048c32e",
+          "message": "test(vision): import digest and HTTP exception helpers",
+          "authored_at": "2026-11-30T12:26:35Z"
+        },
+        {
+          "sha": "2fe9f8caae3d84560dd6cad1138c2bfb7f2b9004",
+          "message": "test(vision): add required pose integrity test imports",
+          "authored_at": "2026-11-30T12:26:43Z"
+        },
+        {
+          "sha": "e9be688d039ed8e98a43f0576ac65e5dc7cca37f",
+          "message": "test(vision): exercise pose model replacement after readiness",
+          "authored_at": "2026-11-30T12:26:56Z"
+        },
+        {
+          "sha": "dc6e41883e79c17fe71a45c00df7f160cd2e4d54",
+          "message": "chore(visual): sync branch register with current main",
+          "authored_at": "2026-11-30T12:31:47Z"
+        },
+        {
+          "sha": "65cb30e3eaa05ff1a7df3096192e0e8f478c9470",
+          "message": "merge: reconcile visual privacy integration with current main",
+          "authored_at": "2026-11-30T14:39:35Z"
+        }
+      ]
+    }
+  ],
+  "current_snapshot": {
+    "observed_at_utc": "2026-12-15T05:38:10Z",
+    "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+    "branch_inventory": {
+      "branch_refs": 461,
+      "unique_branch_head_shas": 457,
+      "duplicate_branch_head_refs": 4,
+      "pagination_pages": [
+        100,
+        100,
+        100,
+        100,
+        61
+      ],
+      "new_branch_rows_added": 5
+    },
+    "pull_request_inventory": {
+      "total": 431,
+      "open": 14,
+      "merged": 274,
+      "closed_unmerged": 143,
+      "pagination_pages": [
+        100,
+        100,
+        100,
+        100,
+        31
+      ],
+      "sum_open_pr_ahead_commits": 423
+    },
+    "issue_inventory": {
+      "total": 37,
+      "open": 34,
+      "closed": 3,
+      "pagination_pages": [
+        100,
+        100,
+        100,
+        100,
+        68
+      ]
+    },
+    "rel14_stack_commit_sha_enumeration": {
+      "pr459": 87,
+      "pr464": 7,
+      "pr465": 18,
+      "total": 112,
+      "duplicate_shas": 0
+    },
+    "other_open_pr_commit_sha_enumeration": {
+      "remaining_open_prs": 11,
+      "ahead_commit_count": 311,
+      "status": "pending individual SHA enumeration and duplicate reconciliation"
+    },
+    "branch_cleanup": {
+      "deleted": 0,
+      "force_pushes": 0,
+      "direct_main_commits": 0
+    },
+    "active_open_prs": [
+      {
+        "number": 468,
+        "title": "fix(rel10): require explicit owner approval before Neon PITR execution",
+        "branch": "fix/rel10-pitr-explicit-policy-gate-2026-12-15",
+        "head_sha": "9cd86abb680ab47a4b64f17935565f7a0795890b",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 12,
+        "behind_by": 0,
+        "changed_paths": 4,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/468"
+      },
+      {
+        "number": 467,
+        "title": "fix(rel18): enforce exact PNELLY consent version and expiry",
+        "branch": "fix/rel18-pnelly-exact-consent-expiry-2026-12-13",
+        "head_sha": "4e0620ed80fb7d55177b9ec65099812047a3c75c",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 2,
+        "behind_by": 0,
+        "changed_paths": 2,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/467"
+      },
+      {
+        "number": 466,
+        "title": "test(rel11): add deployed staging black-box preflight",
+        "branch": "feat/rel11-staging-blackbox-smoke-2026-12-13",
+        "head_sha": "e4caa78291019401581d9ffc23ceecab85cddada",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 11,
+        "behind_by": 0,
+        "changed_paths": 4,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/466"
+      },
+      {
+        "number": 465,
+        "title": "fix(rel14): bind storage mutations to the database project",
+        "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
+        "head_sha": "4dfc42c3065f8133c770521abaf9d04a89512309",
+        "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+        "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+        "ahead_by": 18,
+        "behind_by": 0,
+        "changed_paths": 5,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
+      },
+      {
+        "number": 464,
+        "title": "test(rel14): align Supabase storage readiness fixtures with catalog contract",
+        "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+        "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+        "base": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+        "base_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+        "ahead_by": 7,
+        "behind_by": 0,
+        "changed_paths": 4,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464"
+      },
+      {
+        "number": 463,
+        "title": "feat(rel17): isolate Asset Service database privileges",
+        "branch": "fix/rel17-asset-service-runtime-role",
+        "head_sha": "e632ef2e266b673aab9da4b96d2d37197c4921d7",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 36,
+        "behind_by": 0,
+        "changed_paths": 9,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/463"
+      },
+      {
+        "number": 462,
+        "title": "fix(rel17): serialize Twin deletion outbox workers",
+        "branch": "fix/rel17-deletion-outbox-worker-claim",
+        "head_sha": "a01ead9d903b83569af95743ff05920c084622ae",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 9,
+        "behind_by": 0,
+        "changed_paths": 3,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/462"
+      },
+      {
+        "number": 461,
+        "title": "fix(auth): harden BFF session identity and refresh lifecycle",
+        "branch": "fix/rel04-verified-postgres-tls-2026-12-10",
+        "head_sha": "e8ed7f720631e4be567754f98cb203671ca897a4",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 16,
+        "behind_by": 0,
+        "changed_paths": 7,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/461"
+      },
+      {
+        "number": 459,
+        "title": "fix(rel14): fail closed on Supabase client-readable storage policies",
+        "branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+        "head_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 87,
+        "behind_by": 0,
+        "changed_paths": 21,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/459"
+      },
+      {
+        "number": 403,
+        "title": "docs(release): record REL-03 authenticated deletion and recovery execution",
+        "branch": "ops/rel03-authenticated-deletion-recovery-2026-12-06",
+        "head_sha": "9558823cb7682825b865ee18dacf86acdfa8c2b1",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 3,
+        "behind_by": 44,
+        "changed_paths": 1,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/403"
+      },
+      {
+        "number": 394,
+        "title": "docs(research): map model mechanisms to existing Cirvanna gaps",
+        "branch": "research/model-mechanism-transfer-dossier-2026-12-03",
+        "head_sha": "56d9950e817b3a3a25483db693de29c3f7bd5a5e",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 1,
+        "behind_by": 49,
+        "changed_paths": 1,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/394"
+      },
+      {
+        "number": 390,
+        "title": "Authenticate CVI Try-On uploads before multipart parsing",
+        "branch": "fix/cvi-worker-auth-before-multipart-2026-12-02b",
+        "head_sha": "dcf8396d9610ee67dc7a5bd4a62844ea4cbbc2ec",
+        "base": "feat/visual-privacy-drafts-2026-11-28",
+        "base_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+        "ahead_by": 6,
+        "behind_by": 0,
+        "changed_paths": 2,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/390"
+      },
+      {
+        "number": 388,
+        "title": "docs(audit): reconcile current branch inventory and visual release criteria",
+        "branch": "audit/branch-register-371-current-main-2026-11-30",
+        "head_sha": "6156c137a85d09595e3c585e57e410ebf4505ef8",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 129,
+        "behind_by": 49,
+        "changed_paths": 11,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/388"
+      },
+      {
+        "number": 365,
+        "title": "Consolidate Visual Intelligence and image-safety drafts",
+        "branch": "feat/visual-privacy-drafts-2026-11-28",
+        "head_sha": "f7630bb8c23c82699cef0052561802fed95047c6",
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 86,
+        "behind_by": 51,
+        "changed_paths": 137,
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
+      }
+    ]
   }
 }
