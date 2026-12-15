@@ -11,7 +11,7 @@ on:
       - "services/asset-service/**"
       - ".github/workflows/virtual-try-on.yml"
   pull_request:
-    branches: [main]
+    # Run for stacked PRs as well as direct PRs to main.
     paths:
       - "services/virtual-try-on/**"
       - "services/asset-service/**"
