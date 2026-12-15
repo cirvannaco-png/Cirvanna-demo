@@ -481,7 +481,8 @@ def test_deletion_dispatch_retries_provider_failure_without_completing_twin(clie
         )
         twin = db.get(main.TwinRecord, "twin-123")
         assert outbox.status == "complete"
-        assert outbox.attempts == 1
+        # One failed provider call followed by one successful retry.
+        assert outbox.attempts == 2
         assert outbox.last_error_code is None
         assert outbox.completed_at is not None
         assert twin.state == "deleted"
