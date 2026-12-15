@@ -683,6 +683,9 @@ async def dispatch_twin_deletions(db: Session = Depends(get_db), limit: int = 20
     pending = db.scalars(_pending_twin_deletions_query(limit)).all()
     completed = failed = 0
     for item in pending:
+        # Count every provider invocation, not only failures. This is durable
+        # operational evidence for successful first attempts and later retries.
+        item.attempts += 1
         try:
             await _delete_assets(
                 item.subject_id, item.twin_id, list(item.asset_ids),
@@ -700,11 +703,9 @@ async def dispatch_twin_deletions(db: Session = Depends(get_db), limit: int = 20
             completed += 1
         except HTTPException as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
-            item.attempts += 1
             item.last_error_code = str(detail.get("code", "TWIN_ASSET_DELETION_FAILED"))[:80]
             failed += 1
         except Exception:
-            item.attempts += 1
             item.last_error_code = "TWIN_ASSET_DELETION_FAILED"
             failed += 1
     db.commit()
