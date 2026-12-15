@@ -11,7 +11,7 @@ on:
       - "services/asset-service/**"
       - ".github/workflows/virtual-try-on.yml"
   pull_request:
-    branches: [main]
+    branches: [main, "fix/rel14-*"]
     paths:
       - "services/virtual-try-on/**"
       - "services/asset-service/**"
