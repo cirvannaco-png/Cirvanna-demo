@@ -258,16 +258,25 @@ class TryOnStore:
     ) -> None:
         with self.sessions() as db:
             row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
-            if row is not None and row.status in {"processing", "cleanup_pending"}:
-                if cleanup_asset_id is not None:
-                    row.output_asset_id = cleanup_asset_id
-                    row.status = "cleanup_pending"
-                else:
-                    row.output_asset_id = None
-                    row.status = "failed"
-                row.lease_expires_at = None
-                row.updated_at = datetime.now(timezone.utc)
-                db.commit()
+            if row is None or row.status not in {"processing", "cleanup_pending"}:
+                return
+            now = datetime.now(timezone.utc)
+            expiry = row.lease_expires_at
+            if expiry is not None and expiry.tzinfo is None:
+                expiry = expiry.replace(tzinfo=timezone.utc)
+            # A render worker whose lease expired must not overwrite or clear a
+            # cleanup lease acquired by a successor while it was still running.
+            if row.status == "cleanup_pending" and expiry is not None and expiry > now:
+                return
+            if cleanup_asset_id is not None:
+                row.output_asset_id = cleanup_asset_id
+                row.status = "cleanup_pending"
+            else:
+                row.output_asset_id = None
+                row.status = "failed"
+            row.lease_expires_at = None
+            row.updated_at = now
+            db.commit()
 
 
 def get_store() -> TryOnStore:
