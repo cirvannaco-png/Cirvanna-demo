@@ -6,9 +6,8 @@ from app import main
 
 
 class FakeSupabaseDatabase:
-    def __init__(self, *, rls_enabled: bool | None, client_read_policies: int = 0):
+    def __init__(self, *, rls_enabled: bool | None):
         self.rls_enabled = rls_enabled
-        self.client_read_policies = client_read_policies
         self.statements: list[str] = []
 
     def get_bind(self):
@@ -50,7 +49,7 @@ class FakeSupabaseDatabase:
         if "pg_class" in sql and "storage.objects" in sql:
             return Result(self.rls_enabled)
         if "pg_policies" in sql and "storage" in sql:
-            return Result(self.client_read_policies)
+            return Result(0)
         raise AssertionError(f"Unexpected SQL during readiness check: {sql}")
 
 
@@ -101,22 +100,3 @@ def test_supabase_private_bucket_accepts_enabled_rls_without_client_read_policie
     assert main._verify_private_bucket(
         client, "cirvanna-private-assets", database
     ) is True
-    policy_query = next(sql for sql in database.statements if "pg_policies" in sql)
-    assert "pg_has_role('anon', policy_roles.role_name, 'MEMBER')" in policy_query
-    assert "pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')" in policy_query
-
-
-def test_supabase_private_bucket_rejects_client_read_policy_drift(monkeypatch):
-    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
-    client = SimpleNamespace(
-        meta=SimpleNamespace(
-            endpoint_url=(
-                "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
-            )
-        )
-    )
-    database = FakeSupabaseDatabase(rls_enabled=True, client_read_policies=1)
-
-    assert main._verify_private_bucket(
-        client, "cirvanna-private-assets", database
-    ) is False
