@@ -106,6 +106,8 @@ class TryOnStore:
                     raise ValueError("idempotency key reused with a different payload")
                 if existing.status == "complete":
                     return {"acquired": False, "job": _serialize(existing)}
+                if existing.status == "cleanup_pending":
+                    return {"acquired": False, "job": _serialize(existing)}
                 expiry = existing.lease_expires_at
                 if expiry is not None and expiry.tzinfo is None:
                     expiry = expiry.replace(tzinfo=timezone.utc)
@@ -113,6 +115,14 @@ class TryOnStore:
                     return {"acquired": False, "job": _serialize(existing)}
                 if existing.status == "deleted":
                     raise ValueError("deleted try-on jobs cannot be replayed")
+                if existing.output_asset_id is not None:
+                    # The previous worker persisted an output before failing or
+                    # losing its lease. Reconcile it before permitting another render.
+                    existing.status = "cleanup_pending"
+                    existing.lease_expires_at = None
+                    existing.updated_at = now
+                    db.commit()
+                    return {"acquired": False, "job": _serialize(existing)}
                 existing.status = "processing"
                 existing.lease_expires_at = lease_until
                 existing.updated_at = now
@@ -151,11 +161,30 @@ class TryOnStore:
             db.commit()
             return _serialize(row)
 
-    def fail(self, subject_id: str, request_id: str) -> None:
+    def attach_output_asset(self, subject_id: str, request_id: str, asset_id: str) -> None:
+        """Durably bind a newly-created private output to its reservation before completion."""
         with self.sessions() as db:
             row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
-            if row is not None and row.status == "processing":
-                row.status = "failed"
+            if row is None or row.status != "processing":
+                raise ValueError("try-on reservation is not active")
+            if row.output_asset_id is not None and row.output_asset_id != asset_id:
+                raise ValueError("try-on reservation already references another output asset")
+            row.output_asset_id = asset_id
+            row.updated_at = datetime.now(timezone.utc)
+            db.commit()
+
+    def fail(
+        self, subject_id: str, request_id: str, *, cleanup_asset_id: str | None = None
+    ) -> None:
+        with self.sessions() as db:
+            row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
+            if row is not None and row.status in {"processing", "cleanup_pending"}:
+                if cleanup_asset_id is not None:
+                    row.output_asset_id = cleanup_asset_id
+                    row.status = "cleanup_pending"
+                else:
+                    row.output_asset_id = None
+                    row.status = "failed"
                 row.lease_expires_at = None
                 row.updated_at = datetime.now(timezone.utc)
                 db.commit()
