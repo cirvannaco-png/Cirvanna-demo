@@ -3,7 +3,7 @@ services:
     name: cirvanna-asset-service-staging
     runtime: docker
     repo: https://github.com/cirvannaco-png/Cirvanna-demo
-    branch: fix/rel14-supabase-rls-readiness-current-main-2026-12-09
+    branch: fix/rel14-bind-storage-delete-project-2026-12-13
     region: frankfurt
     plan: free
     autoDeploy: false
