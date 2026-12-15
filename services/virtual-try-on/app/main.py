@@ -372,7 +372,7 @@ async def _render_with_worker(payload: TryOnRequest, person: tuple[bytes, str], 
     return response.content, "fashn-vton-1.5@" + model_commit
 
 
-async def _persist_output_asset(payload: TryOnRequest, image_bytes: bytes) -> str:
+async def _persist_output_asset(payload: TryOnRequest, image_bytes: bytes, asset_id: str) -> str:
     config = _trusted_base("ASSET_SERVICE_URL", "ASSET_SERVICE_TOKEN")
     if config is None:
         raise HTTPException(503, detail={"code": "ASSET_SERVICE_NOT_CONFIGURED"})
@@ -388,6 +388,7 @@ async def _persist_output_asset(payload: TryOnRequest, image_bytes: bytes) -> st
                     "owner_user_id": payload.subject_id,
                     "purpose": "try_on_output",
                     "parent_id": payload.twin_id,
+                    "asset_id": asset_id,
                     "retention_days": "1",
                 },
                 files={"file": ("try-on.png", image_bytes, "image/png")},
@@ -405,6 +406,7 @@ async def _persist_output_asset(payload: TryOnRequest, image_bytes: bytes) -> st
     output_id = result.get("asset_id") if isinstance(result, dict) else None
     if (
         not isinstance(output_id, str) or not ASSET_ID_PATTERN.fullmatch(output_id)
+        or output_id != asset_id
         or result.get("owner_user_id") != payload.subject_id
         or result.get("purpose") != "try_on_output" or result.get("parent_id") != payload.twin_id
     ):
@@ -425,6 +427,8 @@ async def _delete_output_asset(subject_id: str, twin_id: str, asset_id: str) -> 
                     "Authorization": "Bearer " + token,
                     "X-Asset-Owner-ID": subject_id,
                     "Idempotency-Key": "vton-rollback-" + asset_id,
+                    "X-Asset-Expected-Purpose": "try_on_output",
+                    "X-Asset-Expected-Parent-ID": twin_id,
                 },
             )
     except httpx.TimeoutException as exc:
@@ -625,10 +629,14 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
         await _read_authorized_asset(subject_id=payload.subject_id, asset_id=payload.person_image_asset_id, purpose="twin_source_image", parent_id=payload.twin_id)
         await _read_authorized_asset(subject_id=payload.subject_id, asset_id=payload.garment_image_asset_id, purpose=payload.garment_asset_purpose, parent_id=payload.garment_parent)
 
-        output_asset_id = await _persist_output_asset(payload, rendered)
-        # Persist the exact private output ID before any later provider check or DB
-        # completion can fail. A stale reservation can then reconcile deletion.
+        # Preallocate and persist the exact private output ID before provider I/O.
+        # If the upload or metadata commit fails, the Asset Service can still purge
+        # the deterministic object key and this reservation retains the cleanup ID.
+        output_asset_id = str(uuid.uuid4())
         store.attach_output_asset(payload.subject_id, payload.request_id, output_asset_id)
+        stored_output_id = await _persist_output_asset(payload, rendered, output_asset_id)
+        if stored_output_id != output_asset_id:
+            raise HTTPException(502, detail={"code": "VTON_OUTPUT_ASSET_ID_MISMATCH"})
         # Re-check after the storage write and before marking the job complete.
         final_consent = await _verify_consent(payload)
         if final_consent.get("consent_version") != consent_version:
