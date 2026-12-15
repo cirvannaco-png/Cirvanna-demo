@@ -359,3 +359,61 @@ def test_invalid_retention_policy_is_rejected(client):
     body["consent"]["retention_policy"] = "permanent"
     response = client.post("/v1/try-ons", json=body, headers=headers())
     assert response.status_code == 422
+
+def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, monkeypatch):
+    providers = install_providers(monkeypatch)
+    from app.store import TryOnStore
+
+    original_complete = TryOnStore.complete
+    fail_once = {"value": True}
+
+    def fail_first_completion(self, subject_id, request_id, data):
+        if fail_once["value"]:
+            fail_once["value"] = False
+            raise RuntimeError("transient database failure")
+        return original_complete(self, subject_id, request_id, data)
+
+    delete_attempts = {"count": 0}
+
+    async def delete_unavailable(subject_id, twin_id, asset_id):
+        delete_attempts["count"] += 1
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"})
+
+    monkeypatch.setattr(TryOnStore, "complete", fail_first_completion)
+    monkeypatch.setattr(main, "_delete_output_asset", delete_unavailable)
+
+    first = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert first.status_code == 503
+    assert first.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
+    assert delete_attempts["count"] == 1
+
+    persisted = TryOnStore(__import__("os").environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+        "subject-test-001", "request-test-0001"
+    )
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
+    assert providers["render_calls"]["count"] == 1
+
+    async def delete_recovered(subject_id, twin_id, asset_id):
+        delete_attempts["count"] += 1
+        assert (subject_id, twin_id, asset_id) == (
+            "subject-test-001", "twin-test-001", OUTPUT_ASSET
+        )
+
+    monkeypatch.setattr(main, "_delete_output_asset", delete_recovered)
+    cleanup = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert cleanup.status_code == 503
+    assert cleanup.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"
+    assert delete_attempts["count"] == 2
+
+    cleared = TryOnStore(__import__("os").environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+        "subject-test-001", "request-test-0001"
+    )
+    assert cleared["status"] == "failed"
+    assert cleared["output_asset_id"] is None
+
+    retried = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert retried.status_code == 200
+    assert retried.json()["output_asset_id"] == OUTPUT_ASSET
+    assert providers["render_calls"]["count"] == 2
+
