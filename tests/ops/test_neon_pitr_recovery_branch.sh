@@ -76,6 +76,16 @@ common_env=(
 )
 
 # Missing owner policy and an explicitly unapproved policy must fail before provider traffic.
+# A missing owner policy must fail before provider traffic.
+if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-policy-called" \
+  "NEON_API_KEY=unit-test-only" "NEON_PROJECT_ID=twilight-leaf-50209271" \
+  "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" \
+  bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/missing-policy.log" 2>&1; then
+  echo "Expected missing PITR policy to fail closed" >&2; exit 1
+fi
+grep -q "Owner-approved staging PITR policy is required" "$tmp/missing-policy.log"
+[[ ! -e "$tmp/missing-policy-called" ]] || { echo "Provider traffic occurred without policy configuration" >&2; exit 1; }
+
 if env "${common_env[@]}" NEON_PITR_POLICY_APPROVED=false \
   bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/unapproved.log" 2>&1; then
   echo "Expected unapproved PITR policy to fail closed" >&2; exit 1
