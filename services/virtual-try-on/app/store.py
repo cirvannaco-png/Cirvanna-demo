@@ -95,6 +95,31 @@ class TryOnStore:
             row = db.get(TryOnJobRow, (subject_id, request_id))
             return _serialize(row) if row is not None else None
 
+    def claim_pending_cleanup(
+        self, subject_id: str, request_id: str, payload_hash: str
+    ) -> dict[str, Any] | None:
+        """Claim a stale output for deletion without requiring renewed processing consent."""
+        now = datetime.now(timezone.utc)
+        with self.sessions() as db:
+            row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
+            if row is None:
+                return None
+            if row.payload_hash != payload_hash:
+                raise ValueError("idempotency key reused with a different payload")
+            if row.status in {"complete", "deleted"} or row.output_asset_id is None:
+                return None
+            expiry = row.lease_expires_at
+            if expiry is not None and expiry.tzinfo is None:
+                expiry = expiry.replace(tzinfo=timezone.utc)
+            if row.status == "processing" and expiry is not None and expiry > now:
+                return {"in_progress": True}
+            if row.status != "cleanup_pending":
+                row.status = "cleanup_pending"
+                row.lease_expires_at = None
+                row.updated_at = now
+                db.commit()
+            return {"in_progress": False, "asset_id": row.output_asset_id}
+
     def reserve(self, data: dict[str, Any], lease_seconds: int = 600) -> dict[str, Any]:
         now = datetime.now(timezone.utc)
         lease_until = now + timedelta(seconds=lease_seconds)
