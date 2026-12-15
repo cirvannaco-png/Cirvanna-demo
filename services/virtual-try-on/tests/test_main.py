@@ -462,6 +462,16 @@ def test_cleanup_claim_does_not_race_an_active_render_lease(client):
 
     stale = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
     assert stale == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+
+    # A second worker must not issue a concurrent provider DELETE while the
+    # first worker holds the cleanup lease.
+    duplicate = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert duplicate == {"in_progress": True}
+
+    store.release_pending_cleanup(request.subject_id, request.request_id)
+    retry = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert retry == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+
     persisted = store.get(request.subject_id, request.request_id)
     assert persisted["status"] == "cleanup_pending"
     assert persisted["output_asset_id"] == OUTPUT_ASSET
