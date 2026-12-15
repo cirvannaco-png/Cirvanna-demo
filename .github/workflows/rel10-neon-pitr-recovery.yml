@@ -8,12 +8,14 @@ on:
       - "scripts/ops/create_neon_pitr_recovery_branch.sh"
       - "tests/ops/test_neon_pitr_recovery_branch.sh"
       - "tests/architecture/test_rel10_neon_pitr_recovery.py"
+      - "docs/release/release-gates.json"
   pull_request:
     paths:
       - ".github/workflows/rel10-neon-pitr-recovery.yml"
       - "scripts/ops/create_neon_pitr_recovery_branch.sh"
       - "tests/ops/test_neon_pitr_recovery_branch.sh"
       - "tests/architecture/test_rel10_neon_pitr_recovery.py"
+      - "docs/release/release-gates.json"
   workflow_dispatch:
 
 permissions:
