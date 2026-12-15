@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import io
+import os
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 import pytest
@@ -359,3 +361,108 @@ def test_invalid_retention_policy_is_rejected(client):
     body["consent"]["retention_policy"] = "permanent"
     response = client.post("/v1/try-ons", json=body, headers=headers())
     assert response.status_code == 422
+
+def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, monkeypatch):
+    providers = install_providers(monkeypatch)
+    from app.store import TryOnStore
+
+    original_complete = TryOnStore.complete
+    fail_once = {"value": True}
+
+    def fail_first_completion(self, subject_id, request_id, data):
+        if fail_once["value"]:
+            fail_once["value"] = False
+            raise RuntimeError("transient database failure")
+        return original_complete(self, subject_id, request_id, data)
+
+    delete_attempts = {"count": 0}
+
+    async def delete_unavailable(subject_id, twin_id, asset_id):
+        delete_attempts["count"] += 1
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"})
+
+    monkeypatch.setattr(TryOnStore, "complete", fail_first_completion)
+    monkeypatch.setattr(main, "_delete_output_asset", delete_unavailable)
+
+    first = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert first.status_code == 503
+    assert first.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
+    assert delete_attempts["count"] == 1
+
+    persisted = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+        "subject-test-001", "request-test-0001"
+    )
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
+    assert providers["render_calls"]["count"] == 1
+
+    async def consent_revoked(*_args):
+        raise HTTPException(403, detail={"code": "CONSENT_NOT_VERIFIED"})
+
+    original_verify = main._verify_consent
+    monkeypatch.setattr(main, "_verify_consent", consent_revoked)
+
+    async def delete_recovered(subject_id, twin_id, asset_id):
+        delete_attempts["count"] += 1
+        assert (subject_id, twin_id, asset_id) == (
+            "subject-test-001", "twin-test-001", OUTPUT_ASSET
+        )
+
+    monkeypatch.setattr(main, "_delete_output_asset", delete_recovered)
+    cleanup = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert cleanup.status_code == 503
+    assert cleanup.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"
+    assert delete_attempts["count"] == 2
+
+    cleared = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+        "subject-test-001", "request-test-0001"
+    )
+    assert cleared["status"] == "failed"
+    assert cleared["output_asset_id"] is None
+
+    monkeypatch.setattr(main, "_verify_consent", original_verify)
+    retried = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert retried.status_code == 200
+    assert retried.json()["output_asset_id"] == OUTPUT_ASSET
+    assert providers["render_calls"]["count"] == 2
+
+def test_cleanup_claim_does_not_race_an_active_render_lease(client):
+    from app.store import TryOnJobRow, get_store
+
+    request = main.TryOnRequest.model_validate(payload())
+    store = get_store()
+    digest = main._payload_hash(request)
+    store.reserve({
+        "subject_id": request.subject_id,
+        "request_id": request.request_id,
+        "payload_hash": digest,
+        "twin_id": request.twin_id,
+        "product_id": request.product_id,
+        "person_image_asset_id": request.person_image_asset_id,
+        "garment_image_asset_id": request.garment_image_asset_id,
+        "garment_asset_purpose": request.garment_asset_purpose,
+        "garment_asset_parent_id": request.garment_parent,
+        "garment_category": request.garment_category,
+        "look_id": request.look_id,
+        "look_version": request.look_version,
+        "wardrobe_snapshot_version": request.wardrobe_snapshot_version,
+        "consent_id": request.consent.consent_id,
+        "consent_version": "consent-v1",
+    })
+    store.attach_output_asset(request.subject_id, request.request_id, OUTPUT_ASSET)
+
+    active = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert active == {"in_progress": True}
+
+    url = os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]
+    with session_factory(url)() as db:
+        row = db.get(TryOnJobRow, (request.subject_id, request.request_id))
+        row.lease_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        db.commit()
+
+    stale = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert stale == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+    persisted = store.get(request.subject_id, request.request_id)
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
+

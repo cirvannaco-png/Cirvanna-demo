@@ -415,11 +415,11 @@ async def _persist_output_asset(payload: TryOnRequest, image_bytes: bytes) -> st
 async def _delete_output_asset(subject_id: str, twin_id: str, asset_id: str) -> None:
     config = _trusted_base("ASSET_SERVICE_URL", "ASSET_SERVICE_TOKEN")
     if config is None:
-        return
+        raise HTTPException(503, detail={"code": "ASSET_SERVICE_NOT_CONFIGURED"})
     base, token = config
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=1.5), trust_env=False, follow_redirects=False) as client:
-            await client.delete(
+            response = await client.delete(
                 base + f"/v1/assets/{asset_id}",
                 headers={
                     "Authorization": "Bearer " + token,
@@ -427,8 +427,12 @@ async def _delete_output_asset(subject_id: str, twin_id: str, asset_id: str) -> 
                     "Idempotency-Key": "vton-rollback-" + asset_id,
                 },
             )
-    except httpx.HTTPError:
-        pass
+    except httpx.TimeoutException as exc:
+        raise HTTPException(504, detail={"code": "ASSET_OUTPUT_DELETE_TIMEOUT"}) from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"}) from exc
+    if response.status_code != 204:
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNCONFIRMED"})
 
 
 def _response_from_job(job: dict) -> TryOnResult:
@@ -523,8 +527,6 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
     """Render only while current consent, Twin ownership and asset bindings remain valid."""
     if not payload.consent.image_processing or not payload.consent.virtual_try_on:
         raise HTTPException(403, detail={"code": "CONSENT_REQUIRED"})
-    if _trusted_base("CONSENT_API_URL", "CONSENT_API_TOKEN") is None:
-        raise HTTPException(503, detail={"code": "CONSENT_PROVIDER_NOT_CONFIGURED"})
     try:
         store = get_store()
         store.ready()
@@ -532,6 +534,34 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
         raise HTTPException(503, detail={"code": "TRY_ON_DATABASE_NOT_READY"}) from exc
 
     digest = _payload_hash(payload)
+    # Cleanup is a privacy action, not a new processing action. Reconcile a
+    # previously-created output before consulting consent/provider readiness so
+    # revocation or consent-service outage cannot strand a private derivative.
+    try:
+        pending_cleanup = store.claim_pending_cleanup(
+            payload.subject_id, payload.request_id, digest
+        )
+    except ValueError as exc:
+        raise HTTPException(409, detail={"code": "TRY_ON_IDEMPOTENCY_CONFLICT"}) from exc
+    except Exception as exc:
+        raise HTTPException(503, detail={"code": "VTON_CLEANUP_STATE_UNAVAILABLE"}) from exc
+    if pending_cleanup is not None:
+        if pending_cleanup["in_progress"]:
+            raise HTTPException(409, detail={"code": "TRY_ON_ALREADY_IN_PROGRESS"})
+        try:
+            await _delete_output_asset(
+                payload.subject_id, payload.twin_id, pending_cleanup["asset_id"]
+            )
+        except Exception as exc:
+            raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
+        try:
+            store.fail(payload.subject_id, payload.request_id)
+        except Exception as exc:
+            raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_STATE_UNAVAILABLE"}) from exc
+        raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"})
+
+    if _trusted_base("CONSENT_API_URL", "CONSENT_API_TOKEN") is None:
+        raise HTTPException(503, detail={"code": "CONSENT_PROVIDER_NOT_CONFIGURED"})
     consent = await _verify_consent(payload)
     consent_version = consent.get("consent_version")
     if not isinstance(consent_version, str) or not consent_version:
@@ -566,6 +596,19 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
                 parent_id=payload.twin_id,
             )
             return _response_from_job(existing)
+        if existing["status"] == "cleanup_pending" and existing.get("output_asset_id"):
+            # A concurrent worker may have lost its lease after the preflight check.
+            try:
+                await _delete_output_asset(
+                    payload.subject_id, payload.twin_id, existing["output_asset_id"]
+                )
+            except Exception as exc:
+                raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
+            try:
+                store.fail(payload.subject_id, payload.request_id)
+            except Exception as exc:
+                raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_STATE_UNAVAILABLE"}) from exc
+            raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"})
         raise HTTPException(409, detail={"code": "TRY_ON_ALREADY_IN_PROGRESS"})
 
     output_asset_id: str | None = None
@@ -583,6 +626,9 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
         await _read_authorized_asset(subject_id=payload.subject_id, asset_id=payload.garment_image_asset_id, purpose=payload.garment_asset_purpose, parent_id=payload.garment_parent)
 
         output_asset_id = await _persist_output_asset(payload, rendered)
+        # Persist the exact private output ID before any later provider check or DB
+        # completion can fail. A stale reservation can then reconcile deletion.
+        store.attach_output_asset(payload.subject_id, payload.request_id, output_asset_id)
         # Re-check after the storage write and before marking the job complete.
         final_consent = await _verify_consent(payload)
         if final_consent.get("consent_version") != consent_version:
@@ -608,13 +654,26 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
         except Exception as exc:
             raise HTTPException(503, detail={"code": "TRY_ON_RESULT_PERSISTENCE_FAILED"}) from exc
         return _response_from_job(saved)
-    except Exception:
+    except Exception as exc:
+        cleanup_failed = False
         if output_asset_id is not None:
-            await _delete_output_asset(payload.subject_id, payload.twin_id, output_asset_id)
+            try:
+                await _delete_output_asset(payload.subject_id, payload.twin_id, output_asset_id)
+            except Exception:
+                cleanup_failed = True
         try:
-            store.fail(payload.subject_id, payload.request_id)
+            store.fail(
+                payload.subject_id,
+                payload.request_id,
+                cleanup_asset_id=output_asset_id if cleanup_failed else None,
+            )
         except Exception:
+            # attach_output_asset already committed the ID before this failure path.
+            # If this write also fails, the prior processing row and output ID remain
+            # available for reconciliation after the lease expires.
             pass
+        if cleanup_failed:
+            raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
         raise
 
 
