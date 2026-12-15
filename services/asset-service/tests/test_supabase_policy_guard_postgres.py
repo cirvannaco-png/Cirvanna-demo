@@ -28,7 +28,7 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
                 EXECUTE 'REVOKE cirvanna_policy_guard_test FROM authenticated';
                 EXECUTE 'DROP ROLE cirvanna_policy_guard_test';
             END IF;
-        END
+        END;
         $cleanup$;
     """)
     try:
