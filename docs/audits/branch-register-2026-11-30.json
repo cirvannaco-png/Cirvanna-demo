@@ -92,7 +92,9 @@
     "PR #459 branch ref refreshed after REL-14 quarantine implementation/evidence updates: pre-register documentation head 5c8c222c0b49a2ea38f340f752ddc6e3bead2583; tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 (69 ahead / 0 behind). Subsequent branch-register and release-ledger documentation commits are preserved on the same active PR branch; final exact-head checks are required.",
     "2026-12-12 PR #459 updated to code candidate 36235615efdce5aff6452bd9561346b9210a5677 (76 ahead / 0 behind). Exact-head checks: 83 Asset Service tests and 83 quarantine lifecycle tests passed (3 warnings each); PostgreSQL 17 migration/RLS/role checks and Asset Service container build passed; architecture, privacy and Virtual Try-On passed; Appearance and full image matrix still in progress. PR #459 and active PR #463 overlap on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Shared-file changes are frozen until PR #463 owner reconciles; no merge.",
     "2026-12-15 complete paginated refresh: 461 remote branch refs (457 unique branch-head SHAs; 4 duplicate refs), 431 PRs (14 open, 274 merged, 143 closed-unmerged), and 37 non-PR issues (34 open, 3 closed). Added five newly observed branch refs (#464–#468) with exact heads and active-PR associations. No branches deleted, no force-pushes, no direct main commits. Open PR ahead counts sum to 423. Exact commit SHA sets enumerated for the REL-14 stack only: #459 (87), #464 (7), #465 (18), total 112 with no duplicate SHA across the three sequential PR diffs. The other 11 open PRs (311 ahead commits by compare count) remain preserved but require individual SHA enumeration and duplicate reconciliation. 121 of 143 closed-unmerged PRs and 100 of 181 pending branch dispositions remain unenumerated; no disposition is inferred from missing evidence.",
-    "2026-12-15 provider recheck: Supabase staging opmfudcofezmatqqsfho is ACTIVE_HEALTHY PostgreSQL 17.12 on Free plan. Asset migrations 0001–0004 are applied; 0005 runtime-role and 0006 quarantine-hold migrations are absent. asset_service_service, asset_service_app and cirvanna_asset_service_login are absent; postgres is LOGIN/BYPASSRLS and service_role is NOLOGIN/BYPASSRLS. The private bucket is public=false, versioning DISABLED, storage.objects RLS enabled, zero storage policies, zero storage objects and zero asset metadata rows. Render read-only inventory shows no deployed Asset Service (only Catalog staging in the Cirvanna workspace). No DDL/DML, object mutation, deployment or paid provisioning occurred."
+    "2026-12-15 provider recheck: Supabase staging opmfudcofezmatqqsfho is ACTIVE_HEALTHY PostgreSQL 17.12 on Free plan. Asset migrations 0001–0004 are applied; 0005 runtime-role and 0006 quarantine-hold migrations are absent. asset_service_service, asset_service_app and cirvanna_asset_service_login are absent; postgres is LOGIN/BYPASSRLS and service_role is NOLOGIN/BYPASSRLS. The private bucket is public=false, versioning DISABLED, storage.objects RLS enabled, zero storage policies, zero storage objects and zero asset metadata rows. Render read-only inventory shows no deployed Asset Service (only Catalog staging in the Cirvanna workspace). No DDL/DML, object mutation, deployment or paid provisioning occurred.",
+    "2026-12-15 exact CI completion on code head 4dfc42c: Asset quarantine lifecycle 115 passed/3 warnings; Privacy Governance passed; Appearance passed; all 28 container build steps passed, including 22 service images and preserved image manifest. Two later commits (980c3f1 and 9fb1bc5) are documentation-only; no executable files changed after 4dfc42c.",
+    "2026-12-15 Supabase security advisor/privilege recheck: RLS-enabled/no-policy INFO finding on public.asset_objects; anon/authenticated have no table privileges, while service_role has SELECT/INSERT/UPDATE/DELETE and BYPASSRLS=true. Dedicated Asset Service roles and login remain absent. This reinforces the need for reviewed migration 0005 and staging-only role provisioning; no staging mutation performed."
   ],
   "orphan_batch": [
     {
@@ -12172,8 +12174,8 @@
     },
     {
       "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
-      "head_sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
-      "last_activity_at": "2026-12-15T05:42:44Z",
+      "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+      "last_activity_at": "2026-12-15T05:45:48Z",
       "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
       "associated_prs": [
         {
@@ -12182,9 +12184,9 @@
           "state": "open",
           "draft": false,
           "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
-          "head_sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
+          "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
           "merged_at": null,
-          "updated_at": "2026-12-15T05:42:44Z",
+          "updated_at": "2026-12-15T05:45:48Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
         }
       ],
@@ -12425,11 +12427,11 @@
       "number": 465,
       "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
       "owner": "cirvannaco-png",
-      "status": "open; REL-14 child of #464; 19 ahead/0 behind; exact code-bearing head 4dfc42c has Asset quarantine 115 passed/3 warnings, Privacy Governance passed, Appearance passed; container image build still in progress; no independent review; no provider deletion E2E",
-      "head_sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
+      "status": "open; REL-14 child of #464; 20 ahead/0 behind; exact code-bearing head 4dfc42c passed Asset lifecycle 115/115 (3 warnings), Privacy Governance and Appearance checks; container build 28/28 steps passed; no independent review; no provider deletion E2E",
+      "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
       "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
       "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-      "ahead_by": 19,
+      "ahead_by": 20,
       "behind_by": 0,
       "net_changed_paths": 7,
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465",
@@ -12962,13 +12964,13 @@
     {
       "pr_number": 465,
       "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
-      "head_sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
+      "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
       "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
       "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-      "ahead_by": 19,
+      "ahead_by": 20,
       "behind_by": 0,
       "changed_paths": 7,
-      "unique_commits_count": 19,
+      "unique_commits_count": 20,
       "unique_commits": [
         {
           "sha": "709821dd65572c24314c6acb91a93a3e9c747056",
@@ -13064,6 +13066,11 @@
           "sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
           "message": "docs(rel14): refresh 2026-12-15 evidence and branch disposition ledger",
           "authored_at": "2026-12-15T05:42:41Z"
+        },
+        {
+          "sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+          "message": "docs(rel14): record staging role blocker and current PR head",
+          "authored_at": "2026-12-15T05:45:45Z"
         }
       ],
       "commit_sha_enumeration_status": "complete",
@@ -18405,8 +18412,8 @@
   "commit_ledger_summary": {
     "observed_against_main": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "open_prs": 14,
-    "open_pr_ahead_commits": 424,
-    "open_pr_unique_commits": 113,
+    "open_pr_ahead_commits": 425,
+    "open_pr_unique_commits": 114,
     "open_pr_duplicate_commits": null,
     "closed_pr_367_unique_commits": 9,
     "closed_pr_367_content_preserved_in_pr_385": true,
@@ -18417,7 +18424,7 @@
     "known_distinct_commits_across_open_closed_and_selected_pending": 930,
     "pending_branch_dispositions_total": 181,
     "pending_branches_with_no_compare_count": 100,
-    "note": "Current open PR inventory is 14. Exact commit SHA sets are enumerated for the REL-14 stack: #459 (87), #464 (7), and #465 (19), totaling 113 SHA entries with no duplicates across these sequential diffs. The remaining 11 open PRs account for 311 ahead commits by compare count, but their individual SHA sets and cross-PR duplicate disposition remain pending. The prior 930 known-distinct aggregate is retained as the 2026-12-12 baseline; 113 REL-14 SHAs are recorded separately until cross-ledger deduplication is completed. Of 143 closed-unmerged PRs, 22 have SHA enumeration and 121 remain. Of 181 pending branch dispositions, 100 still need commit-level reconciliation. No branch deleted, no force-push, no direct main commit.",
+    "note": "Current open PR inventory is 14. Exact commit SHA sets are enumerated for the REL-14 stack: #459 (87), #464 (7), and #465 (20), totaling 114 SHA entries with no duplicates across these sequential diffs. The remaining 11 open PRs account for 311 ahead commits by compare count, but their individual SHA sets and cross-PR duplicate disposition remain pending. The prior 930 known-distinct aggregate is retained as the 2026-12-12 baseline; 114 REL-14 SHAs are recorded separately until cross-ledger deduplication is completed. Of 143 closed-unmerged PRs, 22 have SHA enumeration and 121 remain. Of 181 pending branch dispositions, 100 still need commit-level reconciliation. No branch deleted, no force-push, no direct main commit.",
     "closed_pr_371_unique_commits": 1,
     "closed_unmerged_prs_total": 143,
     "closed_unmerged_prs_with_commit_sha_enumeration": 22,
@@ -18426,7 +18433,7 @@
     "open_pr_commit_sets_enumerated": 3,
     "open_pr_commit_sets_remaining": 11,
     "open_pr_unique_commits_remaining_ahead_count": 311,
-    "additional_rel14_unique_commit_shas_enumerated": 113
+    "additional_rel14_unique_commit_shas_enumerated": 114
   },
   "historical_open_pull_request_reconciliation_2026_12_12": [
     {
@@ -19235,7 +19242,7 @@
     }
   ],
   "current_snapshot": {
-    "observed_at_utc": "2026-12-15T05:44:30Z",
+    "observed_at_utc": "2026-12-15T05:48:18Z",
     "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "branch_inventory": {
       "branch_refs": 461,
@@ -19262,7 +19269,7 @@
         100,
         31
       ],
-      "sum_open_pr_ahead_commits": 424
+      "sum_open_pr_ahead_commits": 425
     },
     "issue_inventory": {
       "total": 37,
@@ -19279,8 +19286,8 @@
     "rel14_stack_commit_sha_enumeration": {
       "pr459": 87,
       "pr464": 7,
-      "pr465": 19,
-      "total": 113,
+      "pr465": 20,
+      "total": 114,
       "duplicate_shas": 0
     },
     "other_open_pr_commit_sha_enumeration": {
@@ -19334,10 +19341,10 @@
         "number": 465,
         "title": "fix(rel14): bind storage mutations to the database project",
         "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
-        "head_sha": "980c3f1e308df7e5b544bbf4b06519cf93668257",
+        "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
         "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
         "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-        "ahead_by": 19,
+        "ahead_by": 20,
         "behind_by": 0,
         "changed_paths": 7,
         "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
@@ -19464,7 +19471,7 @@
       }
     ],
     "code_head_tested": "4dfc42c3065f8133c770521abaf9d04a89512309",
-    "pr_head_at_snapshot": "980c3f1e308df7e5b544bbf4b06519cf93668257",
+    "pr_head_at_snapshot": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
     "provider_read_only": {
       "supabase_project": "opmfudcofezmatqqsfho",
       "status": "ACTIVE_HEALTHY",
@@ -19501,7 +19508,58 @@
         "cirvanna_asset_service_deployed": false,
         "only_matching_service": "cirvanna-catalog-staging-bpqz"
       },
-      "mutation": "read-only; no DDL/DML, role creation, object upload/delete, deployment or paid provisioning"
+      "mutation": "read-only; no DDL/DML, role creation, object upload/delete, deployment or paid provisioning",
+      "security_advisor": {
+        "finding": "rls_enabled_no_policy",
+        "level": "INFO",
+        "table": "public.asset_objects",
+        "count": 1
+      },
+      "asset_objects_privileges": {
+        "anon": "no SELECT/INSERT/UPDATE/DELETE",
+        "authenticated": "no SELECT/INSERT/UPDATE/DELETE",
+        "service_role": "SELECT/INSERT/UPDATE/DELETE; BYPASSRLS=true",
+        "postgres": "LOGIN; BYPASSRLS=true"
+      },
+      "cdn": {
+        "storage_assets": "Supabase routes Storage assets through CDN",
+        "smart_cdn": "Pro+ only; automatic revalidation on update/delete up to 60 seconds",
+        "manual_purge": "Pro+ only; requires secret key",
+        "browser_cache": "not cleared by CDN purge",
+        "signed_url_expiry": "does not invalidate cached edge response"
+      },
+      "active_delivery_path": {
+        "asset_service_upload_cache_control": "private, no-store, max-age=0",
+        "asset_service_read_response": "Cache-Control: no-store, private",
+        "signed_urls": "none found in active Asset Service/BFF paths; legacy source-candidate artifacts excluded from runtime",
+        "external_cdn_behavior": "not verified against deployed service"
+      }
+    },
+    "self_ledger_head_before_update": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+    "self_ledger_commit_note": "The next commit updates only this register and the REL-14 evidence document. The snapshot intentionally records the pre-self-ledger PR head; the resulting docs-only commit remains preserved in active PR #465.",
+    "ci": {
+      "code_head": "4dfc42c3065f8133c770521abaf9d04a89512309",
+      "asset_lifecycle": {
+        "run_id": 49472504085,
+        "status": "success",
+        "tests": "115 passed, 3 warnings"
+      },
+      "container_images": {
+        "run_id": 49472504094,
+        "status": "success",
+        "steps": "28/28",
+        "service_images": "22/22",
+        "manifest_preserved": true
+      },
+      "privacy_governance": {
+        "run_id": 49472504120,
+        "status": "success"
+      },
+      "appearance": {
+        "run_id": 49472504196,
+        "status": "success"
+      },
+      "post_test_changes": "Two documentation-only commits (980c3f1 and 9fb1bc5); no executable files changed after tested code head 4dfc42c."
     }
   }
 }

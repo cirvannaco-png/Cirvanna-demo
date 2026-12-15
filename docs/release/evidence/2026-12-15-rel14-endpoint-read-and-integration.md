@@ -21,7 +21,7 @@
 At code head `4dfc42c3065f8133c770521abaf9d04a89512309`:
 
 - Asset quarantine lifecycle: **115 passed, 3 warnings**.
-- PostgreSQL 17 migration sequence through Asset Service migration 0006 executed in CI; quarantine-hold RLS/role assertions passed.
+- PostgreSQL 17 CI applied migrations 0001–0004, then created temporary test roles because `0005_runtime_role_grants.sql` is not present in this PR stack, then applied 0006 and passed quarantine-hold RLS/role assertions. This validates migration 0006 against temporary roles, not the actual 0005 runtime-role migration. PR #463 contains 0005 separately and remains an unreviewed dependency.
 - Privacy Governance Service checks: passed.
 - Appearance look-session checks: passed.
 - Container image build: in progress at last poll; not yet counted as passed.
@@ -80,3 +80,36 @@ No gate moved this session. The fixed denominator remains 23; the accepted remai
 - `cirvanna-private-assets`: private, versioning disabled; `storage.objects` RLS enabled; zero storage-object rows, zero asset metadata rows, and zero storage-object policies.
 - Render read-only inventory found no deployed Asset Service in the Cirvanna workspace; the only Cirvanna service is Catalog staging. No Asset Service deployment or real provider deletion transaction can be verified.
 - All checks were read-only. No DDL/DML, role creation, upload/delete, production deployment, paid provisioning, or live payment occurred.
+
+
+## Final exact-head CI and security-advisor recheck
+
+- Asset quarantine lifecycle run [49472504085](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49472504085): **115 passed, 3 warnings**.
+- Container image run [49472504094](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49472504094): **28/28 steps passed**, including all 22 service images, exact-candidate image IDs and the build manifest.
+- Privacy Governance run [49472504120](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49472504120): passed.
+- Appearance run [49472504196](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49472504196): passed.
+- These checks ran on code-bearing head `4dfc42c3065f8133c770521abaf9d04a89512309`. Two subsequent commits, `980c3f1e308df7e5b544bbf4b06519cf93668257` and `9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f`, changed only the branch register and evidence documents; no executable code changed after the tested head.
+
+### Staging security advisor and actual grants
+
+The Supabase security advisor returned one INFO finding: `rls_enabled_no_policy` on `public.asset_objects`. A read-only privilege query confirmed:
+
+- `anon` and `authenticated`: no SELECT/INSERT/UPDATE/DELETE privileges on `public.asset_objects`.
+- `service_role`: SELECT/INSERT/UPDATE/DELETE and `BYPASSRLS=true`.
+- `postgres`: LOGIN and `BYPASSRLS=true`.
+- `asset_service_service`, `asset_service_app`, `cirvanna_asset_service_login`: absent.
+
+The current staging state therefore has client access denied, but no dedicated least-privilege Asset Service runtime. The actual 0005 migration is still in separate PR #463; it has not been applied to staging. No database mutation was made.
+
+### CDN, signed URLs and browser cache
+
+Supabase documentation confirms that Storage assets are routed through its CDN; private buckets still enforce per-user access checks. Smart CDN automatic invalidation and manual purge are Pro+ features. With Smart CDN, deletion invalidation can take up to 60 seconds; manual purge requires the secret key; browser caches are not cleared by CDN purge; signed-URL expiry does not purge an edge cache entry. See:
+
+- https://supabase.com/docs/guides/storage/cdn/fundamentals
+- https://supabase.com/docs/guides/storage/cdn/smart-cdn
+- https://supabase.com/docs/guides/storage/cdn/purge-cdn-cache
+- https://supabase.com/docs/guides/storage/buckets/fundamentals
+
+The active Asset Service writes `CacheControl="private, no-store, max-age=0"` and returns authenticated, owner-bound content with `Cache-Control: no-store, private`. The BFF calls the Asset Service through internal authenticated routes; no signed/public URL is returned in these active paths. Repository search found `generate_presigned_url` only in legacy source-candidate/intake artifacts, not the active Asset Service/BFF implementation. This reduces the active user-facing CDN surface but does not prove provider cache invalidation, browser-cache eviction, replica deletion or backup deletion. Those remain unverified.
+
+The 0006 migration is transactional and idempotent for its intended schema, but there is no automatic destructive down migration; dropping quarantine holds would destroy rights evidence. Any rollback must be a reviewed forward-fix, not a blind table drop.
