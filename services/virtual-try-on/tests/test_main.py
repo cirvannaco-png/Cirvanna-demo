@@ -395,6 +395,12 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert persisted["output_asset_id"] == OUTPUT_ASSET
     assert providers["render_calls"]["count"] == 1
 
+    async def consent_revoked(*_args):
+        raise HTTPException(403, detail={"code": "CONSENT_NOT_VERIFIED"})
+
+    original_verify = main._verify_consent
+    monkeypatch.setattr(main, "_verify_consent", consent_revoked)
+
     async def delete_recovered(subject_id, twin_id, asset_id):
         delete_attempts["count"] += 1
         assert (subject_id, twin_id, asset_id) == (
@@ -413,6 +419,7 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert cleared["status"] == "failed"
     assert cleared["output_asset_id"] is None
 
+    monkeypatch.setattr(main, "_verify_consent", original_verify)
     retried = client.post("/v1/try-ons", json=payload(), headers=headers())
     assert retried.status_code == 200
     assert retried.json()["output_asset_id"] == OUTPUT_ASSET
