@@ -226,7 +226,7 @@ def test_supabase_storage_project_mismatch_fails_closed_before_delete(monkeypatc
     "endpoint_url",
     [
         "http://cirvanna-staging.storage.supabase.co/storage/v1/s3",
-        "https://user:secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://user:not_a_secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
     ],
 )
@@ -243,7 +243,7 @@ def test_supabase_readiness_rejects_unsafe_endpoint_before_database_access(monke
     "endpoint_url",
     [
         "http://cirvanna-staging.storage.supabase.co/storage/v1/s3",
-        "https://user:secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
+        "https://user:not_a_secret@cirvanna-staging.storage.supabase.co/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co:444/storage/v1/s3",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3?redirect=1",
         "https://cirvanna-staging.storage.supabase.co/storage/v1/s3#fragment",
