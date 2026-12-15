@@ -111,9 +111,12 @@ def install_providers(monkeypatch, *, twin_asset=PERSON_ASSET):
         assert garment[1] == "image/png"
         return png_bytes((20, 200, 80)), "fashn-vton-1.5@" + MODEL_COMMIT
 
-    async def save_output(request, image_bytes):
+    monkeypatch.setattr(main.uuid, "uuid4", lambda: UUID(OUTPUT_ASSET))
+
+    async def save_output(request, image_bytes, asset_id):
         assert image_bytes.startswith(b"\x89PNG")
-        return OUTPUT_ASSET
+        assert asset_id == OUTPUT_ASSET
+        return asset_id
 
     deleted = []
 
@@ -354,6 +357,44 @@ def test_output_record_persistence_failure_rolls_back_private_output(client, mon
     assert providers["deleted"] == [
         ("subject-test-001", "twin-test-001", OUTPUT_ASSET)
     ]
+
+
+def test_output_id_is_reserved_before_asset_provider_upload(client, monkeypatch):
+    providers = install_providers(monkeypatch)
+    from app.store import TryOnStore
+
+    upload_calls = {"count": 0}
+    delete_attempts = {"count": 0}
+
+    async def upload_output(request, image_bytes, asset_id):
+        upload_calls["count"] += 1
+        return asset_id
+
+    def fail_attach(self, subject_id, request_id, asset_id):
+        raise RuntimeError("transient reservation metadata failure")
+
+    async def delete_unavailable(subject_id, twin_id, asset_id):
+        delete_attempts["count"] += 1
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"})
+
+    monkeypatch.setattr(main, "_persist_output_asset", upload_output)
+    monkeypatch.setattr(TryOnStore, "attach_output_asset", fail_attach)
+    monkeypatch.setattr(main, "_delete_output_asset", delete_unavailable)
+
+    first = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert first.status_code == 503
+    assert first.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
+    assert upload_calls["count"] == 0
+    assert delete_attempts["count"] == 1
+
+    # The provider upload never started, so the failure path cannot orphan an
+    # object when the initial ID reservation itself fails.
+    monkeypatch.setattr(TryOnStore, "attach_output_asset", TryOnStore.attach_output_asset)
+    persisted = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+        "subject-test-001", "request-test-0001"
+    )
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
 
 
 def test_invalid_retention_policy_is_rejected(client):
