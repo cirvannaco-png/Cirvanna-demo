@@ -1363,9 +1363,9 @@ def delete_asset(
     asset_id: str,
     owner_user_id: Annotated[str, Header(alias="X-Asset-Owner-ID", min_length=3, max_length=128)],
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
+    db: Annotated[Session, Depends(get_db)],
     expected_purpose: Annotated[str | None, Header(alias="X-Asset-Expected-Purpose")] = None,
     expected_parent_id: Annotated[str | None, Header(alias="X-Asset-Expected-Parent-ID")] = None,
-    db: Annotated[Session, Depends(get_db)] = None,
 ):
     """Idempotently delete an owner-scoped asset or a preallocated try-on orphan."""
     owner = owner_user_id.strip()
