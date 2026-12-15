@@ -151,6 +151,18 @@ def _engine(url: str):
     kwargs = {"pool_pre_ping": True}
     if url.startswith("sqlite:///"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # Project binding is only meaningful if the database server identity is
+        # authenticated too. Never inherit libpq's default "prefer" mode or
+        # accept a weaker sslmode from the URL.
+        root_cert = os.getenv("ASSET_DATABASE_SSLROOTCERT", "").strip()
+        if not root_cert or not os.path.isfile(root_cert) or not os.access(root_cert, os.R_OK):
+            raise ValueError("ASSET_DATABASE_SSLROOTCERT must point to a readable trusted CA certificate")
+        kwargs["connect_args"] = {
+            "sslmode": "verify-full",
+            "sslrootcert": root_cert,
+            "gssencmode": "disable",
+        }
     return create_engine(url, **kwargs)
 
 
@@ -165,7 +177,10 @@ def get_db() -> Iterator[Session]:
         raise HTTPException(503, detail={"code": "ASSET_DATABASE_NOT_CONFIGURED"})
     try:
         db = _sessions(url)()
-    except (ValueError, SQLAlchemyError) as exc:
+    except ValueError as exc:
+        code = "ASSET_DATABASE_TLS_NOT_CONFIGURED" if "ASSET_DATABASE_SSLROOTCERT" in str(exc) else "ASSET_DATABASE_UNAVAILABLE"
+        raise HTTPException(503, detail={"code": code}) from exc
+    except SQLAlchemyError as exc:
         raise HTTPException(503, detail={"code": "ASSET_DATABASE_UNAVAILABLE"}) from exc
     try:
         yield db
