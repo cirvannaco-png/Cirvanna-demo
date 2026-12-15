@@ -93,6 +93,14 @@ fi
 grep -q "not owner-approved" "$tmp/unapproved.log"
 [[ ! -e "$tmp/curl-called" ]] || { echo "Provider traffic occurred before policy approval" >&2; exit 1; }
 
+# Approval is deliberately exact and case-sensitive; ambiguous values fail closed.
+if env "${common_env[@]}" NEON_PITR_POLICY_APPROVED=TRUE \
+  bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/ambiguous-policy.log" 2>&1; then
+  echo "Expected ambiguous PITR policy value to fail closed" >&2; exit 1
+fi
+grep -q "not owner-approved" "$tmp/ambiguous-policy.log"
+[[ ! -e "$tmp/curl-called" ]] || { echo "Provider traffic occurred for ambiguous policy" >&2; exit 1; }
+
 # Missing credentials must fail before any provider traffic.
 if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-secret-called" \
   "NEON_PROJECT_ID=twilight-leaf-50209271" "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" \
