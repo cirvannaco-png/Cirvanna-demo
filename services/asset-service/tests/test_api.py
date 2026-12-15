@@ -105,6 +105,37 @@ def client(tmp_path, monkeypatch):
     main._engine.cache_clear()
 
 
+def test_postgres_engine_fails_closed_without_a_readable_ca_certificate(monkeypatch, tmp_path):
+    monkeypatch.delenv("ASSET_DATABASE_SSLROOTCERT", raising=False)
+    main._engine.cache_clear()
+    url = "postgresql+psycopg://asset:secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    with pytest.raises(ValueError, match="ASSET_DATABASE_SSLROOTCERT"):
+        main._engine(url)
+
+
+def test_postgres_engine_forces_hostname_verified_tls_even_if_url_requests_disable(monkeypatch, tmp_path):
+    ca_file = tmp_path / "supabase-project-ca.crt"
+    ca_file.write_text("test-only certificate fixture", encoding="utf-8")
+    monkeypatch.setenv("ASSET_DATABASE_SSLROOTCERT", str(ca_file))
+    captured = {}
+
+    def capture_engine(url, **kwargs):
+        captured["url"] = url
+        captured["kwargs"] = kwargs
+        return object()
+
+    monkeypatch.setattr(main, "create_engine", capture_engine)
+    main._engine.cache_clear()
+    url = "postgresql+psycopg://asset:secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    main._engine(url)
+    assert captured["kwargs"]["connect_args"] == {
+        "sslmode": "verify-full",
+        "sslrootcert": str(ca_file),
+        "gssencmode": "disable",
+    }
+    main._engine.cache_clear()
+
+
 def auth():
     return {"Authorization": f"Bearer {TOKEN}"}
 
