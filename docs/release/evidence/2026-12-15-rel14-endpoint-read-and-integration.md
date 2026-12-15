@@ -213,3 +213,8 @@ No gate moved. Denominator remains 23: REL-01 PASSED; REL-02–REL-10 IN PROGRES
 **Accepted gate work this session:** 0. The code hardening and passing CI improve implementation evidence, but no deployed authenticated deletion, derivative cleanup retry, external cache/backup/log propagation, independent security review or staging provider transaction has passed. The fixed accepted remaining-work baseline is unchanged; neither the 10% session ambition nor 30% daily ambition is credited.
 
 **Next implementation target:** fix the Virtual Try-On rollback deletion gap by persisting orphaned output IDs and adding an idempotent, durable retry path with regression tests; keep ownership on REL-14.
+
+
+### Post-snapshot documentation reconciliation — 20:39:56 EAT
+
+The code head remains `819ecc6a35401570b116b435e43af96c12b23d48` and its four workflow groups passed. Two documentation-only commits followed that tested code head: branch/commit register `45d2fb1f4dd4da17c877de8efd46393c330f9311` and evidence/release-ledger `0f2934a7fbd63d105f46e819b753fc2b0338c088`. The current PR tip at this snapshot is `0f2934a7fbd63d105f46e819b753fc2b0338c088`, 47 commits above #464 and 141 ahead/0 behind main. The current open-PR aggregate therefore includes two additional documentation-only commits beyond the code-head SHA snapshot: 545 commit references, 458 unique SHAs, 87 duplicate references. The branch register's 543/456/87 enumeration is explicitly anchored to tested code head `819ecc6`; no executable code changed after it.

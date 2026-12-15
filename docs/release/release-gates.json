@@ -872,7 +872,7 @@
     "blocked_count": 7,
     "passed_count": 1,
     "gate_movement": "2026-12-15 evening REL-14 execution: code head 819ecc6 passed all four exact-head workflow groups. Asset Service 124 passed/1 skipped/3 warnings; PostgreSQL policy integration 1 passed/2 warnings; Privacy Governance 50 passed/3 warnings; Appearance 26 passed/1 warning; all 22 service images built. Added mandatory PostgreSQL verify-full/CA-file enforcement and runtime secret-file group access. Fresh read-only Supabase state remains private bucket, disabled versioning, RLS enabled, no client policies, no runtime roles, migrations 0005/0006 absent, zero objects/metadata. Render has no deployed Asset Service and no zero-cost private-service option. Hostile caller review found VTON rollback deletion silently swallows Asset Service failures and loses the orphan output ID; this is the next REL-14 implementation blocker. All 14 open PR commit sets are enumerated (543 refs/456 unique/87 duplicates); closed-unmerged PR SHA reconciliation and pending branches remain incomplete. No independent review, provider deletion E2E, staging mutation, paid provisioning, merge or gate acceptance. REL-14 remains IN_PROGRESS; counts unchanged.",
-    "observed_at": "2026-12-15T17:34:58Z",
+    "observed_at": "2026-12-15T17:39:56Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -972,20 +972,20 @@
       },
       {
         "pr": 465,
-        "head_sha": "45d2fb1f4dd4da17c877de8efd46393c330f9311",
+        "head_sha": "0f2934a7fbd63d105f46e819b753fc2b0338c088",
         "state": "open",
         "base_pr": 464,
-        "compare": "36 ahead / 0 behind parent #464; combined stack 130 ahead / 0 behind main",
-        "exact_head_workflows": "4/4 successful: Asset Service 121 passed/1 skipped, PostgreSQL policy integration 1 passed, Privacy Governance, Appearance, and 22 service images",
+        "compare": "47 commits ahead / 0 behind parent #464; 141 ahead / 0 behind main at current documentation tip",
+        "exact_head_workflows": "Code head 819ecc6: 4/4 successful — Asset Service 124 passed/1 skipped/3 warnings; PostgreSQL policy integration 1 passed/2 warnings; Privacy Governance 50 passed/3 warnings; Appearance 26 passed/1 warning; all 22 service images built. Current tip adds documentation only.",
         "independent_review": false,
         "decision": "REL-14 child project-binding/read-path hardening; preserve in active PR; no gate acceptance pending deployed provider deletion/cache propagation and independent assessment.",
         "code_head_tested": "819ecc6a35401570b116b435e43af96c12b23d48",
         "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
-        "ahead_by": 46,
+        "ahead_by": 47,
         "behind_by": 0,
-        "unique_commits_vs_main": 140,
-        "commit_sha_count": 46,
-        "docs_only_commits_after_tested_code_head": 1
+        "unique_commits_vs_main": 141,
+        "commit_sha_count": 47,
+        "docs_only_commits_after_tested_code_head": 2
       }
     ],
     "live_inventory_observation": {
@@ -1017,20 +1017,37 @@
       "pending_branches_without_compare": 100,
       "no_branch_deletions": true,
       "force_pushes": 0,
-      "direct_main_commits": 0
+      "direct_main_commits": 0,
+      "current_pr_tip_after_docs_commits": {
+        "head_sha": "0f2934a7fbd63d105f46e819b753fc2b0338c088",
+        "ahead_of_parent": 47,
+        "ahead_of_main": 141,
+        "behind_main": 0,
+        "open_pr_commit_references": 545,
+        "open_pr_unique_commit_shas": 458,
+        "open_pr_duplicate_commit_references": 87,
+        "code_head_tested": "819ecc6a35401570b116b435e43af96c12b23d48",
+        "docs_only_commits_after_code_head": 2
+      }
     },
     "schedule_owner": "evening",
     "owned_gate": "REL-14",
     "last_verified_sha": "819ecc6a35401570b116b435e43af96c12b23d48",
     "next_action": "Implement durable, idempotent Virtual Try-On rollback deletion retry that persists orphan output_asset_id and prevents a failed Asset Service delete from being swallowed; add regression tests and exact-head CI.",
-    "current_pr_head": "45d2fb1f4dd4da17c877de8efd46393c330f9311",
+    "current_pr_head": "0f2934a7fbd63d105f46e819b753fc2b0338c088",
     "current_pr_tip_is_docs_only": true,
     "open_pr_commit_summary": {
       "snapshot_code_head": "819ecc6a35401570b116b435e43af96c12b23d48",
       "references": 543,
       "unique_shas": 456,
       "duplicate_references": 87,
-      "enumerated_prs": 14
+      "enumerated_prs": 14,
+      "current_pr_tip": {
+        "references": 545,
+        "unique_shas": 458,
+        "duplicate_references": 87,
+        "docs_only_commits_after_code_head": 2
+      }
     }
   },
   "gate_status_counts": {
