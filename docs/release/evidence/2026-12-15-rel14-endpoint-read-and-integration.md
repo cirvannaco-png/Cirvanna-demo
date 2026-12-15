@@ -70,3 +70,13 @@ No gate moved this session. The fixed denominator remains 23; the accepted remai
 5. Independently verify CDN/cache/shared-link/replica/backup deletion propagation. If Free-plan limitations prevent a required purge test, keep the gate blocked and identify the minimum zero-cost alternative or approved provider action.
 
 **Next implementation target:** complete the REL-14 authenticated staging deletion propagation proof after independent review and explicit staging-role approval; do not move to another gate.
+
+
+## 15 December provider recheck (read-only)
+
+- Supabase project `opmfudcofezmatqqsfho`: `ACTIVE_HEALTHY`, PostgreSQL 17.12, Frankfurt, organization plan Free.
+- Applied Asset Service migrations: 0001 base, 0002 lifecycle provenance, 0003 purge completion, 0004 asset RLS. Migrations 0005 runtime-role grants and 0006 quarantine holds are not applied to staging.
+- `asset_service_service`, `asset_service_app`, and `cirvanna_asset_service_login` are absent. The `postgres` role is LOGIN with BYPASSRLS; `service_role` is NOLOGIN with BYPASSRLS. This is not an acceptable Asset Service runtime identity.
+- `cirvanna-private-assets`: private, versioning disabled; `storage.objects` RLS enabled; zero storage-object rows, zero asset metadata rows, and zero storage-object policies.
+- Render read-only inventory found no deployed Asset Service in the Cirvanna workspace; the only Cirvanna service is Catalog staging. No Asset Service deployment or real provider deletion transaction can be verified.
+- All checks were read-only. No DDL/DML, role creation, upload/delete, production deployment, paid provisioning, or live payment occurred.
