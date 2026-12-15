@@ -112,7 +112,7 @@ def test_postgres_engine_fails_closed_without_a_readable_ca_certificate(monkeypa
     else:
         monkeypatch.setenv("ASSET_DATABASE_SSLROOTCERT", root_cert)
     main._engine.cache_clear()
-    url = "postgresql+psycopg://asset:secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    url = "postgresql+psycopg://asset:not_a_secret@db.example.supabase.co:5432/postgres?sslmode=disable"
     with pytest.raises(ValueError, match="ASSET_DATABASE_SSLROOTCERT"):
         main._engine(url)
 
@@ -130,7 +130,7 @@ def test_postgres_engine_forces_hostname_verified_tls_even_if_url_requests_disab
 
     monkeypatch.setattr(main, "create_engine", capture_engine)
     main._engine.cache_clear()
-    url = "postgresql+psycopg://asset:secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    url = "postgresql+psycopg://asset:not_a_secret@db.example.supabase.co:5432/postgres?sslmode=disable"
     main._engine(url)
     assert captured["kwargs"]["connect_args"] == {
         "sslmode": "verify-full",
