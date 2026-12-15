@@ -21,11 +21,20 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
     engine = create_engine(url)
     policy_name = "cirvanna_policy_guard_inherited_read_test"
     role_name = "cirvanna_policy_guard_test"
+    cleanup_role = text("""
+        DO $cleanup$
+        BEGIN
+            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cirvanna_policy_guard_test') THEN
+                EXECUTE 'REVOKE cirvanna_policy_guard_test FROM authenticated';
+                EXECUTE 'DROP ROLE cirvanna_policy_guard_test';
+            END IF;
+        END
+        $cleanup$;
+    """)
     try:
         with engine.begin() as connection:
             connection.execute(text("DROP POLICY IF EXISTS cirvanna_policy_guard_inherited_read_test ON storage.objects"))
-            connection.execute(text(f"REVOKE {role_name} FROM authenticated"))
-            connection.execute(text(f"DROP ROLE IF EXISTS {role_name}"))
+            connection.execute(cleanup_role)
             connection.execute(text("ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY"))
 
         with Session(engine) as session:
@@ -61,7 +70,6 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
     finally:
         with engine.begin() as connection:
             connection.execute(text(f"DROP POLICY IF EXISTS {policy_name} ON storage.objects"))
-            connection.execute(text(f"REVOKE {role_name} FROM authenticated"))
-            connection.execute(text(f"DROP ROLE IF EXISTS {role_name}"))
+            connection.execute(cleanup_role)
             connection.execute(text("ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY"))
         engine.dispose()
