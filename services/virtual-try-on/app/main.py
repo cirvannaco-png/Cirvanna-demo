@@ -553,6 +553,10 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
                 payload.subject_id, payload.twin_id, pending_cleanup["asset_id"]
             )
         except Exception as exc:
+            try:
+                store.release_pending_cleanup(payload.subject_id, payload.request_id)
+            except Exception:
+                pass
             raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
         try:
             store.fail(payload.subject_id, payload.request_id)
@@ -603,6 +607,10 @@ async def create_try_on(payload: TryOnRequest, _: Annotated[None, Depends(requir
                     payload.subject_id, payload.twin_id, existing["output_asset_id"]
                 )
             except Exception as exc:
+                try:
+                    store.release_pending_cleanup(payload.subject_id, payload.request_id)
+                except Exception:
+                    pass
                 raise HTTPException(503, detail={"code": "VTON_OUTPUT_CLEANUP_PENDING"}) from exc
             try:
                 store.fail(payload.subject_id, payload.request_id)
