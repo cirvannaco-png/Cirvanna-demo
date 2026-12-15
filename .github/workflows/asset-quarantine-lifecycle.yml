@@ -67,7 +67,7 @@ jobs:
           else
             psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "CREATE ROLE asset_service_service NOLOGIN; CREATE ROLE asset_service_app NOLOGIN; GRANT asset_service_service TO asset_service_app WITH ADMIN FALSE, INHERIT TRUE, SET TRUE;"
           fi
-          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "CREATE SCHEMA storage; CREATE TABLE storage.buckets (id text PRIMARY KEY, name text NOT NULL, public boolean NOT NULL, versioning_status text NOT NULL); ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY; GRANT USAGE ON SCHEMA storage TO anon, authenticated, service_role; GRANT SELECT ON TABLE storage.buckets TO anon, authenticated, service_role; INSERT INTO storage.buckets (id,name,public,versioning_status) VALUES ('cirvanna-private-assets','cirvanna-private-assets',false,'DISABLED'), ('other-private-assets','other-private-assets',false,'ENABLED');"
+          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "CREATE SCHEMA storage; CREATE TABLE storage.buckets (id text PRIMARY KEY, name text NOT NULL, public boolean NOT NULL, versioning_status text NOT NULL); ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY; CREATE TABLE storage.objects (id text PRIMARY KEY, bucket_id text NOT NULL, name text NOT NULL); ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; GRANT USAGE ON SCHEMA storage TO anon, authenticated, service_role; GRANT SELECT ON TABLE storage.buckets TO anon, authenticated, service_role; GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE storage.objects TO anon, authenticated, service_role; INSERT INTO storage.buckets (id,name,public,versioning_status) VALUES ('cirvanna-private-assets','cirvanna-private-assets',false,'DISABLED'), ('other-private-assets','other-private-assets',false,'ENABLED');"
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -f migrations/0006_asset_quarantine_holds.sql
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 <<'SQL'
           DO $quarantine_assert$
@@ -145,5 +145,10 @@ jobs:
           END $quarantine_assert$;
           RESET ROLE;
           SQL
+      - name: Verify Supabase object policy guard against PostgreSQL catalogs
+        working-directory: services/asset-service
+        env:
+          ASSET_TEST_POSTGRES_URL: postgresql+psycopg://cirvanna_test:test-secret-assets@localhost:5432/cirvanna_assets
+        run: python -m pytest tests/test_supabase_policy_guard_postgres.py -q
       - name: Build Asset Service container
         run: docker build -f services/asset-service/Dockerfile -t cirvanna-asset-service:quarantine-ci .
