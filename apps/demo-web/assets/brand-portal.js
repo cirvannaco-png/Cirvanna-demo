@@ -281,16 +281,32 @@
     await loadAccount();
     notify("Merchant application submitted. Privileges remain disabled pending verification, approval and identity-provider role issuance.", "success");
   }
-  async function linkProduct(event) {
+  async function searchCatalog(event) {
     event.preventDefault();
-    const id = $("catalogId").value.trim();
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
-      throw new Error("Enter a valid canonical Catalog product UUID.");
+    const query = $("catalogSearch").value.trim();
+    if (query.length < 2) throw new Error("Enter at least two characters to search.");
+    $("catalogSearchResults").innerHTML = '<p class="muted">Searching the canonical catalog…</p>';
+    const data = await api("/merchant/catalog/products?q=" + encodeURIComponent(query));
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (!items.length) {
+      $("catalogSearchResults").innerHTML = '<p class="muted">No active catalog products matched. Connect Shopify to stage your products privately, or contact Cirvanna to arrange catalog onboarding.</p>';
+      return;
     }
-    await api("/merchant/listings", { method: "POST", body: { catalog_product_id: id }});
-    event.target.reset();
+    $("catalogSearchResults").innerHTML = items.map(product =>
+      '<article class="listing"><div class="row"><div><h3>' + esc(product.name) + '</h3><div class="sub">' +
+      esc(product.brand || "Brand not specified") + ' · ' + esc(product.category || "Uncategorized") +
+      (product.sku ? ' · SKU ' + esc(product.sku) : '') + '</div></div><button type="button" data-catalog-product="' +
+      esc(product.product_id) + '" data-catalog-name="' + esc(product.name) + '">Add to my listings</button></div>' +
+      (product.description ? '<p class="muted">' + esc(product.description) + '</p>' : '') + '</article>'
+    ).join("");
+  }
+  async function linkProduct(productId, productName) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(productId)) {
+      throw new Error("The selected Catalog product reference is invalid.");
+    }
+    await api("/merchant/listings", { method: "POST", body: { catalog_product_id: productId }});
     await loadDashboard();
-    notify("Catalog product linked. Add an active, in-stock variant before it becomes a purchasable offer.", "success");
+    notify((productName || "Product") + " linked to your merchant account. Add variants, prices and stock next. Shopper display still requires CAL SHOW.", "success");
   }
   async function addVariant(event) {
     event.preventDefault();
@@ -359,7 +375,11 @@
     if (button) run(() => mapShopifyProduct(button.closest("[data-shopify-snapshot]")));
     if (reactivate) run(() => reactivateShopifyProduct(reactivate.closest("[data-shopify-snapshot]")));
   });
-  $("listingForm").addEventListener("submit", event => run(() => linkProduct(event)));
+  $("catalogSearchForm").addEventListener("submit", event => run(() => searchCatalog(event)));
+  $("catalogSearchResults").addEventListener("click", event => {
+    const button = event.target.closest("[data-catalog-product]");
+    if (button) run(() => linkProduct(button.dataset.catalogProduct, button.dataset.catalogName));
+  });
   $("variantForm").addEventListener("submit", event => run(() => addVariant(event)));
   $("stockForm").addEventListener("submit", event => run(() => adjustStock(event)));
   $("refreshStatus").addEventListener("click", () => run(loadAccount));

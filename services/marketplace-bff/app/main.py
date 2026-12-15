@@ -69,6 +69,7 @@ SERVICE_PATHS = {
     ("POST", "merchants/applications"),
     ("POST", "merchant/markets"),
     ("GET", "merchant/listings"),
+    ("GET", "merchant/catalog/products"),
     ("GET", "merchant/orders"),
     ("POST", "merchant/listings"),
     ("GET", "admin/merchants"),

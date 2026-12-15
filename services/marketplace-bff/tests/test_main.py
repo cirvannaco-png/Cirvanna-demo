@@ -4877,3 +4877,21 @@ def test_wardrobe_categories_use_lifespan_pool_with_original_timeout(client, mon
     assert fake.calls[0][2]["timeout"].connect == 2.0
     assert fake.calls[1][1] == "https://wardrobe.example.test/v1/categories"
     assert fake.calls[1][2]["timeout"].connect == 2.0
+
+
+def test_merchant_catalog_search_route_is_allowlisted_and_forwards_signed_actor(client, monkeypatch):
+    configure_upstreams(monkeypatch)
+    calls = []
+    def request(method, url, **kwargs):
+        calls.append((method, url, kwargs))
+        return FakeResponse({"items": [], "total": 0})
+    monkeypatch.setattr(main.httpx, "request", request)
+    response = client.get(
+        "/api/commerce/merchant/catalog/products?q=linen",
+        headers={"Authorization": "Bearer merchant-session"},
+    )
+    assert response.status_code == 200, response.text
+    assert calls[0][0] == "GET"
+    assert calls[0][1] == "https://commerce.example.test/merchant/catalog/products"
+    assert calls[0][2]["params"] == [("q", "linen")]
+    assert calls[0][2]["headers"]["Authorization"] == "Bearer merchant-session"

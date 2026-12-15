@@ -5880,3 +5880,46 @@ def test_shopify_compensation_reconciles_provider_acceptance_after_response_leas
     assert order.fulfillment_state == "manual_review"
     assert len(cancel_calls) == 1
     db.close()
+
+
+def test_merchant_catalog_search_is_role_and_approval_scoped(client, monkeypatch):
+    seed_offer()
+    calls = []
+    def search(self, query, *, limit=20):
+        calls.append((query, limit))
+        return {"total": 2, "items": [
+            {"product_id": str(uuid.uuid4()), "name": "Linen Shirt", "brand": "Studio One",
+             "category": "Fashion", "description": "Natural linen", "sku": "LINEN-01",
+             "status": "active", "image_urls": ["https://private.example.test/not-returned.jpg"]},
+            {"product_id": str(uuid.uuid4()), "name": "Archived Dress", "status": "archived"},
+        ]}
+    monkeypatch.setattr(main.CatalogClient, "search_products", search)
+    response = client.get("/merchant/catalog/products?q=%20linen%20%20shirt%20",
+                          headers=auth("merchant-1", "merchant"))
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert calls == [("linen shirt", 20)]
+    assert data["total"] == 2
+    assert len(data["items"]) == 1
+    assert data["items"][0]["name"] == "Linen Shirt"
+    assert "image_urls" not in response.text
+    denied = client.get("/merchant/catalog/products?q=linen",
+                        headers=auth("buyer-not-merchant", "customer"))
+    assert denied.status_code == 403
+    assert denied.json()["detail"]["code"] == "MERCHANT_ROLE_REQUIRED"
+
+
+def test_catalog_search_client_uses_read_credential_and_active_filter(monkeypatch):
+    monkeypatch.setenv("CATALOG_API_URL", "https://catalog.example.test")
+    monkeypatch.setenv("CATALOG_API_TOKEN", "catalog-read-token")
+    calls = []
+    class Response:
+        status_code = 200
+        def json(self):
+            return {"items": [], "total": 0, "offset": 0, "limit": 20}
+    monkeypatch.setattr(main.httpx, "get", lambda url, **kwargs: calls.append((url, kwargs)) or Response())
+    result = main.CatalogClient().search_products("linen shirt", limit=20)
+    assert result["items"] == []
+    assert calls[0][0] == "https://catalog.example.test/products"
+    assert calls[0][1]["params"] == {"q": "linen shirt", "status": "active", "offset": 0, "limit": 20}
+    assert calls[0][1]["headers"]["Authorization"] == "Bearer catalog-read-token"
