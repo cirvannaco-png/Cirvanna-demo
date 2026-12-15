@@ -12,6 +12,8 @@ services:
     envVars:
       - key: ASSET_DATABASE_URL
         sync: false
+      - key: ASSET_DATABASE_SSLROOTCERT
+        sync: false
       - key: ASSET_SERVICE_TOKEN
         generateValue: true
       - key: ASSET_CRON_TOKEN
