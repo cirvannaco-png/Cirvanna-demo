@@ -313,7 +313,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-15T17:17:37Z",
+    "observed_at": "2026-12-15T17:34:58Z",
     "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "fixed_denominator": 23,
     "passed_count": 1,
@@ -323,7 +323,7 @@
       "in_progress": 15,
       "blocked": 7
     },
-    "gate_movement": "2026-12-15 evening REL-14 execution: code head 00e82f613e374d4aac9c76e52d5ce1eda65ddf21 passed all four exact-head workflow groups: Asset Service 121 passed/1 skipped/3 warnings; PostgreSQL catalog-policy integration 1 passed/2 warnings; Privacy Governance, Appearance and the 22-image container matrix all passed. Fresh read-only Supabase checks confirm the private bucket, disabled versioning and storage.objects RLS, but no runtime roles, no migrations 0005/0006 and no asset/object rows. Render inventory confirms no deployed Asset Service. Free-plan Smart CDN/manual purge remain unavailable; no staging mutation or paid provisioning. PR #464 is now 94 commits ahead of main; child #465 adds 36 commits; combined stack 130 unique commits. Independent review remains absent. REL-14 remains IN_PROGRESS; no gate moved.",
+    "gate_movement": "2026-12-15 evening REL-14 execution: code head 819ecc6 passed all four exact-head workflow groups. Asset Service 124 passed/1 skipped/3 warnings; PostgreSQL policy integration 1 passed/2 warnings; Privacy Governance 50 passed/3 warnings; Appearance 26 passed/1 warning; all 22 service images built. Added mandatory PostgreSQL verify-full/CA-file enforcement and runtime secret-file group access. Fresh read-only Supabase state remains private bucket, disabled versioning, RLS enabled, no client policies, no runtime roles, migrations 0005/0006 absent, zero objects/metadata. Render has no deployed Asset Service and no zero-cost private-service option. Hostile caller review found VTON rollback deletion silently swallows Asset Service failures and loses the orphan output ID; this is the next REL-14 implementation blocker. All 14 open PR commit sets are enumerated (543 refs/456 unique/87 duplicates); closed-unmerged PR SHA reconciliation and pending branches remain incomplete. No independent review, provider deletion E2E, staging mutation, paid provisioning, merge or gate acceptance. REL-14 remains IN_PROGRESS; counts unchanged.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -871,8 +871,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-15 evening REL-14 execution: code head 00e82f613e374d4aac9c76e52d5ce1eda65ddf21 passed all four exact-head workflow groups: Asset Service 121 passed/1 skipped/3 warnings; PostgreSQL catalog-policy integration 1 passed/2 warnings; Privacy Governance, Appearance and the 22-image container matrix all passed. Fresh read-only Supabase checks confirm the private bucket, disabled versioning and storage.objects RLS, but no runtime roles, no migrations 0005/0006 and no asset/object rows. Render inventory confirms no deployed Asset Service. Free-plan Smart CDN/manual purge remain unavailable; no staging mutation or paid provisioning. PR #464 is now 94 commits ahead of main; child #465 adds 36 commits; combined stack 130 unique commits. Independent review remains absent. REL-14 remains IN_PROGRESS; no gate moved.",
-    "observed_at": "2026-12-15T17:17:37Z",
+    "gate_movement": "2026-12-15 evening REL-14 execution: code head 819ecc6 passed all four exact-head workflow groups. Asset Service 124 passed/1 skipped/3 warnings; PostgreSQL policy integration 1 passed/2 warnings; Privacy Governance 50 passed/3 warnings; Appearance 26 passed/1 warning; all 22 service images built. Added mandatory PostgreSQL verify-full/CA-file enforcement and runtime secret-file group access. Fresh read-only Supabase state remains private bucket, disabled versioning, RLS enabled, no client policies, no runtime roles, migrations 0005/0006 absent, zero objects/metadata. Render has no deployed Asset Service and no zero-cost private-service option. Hostile caller review found VTON rollback deletion silently swallows Asset Service failures and loses the orphan output ID; this is the next REL-14 implementation blocker. All 14 open PR commit sets are enumerated (543 refs/456 unique/87 duplicates); closed-unmerged PR SHA reconciliation and pending branches remain incomplete. No independent review, provider deletion E2E, staging mutation, paid provisioning, merge or gate acceptance. REL-14 remains IN_PROGRESS; counts unchanged.",
+    "observed_at": "2026-12-15T17:34:58Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -934,7 +934,7 @@
       },
       {
         "pr": 459,
-        "head_sha": "e81fbf72902025385f651358d1aadea1e0dc28b0",
+        "head_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
         "documentation_commit": "5c8c222c0b49a2ea38f340f752ddc6e3bead2583",
         "state": "open",
         "compare": "78 commits ahead / 0 behind current main",
@@ -949,7 +949,12 @@
         "external_propagation_complete": false,
         "deployed_asset_service": false,
         "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
-        "evidence_note_commit": "e81fbf72902025385f651358d1aadea1e0dc28b0"
+        "evidence_note_commit": "e81fbf72902025385f651358d1aadea1e0dc28b0",
+        "base_branch": "main",
+        "ahead_by": 87,
+        "behind_by": 0,
+        "unique_commits_vs_main": 87,
+        "commit_sha_count": 87
       },
       {
         "pr": 464,
@@ -958,31 +963,36 @@
         "compare": "94 ahead / 0 behind main",
         "exact_head_workflows": "6/6 successful",
         "independent_review": false,
-        "decision": "REL-14 consolidated parent; preserve and hold for independent security review; source PR #459 is included and must not be merged separately."
+        "decision": "REL-14 consolidated parent; preserve and hold for independent security review; source PR #459 is included and must not be merged separately.",
+        "base_branch": "main",
+        "ahead_by": 94,
+        "behind_by": 0,
+        "unique_commits_vs_main": 94,
+        "commit_sha_count": 94
       },
       {
         "pr": 465,
-        "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+        "head_sha": "45d2fb1f4dd4da17c877de8efd46393c330f9311",
         "state": "open",
         "base_pr": 464,
         "compare": "36 ahead / 0 behind parent #464; combined stack 130 ahead / 0 behind main",
         "exact_head_workflows": "4/4 successful: Asset Service 121 passed/1 skipped, PostgreSQL policy integration 1 passed, Privacy Governance, Appearance, and 22 service images",
         "independent_review": false,
-        "decision": "REL-14 child project-binding/read-path hardening; preserve in active PR; no gate acceptance pending deployed provider deletion/cache propagation and independent assessment."
+        "decision": "REL-14 child project-binding/read-path hardening; preserve in active PR; no gate acceptance pending deployed provider deletion/cache propagation and independent assessment.",
+        "code_head_tested": "819ecc6a35401570b116b435e43af96c12b23d48",
+        "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
+        "ahead_by": 46,
+        "behind_by": 0,
+        "unique_commits_vs_main": 140,
+        "commit_sha_count": 46,
+        "docs_only_commits_after_tested_code_head": 1
       }
     ],
     "live_inventory_observation": {
-      "observed_at": "2026-12-15T17:17:37Z",
+      "observed_at": "2026-12-15T17:34:58Z",
       "branch_refs": 461,
       "unique_branch_head_shas": 457,
       "duplicate_branch_head_refs": 4,
-      "branch_pagination_pages": [
-        100,
-        100,
-        100,
-        100,
-        61
-      ],
       "pull_requests_total": 431,
       "open_pull_requests": 14,
       "merged_pull_requests": 274,
@@ -990,16 +1000,38 @@
       "issues_total": 37,
       "open_issues": 34,
       "closed_issues": 3,
-      "disposition_register": "docs/audits/branch-register-2026-11-30.json",
-      "branch_commit_sha_enumeration": "Complete remote branch heads; 181 branches remain pending final disposition. Unique commit SHA enumeration for the 11 other open PRs remains pending; REL-14 stack SHA counts refreshed.",
+      "open_pr_commit_references": 543,
+      "open_pr_unique_commit_shas": 456,
+      "open_pr_duplicate_commit_references": 87,
+      "open_pr_commit_sha_enumeration": "All 14 open PRs fully enumerated at tested code head 819ecc6; 456 unique SHAs, 87 duplicate references confined to #459/#464.",
+      "closed_unmerged_pr_sha_disposition": "22 of 143 enumerated; 121 remain pending.",
+      "branch_disposition_counts": {
+        "main_delivery_destination": 1,
+        "merged_into_main": 224,
+        "incorporated_into_active_pr": 18,
+        "pending_disposition": 178,
+        "superseded_by_mainline": 21,
+        "archived_after_preservation": 13,
+        "incorporated_into_main": 6
+      },
+      "pending_branches_without_compare": 100,
       "no_branch_deletions": true,
       "force_pushes": 0,
       "direct_main_commits": 0
     },
     "schedule_owner": "evening",
     "owned_gate": "REL-14",
-    "last_verified_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
-    "next_action": "After independent security review and approved staging-only least-privilege runtime identity, implement and execute the authenticated source-and-derivative deletion vertical slice against the real deployed Asset Service, including retry/recovery and cache/derivative access-denial verification."
+    "last_verified_sha": "819ecc6a35401570b116b435e43af96c12b23d48",
+    "next_action": "Implement durable, idempotent Virtual Try-On rollback deletion retry that persists orphan output_asset_id and prevents a failed Asset Service delete from being swallowed; add regression tests and exact-head CI.",
+    "current_pr_head": "45d2fb1f4dd4da17c877de8efd46393c330f9311",
+    "current_pr_tip_is_docs_only": true,
+    "open_pr_commit_summary": {
+      "snapshot_code_head": "819ecc6a35401570b116b435e43af96c12b23d48",
+      "references": 543,
+      "unique_shas": 456,
+      "duplicate_references": 87,
+      "enumerated_prs": 14
+    }
   },
   "gate_status_counts": {
     "passed": 1,

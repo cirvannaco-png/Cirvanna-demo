@@ -157,3 +157,59 @@ No gate moved. The denominator remains 23: REL-01 PASSED; REL-02–REL-10 IN PRO
 **Accepted gate work this session:** 0. The session ambition and cumulative daily ambition are not credited: exact-head CI and provider inspection strengthen evidence but do not satisfy the gate's deployed-provider, external deletion-propagation or independent-assessment acceptance criteria. The accepted remaining-work baseline and fixed denominator are unchanged.
 
 **Next implementation target:** after independent review and approved staging runtime identity, execute the first authenticated source-and-derivative deletion vertical slice against the real deployed Asset Service, including retry/recovery and cache/derivative access-denial verification.
+
+
+## 15 December evening execution — 20:34:58 EAT
+
+**Run window:** 2026-12-15 20:17:37–20:34:58 EAT (17:17:37–17:34:58 UTC), Africa/Nairobi  
+**Canonical main:** `e15ad0717b1ac6635f0e249753f4025f9d0142f0` (unchanged)  
+**Code head verified:** `819ecc6a35401570b116b435e43af96c12b23d48`  
+**Current PR tip:** `45d2fb1f4dd4da17c877de8efd46393c330f9311` (one documentation-only branch-register commit after the tested code head). PR #465 is 46 commits above parent #464 and 140 ahead/0 behind main. Parent #464 is 94 ahead/0 behind main. PR #459's 87 commits are contained in #464; #465's code stack adds 45 commits. The tested consolidated REL-14 code stack is 139 unique commits.
+
+### Implementation and hostile-review corrections
+
+- Asset Service PostgreSQL connections now require a readable CA file via `ASSET_DATABASE_SSLROOTCERT`, force `sslmode=verify-full` and disable GSS encryption fallback. URL-supplied weaker `sslmode` values cannot be trusted. Missing/unreadable CA configuration fails closed with `ASSET_DATABASE_TLS_NOT_CONFIGURED`.
+- The Render blueprint declares the CA path, and the Asset Service runtime user is a member of group 1000 so a mounted Render secret file can be read without running the service as root.
+- Regression tests cover missing and nonexistent CA files and prove a URL requesting `sslmode=disable` is overridden by verified TLS configuration.
+- Updated the Asset Service README with the required Supabase project CA file setup.
+
+### Exact-head hosted verification
+
+All four workflow groups passed on code head `819ecc6`:
+
+- [Asset quarantine lifecycle](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49602255128): Asset Service **124 passed, 1 skipped, 3 warnings**; PostgreSQL 17 policy integration **1 passed, 2 warnings**; Asset Service image build passed.
+- [Privacy Governance](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49602254862): **50 passed, 3 warnings**.
+- [Appearance](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49602255026): **26 passed, 1 warning**.
+- [Container image matrix](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49602254937): **22/22 service images built**, matrix and manifest completed successfully.
+
+**Exact code-head CI:** 4/4 workflow groups successful. No local test result is claimed: the execution container could not resolve `github.com` for a repository clone; hosted exact-head CI is the test evidence. The subsequent branch-register commit changes documentation only; it does not alter executable code.
+
+### Caller/worker hostile review — additional REL-14 blocker
+
+The Appearance deletion worker retains failed asset IDs and retries them; Twin Registry persists a deletion outbox; Wardrobe's worker retries transient Asset Service failures. The Virtual Try-On rollback path does not meet the same standard: `_delete_output_asset` silently returns when Asset Service configuration is absent and swallows all `httpx.HTTPError` failures. The caller then marks the try-on job failed, while `TryOnStore.fail` does not persist the just-created `output_asset_id`; there is no durable retry record for that orphan. The output is uploaded with a 24-hour retention, but no deployed Asset Service or verified purge scheduler exists, so retention is not proof of eventual deletion. This path must be fixed before REL-14 acceptance. It was not modified in this session to avoid introducing an unreviewed, partial cleanup worker.
+
+### Fresh read-only provider verification
+
+- Supabase staging `opmfudcofezmatqqsfho`: `ACTIVE_HEALTHY`, PostgreSQL 17.12, Frankfurt; organization plan **Free**.
+- `cirvanna-private-assets`: private, versioning disabled; `storage.objects` RLS enabled, zero policies; zero storage objects and zero Asset Service metadata rows.
+- Migrations 0001–0004 are present; 0005 runtime-role grants and 0006 quarantine holds are absent. `asset_service_service`, `asset_service_app`, and `cirvanna_asset_service_login` are absent. Existing `service_role` still has `BYPASSRLS=true`.
+- Supabase security advisor returned no warning or critical findings; that does not replace runtime/tenant-isolation tests.
+- Render read-only inventory across connected workspaces shows no deployed Asset Service. The existing Cirvanna workspace has `cirvanna-catalog-staging-bpqz`, not the private Asset Service. Render's free tier does not offer the required private service; no paid plan was provisioned.
+- Supabase Smart CDN automatic invalidation/manual purge is Pro+; the connected organization is Free. No CDN purge, DDL/DML, object upload/delete, deployment, credential retrieval or paid provisioning occurred.
+
+### Repository reconciliation
+
+- Live remote branches: **461**; unique branch-head SHAs **457**; duplicate-head groups **4**. All five branch pages were fetched.
+- Pull requests: **431 total** — 14 open, 274 merged, 143 closed-unmerged. Issues: **37 total** — 34 open, 3 closed.
+- All 14 open PR commit sets are SHA-enumerated at code head `819ecc6`: **543 commit references, 456 unique SHAs, 87 duplicate references**. All 87 duplicates are shared by #459 and #464; #464 is the consolidated parent. The other 11 open PR commit sets are enumerated.
+- REL-14 stack: #459 87, #464 94, #465 45; unique stack 139. The current PR tip adds one documentation-only branch-register commit after the tested code head. No PR was merged.
+- Four duplicate branch-head groups are recorded. 122 previously blank branch dispositions are now explicitly marked pending; three open-PR branches are reclassified as preserved in their active PRs. Branch disposition counts: 224 merged into main, 18 incorporated into active PRs, 178 pending, 21 superseded by mainline, 13 archived after preservation, 6 incorporated into main, and 1 main delivery destination.
+- The 143 closed-unmerged PRs are fully inventoried, but only 22 have complete commit-SHA disposition; 121 remain pending. Of 178 pending branches, 100 still require a branch-to-main commit comparison. No branch was deleted, no force-push occurred and no direct main commit was made.
+
+### Fixed 23-gate matrix
+
+No gate moved. Denominator remains 23: REL-01 PASSED; REL-02–REL-10 IN PROGRESS; REL-11 BLOCKED; REL-12 IN PROGRESS; REL-13 BLOCKED; REL-14 IN PROGRESS; REL-15 IN PROGRESS; REL-16–REL-19 BLOCKED; REL-20–REL-21 IN PROGRESS; REL-22 BLOCKED; REL-23 IN PROGRESS. Counts remain **1 PASSED / 15 IN PROGRESS / 7 BLOCKED**. REL-14 `verified_commit` remains null. Click It remains disabled; Look It remains separate.
+
+**Accepted gate work this session:** 0. The code hardening and passing CI improve implementation evidence, but no deployed authenticated deletion, derivative cleanup retry, external cache/backup/log propagation, independent security review or staging provider transaction has passed. The fixed accepted remaining-work baseline is unchanged; neither the 10% session ambition nor 30% daily ambition is credited.
+
+**Next implementation target:** fix the Virtual Try-On rollback deletion gap by persisting orphaned output IDs and adding an idempotent, durable retry path with regression tests; keep ownership on REL-14.
