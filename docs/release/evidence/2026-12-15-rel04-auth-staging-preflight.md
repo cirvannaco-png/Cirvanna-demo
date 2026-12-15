@@ -6,7 +6,8 @@
 **Observed:** 2026-12-15 12:22 Africa/Nairobi (2026-12-15T09:22:13Z)  
 **Canonical main:** `e15ad0717b1ac6635f0e249753f4025f9d0142f0`  
 **Implementation PR:** [#461](https://github.com/cirvannaco-png/Cirvanna-demo/pull/461)  
-**Current PR head:** `e8ed7f720631e4be567754f98cb203671ca897a4`
+**Implementation code head verified by hosted CI:** `e8ed7f720631e4be567754f98cb203671ca897a4`  
+**PR branch head after this session's evidence updates:** `f5b6b1c52b804676249f2a269a3126a4af1da80f`
 
 ## Cross-schedule ownership check
 
@@ -21,7 +22,7 @@
 - Main is still `e15ad0717b1ac6635f0e249753f4025f9d0142f0`; no mainline change occurred during this run.
 - Fully paginated live branch inventory: **461 branches**, **457 unique branch-head SHAs** (four duplicate head references).
 - Fully paginated pull-request inventory: **431 PRs** — **14 open**, **274 merged**, **143 closed-unmerged**.
-- PR #461 remains open, based on main, **16 commits ahead / 0 behind**, with seven changed paths.
+- PR #461 remains open, based on main, **20 commits ahead / 0 behind**, with nine changed paths after evidence updates. The code changes remain those tested at implementation head `e8ed7f720631e4be567754f98cb203671ca897a4`.
 - Its current diff includes the 14,510-line 2026-12-13 branch/PR inventory snapshot. This materially increases review surface; the snapshot is not refreshed by this run and complete per-commit disposition remains pending.
 - No branch was deleted, force-pushed, rebased, closed or discarded. No PR was merged.
 - PR #461 has no submitted independent review and no inline review threads.
