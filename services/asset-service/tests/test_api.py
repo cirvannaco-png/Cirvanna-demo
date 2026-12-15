@@ -242,6 +242,28 @@ def test_upload_normalizes_and_returns_only_opaque_asset_metadata(client):
     assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
 
 
+def test_upload_supports_preallocated_asset_id_and_idempotent_replay(client):
+    response, fake = client
+    asset_id = "8e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    first = upload(
+        response, asset_id=asset_id, purpose="try_on_output", parent_id="twin-001"
+    )
+    replay = upload(
+        response, asset_id=asset_id, purpose="try_on_output", parent_id="twin-001"
+    )
+    assert first.status_code == 201, first.text
+    assert replay.status_code == 201, replay.text
+    assert first.json()["asset_id"] == asset_id
+    assert replay.json()["asset_id"] == asset_id
+    assert len(fake.objects) == 1
+
+    conflict = upload(
+        response, asset_id=asset_id, owner_user_id="subject-002",
+        purpose="try_on_output", parent_id="twin-001",
+    )
+    assert conflict.status_code == 409
+
+
 def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(client):
     response, fake = client
     raw = glb()
@@ -507,6 +529,25 @@ def test_delete_is_owner_scoped_and_idempotent(client):
         params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-001"},
     )
     assert read.status_code == 404
+
+
+def test_preallocated_try_on_orphan_delete_removes_object_without_metadata(client):
+    response, fake = client
+    asset_id = "9e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
+    fake.objects[("cirvanna-test", object_key)] = png()
+    headers = {
+        **auth(),
+        "X-Asset-Owner-ID": "subject-001",
+        "Idempotency-Key": "vton-rollback-" + asset_id,
+        "X-Asset-Expected-Purpose": "try_on_output",
+        "X-Asset-Expected-Parent-ID": "twin-001",
+    }
+    deleted = response.delete(f"/v1/assets/{asset_id}", headers=headers)
+    replay = response.delete(f"/v1/assets/{asset_id}", headers=headers)
+    assert deleted.status_code == 204
+    assert replay.status_code == 204
+    assert fake.objects == {}
 
 
 def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(client):
