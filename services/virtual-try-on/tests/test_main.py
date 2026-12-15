@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import os
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 import pytest
@@ -424,4 +425,44 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert retried.status_code == 200
     assert retried.json()["output_asset_id"] == OUTPUT_ASSET
     assert providers["render_calls"]["count"] == 2
+
+def test_cleanup_claim_does_not_race_an_active_render_lease(client):
+    from app.store import TryOnJobRow, get_store
+
+    request = main.TryOnRequest.model_validate(payload())
+    store = get_store()
+    digest = main._payload_hash(request)
+    store.reserve({
+        "subject_id": request.subject_id,
+        "request_id": request.request_id,
+        "payload_hash": digest,
+        "twin_id": request.twin_id,
+        "product_id": request.product_id,
+        "person_image_asset_id": request.person_image_asset_id,
+        "garment_image_asset_id": request.garment_image_asset_id,
+        "garment_asset_purpose": request.garment_asset_purpose,
+        "garment_asset_parent_id": request.garment_parent,
+        "garment_category": request.garment_category,
+        "look_id": request.look_id,
+        "look_version": request.look_version,
+        "wardrobe_snapshot_version": request.wardrobe_snapshot_version,
+        "consent_id": request.consent.consent_id,
+        "consent_version": "consent-v1",
+    })
+    store.attach_output_asset(request.subject_id, request.request_id, OUTPUT_ASSET)
+
+    active = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert active == {"in_progress": True}
+
+    url = os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]
+    with session_factory(url)() as db:
+        row = db.get(TryOnJobRow, (request.subject_id, request.request_id))
+        row.lease_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        db.commit()
+
+    stale = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert stale == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+    persisted = store.get(request.subject_id, request.request_id)
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
 
