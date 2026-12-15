@@ -1062,17 +1062,41 @@ async def upload_asset(
     now = datetime.now(timezone.utc)
     retention_until = now + timedelta(days=retention_days) if retention_days else None
     client, bucket = _object_store()
+    scope_digest = _asset_scope_digest(owner, purpose, parent)
     try:
         _ensure_bucket_versioning_disabled(db, client, bucket)
-        client.put_object(
-            Bucket=bucket, Key=object_key, Body=normalized,
-            ContentType="image/png", CacheControl="private, no-store, max-age=0",
-            Metadata={
-                "sha256": digest,
-                "asset-id": asset_id,
-                "scope-sha256": _asset_scope_digest(owner, purpose, parent),
-            },
-        )
+        # A prior upload may have written the deterministic object key but failed
+        # before its metadata transaction committed. Recover only when the exact
+        # asset ID, normalized-byte digest and owner/purpose/parent scope match.
+        try:
+            existing_object = client.head_object(Bucket=bucket, Key=object_key)
+        except ClientError as exc:
+            error_code = str(exc.response.get("Error", {}).get("Code", ""))
+            status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
+                existing_object = None
+            else:
+                raise
+        if existing_object is not None:
+            metadata = existing_object.get("Metadata", {})
+            if (
+                metadata.get("asset-id") != asset_id
+                or metadata.get("sha256") != digest
+                or metadata.get("scope-sha256") != scope_digest
+            ):
+                raise HTTPException(409, detail={"code": "ASSET_IDEMPOTENCY_CONFLICT"})
+        else:
+            client.put_object(
+                Bucket=bucket, Key=object_key, Body=normalized,
+                ContentType="image/png", CacheControl="private, no-store, max-age=0",
+                Metadata={
+                    "sha256": digest,
+                    "asset-id": asset_id,
+                    "scope-sha256": scope_digest,
+                },
+            )
+    except HTTPException:
+        raise
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
     row = AssetRow(
