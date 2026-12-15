@@ -2,9 +2,12 @@
 set -Eeuo pipefail
 
 fail() {
-  printf '::error::%s\n' "$1" >&2
+  printf '::error::%s\\n' "$1" >&2
   exit 1
 }
+
+: "${NEON_PITR_POLICY_APPROVED:?Owner-approved staging PITR policy is required}"
+[[ "$NEON_PITR_POLICY_APPROVED" == "true" ]] || fail "Staging PITR recovery is not owner-approved; set NEON_REL10_PITR_POLICY_APPROVED=true only after confirming the staging target, zero-cost limits, and recovery drill window."
 
 : "${NEON_API_KEY:?NEON_API_KEY repository secret is required}"
 : "${NEON_PROJECT_ID:?NEON_PROJECT_ID is required}"
@@ -17,7 +20,7 @@ fail() {
 
 for command_name in curl jq date sleep seq head; do
   command -v "$command_name" >/dev/null 2>&1 || fail "$command_name is required."
-done
+fi
 
 api="https://console.neon.tech/api/v2"
 branch_name="cirvanna-rel10-pitr-${GITHUB_RUN_ID}"
@@ -52,11 +55,11 @@ jq -e '.branches | type == "array"' "$list_response" >/dev/null || fail "Neon br
 existing_id="$(jq -r --arg name "$branch_name" '.branches[] | select(.name == $name) | .id' "$list_response" | head -n 1)"
 if [[ -n "$existing_id" ]]; then
   branch_id="$existing_id"
-  printf 'Reusing existing PITR drill branch for this workflow run.\n'
+  printf 'Reusing existing PITR drill branch for this workflow run.\\n'
 else
   branch_count="$(jq '.branches | length' "$list_response")"
   (( branch_count < 10 )) || fail "Neon Free branch limit reached; no recovery branch was created."
-  payload="$(jq -cn --arg parent "$NEON_BRANCH_ID" --arg name "$branch_name" --arg timestamp "$target_timestamp" \
+  payload="$(jq -cn --arg parent "$NEON_BRANCH_ID" --arg name "$branch_name" --arg timestamp "$target_timestamp" \\
     '{branch:{parent_id:$parent,name:$name,parent_timestamp:$timestamp}}')"
   # Deliberately omit endpoints: this PITR branch is created without a compute endpoint.
   create_status="$(request POST "$api/projects/$NEON_PROJECT_ID/branches" "$create_response" "$payload")"
@@ -102,5 +105,5 @@ if [[ -n "${REL10_PITR_TIMESTAMP:-}" && "$existing_id" == "" ]]; then
   (( expected_delta <= 60 )) || fail "Neon branch parent timestamp differs from the requested PITR timestamp by more than 60 seconds."
 fi
 
-printf 'Verified Neon historical PITR branch: id=%s name=%s parent=%s parent_timestamp=%s parent_lsn=%s created_at=%s compute_endpoint=none\n' \
+printf 'Verified Neon historical PITR branch: id=%s name=%s parent=%s parent_timestamp=%s parent_lsn=%s created_at=%s compute_endpoint=none\\n' \\
   "$branch_id" "$branch_name" "$actual_parent" "$actual_timestamp" "$parent_lsn" "$created_at"
