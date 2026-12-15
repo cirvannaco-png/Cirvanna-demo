@@ -24,10 +24,23 @@ class _Result:
         return _Mappings(self.row)
 
 
+class _ScalarResult:
+    def __init__(self, value):
+        self.value = value
+
+    def scalar_one_or_none(self):
+        return self.value
+
+
 class _DB:
-    def __init__(self, row, project_ref="cirvanna-staging"):
+    def __init__(
+        self, row, project_ref="cirvanna-staging",
+        objects_rls=True, client_read_policies=0,
+    ):
         self.row = row
         self.project_ref = project_ref
+        self.objects_rls = objects_rls
+        self.client_read_policies = client_read_policies
         self.queries = 0
 
     def get_bind(self):
@@ -41,8 +54,13 @@ class _DB:
             username=f"postgres.{self.project_ref}",
         ))
 
-    def execute(self, *_args, **_kwargs):
+    def execute(self, statement, *_args, **_kwargs):
         self.queries += 1
+        query = str(statement)
+        if "storage.objects" in query and "pg_class" in query:
+            return _ScalarResult(self.objects_rls)
+        if "pg_policies" in query and "storage" in query:
+            return _ScalarResult(self.client_read_policies)
         return _Result(self.row)
 
 
@@ -82,10 +100,15 @@ class _S3:
         )
 
 
-def _supabase_bucket(*, public=False, versioning="DISABLED", rls=True, project_ref="cirvanna-staging"):
+def _supabase_bucket(
+    *, public=False, versioning="DISABLED", rls=True,
+    project_ref="cirvanna-staging", objects_rls=True, client_read_policies=0,
+):
     return _DB(
         {"public": public, "versioning_status": versioning, "relrowsecurity": rls},
         project_ref=project_ref,
+        objects_rls=objects_rls,
+        client_read_policies=client_read_policies,
     )
 
 
@@ -94,7 +117,7 @@ def test_supabase_disabled_versioning_is_required_before_storage_mutation(monkey
     db = _supabase_bucket()
     client = _S3()
     main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
-    assert db.queries == 1
+    assert db.queries == 3
     assert client.delete_calls == 0
 
 
@@ -376,6 +399,31 @@ def test_supabase_shared_pooler_accepts_project_qualified_service_role(monkeypat
     main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
 
     assert db.queries == 1
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+@pytest.mark.parametrize(
+    ("objects_rls", "client_read_policies", "expected_queries"),
+    [(False, 0, 2), (True, 1, 3)],
+)
+def test_supabase_delete_fails_closed_when_object_catalog_is_client_readable(
+    monkeypatch, objects_rls, client_read_policies, expected_queries
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket(
+        objects_rls=objects_rls,
+        client_read_policies=client_read_policies,
+    )
+    client = _S3()
+
+    with pytest.raises(HTTPException) as error:
+        main._delete_object_and_verify(
+            client, "cirvanna-private-assets", "private/a.png", db
+        )
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_OBJECTS_POLICY_UNSAFE"
+    assert db.queries == expected_queries
     assert client.delete_calls == 0
     assert client.head_calls == 0
 
