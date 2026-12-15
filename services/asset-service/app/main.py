@@ -990,6 +990,7 @@ async def upload_asset(
     file: Annotated[UploadFile, File()],
     retention_days: Annotated[int | None, Form(ge=1, le=3650)] = None,
     source_asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
+    asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
     db: Session = Depends(get_db),
 ):
     owner = owner_user_id.strip()
@@ -1022,9 +1023,36 @@ async def upload_asset(
     finally:
         await file.close()
     normalized = _normalize_image(raw, file.content_type or "")
-    asset_id = str(uuid.uuid4())
-    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
+    asset_id_value = asset_id.strip().lower() if asset_id is not None else str(uuid.uuid4())
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id_value):
+        raise HTTPException(422, detail={"code": "ASSET_ID_INVALID"})
     digest = hashlib.sha256(normalized).hexdigest()
+    existing = db.scalar(
+        select(AssetRow).where(AssetRow.asset_id == asset_id_value).with_for_update()
+    )
+    if existing is not None:
+        if (
+            existing.owner_user_id == owner
+            and existing.purpose == purpose
+            and existing.parent_id == parent
+            and existing.content_type == "image/png"
+            and existing.sha256 == digest
+            and existing.status == "active"
+            and existing.source_asset_id == (source_row.asset_id if source_row is not None else None)
+        ):
+            return {
+                "asset_id": existing.asset_id, "owner_user_id": owner, "purpose": purpose,
+                "parent_id": parent, "content_type": existing.content_type,
+                "byte_size": existing.byte_size, "sha256": existing.sha256,
+                "asset_role": existing.asset_role, "source_asset_id": existing.source_asset_id,
+                "source_sha256": existing.source_sha256,
+                "publication_scope": existing.publication_scope, "publication_state": existing.publication_state,
+                "status": existing.status,
+                "retention_until": existing.retention_until.isoformat() if existing.retention_until else None,
+            }
+        raise HTTPException(409, detail={"code": "ASSET_IDEMPOTENCY_CONFLICT"})
+    asset_id = asset_id_value
+    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
     source_digest = hashlib.sha256(raw).hexdigest() if _asset_role(purpose) == "source" else None
     now = datetime.now(timezone.utc)
     retention_until = now + timedelta(days=retention_days) if retention_days else None
@@ -1335,17 +1363,36 @@ def delete_asset(
     asset_id: str,
     owner_user_id: Annotated[str, Header(alias="X-Asset-Owner-ID", min_length=3, max_length=128)],
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
-    db: Annotated[Session, Depends(get_db)],
+    expected_purpose: Annotated[str | None, Header(alias="X-Asset-Expected-Purpose")] = None,
+    expected_parent_id: Annotated[str | None, Header(alias="X-Asset-Expected-Parent-ID")] = None,
+    db: Annotated[Session, Depends(get_db)] = None,
 ):
-    """Idempotently delete an owner-scoped asset and every source-linked descendant."""
+    """Idempotently delete an owner-scoped asset or a preallocated try-on orphan."""
     owner = owner_user_id.strip()
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
     row = db.execute(
-        select(AssetRow).where(
-            AssetRow.asset_id == asset_id,
-            AssetRow.owner_user_id == owner,
-        ).with_for_update()
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
     ).scalar_one_or_none()
     if row is None:
+        # Virtual Try-On persists a client-generated opaque ID before object upload.
+        # If its upload failed after writing bytes but before metadata commit, the
+        # deterministic private key can still be purged and HEAD-verified. This
+        # recovery path is restricted to that exact purpose and parent-bound call.
+        if expected_purpose != "try_on_output" or not expected_parent_id or len(expected_parent_id) > 160:
+            raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+        client, bucket = _object_store()
+        orphan_key = f"private/{asset_id[:2]}/{asset_id}.png"
+        try:
+            _delete_object_and_verify(client, bucket, orphan_key, db)
+        except (BotoCoreError, ClientError, SQLAlchemyError) as exc:
+            raise HTTPException(503, detail={"code": "ASSET_ORPHAN_DELETE_UNCONFIRMED"}) from exc
+        return Response(status_code=204)
+    if row.owner_user_id != owner:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if expected_purpose is not None and row.purpose != expected_purpose:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if expected_parent_id is not None and row.parent_id != expected_parent_id:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
 
     # Lock the source first. Derivative uploads take the same lock through their
