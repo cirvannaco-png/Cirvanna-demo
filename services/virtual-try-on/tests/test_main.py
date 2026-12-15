@@ -426,6 +426,58 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert retried.json()["output_asset_id"] == OUTPUT_ASSET
     assert providers["render_calls"]["count"] == 2
 
+def test_failed_pending_cleanup_releases_lease_for_immediate_retry(client, monkeypatch):
+    install_providers(monkeypatch)
+    from app.store import TryOnStore
+
+    request = main.TryOnRequest.model_validate(payload())
+    store = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"])
+    digest = main._payload_hash(request)
+    store.reserve({
+        "subject_id": request.subject_id,
+        "request_id": request.request_id,
+        "payload_hash": digest,
+        "twin_id": request.twin_id,
+        "product_id": request.product_id,
+        "person_image_asset_id": request.person_image_asset_id,
+        "garment_image_asset_id": request.garment_image_asset_id,
+        "garment_asset_purpose": request.garment_asset_purpose,
+        "garment_asset_parent_id": request.garment_parent,
+        "garment_category": request.garment_category,
+        "look_id": request.look_id,
+        "look_version": request.look_version,
+        "wardrobe_snapshot_version": request.wardrobe_snapshot_version,
+        "consent_id": request.consent.consent_id,
+        "consent_version": "consent-v1",
+    })
+    store.fail(request.subject_id, request.request_id, cleanup_asset_id=OUTPUT_ASSET)
+
+    async def delete_unavailable(*_args):
+        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"})
+
+    monkeypatch.setattr(main, "_delete_output_asset", delete_unavailable)
+    failed = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert failed.status_code == 503
+    assert failed.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
+    pending = store.get(request.subject_id, request.request_id)
+    assert pending["status"] == "cleanup_pending"
+    assert pending["output_asset_id"] == OUTPUT_ASSET
+    assert pending["lease_expires_at"] is None
+
+    async def delete_confirmed(subject_id, twin_id, asset_id):
+        assert (subject_id, twin_id, asset_id) == (
+            request.subject_id, request.twin_id, OUTPUT_ASSET
+        )
+
+    monkeypatch.setattr(main, "_delete_output_asset", delete_confirmed)
+    retried = client.post("/v1/try-ons", json=payload(), headers=headers())
+    assert retried.status_code == 503
+    assert retried.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"
+    cleared = store.get(request.subject_id, request.request_id)
+    assert cleared["status"] == "failed"
+    assert cleared["output_asset_id"] is None
+
+
 def test_cleanup_claim_does_not_race_an_active_render_lease(client):
     from app.store import TryOnJobRow, get_store
 
