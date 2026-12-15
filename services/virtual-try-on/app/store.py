@@ -137,7 +137,7 @@ class TryOnStore:
             actual = actual.replace(tzinfo=timezone.utc)
         if expected.tzinfo is None:
             expected = expected.replace(tzinfo=timezone.utc)
-        return actual == expected
+        return actual == expected and actual > datetime.now(timezone.utc)
 
     def release_pending_cleanup(
         self, subject_id: str, request_id: str, lease_expires_at: str
