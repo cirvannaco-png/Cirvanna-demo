@@ -113,3 +113,47 @@ Supabase documentation confirms that Storage assets are routed through its CDN; 
 The active Asset Service writes `CacheControl="private, no-store, max-age=0"` and returns authenticated, owner-bound content with `Cache-Control: no-store, private`. The BFF calls the Asset Service through internal authenticated routes; no signed/public URL is returned in these active paths. Repository search found `generate_presigned_url` only in legacy source-candidate/intake artifacts, not the active Asset Service/BFF implementation. This reduces the active user-facing CDN surface but does not prove provider cache invalidation, browser-cache eviction, replica deletion or backup deletion. Those remain unverified.
 
 The 0006 migration is transactional and idempotent for its intended schema, but there is no automatic destructive down migration; dropping quarantine holds would destroy rights evidence. Any rollback must be a reviewed forward-fix, not a blind table drop.
+
+
+## 15 December evening execution — 20:17 EAT
+
+**Run time:** 2026-12-15 20:17:37 EAT (17:17:37 UTC), Africa/Nairobi  
+**Canonical main:** `e15ad0717b1ac6635f0e249753f4025f9d0142f0` (unchanged)  
+**REL-14 code head verified:** `00e82f613e374d4aac9c76e52d5ce1eda65ddf21`  
+**PR:** [#465](https://github.com/cirvannaco-png/Cirvanna-demo/pull/465), 36 commits above parent PR #464; #464 is now based directly on main and is 94 commits ahead. The consolidated #464/#465 stack is 130 unique commits, 0 behind main. PR #459 remains preserved as the 87-commit source PR and must not be merged independently.
+
+### Exact-head verification
+
+All four required workflow groups completed successfully on code head `00e82f613e374d4aac9c76e52d5ce1eda65ddf21`:
+
+- [Asset quarantine lifecycle](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49597133595): Asset Service suite **121 passed, 1 skipped, 3 warnings**; PostgreSQL 17 catalog-policy integration **1 passed, 2 warnings**; Asset Service Docker image build passed.
+- [Privacy Governance](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49597133541): passed, including PostgreSQL migration/isolated-restore and privacy contract steps.
+- [Appearance](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49597133674): passed, including look-session/privacy-boundary tests, migration/isolated-restore and private image build.
+- [Container image matrix](https://github.com/cirvannaco-png/Cirvanna-demo/actions/runs/49597133616): passed; all 22 service images built and the exact-candidate image-ID/build manifest steps completed.
+
+No local test run is claimed. Hosted exact-head evidence is not independent security review or release acceptance.
+
+### Fresh read-only provider verification
+
+- Supabase staging `opmfudcofezmatqqsfho` is `ACTIVE_HEALTHY`, PostgreSQL 17.12, Frankfurt; organization plan is **Free**.
+- `cirvanna-private-assets` is `public=false`, `versioning_status=DISABLED`; `storage.objects` RLS is enabled and no policies are present. Both storage-object and Asset Service metadata row counts are zero.
+- Asset Service migrations 0001–0004 are present. Runtime-role migration 0005 and quarantine-holds migration 0006 are absent from staging.
+- `asset_service_service`, `asset_service_app`, and `cirvanna_asset_service_login` do not exist. Existing `service_role` remains `BYPASSRLS=true`; this is not the required dedicated least-privilege runtime identity.
+- Render read-only inventory across the connected workspaces shows no Asset Service deployment. The Cirvanna workspace currently has `cirvanna-catalog-staging-bpqz`, but no private Asset Service service. No provider-backed authenticated deletion transaction can therefore be run against the deployed service.
+- Supabase Smart CDN automatic invalidation and manual purge are Pro+ capabilities. The connected organization is Free; no paid upgrade or paid resource was considered or provisioned.
+
+All provider checks in this run were read-only. No staging or production DDL/DML, role creation, object upload/deletion, deployment, CDN purge, credential retrieval, or paid provisioning occurred.
+
+### Hostile review and disposition
+
+The code-path inspection traced the shared database/storage project guard through readiness, write/delete checks and authenticated content reads; the deletion helper still requires provider DeleteObject followed by an explicit missing-object HEAD response before purge completion. The current exact-head tests cover project mismatch, untrusted host/username combinations, endpoint URL restrictions, RLS and client-readable policy states. This is an execution-agent review, **not** the independent assessor review.
+
+GitHub records no formal independent review on #464 or #465. The configured Codex review service previously returned a usage-limit response; no review result exists. No approval or merge was attempted. The parent/child stack remains preserved in open PRs.
+
+### Fixed release matrix
+
+No gate moved. The denominator remains 23: REL-01 PASSED; REL-02–REL-10 IN PROGRESS; REL-11 BLOCKED; REL-12 IN PROGRESS; REL-13 BLOCKED; REL-14 IN PROGRESS; REL-15 IN PROGRESS; REL-16–REL-19 BLOCKED; REL-20–REL-21 IN PROGRESS; REL-22 BLOCKED; REL-23 IN PROGRESS. Counts remain **1 PASSED / 15 IN PROGRESS / 7 BLOCKED**. REL-14 `verified_commit` remains null and Click It remains disabled; Look It remains separate.
+
+**Accepted gate work this session:** 0. The session ambition and cumulative daily ambition are not credited: exact-head CI and provider inspection strengthen evidence but do not satisfy the gate's deployed-provider, external deletion-propagation or independent-assessment acceptance criteria. The accepted remaining-work baseline and fixed denominator are unchanged.
+
+**Next implementation target:** after independent review and approved staging runtime identity, execute the first authenticated source-and-derivative deletion vertical slice against the real deployed Asset Service, including retry/recovery and cache/derivative access-denial verification.
