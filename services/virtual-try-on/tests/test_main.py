@@ -529,6 +529,9 @@ def test_cleanup_claim_does_not_race_an_active_render_lease(client):
         row.lease_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
         db.commit()
 
+    assert store.release_pending_cleanup(
+        request.subject_id, request.request_id, stale["lease_expires_at"]
+    ) is False
     successor = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
     assert successor is not None and successor["in_progress"] is False
     assert successor["lease_expires_at"] != stale["lease_expires_at"]
