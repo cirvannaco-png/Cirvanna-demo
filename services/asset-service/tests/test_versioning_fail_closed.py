@@ -336,3 +336,46 @@ def test_supabase_read_rejects_cross_project_storage_before_object_read(monkeypa
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_MISMATCH"
     assert client.get_calls == 0
+
+def test_supabase_project_binding_rejects_project_qualified_username_on_untrusted_database_host(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    project_ref = "opmfudcofezmatqqsfho"
+    db = _supabase_bucket(project_ref=project_ref)
+    db.get_bind = lambda: SimpleNamespace(
+        url=SimpleNamespace(
+            host="attacker.invalid",
+            username=f"postgres.{project_ref}",
+            port=5432,
+        )
+    )
+    client = _S3(project_ref=project_ref)
+
+    with pytest.raises(HTTPException) as error:
+        main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"
+    assert db.queries == 0
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
+
+def test_supabase_shared_pooler_accepts_project_qualified_service_role(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    project_ref = "opmfudcofezmatqqsfho"
+    db = _supabase_bucket(project_ref=project_ref)
+    db.get_bind = lambda: SimpleNamespace(
+        url=SimpleNamespace(
+            host="aws-1-eu-central-1.pooler.supabase.com",
+            username=f"asset_service_app.{project_ref}",
+            port=5432,
+        )
+    )
+    client = _S3(project_ref=project_ref)
+
+    main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
+
+    assert db.queries == 1
+    assert client.delete_calls == 0
+    assert client.head_calls == 0
+
