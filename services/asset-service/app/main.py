@@ -646,6 +646,11 @@ def _asset_role(purpose: str) -> str:
         return "derivative"
     return "unclassified"
 
+def _asset_scope_digest(owner_user_id: str, purpose: str, parent_id: str) -> str:
+    """Bind an object-only recovery record to its original owner/purpose/parent."""
+    value = "\\0".join((owner_user_id, purpose, parent_id)).encode("utf-8")
+    return hashlib.sha256(value).hexdigest()
+
 
 def _lifecycle_metadata(row: AssetRow) -> dict:
     return {
@@ -1062,7 +1067,11 @@ async def upload_asset(
         client.put_object(
             Bucket=bucket, Key=object_key, Body=normalized,
             ContentType="image/png", CacheControl="private, no-store, max-age=0",
-            Metadata={"sha256": digest, "asset-id": asset_id},
+            Metadata={
+                "sha256": digest,
+                "asset-id": asset_id,
+                "scope-sha256": _asset_scope_digest(owner, purpose, parent),
+            },
         )
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
@@ -1384,7 +1393,20 @@ def delete_asset(
         client, bucket = _object_store()
         orphan_key = f"private/{asset_id[:2]}/{asset_id}.png"
         try:
+            try:
+                head = client.head_object(Bucket=bucket, Key=orphan_key)
+            except ClientError as exc:
+                error_code = str(exc.response.get("Error", {}).get("Code", ""))
+                status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+                if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
+                    return Response(status_code=204)
+                raise
+            expected_scope = _asset_scope_digest(owner, expected_purpose, expected_parent_id)
+            if head.get("Metadata", {}).get("scope-sha256") != expected_scope:
+                raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
             _delete_object_and_verify(client, bucket, orphan_key, db)
+        except HTTPException:
+            raise
         except (BotoCoreError, ClientError, SQLAlchemyError) as exc:
             raise HTTPException(503, detail={"code": "ASSET_ORPHAN_DELETE_UNCONFIRMED"}) from exc
         return Response(status_code=204)
