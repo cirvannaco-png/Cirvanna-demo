@@ -207,11 +207,21 @@ def _storage_config() -> tuple[str, str, str, str]:
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_INVALID"})
         if parts.scheme != "https" and not (parts.scheme == "http" and local):
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_MUST_USE_HTTPS"})
-        if provider == "supabase" and (
-            not host.endswith(".storage.supabase.co")
-            or parts.path.rstrip("/") != "/storage/v1/s3"
-        ):
-            raise HTTPException(503, detail={"code": "ASSET_SUPABASE_ENDPOINT_INVALID"})
+        if provider == "supabase":
+            storage_suffix = ".storage.supabase.co"
+            project_suffix = ".supabase.co"
+            if host.endswith(storage_suffix):
+                project_ref = host[:-len(storage_suffix)]
+            elif host.endswith(project_suffix):
+                project_ref = host[:-len(project_suffix)]
+            else:
+                project_ref = ""
+            if (
+                not project_ref
+                or "." in project_ref
+                or parts.path.rstrip("/") != "/storage/v1/s3"
+            ):
+                raise HTTPException(503, detail={"code": "ASSET_SUPABASE_ENDPOINT_INVALID"})
     return bucket, access, secret, endpoint
 
 

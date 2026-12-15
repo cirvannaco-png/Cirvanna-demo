@@ -257,3 +257,49 @@ def test_supabase_storage_project_identity_must_be_verifiable(monkeypatch):
 
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"
+
+
+@pytest.mark.parametrize(
+    "endpoint_url",
+    [
+        "https://cirvanna-staging.supabase.co/storage/v1/s3",
+        "https://cirvanna-staging.storage.supabase.co/storage/v1/s3",
+    ],
+)
+def test_supabase_storage_config_accepts_documented_project_endpoints(monkeypatch, endpoint_url):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "staging-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "staging-secret-key-at-least-16")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv("ASSET_S3_ENDPOINT_URL", endpoint_url)
+
+    bucket, access, secret, endpoint = main._storage_config()
+
+    assert bucket == "cirvanna-private-assets"
+    assert access == "staging-access-key"
+    assert secret == "staging-secret-key-at-least-16"
+    assert endpoint == endpoint_url
+
+
+@pytest.mark.parametrize(
+    "endpoint_url",
+    [
+        "https://attacker.invalid/storage/v1/s3",
+        "https://nested.project.supabase.co/storage/v1/s3",
+        "https://cirvanna-staging.supabase.co/other/path",
+    ],
+)
+def test_supabase_storage_config_rejects_non_project_or_wrong_path_endpoints(monkeypatch, endpoint_url):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    monkeypatch.setenv("ASSET_S3_BUCKET", "cirvanna-private-assets")
+    monkeypatch.setenv("ASSET_S3_ACCESS_KEY_ID", "staging-access-key")
+    monkeypatch.setenv("ASSET_S3_SECRET_ACCESS_KEY", "staging-secret-key-at-least-16")
+    monkeypatch.setenv("ASSET_S3_REGION", "eu-central-1")
+    monkeypatch.setenv("ASSET_S3_ENDPOINT_URL", endpoint_url)
+
+    with pytest.raises(HTTPException) as error:
+        main._storage_config()
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_SUPABASE_ENDPOINT_INVALID"
