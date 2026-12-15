@@ -12174,9 +12174,9 @@
     },
     {
       "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
-      "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
-      "last_activity_at": "2026-12-15T05:45:48Z",
-      "last_activity_source": "latest associated PR updated_at from fully paginated GitHub inventory 2026-12-15",
+      "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+      "last_activity_at": "2026-12-15T17:02:18Z",
+      "last_activity_source": "REL-14 project-binding and storage policy exact-head commit; four hosted workflow groups passed",
       "associated_prs": [
         {
           "number": 465,
@@ -12184,9 +12184,8 @@
           "state": "open",
           "draft": false,
           "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
-          "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
-          "merged_at": null,
-          "updated_at": "2026-12-15T05:45:48Z",
+          "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+          "updated_at": "2026-12-15T17:08:50Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
         }
       ],
@@ -12194,7 +12193,7 @@
       "changed_files_count": 7,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 465,
-      "disposition_reason": "Preserved in active PR #465; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "disposition_reason": "Preserved in active PR #465; exact code head 00e82f6 passed 4/4 workflow groups; 36 commits above consolidated parent #464; independent review and provider acceptance remain pending.",
       "review_required": true
     },
     {
@@ -12205,13 +12204,12 @@
       "associated_prs": [
         {
           "number": 464,
-          "title": "test(rel14): align Supabase storage readiness fixtures with catalog contract",
+          "title": "fix(rel14): consolidate Supabase storage privacy and quarantine lifecycle",
           "state": "open",
           "draft": false,
-          "base": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+          "base": "main",
           "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-          "merged_at": null,
-          "updated_at": "2026-12-13T04:49:23Z",
+          "updated_at": "2026-12-15T17:08:48Z",
           "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464"
         }
       ],
@@ -12219,7 +12217,7 @@
       "changed_files_count": 4,
       "disposition": "incorporated_into_active_pr",
       "active_pr": 464,
-      "disposition_reason": "Preserved in active PR #464; exact head captured. Branch-specific unique-commit comparison against canonical main is not fully enumerated in this snapshot.",
+      "disposition_reason": "Preserved as the consolidated REL-14 parent in active PR #464, now based on main at 94 ahead/0 behind; exact-head CI 6/6 successful; independent review remains pending.",
       "review_required": true
     },
     {
@@ -12427,29 +12425,29 @@
       "number": 465,
       "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
       "owner": "cirvannaco-png",
-      "status": "open; REL-14 child of #464; 20 ahead/0 behind; exact code-bearing head 4dfc42c passed Asset lifecycle 115/115 (3 warnings), Privacy Governance and Appearance checks; container build 28/28 steps passed; no independent review; no provider deletion E2E",
-      "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+      "status": "open; REL-14 child of #464; exact-head CI 4/4 successful; no independent review; no provider deletion E2E",
+      "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
       "base_branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
       "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-      "ahead_by": 20,
+      "ahead_by": 36,
       "behind_by": 0,
       "net_changed_paths": 7,
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465",
-      "next_action": "Complete container image build, obtain independent human security review, then perform authorized staging deletion propagation only after least-privilege runtime approval."
+      "next_action": "Independent security review and approved staging-only runtime identity before authenticated deletion propagation."
     },
     {
       "number": 464,
       "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
       "owner": "cirvannaco-png",
-      "status": "open; REL-14 child of #459; exact-head CI 6/6 workflows green on f8e217957d8de9e42d6d9095d5091ac8c6193718; no independent review",
+      "status": "open; consolidated REL-14 parent targeting main; exact-head CI 6/6 successful; no independent review",
       "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-      "base_branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
-      "base_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
-      "ahead_by": 7,
+      "base_branch": "main",
+      "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+      "ahead_by": 94,
       "behind_by": 0,
       "net_changed_paths": 4,
       "evidence_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464",
-      "next_action": "Obtain independent review and retain as the immediate base of #465 until reviewed and merged safely."
+      "next_action": "Independent security review; preserve as parent of #465."
     },
     {
       "number": 463,
@@ -19242,7 +19240,7 @@
     }
   ],
   "current_snapshot": {
-    "observed_at_utc": "2026-12-15T05:48:18Z",
+    "observed_at_utc": "2026-12-15T17:17:37Z",
     "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "branch_inventory": {
       "branch_refs": 461,
@@ -19285,10 +19283,11 @@
     },
     "rel14_stack_commit_sha_enumeration": {
       "pr459": 87,
-      "pr464": 7,
-      "pr465": 20,
-      "total": 114,
-      "duplicate_shas": 0
+      "pr464": 94,
+      "pr465": 36,
+      "total": 130,
+      "duplicate_shas": 0,
+      "disposition": "PR #459's 87 commits are included in #464; #464 targets main and #465 targets #464."
     },
     "other_open_pr_commit_sha_enumeration": {
       "remaining_open_prs": 11,
@@ -19341,25 +19340,29 @@
         "number": 465,
         "title": "fix(rel14): bind storage mutations to the database project",
         "branch": "fix/rel14-bind-storage-delete-project-2026-12-13",
-        "head_sha": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+        "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
         "base": "fix/rel14-storage-catalog-fixtures-2026-12-13",
         "base_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-        "ahead_by": 20,
+        "ahead_by": 36,
         "behind_by": 0,
         "changed_paths": 7,
-        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465"
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/465",
+        "status": "open; REL-14 child of #464; 36 ahead/0 behind; exact code head 00e82f6 passed Asset Service 121/1 skipped, PostgreSQL policy integration, Privacy Governance, Appearance and 22-image matrix; no independent review; no deployed provider deletion E2E",
+        "next_action": "Preserve; obtain independent review and approved staging runtime identity before provider deletion E2E."
       },
       {
         "number": 464,
         "title": "test(rel14): align Supabase storage readiness fixtures with catalog contract",
         "branch": "fix/rel14-storage-catalog-fixtures-2026-12-13",
         "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
-        "base": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
-        "base_sha": "d9e83b5ca3b293ac43065c8bb50b24ce51bcd762",
-        "ahead_by": 7,
+        "base": "main",
+        "base_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "ahead_by": 94,
         "behind_by": 0,
         "changed_paths": 4,
-        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464"
+        "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/464",
+        "status": "open; REL-14 consolidated parent targeting main; 94 ahead/0 behind; exact-head CI 6/6 green; no independent review",
+        "next_action": "Preserve; independent review required before promotion."
       },
       {
         "number": 463,
@@ -19470,8 +19473,8 @@
         "url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/365"
       }
     ],
-    "code_head_tested": "4dfc42c3065f8133c770521abaf9d04a89512309",
-    "pr_head_at_snapshot": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
+    "code_head_tested": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+    "pr_head_at_snapshot": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
     "provider_read_only": {
       "supabase_project": "opmfudcofezmatqqsfho",
       "status": "ACTIVE_HEALTHY",
@@ -19505,61 +19508,39 @@
         "asset_metadata_rows": 0
       },
       "render": {
-        "cirvanna_asset_service_deployed": false,
-        "only_matching_service": "cirvanna-catalog-staging-bpqz"
+        "asset_service_deployed": false,
+        "cirvanna_services": [
+          "cirvanna-catalog-staging-bpqz"
+        ],
+        "workspace_inventory_read_only": true
       },
-      "mutation": "read-only; no DDL/DML, role creation, object upload/delete, deployment or paid provisioning",
-      "security_advisor": {
-        "finding": "rls_enabled_no_policy",
-        "level": "INFO",
-        "table": "public.asset_objects",
-        "count": 1
-      },
-      "asset_objects_privileges": {
-        "anon": "no SELECT/INSERT/UPDATE/DELETE",
-        "authenticated": "no SELECT/INSERT/UPDATE/DELETE",
-        "service_role": "SELECT/INSERT/UPDATE/DELETE; BYPASSRLS=true",
-        "postgres": "LOGIN; BYPASSRLS=true"
-      },
-      "cdn": {
-        "storage_assets": "Supabase routes Storage assets through CDN",
-        "smart_cdn": "Pro+ only; automatic revalidation on update/delete up to 60 seconds",
-        "manual_purge": "Pro+ only; requires secret key",
-        "browser_cache": "not cleared by CDN purge",
-        "signed_url_expiry": "does not invalidate cached edge response"
-      },
-      "active_delivery_path": {
-        "asset_service_upload_cache_control": "private, no-store, max-age=0",
-        "asset_service_read_response": "Cache-Control: no-store, private",
-        "signed_urls": "none found in active Asset Service/BFF paths; legacy source-candidate artifacts excluded from runtime",
-        "external_cdn_behavior": "not verified against deployed service"
-      }
+      "mutation": "read-only; no DDL/DML, role creation, object upload/delete, deployment, CDN purge or paid provisioning"
     },
-    "self_ledger_head_before_update": "9fb1bc5ffe26f1a085ed13eb8f06ba1721cd196f",
-    "self_ledger_commit_note": "The next commit updates only this register and the REL-14 evidence document. The snapshot intentionally records the pre-self-ledger PR head; the resulting docs-only commit remains preserved in active PR #465.",
+    "self_ledger_head_before_update": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+    "self_ledger_commit_note": "This refresh records the 2026-12-15 evening exact-head and read-only provider evidence. The resulting commits update only release evidence and branch/gate registers; executable code remains tested at 00e82f613e374d4aac9c76e52d5ce1eda65ddf21 and is not changed by these documentation commits.",
     "ci": {
-      "code_head": "4dfc42c3065f8133c770521abaf9d04a89512309",
+      "code_head": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
       "asset_lifecycle": {
-        "run_id": 49472504085,
+        "run_id": 49597133595,
         "status": "success",
-        "tests": "115 passed, 3 warnings"
-      },
-      "container_images": {
-        "run_id": 49472504094,
-        "status": "success",
-        "steps": "28/28",
-        "service_images": "22/22",
-        "manifest_preserved": true
+        "tests": "121 passed, 1 skipped, 3 warnings; PostgreSQL policy integration 1 passed, 2 warnings; Asset Service image built"
       },
       "privacy_governance": {
-        "run_id": 49472504120,
+        "run_id": 49597133541,
         "status": "success"
       },
       "appearance": {
-        "run_id": 49472504196,
+        "run_id": 49597133674,
         "status": "success"
       },
-      "post_test_changes": "Two documentation-only commits (980c3f1 and 9fb1bc5); no executable files changed after tested code head 4dfc42c."
+      "container_images": {
+        "run_id": 49597133616,
+        "status": "success",
+        "service_images": "22/22",
+        "manifest_preserved": true
+      },
+      "exact_head_workflow_groups": "4/4 successful",
+      "local_tests": "not run in this hosted execution; no local result claimed"
     }
   }
 }
