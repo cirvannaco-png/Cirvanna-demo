@@ -116,6 +116,11 @@ def install_providers(monkeypatch, *, twin_asset=PERSON_ASSET):
     async def save_output(request, image_bytes, asset_id):
         assert image_bytes.startswith(b"\x89PNG")
         assert asset_id == OUTPUT_ASSET
+        from app.store import TryOnStore
+        reserved = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+            request.subject_id, request.request_id
+        )
+        assert reserved["output_asset_id"] == asset_id
         return asset_id
 
     deleted = []
