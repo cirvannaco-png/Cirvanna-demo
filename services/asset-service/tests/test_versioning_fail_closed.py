@@ -200,7 +200,7 @@ def test_supabase_canonical_project_endpoint_is_accepted(monkeypatch):
 
     main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
 
-    assert db.queries == 1
+    assert db.queries == 3
     assert client.delete_calls == 0
     assert client.head_calls == 0
 
@@ -398,7 +398,7 @@ def test_supabase_shared_pooler_accepts_project_qualified_service_role(monkeypat
 
     main._ensure_bucket_versioning_disabled(db, client, "cirvanna-private-assets")
 
-    assert db.queries == 1
+    assert db.queries == 3
     assert client.delete_calls == 0
     assert client.head_calls == 0
 
