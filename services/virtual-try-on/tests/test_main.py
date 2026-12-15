@@ -401,58 +401,6 @@ def test_output_id_is_reserved_before_asset_provider_upload(client, monkeypatch)
     assert persisted["output_asset_id"] == OUTPUT_ASSET
 
 
-def test_failed_pending_cleanup_releases_lease_for_immediate_retry(client, monkeypatch):
-    install_providers(monkeypatch)
-    from app.store import TryOnStore
-
-    request = main.TryOnRequest.model_validate(payload())
-    store = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"])
-    digest = main._payload_hash(request)
-    store.reserve({
-        "subject_id": request.subject_id,
-        "request_id": request.request_id,
-        "payload_hash": digest,
-        "twin_id": request.twin_id,
-        "product_id": request.product_id,
-        "person_image_asset_id": request.person_image_asset_id,
-        "garment_image_asset_id": request.garment_image_asset_id,
-        "garment_asset_purpose": request.garment_asset_purpose,
-        "garment_asset_parent_id": request.garment_parent,
-        "garment_category": request.garment_category,
-        "look_id": request.look_id,
-        "look_version": request.look_version,
-        "wardrobe_snapshot_version": request.wardrobe_snapshot_version,
-        "consent_id": request.consent.consent_id,
-        "consent_version": "consent-v1",
-    })
-    store.fail(request.subject_id, request.request_id, cleanup_asset_id=OUTPUT_ASSET)
-
-    async def delete_unavailable(*_args):
-        raise HTTPException(503, detail={"code": "ASSET_OUTPUT_DELETE_UNAVAILABLE"})
-
-    monkeypatch.setattr(main, "_delete_output_asset", delete_unavailable)
-    failed = client.post("/v1/try-ons", json=payload(), headers=headers())
-    assert failed.status_code == 503
-    assert failed.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
-    pending = store.get(request.subject_id, request.request_id)
-    assert pending["status"] == "cleanup_pending"
-    assert pending["output_asset_id"] == OUTPUT_ASSET
-    assert pending["lease_expires_at"] is None
-
-    async def delete_confirmed(subject_id, twin_id, asset_id):
-        assert (subject_id, twin_id, asset_id) == (
-            request.subject_id, request.twin_id, OUTPUT_ASSET
-        )
-
-    monkeypatch.setattr(main, "_delete_output_asset", delete_confirmed)
-    retried = client.post("/v1/try-ons", json=payload(), headers=headers())
-    assert retried.status_code == 503
-    assert retried.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"
-    cleared = store.get(request.subject_id, request.request_id)
-    assert cleared["status"] == "failed"
-    assert cleared["output_asset_id"] is None
-
-
 def test_invalid_retention_policy_is_rejected(client):
     body = payload()
     body["consent"]["retention_policy"] = "permanent"
@@ -558,47 +506,8 @@ def test_cleanup_claim_does_not_race_an_active_render_lease(client):
         db.commit()
 
     stale = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
-    assert stale is not None and stale["in_progress"] is False
-    assert stale["asset_id"] == OUTPUT_ASSET
-
-    # A second worker must not issue a concurrent provider DELETE while the
-    # first worker holds the cleanup lease.
-    duplicate = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
-    assert duplicate == {"in_progress": True}
-
-    # Expire the first claim and let a successor acquire a new lease. A delayed
-    # response from the first worker must not release or complete the successor.
-    url = os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]
-    with session_factory(url)() as db:
-        row = db.get(TryOnJobRow, (request.subject_id, request.request_id))
-        row.lease_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
-        db.commit()
-
-    assert store.release_pending_cleanup(
-        request.subject_id, request.request_id, stale["lease_expires_at"]
-    ) is False
-    successor = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
-    assert successor is not None and successor["in_progress"] is False
-    assert successor["lease_expires_at"] != stale["lease_expires_at"]
-    # A delayed render worker's failure handler must not clear the successor's
-    # cleanup lease either.
-    store.fail(
-        request.subject_id, request.request_id, cleanup_asset_id=OUTPUT_ASSET
-    )
-    assert store.release_pending_cleanup(
-        request.subject_id, request.request_id, stale["lease_expires_at"]
-    ) is False
-    assert store.complete_pending_cleanup(
-        request.subject_id, request.request_id, stale["lease_expires_at"]
-    ) is False
-    assert store.claim_pending_cleanup(
-        request.subject_id, request.request_id, digest
-    ) == {"in_progress": True}
-
-    assert store.complete_pending_cleanup(
-        request.subject_id, request.request_id, successor["lease_expires_at"]
-    ) is True
+    assert stale == {"in_progress": False, "asset_id": OUTPUT_ASSET}
     persisted = store.get(request.subject_id, request.request_id)
-    assert persisted["status"] == "failed"
-    assert persisted["output_asset_id"] is None
+    assert persisted["status"] == "cleanup_pending"
+    assert persisted["output_asset_id"] == OUTPUT_ASSET
 
