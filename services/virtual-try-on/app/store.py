@@ -96,9 +96,10 @@ class TryOnStore:
             return _serialize(row) if row is not None else None
 
     def claim_pending_cleanup(
-        self, subject_id: str, request_id: str, payload_hash: str
+        self, subject_id: str, request_id: str, payload_hash: str,
+        lease_seconds: int = 120,
     ) -> dict[str, Any] | None:
-        """Claim a stale output for deletion without requiring renewed processing consent."""
+        """Atomically lease stale-output deletion without renewed processing consent."""
         now = datetime.now(timezone.utc)
         with self.sessions() as db:
             row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
@@ -111,14 +112,22 @@ class TryOnStore:
             expiry = row.lease_expires_at
             if expiry is not None and expiry.tzinfo is None:
                 expiry = expiry.replace(tzinfo=timezone.utc)
-            if row.status == "processing" and expiry is not None and expiry > now:
+            if row.status in {"processing", "cleanup_pending"} and expiry is not None and expiry > now:
                 return {"in_progress": True}
-            if row.status != "cleanup_pending":
-                row.status = "cleanup_pending"
-                row.lease_expires_at = None
-                row.updated_at = now
-                db.commit()
+            row.status = "cleanup_pending"
+            row.lease_expires_at = now + timedelta(seconds=lease_seconds)
+            row.updated_at = now
+            db.commit()
             return {"in_progress": False, "asset_id": row.output_asset_id}
+
+    def release_pending_cleanup(self, subject_id: str, request_id: str) -> None:
+        """Release a failed provider-delete claim so the next retry can proceed immediately."""
+        with self.sessions() as db:
+            row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
+            if row is not None and row.status == "cleanup_pending" and row.output_asset_id is not None:
+                row.lease_expires_at = None
+                row.updated_at = datetime.now(timezone.utc)
+                db.commit()
 
     def reserve(self, data: dict[str, Any], lease_seconds: int = 600) -> dict[str, Any]:
         now = datetime.now(timezone.utc)
