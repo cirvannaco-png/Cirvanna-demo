@@ -1268,6 +1268,15 @@ def read_asset_content(
 ):
     row = _owned_asset(db, asset_id, subject_id, purpose, parent_id)
     client, bucket = _object_store()
+    if os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower() == "supabase":
+        try:
+            _supabase_storage_project_ref(db, client)
+        except HTTPException:
+            raise
+        except (SQLAlchemyError, AttributeError, TypeError, ValueError) as exc:
+            raise HTTPException(
+                503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"}
+            ) from exc
     max_bytes = MAX_TWIN_MESH_BYTES if row.purpose == "twin_representation" else MAX_IMAGE_BYTES
     try:
         response = client.get_object(Bucket=bucket, Key=row.object_key)

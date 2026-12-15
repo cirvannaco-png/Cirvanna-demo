@@ -303,3 +303,36 @@ def test_supabase_storage_config_rejects_non_project_or_wrong_path_endpoints(mon
 
     assert error.value.status_code == 503
     assert error.value.detail["code"] == "ASSET_SUPABASE_ENDPOINT_INVALID"
+
+
+def test_supabase_read_rejects_cross_project_storage_before_object_read(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket(project_ref="database-project")
+    client = _S3(project_ref="storage-project")
+    client.get_calls = 0
+
+    def get_object(*, Bucket, Key):
+        client.get_calls += 1
+        return {"Body": SimpleNamespace(read=lambda _size: b"unexpected")}
+
+    client.get_object = get_object
+    monkeypatch.setattr(
+        main,
+        "_owned_asset",
+        lambda *_args: SimpleNamespace(
+            object_key="private/a.png",
+            purpose="twin_source_image",
+            sha256="0" * 64,
+            content_type="image/png",
+        ),
+    )
+    monkeypatch.setattr(main, "_object_store", lambda: (client, "cirvanna-private-assets"))
+
+    with pytest.raises(HTTPException) as error:
+        main.read_asset_content(
+            "asset-0001", "subject-001", "twin_source_image", "twin-001", db
+        )
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_STORAGE_PROJECT_MISMATCH"
+    assert client.get_calls == 0
