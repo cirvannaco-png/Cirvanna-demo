@@ -513,18 +513,39 @@ def test_cleanup_claim_does_not_race_an_active_render_lease(client):
         db.commit()
 
     stale = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
-    assert stale == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+    assert stale is not None and stale["in_progress"] is False
+    assert stale["asset_id"] == OUTPUT_ASSET
 
     # A second worker must not issue a concurrent provider DELETE while the
     # first worker holds the cleanup lease.
     duplicate = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
     assert duplicate == {"in_progress": True}
 
-    store.release_pending_cleanup(request.subject_id, request.request_id)
-    retry = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
-    assert retry == {"in_progress": False, "asset_id": OUTPUT_ASSET}
+    # Expire the first claim and let a successor acquire a new lease. A delayed
+    # response from the first worker must not release or complete the successor.
+    url = os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]
+    with session_factory(url)() as db:
+        row = db.get(TryOnJobRow, (request.subject_id, request.request_id))
+        row.lease_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        db.commit()
 
+    successor = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
+    assert successor is not None and successor["in_progress"] is False
+    assert successor["lease_expires_at"] != stale["lease_expires_at"]
+    assert store.release_pending_cleanup(
+        request.subject_id, request.request_id, stale["lease_expires_at"]
+    ) is False
+    assert store.complete_pending_cleanup(
+        request.subject_id, request.request_id, stale["lease_expires_at"]
+    ) is False
+    assert store.claim_pending_cleanup(
+        request.subject_id, request.request_id, digest
+    ) == {"in_progress": True}
+
+    assert store.complete_pending_cleanup(
+        request.subject_id, request.request_id, successor["lease_expires_at"]
+    ) is True
     persisted = store.get(request.subject_id, request.request_id)
-    assert persisted["status"] == "cleanup_pending"
-    assert persisted["output_asset_id"] == OUTPUT_ASSET
+    assert persisted["status"] == "failed"
+    assert persisted["output_asset_id"] is None
 
