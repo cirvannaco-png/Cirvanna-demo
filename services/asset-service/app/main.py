@@ -245,10 +245,29 @@ def _supabase_storage_project_ref(db: Session, client) -> str:
     bind_url = db.get_bind().url
     db_host = (bind_url.host or "").lower()
     db_user = (bind_url.username or "").lower()
+    db_port = getattr(bind_url, "port", None)
+    if db_port not in (None, 5432, 6543):
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+
     if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
         db_project_ref = db_host[len("db."):-len(".supabase.co")]
-    elif db_user.startswith("postgres.") and db_user.split(".", 1)[1]:
-        db_project_ref = db_user.split(".", 1)[1]
+        if not db_project_ref or "." in db_project_ref:
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    elif db_host.endswith(".pooler.supabase.com"):
+        # Supavisor's shared pooler routes by the project-qualified username.
+        # A matching username on an arbitrary PostgreSQL host is not proof that
+        # the database belongs to this Supabase project.
+        pooler_cluster = db_host[:-len(".pooler.supabase.com")]
+        role, separator, db_project_ref = db_user.rpartition(".")
+        if (
+            not pooler_cluster
+            or "." in pooler_cluster
+            or not separator
+            or not role
+            or not db_project_ref
+            or "." in db_project_ref
+        ):
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
     else:
         raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
 
