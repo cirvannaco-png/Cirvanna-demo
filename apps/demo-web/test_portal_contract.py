@@ -8,6 +8,8 @@ FOUNDER = (ROOT / "apps/demo-web/founder-console.html").read_text(encoding="utf-
 MARKETPLACE = (ROOT / "apps/demo-web/marketplace.html").read_text(encoding="utf-8")
 WARDROBE = (ROOT / "apps/demo-web/wardrobe.html").read_text(encoding="utf-8")
 APPEARANCE_WORKSPACE = (ROOT / "apps/demo-web/assets/appearance-workspace.js").read_text(encoding="utf-8")
+BRAND_MERCHANT = (ROOT / "apps/demo-web/brand-portal.html").read_text(encoding="utf-8")
+BRAND_MERCHANT_JS = (ROOT / "apps/demo-web/assets/brand-portal.js").read_text(encoding="utf-8")
 
 
 class PortalContractTests(unittest.TestCase):
@@ -30,6 +32,16 @@ class PortalContractTests(unittest.TestCase):
         self.assertIn('operating_markets:$("operatingMarkets")', MERCHANT)
         self.assertIn('api("/merchant/markets"', MERCHANT)
         self.assertIn("offer / transaction currency", MERCHANT.lower())
+
+    def test_brand_portal_guides_merchants_to_search_catalog_without_uuid_entry(self):
+        self.assertIn('id="catalogSearchForm"', BRAND_MERCHANT)
+        self.assertIn('id="catalogSearch"', BRAND_MERCHANT)
+        self.assertNotIn('id="catalogId"', BRAND_MERCHANT)
+        self.assertIn("/merchant/catalog/products?q=", BRAND_MERCHANT_JS)
+        self.assertIn("data-catalog-product", BRAND_MERCHANT_JS)
+        self.assertIn("CAL SHOW", BRAND_MERCHANT_JS)
+        self.assertNotIn("localStorage", BRAND_MERCHANT_JS)
+        self.assertNotIn("sessionStorage", BRAND_MERCHANT_JS)
 
     def test_merchant_portal_never_persists_access_token(self):
         self.assertIn('type="password"', MERCHANT)

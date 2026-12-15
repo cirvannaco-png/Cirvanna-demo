@@ -763,6 +763,37 @@ class CatalogClient:
 
 
 
+    def search_products(self, query: str, *, limit: int = 20) -> dict[str, Any]:
+        base, token = os.getenv("CATALOG_API_URL", "").rstrip("/"), os.getenv("CATALOG_API_TOKEN", "")
+        if not base or not token:
+            raise HTTPException(503, detail={"code": "CATALOG_INTEGRATION_NOT_CONFIGURED"})
+        parsed = urlsplit(base)
+        local_hosts = {"localhost", "127.0.0.1", "::1"}
+        if not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+            raise HTTPException(503, detail={"code": "INVALID_CATALOG_API_URL"})
+        if parsed.scheme != "https" and not (parsed.scheme == "http" and parsed.hostname.lower() in local_hosts):
+            raise HTTPException(503, detail={"code": "CATALOG_API_MUST_USE_HTTPS"})
+        try:
+            response = httpx.get(
+                f"{base}/products",
+                params={"q": query, "status": "active", "offset": 0, "limit": limit},
+                headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+                timeout=4.0,
+            )
+        except httpx.HTTPError as exc:
+            raise HTTPException(503, detail={"code": "CATALOG_UNAVAILABLE"}) from exc
+        if response.status_code == 401:
+            raise HTTPException(503, detail={"code": "CATALOG_AUTH_FAILED"})
+        if response.status_code != 200:
+            raise HTTPException(503, detail={"code": "CATALOG_SEARCH_FAILED", "upstream_status": response.status_code})
+        try:
+            data = response.json()
+        except ValueError as exc:
+            raise HTTPException(502, detail={"code": "INVALID_CATALOG_RESPONSE"}) from exc
+        if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not isinstance(data.get("total"), int):
+            raise HTTPException(502, detail={"code": "INVALID_CATALOG_SEARCH_RESPONSE"})
+        return data
+
     def variant(self, variant_id: str, expected_product_id: str) -> dict[str, Any]:
         base, token = os.getenv("CATALOG_API_URL", "").rstrip("/"), os.getenv("CATALOG_API_TOKEN", "")
         if not base or not token:
@@ -4569,6 +4600,33 @@ class MerchantDecisionAudit(Base):
     verification_reference: Mapped[str | None] = mapped_column(String(180))
     note: Mapped[str | None] = mapped_column(String(500))
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+@app.get("/merchant/catalog/products")
+def search_merchant_catalog_products(
+    actor: Annotated[Actor, Depends(require_actor)],
+    db: Annotated[Session, Depends(get_db)],
+    q: Annotated[str, Query(min_length=2, max_length=160)],
+):
+    """Search active canonical products only for an approved merchant."""
+    approved_merchant(db, actor)
+    normalized_query = " ".join(q.split())
+    if len(normalized_query) < 2:
+        raise HTTPException(422, detail={"code": "CATALOG_SEARCH_QUERY_TOO_SHORT"})
+    data = CatalogClient().search_products(normalized_query, limit=20)
+    items = []
+    for product in data["items"]:
+        if not isinstance(product, dict) or product.get("status") != "active":
+            continue
+        product_id, name = product.get("product_id"), product.get("name")
+        if not isinstance(product_id, str) or not isinstance(name, str):
+            raise HTTPException(502, detail={"code": "INVALID_CATALOG_SEARCH_RESPONSE"})
+        items.append({
+            "product_id": product_id, "name": name, "brand": product.get("brand"),
+            "category": product.get("category"), "description": product.get("description"),
+            "sku": product.get("sku"),
+        })
+    return {"items": items, "total": data["total"]}
 
 
 @app.get("/merchant/listings")
