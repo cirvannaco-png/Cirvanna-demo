@@ -427,3 +427,44 @@ def test_supabase_delete_fails_closed_when_object_catalog_is_client_readable(
     assert client.delete_calls == 0
     assert client.head_calls == 0
 
+@pytest.mark.parametrize(
+    ("objects_rls", "client_read_policies"),
+    [(False, 0), (True, 1)],
+)
+def test_supabase_authenticated_read_fails_closed_when_object_catalog_is_unsafe(
+    monkeypatch, objects_rls, client_read_policies
+):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    db = _supabase_bucket(
+        objects_rls=objects_rls,
+        client_read_policies=client_read_policies,
+    )
+    client = _S3()
+    client.get_calls = 0
+
+    def get_object(*, Bucket, Key):
+        client.get_calls += 1
+        return {"Body": SimpleNamespace(read=lambda _size: b"unexpected")}
+
+    client.get_object = get_object
+    monkeypatch.setattr(
+        main,
+        "_owned_asset",
+        lambda *_args: SimpleNamespace(
+            object_key="private/a.png",
+            purpose="twin_source_image",
+            sha256="0" * 64,
+            content_type="image/png",
+        ),
+    )
+    monkeypatch.setattr(main, "_object_store", lambda: (client, "cirvanna-private-assets"))
+
+    with pytest.raises(HTTPException) as error:
+        main.read_asset_content(
+            "asset-0001", "subject-001", "twin_source_image", "twin-001", db
+        )
+
+    assert error.value.status_code == 503
+    assert error.value.detail["code"] == "ASSET_BUCKET_PRIVACY_UNVERIFIED"
+    assert client.get_calls == 0
+
