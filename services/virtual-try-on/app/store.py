@@ -96,10 +96,9 @@ class TryOnStore:
             return _serialize(row) if row is not None else None
 
     def claim_pending_cleanup(
-        self, subject_id: str, request_id: str, payload_hash: str,
-        lease_seconds: int = 120,
+        self, subject_id: str, request_id: str, payload_hash: str
     ) -> dict[str, Any] | None:
-        """Atomically lease stale-output deletion without renewed processing consent."""
+        """Claim a stale output for deletion without requiring renewed processing consent."""
         now = datetime.now(timezone.utc)
         with self.sessions() as db:
             row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
@@ -112,68 +111,14 @@ class TryOnStore:
             expiry = row.lease_expires_at
             if expiry is not None and expiry.tzinfo is None:
                 expiry = expiry.replace(tzinfo=timezone.utc)
-            if row.status in {"processing", "cleanup_pending"} and expiry is not None and expiry > now:
+            if row.status == "processing" and expiry is not None and expiry > now:
                 return {"in_progress": True}
-            row.status = "cleanup_pending"
-            row.lease_expires_at = now + timedelta(seconds=lease_seconds)
-            row.updated_at = now
-            db.commit()
-            return {
-                "in_progress": False,
-                "asset_id": row.output_asset_id,
-                "lease_expires_at": row.lease_expires_at.isoformat(),
-            }
-
-    @staticmethod
-    def _same_lease(row: TryOnJobRow, lease_expires_at: str) -> bool:
-        try:
-            expected = datetime.fromisoformat(lease_expires_at)
-        except (TypeError, ValueError):
-            return False
-        actual = row.lease_expires_at
-        if actual is None:
-            return False
-        if actual.tzinfo is None:
-            actual = actual.replace(tzinfo=timezone.utc)
-        if expected.tzinfo is None:
-            expected = expected.replace(tzinfo=timezone.utc)
-        return actual == expected and actual > datetime.now(timezone.utc)
-
-    def release_pending_cleanup(
-        self, subject_id: str, request_id: str, lease_expires_at: str
-    ) -> bool:
-        """Release only this worker's failed cleanup claim; never clear a successor's lease."""
-        with self.sessions() as db:
-            row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
-            if (
-                row is None or row.status != "cleanup_pending"
-                or row.output_asset_id is None
-                or not self._same_lease(row, lease_expires_at)
-            ):
-                return False
-            row.lease_expires_at = None
-            row.updated_at = datetime.now(timezone.utc)
-            db.commit()
-            return True
-
-    def complete_pending_cleanup(
-        self, subject_id: str, request_id: str, lease_expires_at: str
-    ) -> bool:
-        """Complete deletion only while the caller still owns the cleanup lease."""
-        with self.sessions() as db:
-            row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
-            if (
-                row is None or row.status != "cleanup_pending"
-                or row.output_asset_id is None
-                or not self._same_lease(row, lease_expires_at)
-            ):
-                return False
-            row.status = "failed"
-            row.output_asset_id = None
-            row.lease_expires_at = None
-            row.updated_at = datetime.now(timezone.utc)
-            db.commit()
-            return True
+            if row.status != "cleanup_pending":
+                row.status = "cleanup_pending"
+                row.lease_expires_at = None
+                row.updated_at = now
+                db.commit()
+            return {"in_progress": False, "asset_id": row.output_asset_id}
 
     def reserve(self, data: dict[str, Any], lease_seconds: int = 600) -> dict[str, Any]:
         now = datetime.now(timezone.utc)
@@ -258,25 +203,16 @@ class TryOnStore:
     ) -> None:
         with self.sessions() as db:
             row = db.get(TryOnJobRow, (subject_id, request_id), with_for_update=True)
-            if row is None or row.status not in {"processing", "cleanup_pending"}:
-                return
-            now = datetime.now(timezone.utc)
-            expiry = row.lease_expires_at
-            if expiry is not None and expiry.tzinfo is None:
-                expiry = expiry.replace(tzinfo=timezone.utc)
-            # A render worker whose lease expired must not overwrite or clear a
-            # cleanup lease acquired by a successor while it was still running.
-            if row.status == "cleanup_pending" and expiry is not None and expiry > now:
-                return
-            if cleanup_asset_id is not None:
-                row.output_asset_id = cleanup_asset_id
-                row.status = "cleanup_pending"
-            else:
-                row.output_asset_id = None
-                row.status = "failed"
-            row.lease_expires_at = None
-            row.updated_at = now
-            db.commit()
+            if row is not None and row.status in {"processing", "cleanup_pending"}:
+                if cleanup_asset_id is not None:
+                    row.output_asset_id = cleanup_asset_id
+                    row.status = "cleanup_pending"
+                else:
+                    row.output_asset_id = None
+                    row.status = "failed"
+                row.lease_expires_at = None
+                row.updated_at = datetime.now(timezone.utc)
+                db.commit()
 
 
 def get_store() -> TryOnStore:
