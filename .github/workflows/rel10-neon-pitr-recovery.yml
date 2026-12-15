@@ -39,7 +39,7 @@ jobs:
 
   staging-pitr:
     needs: test
-    if: github.event_name != 'pull_request'
+    if: ${{ github.event_name != 'pull_request' && vars.NEON_REL10_PITR_POLICY_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -50,5 +50,6 @@ jobs:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           NEON_PROJECT_ID: twilight-leaf-50209271
           NEON_BRANCH_ID: br-empty-unit-bhpa7igy
+          NEON_PITR_POLICY_APPROVED: ${{ vars.NEON_REL10_PITR_POLICY_APPROVED }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: bash scripts/ops/create_neon_pitr_recovery_branch.sh
