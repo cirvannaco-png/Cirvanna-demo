@@ -20,6 +20,7 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
 
     engine = create_engine(url)
     policy_name = "cirvanna_policy_guard_inherited_read_test"
+    public_policy_name = "cirvanna_policy_guard_public_read_test"
     role_name = "cirvanna_policy_guard_test"
     cleanup_role = text("""
         DO $cleanup$
@@ -34,11 +35,26 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
     try:
         with engine.begin() as connection:
             connection.execute(text("DROP POLICY IF EXISTS cirvanna_policy_guard_inherited_read_test ON storage.objects"))
+            connection.execute(text("DROP POLICY IF EXISTS cirvanna_policy_guard_public_read_test ON storage.objects"))
             connection.execute(cleanup_role)
             connection.execute(text("ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY"))
 
         with Session(engine) as session:
             assert main._supabase_storage_objects_are_private(session) is True
+
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    f"CREATE POLICY {public_policy_name} ON storage.objects "
+                    "FOR SELECT TO PUBLIC USING (true)"
+                )
+            )
+
+        with Session(engine) as session:
+            assert main._supabase_storage_objects_are_private(session) is False
+
+        with engine.begin() as connection:
+            connection.execute(text(f"DROP POLICY IF EXISTS {public_policy_name} ON storage.objects"))
 
         with engine.begin() as connection:
             connection.execute(text(f"CREATE ROLE {role_name} NOLOGIN"))
@@ -70,6 +86,7 @@ def test_supabase_object_policy_guard_uses_real_postgresql_catalogs():
     finally:
         with engine.begin() as connection:
             connection.execute(text(f"DROP POLICY IF EXISTS {policy_name} ON storage.objects"))
+            connection.execute(text(f"DROP POLICY IF EXISTS {public_policy_name} ON storage.objects"))
             connection.execute(cleanup_role)
             connection.execute(text("ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY"))
         engine.dispose()
