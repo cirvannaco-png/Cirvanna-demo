@@ -532,6 +532,11 @@ def test_cleanup_claim_does_not_race_an_active_render_lease(client):
     successor = store.claim_pending_cleanup(request.subject_id, request.request_id, digest)
     assert successor is not None and successor["in_progress"] is False
     assert successor["lease_expires_at"] != stale["lease_expires_at"]
+    # A delayed render worker's failure handler must not clear the successor's
+    # cleanup lease either.
+    store.fail(
+        request.subject_id, request.request_id, cleanup_asset_id=OUTPUT_ASSET
+    )
     assert store.release_pending_cleanup(
         request.subject_id, request.request_id, stale["lease_expires_at"]
     ) is False
