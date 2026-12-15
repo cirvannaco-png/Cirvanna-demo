@@ -20,6 +20,7 @@ class FakeObjectStore:
     def __init__(self):
         self.objects = {}
         self.cache_control = {}
+        self.metadata = {}
         self.private_controls_valid = True
         self.versioning_status = None
         self.fail_delete = False
@@ -31,6 +32,7 @@ class FakeObjectStore:
     def put_object(self, *, Bucket, Key, Body, ContentType, CacheControl, Metadata):
         self.objects[(Bucket, Key)] = bytes(Body)
         self.cache_control[(Bucket, Key)] = CacheControl
+        self.metadata[(Bucket, Key)] = dict(Metadata)
 
     def get_object(self, *, Bucket, Key):
         if (Bucket, Key) not in self.objects:
@@ -45,6 +47,7 @@ class FakeObjectStore:
         if not self.ignore_delete:
             self.objects.pop((Bucket, Key), None)
             self.cache_control.pop((Bucket, Key), None)
+            self.metadata.pop((Bucket, Key), None)
 
     def head_object(self, *, Bucket, Key):
         self.head_calls += 1
@@ -52,7 +55,10 @@ class FakeObjectStore:
         if self.fail_head:
             raise ClientError({"Error": {"Code": "AccessDenied", "Message": "head denied"}}, "HeadObject")
         if (Bucket, Key) in self.objects:
-            return {"ContentLength": len(self.objects[(Bucket, Key)])}
+            return {
+                "ContentLength": len(self.objects[(Bucket, Key)]),
+                "Metadata": self.metadata.get((Bucket, Key), {}),
+            }
         raise ClientError(
             {"Error": {"Code": "404", "Message": "Not Found"}, "ResponseMetadata": {"HTTPStatusCode": 404}},
             "HeadObject",
@@ -102,6 +108,41 @@ def client(tmp_path, monkeypatch):
     with TestClient(main.app) as test_client:
         yield test_client, fake
     main._sessions.cache_clear()
+    main._engine.cache_clear()
+
+
+@pytest.mark.parametrize("root_cert", [None, "/path/that/does/not/exist/supabase-ca.crt"])
+def test_postgres_engine_fails_closed_without_a_readable_ca_certificate(monkeypatch, root_cert):
+    if root_cert is None:
+        monkeypatch.delenv("ASSET_DATABASE_SSLROOTCERT", raising=False)
+    else:
+        monkeypatch.setenv("ASSET_DATABASE_SSLROOTCERT", root_cert)
+    main._engine.cache_clear()
+    url = "postgresql+psycopg://asset:not_a_secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    with pytest.raises(ValueError, match="ASSET_DATABASE_SSLROOTCERT"):
+        main._engine(url)
+
+
+def test_postgres_engine_forces_hostname_verified_tls_even_if_url_requests_disable(monkeypatch, tmp_path):
+    ca_file = tmp_path / "supabase-project-ca.crt"
+    ca_file.write_text("test-only certificate fixture", encoding="utf-8")
+    monkeypatch.setenv("ASSET_DATABASE_SSLROOTCERT", str(ca_file))
+    captured = {}
+
+    def capture_engine(url, **kwargs):
+        captured["url"] = url
+        captured["kwargs"] = kwargs
+        return object()
+
+    monkeypatch.setattr(main, "create_engine", capture_engine)
+    main._engine.cache_clear()
+    url = "postgresql+psycopg://asset:not_a_secret@db.example.supabase.co:5432/postgres?sslmode=disable"
+    main._engine(url)
+    assert captured["kwargs"]["connect_args"] == {
+        "sslmode": "verify-full",
+        "sslrootcert": str(ca_file),
+        "gssencmode": "disable",
+    }
     main._engine.cache_clear()
 
 
@@ -205,6 +246,28 @@ def test_upload_normalizes_and_returns_only_opaque_asset_metadata(client):
     assert "object_key" not in data
     assert len(fake.objects) == 1
     assert next(iter(fake.cache_control.values())) == "private, no-store, max-age=0"
+
+
+def test_upload_supports_preallocated_asset_id_and_idempotent_replay(client):
+    response, fake = client
+    asset_id = "8e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    first = upload(
+        response, asset_id=asset_id, purpose="try_on_output", parent_id="twin-001"
+    )
+    replay = upload(
+        response, asset_id=asset_id, purpose="try_on_output", parent_id="twin-001"
+    )
+    assert first.status_code == 201, first.text
+    assert replay.status_code == 201, replay.text
+    assert first.json()["asset_id"] == asset_id
+    assert replay.json()["asset_id"] == asset_id
+    assert len(fake.objects) == 1
+
+    conflict = upload(
+        response, asset_id=asset_id, owner_user_id="subject-002",
+        purpose="try_on_output", parent_id="twin-001",
+    )
+    assert conflict.status_code == 409
 
 
 def test_twin_mesh_upload_stores_a_private_glb_without_image_normalization(client):
@@ -472,6 +535,35 @@ def test_delete_is_owner_scoped_and_idempotent(client):
         params={"subject_id": "subject-001", "purpose": "twin_source_image", "parent_id": "twin-001"},
     )
     assert read.status_code == 404
+
+
+def test_preallocated_try_on_orphan_delete_removes_object_without_metadata(client):
+    response, fake = client
+    asset_id = "9e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
+    fake.objects[("cirvanna-test", object_key)] = png()
+    fake.metadata[("cirvanna-test", object_key)] = {
+        "asset-id": asset_id,
+        "scope-sha256": main._asset_scope_digest("subject-001", "try_on_output", "twin-001"),
+    }
+    headers = {
+        **auth(),
+        "X-Asset-Owner-ID": "subject-001",
+        "Idempotency-Key": "vton-rollback-" + asset_id,
+        "X-Asset-Expected-Purpose": "try_on_output",
+        "X-Asset-Expected-Parent-ID": "twin-001",
+    }
+    wrong_scope = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={**headers, "X-Asset-Expected-Parent-ID": "another-twin"},
+    )
+    assert wrong_scope.status_code == 404
+    assert fake.objects
+    deleted = response.delete(f"/v1/assets/{asset_id}", headers=headers)
+    replay = response.delete(f"/v1/assets/{asset_id}", headers=headers)
+    assert deleted.status_code == 204
+    assert replay.status_code == 204
+    assert fake.objects == {}
 
 
 def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(client):

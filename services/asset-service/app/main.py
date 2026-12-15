@@ -151,6 +151,18 @@ def _engine(url: str):
     kwargs = {"pool_pre_ping": True}
     if url.startswith("sqlite:///"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # Project binding is only meaningful if the database server identity is
+        # authenticated too. Never inherit libpq's default "prefer" mode or
+        # accept a weaker sslmode from the URL.
+        root_cert = os.getenv("ASSET_DATABASE_SSLROOTCERT", "").strip()
+        if not root_cert or not os.path.isfile(root_cert) or not os.access(root_cert, os.R_OK):
+            raise ValueError("ASSET_DATABASE_SSLROOTCERT must point to a readable trusted CA certificate")
+        kwargs["connect_args"] = {
+            "sslmode": "verify-full",
+            "sslrootcert": root_cert,
+            "gssencmode": "disable",
+        }
     return create_engine(url, **kwargs)
 
 
@@ -165,7 +177,10 @@ def get_db() -> Iterator[Session]:
         raise HTTPException(503, detail={"code": "ASSET_DATABASE_NOT_CONFIGURED"})
     try:
         db = _sessions(url)()
-    except (ValueError, SQLAlchemyError) as exc:
+    except ValueError as exc:
+        code = "ASSET_DATABASE_TLS_NOT_CONFIGURED" if "ASSET_DATABASE_SSLROOTCERT" in str(exc) else "ASSET_DATABASE_UNAVAILABLE"
+        raise HTTPException(503, detail={"code": code}) from exc
+    except SQLAlchemyError as exc:
         raise HTTPException(503, detail={"code": "ASSET_DATABASE_UNAVAILABLE"}) from exc
     try:
         yield db
@@ -207,11 +222,21 @@ def _storage_config() -> tuple[str, str, str, str]:
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_INVALID"})
         if parts.scheme != "https" and not (parts.scheme == "http" and local):
             raise HTTPException(503, detail={"code": "ASSET_STORAGE_ENDPOINT_MUST_USE_HTTPS"})
-        if provider == "supabase" and (
-            not host.endswith(".storage.supabase.co")
-            or parts.path.rstrip("/") != "/storage/v1/s3"
-        ):
-            raise HTTPException(503, detail={"code": "ASSET_SUPABASE_ENDPOINT_INVALID"})
+        if provider == "supabase":
+            storage_suffix = ".storage.supabase.co"
+            project_suffix = ".supabase.co"
+            if host.endswith(storage_suffix):
+                project_ref = host[:-len(storage_suffix)]
+            elif host.endswith(project_suffix):
+                project_ref = host[:-len(project_suffix)]
+            else:
+                project_ref = ""
+            if (
+                not project_ref
+                or "." in project_ref
+                or parts.path.rstrip("/") != "/storage/v1/s3"
+            ):
+                raise HTTPException(503, detail={"code": "ASSET_SUPABASE_ENDPOINT_INVALID"})
     return bucket, access, secret, endpoint
 
 
@@ -230,11 +255,101 @@ def _object_store():
     return boto3.client("s3", **options), bucket
 
 
+def _supabase_storage_project_ref(db: Session, client) -> str:
+    """Require a clean HTTPS Storage endpoint bound to the database project."""
+    bind_url = db.get_bind().url
+    db_host = (bind_url.host or "").lower()
+    db_user = (bind_url.username or "").lower()
+    db_port = getattr(bind_url, "port", None)
+    if db_port not in (None, 5432, 6543):
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+
+    if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
+        db_project_ref = db_host[len("db."):-len(".supabase.co")]
+        if not db_project_ref or "." in db_project_ref:
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    elif db_host.endswith(".pooler.supabase.com"):
+        # Supavisor's shared pooler routes by the project-qualified username.
+        # A matching username on an arbitrary PostgreSQL host is not proof that
+        # the database belongs to this Supabase project.
+        pooler_cluster = db_host[:-len(".pooler.supabase.com")]
+        role, separator, db_project_ref = db_user.rpartition(".")
+        if (
+            not pooler_cluster
+            or "." in pooler_cluster
+            or not separator
+            or not role
+            or not db_project_ref
+            or "." in db_project_ref
+        ):
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    else:
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+
+    from urllib.parse import urlsplit
+    endpoint = urlsplit(client.meta.endpoint_url or "")
+    # Storage credentials must never be sent to a cleartext, credential-bearing,
+    # or nonstandard-port endpoint, even when its hostname looks project-bound.
+    if (
+        endpoint.scheme.lower() != "https"
+        or endpoint.username is not None
+        or endpoint.password is not None
+        or endpoint.port not in (None, 443)
+        or endpoint.query
+        or endpoint.fragment
+    ):
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    endpoint_host = (endpoint.hostname or "").lower()
+    storage_suffix = ".storage.supabase.co"
+    project_suffix = ".supabase.co"
+    if endpoint_host.endswith(storage_suffix):
+        endpoint_project_ref = endpoint_host[:-len(storage_suffix)]
+    elif endpoint_host.endswith(project_suffix):
+        endpoint_project_ref = endpoint_host[:-len(project_suffix)]
+    else:
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    if not endpoint_project_ref:
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"})
+    if endpoint_project_ref != db_project_ref:
+        raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROJECT_MISMATCH"})
+    return db_project_ref
+
+
+def _supabase_storage_objects_are_private(db: Session) -> bool:
+    """Require RLS and no client-applicable read policy on the object catalog."""
+    storage_rls_enabled = db.execute(
+        sql_text(
+            "SELECT relrowsecurity FROM pg_class "
+            "WHERE oid = 'storage.objects'::regclass"
+        )
+    ).scalar_one_or_none()
+    if storage_rls_enabled is not True:
+        return False
+    client_read_policies = db.execute(
+        sql_text(
+            "SELECT COUNT(*) FROM pg_policies "
+            "WHERE schemaname = 'storage' AND tablename = 'objects' "
+            "AND cmd IN ('SELECT', 'ALL') "
+            "AND ("
+            "'public' = ANY(roles) "
+            "OR EXISTS ("
+            "SELECT 1 FROM unnest(roles) AS policy_roles(role_name) "
+            "WHERE policy_roles.role_name <> 'public' "
+            "AND (pg_has_role('anon', policy_roles.role_name, 'MEMBER') "
+            "OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')) "
+            "))"
+        )
+    ).scalar_one_or_none()
+    return client_read_policies == 0
+
+
 def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None:
-    """Fail closed unless the configured bucket has never enabled object versioning."""
+    """Fail closed unless the configured storage bucket is safe and project-bound."""
     provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
     if provider == "supabase":
         try:
+            _supabase_storage_project_ref(db, client)
+
             row = db.execute(
                 sql_text(
                     "SELECT b.public, b.versioning_status, c.relrowsecurity "
@@ -244,7 +359,10 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
                 ),
                 {"bucket": bucket},
             ).mappings().first()
-        except SQLAlchemyError as exc:
+            objects_private = _supabase_storage_objects_are_private(db)
+        except HTTPException:
+            raise
+        except (SQLAlchemyError, AttributeError, TypeError, ValueError) as exc:
             raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
         if (
             row is None
@@ -253,6 +371,8 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
             or row["relrowsecurity"] is not True
         ):
             raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        if not objects_private:
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_OBJECTS_POLICY_UNSAFE"})
         return
     if provider == "s3":
         try:
@@ -303,23 +423,7 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
         if db is None:
             return False
         try:
-            bind_url = db.get_bind().url
-            db_host = (bind_url.host or "").lower()
-            db_user = (bind_url.username or "").lower()
-            if db_host.startswith("db.") and db_host.endswith(".supabase.co"):
-                db_project_ref = db_host[len("db."):-len(".supabase.co")]
-            elif db_user.startswith("postgres.") and db_user.split(".", 1)[1]:
-                db_project_ref = db_user.split(".", 1)[1]
-            else:
-                return False
-            from urllib.parse import urlsplit
-            endpoint_host = (urlsplit(client.meta.endpoint_url or "").hostname or "").lower()
-            suffix = ".storage.supabase.co"
-            if not endpoint_host.endswith(suffix):
-                return False
-            endpoint_project_ref = endpoint_host.split("://", 1)[-1].split("/", 1)[0][:-len(suffix)]
-            if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
-                return False
+            _supabase_storage_project_ref(db, client)
             bucket_row = db.execute(
                 sql_text(
                     "SELECT b.public, b.versioning_status, c.relrowsecurity "
@@ -336,39 +440,10 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 or bucket_row["relrowsecurity"] is not True
             ):
                 return False
-            # Client roles have SQL privileges on storage.objects in Supabase.
-            # Those grants are safe only while PostgreSQL RLS is enabled; without
-            # RLS, the absence of client policies does not deny direct table access.
-            storage_rls_enabled = db.execute(
-                sql_text(
-                    "SELECT relrowsecurity FROM pg_class "
-                    "WHERE oid = 'storage.objects'::regclass"
-                )
-            ).scalar_one_or_none()
-            if storage_rls_enabled is not True:
-                return False
-            # The Asset Service is the only supported read boundary. Any client-
-            # applicable SELECT/ALL policy on storage.objects could bypass its
-            # owner/purpose/parent checks, even while the bucket remains private.
-            # Do not attempt to parse arbitrary SQL policy expressions: fail
-            # closed until direct client reads are independently reviewed.
-            client_read_policies = db.execute(
-                sql_text(
-                    "SELECT COUNT(*) FROM pg_policies "
-                    "WHERE schemaname = 'storage' AND tablename = 'objects' "
-                    "AND cmd IN ('SELECT', 'ALL') "
-                    "AND ("
-                    "'public' = ANY(roles) "
-                    "OR EXISTS ("
-                    "SELECT 1 FROM unnest(roles) AS policy_roles(role_name) "
-                    "WHERE policy_roles.role_name <> 'public' "
-                    "AND (pg_has_role('anon', policy_roles.role_name, 'MEMBER') "
-                    "OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')) "
-                    "))"
-                )
-            ).scalar_one_or_none()
-            return client_read_policies == 0
-        except (SQLAlchemyError, AttributeError, TypeError, ValueError):
+            # The Asset Service is the only supported read boundary. The same
+            # object-catalog policy guard is rechecked on every mutation path.
+            return _supabase_storage_objects_are_private(db)
+        except (HTTPException, SQLAlchemyError, AttributeError, TypeError, ValueError):
             return False
     if provider != "s3":
         return False
@@ -570,6 +645,11 @@ def _asset_role(purpose: str) -> str:
     if purpose in {"try_on_output", "appearance_render_output"}:
         return "derivative"
     return "unclassified"
+
+def _asset_scope_digest(owner_user_id: str, purpose: str, parent_id: str) -> str:
+    """Bind an object-only recovery record to its original owner/purpose/parent."""
+    value = "\\0".join((owner_user_id, purpose, parent_id)).encode("utf-8")
+    return hashlib.sha256(value).hexdigest()
 
 
 def _lifecycle_metadata(row: AssetRow) -> dict:
@@ -915,6 +995,7 @@ async def upload_asset(
     file: Annotated[UploadFile, File()],
     retention_days: Annotated[int | None, Form(ge=1, le=3650)] = None,
     source_asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
+    asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
     db: Session = Depends(get_db),
 ):
     owner = owner_user_id.strip()
@@ -947,20 +1028,75 @@ async def upload_asset(
     finally:
         await file.close()
     normalized = _normalize_image(raw, file.content_type or "")
-    asset_id = str(uuid.uuid4())
-    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
+    asset_id_value = asset_id.strip().lower() if asset_id is not None else str(uuid.uuid4())
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id_value):
+        raise HTTPException(422, detail={"code": "ASSET_ID_INVALID"})
     digest = hashlib.sha256(normalized).hexdigest()
+    existing = db.scalar(
+        select(AssetRow).where(AssetRow.asset_id == asset_id_value).with_for_update()
+    )
+    if existing is not None:
+        if (
+            existing.owner_user_id == owner
+            and existing.purpose == purpose
+            and existing.parent_id == parent
+            and existing.content_type == "image/png"
+            and existing.sha256 == digest
+            and existing.status == "active"
+            and existing.source_asset_id == (source_row.asset_id if source_row is not None else None)
+        ):
+            return {
+                "asset_id": existing.asset_id, "owner_user_id": owner, "purpose": purpose,
+                "parent_id": parent, "content_type": existing.content_type,
+                "byte_size": existing.byte_size, "sha256": existing.sha256,
+                "asset_role": existing.asset_role, "source_asset_id": existing.source_asset_id,
+                "source_sha256": existing.source_sha256,
+                "publication_scope": existing.publication_scope, "publication_state": existing.publication_state,
+                "status": existing.status,
+                "retention_until": existing.retention_until.isoformat() if existing.retention_until else None,
+            }
+        raise HTTPException(409, detail={"code": "ASSET_IDEMPOTENCY_CONFLICT"})
+    asset_id = asset_id_value
+    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
     source_digest = hashlib.sha256(raw).hexdigest() if _asset_role(purpose) == "source" else None
     now = datetime.now(timezone.utc)
     retention_until = now + timedelta(days=retention_days) if retention_days else None
     client, bucket = _object_store()
+    scope_digest = _asset_scope_digest(owner, purpose, parent)
     try:
         _ensure_bucket_versioning_disabled(db, client, bucket)
-        client.put_object(
-            Bucket=bucket, Key=object_key, Body=normalized,
-            ContentType="image/png", CacheControl="private, no-store, max-age=0",
-            Metadata={"sha256": digest, "asset-id": asset_id},
-        )
+        # A prior upload may have written the deterministic object key but failed
+        # before its metadata transaction committed. Recover only when the exact
+        # asset ID, normalized-byte digest and owner/purpose/parent scope match.
+        try:
+            existing_object = client.head_object(Bucket=bucket, Key=object_key)
+        except ClientError as exc:
+            error_code = str(exc.response.get("Error", {}).get("Code", ""))
+            status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
+                existing_object = None
+            else:
+                raise
+        if existing_object is not None:
+            metadata = existing_object.get("Metadata", {})
+            if (
+                metadata.get("asset-id") != asset_id
+                or metadata.get("sha256") != digest
+                or metadata.get("scope-sha256") != scope_digest
+            ):
+                raise HTTPException(409, detail={"code": "ASSET_IDEMPOTENCY_CONFLICT"})
+        else:
+            client.put_object(
+                Bucket=bucket, Key=object_key, Body=normalized,
+                ContentType="image/png", CacheControl="private, no-store, max-age=0",
+                Metadata={
+                    "sha256": digest,
+                    "asset-id": asset_id,
+                    "scope-sha256": scope_digest,
+                },
+            )
+    except HTTPException:
+        raise
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
     row = AssetRow(
@@ -1229,6 +1365,19 @@ def read_asset_content(
 ):
     row = _owned_asset(db, asset_id, subject_id, purpose, parent_id)
     client, bucket = _object_store()
+    if os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower() == "supabase":
+        try:
+            _supabase_storage_project_ref(db, client)
+        except HTTPException:
+            raise
+        except (SQLAlchemyError, AttributeError, TypeError, ValueError) as exc:
+            raise HTTPException(
+                503, detail={"code": "ASSET_STORAGE_PROJECT_IDENTITY_UNVERIFIED"}
+            ) from exc
+        # Readiness is not a durable authorization decision: bucket privacy and
+        # client-readable object policies must still be safe at the read boundary.
+        if not _verify_private_bucket(client, bucket, db):
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_PRIVACY_UNVERIFIED"})
     max_bytes = MAX_TWIN_MESH_BYTES if row.purpose == "twin_representation" else MAX_IMAGE_BYTES
     try:
         response = client.get_object(Bucket=bucket, Key=row.object_key)
@@ -1248,16 +1397,48 @@ def delete_asset(
     owner_user_id: Annotated[str, Header(alias="X-Asset-Owner-ID", min_length=3, max_length=128)],
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
     db: Annotated[Session, Depends(get_db)],
+    expected_purpose: Annotated[str | None, Header(alias="X-Asset-Expected-Purpose")] = None,
+    expected_parent_id: Annotated[str | None, Header(alias="X-Asset-Expected-Parent-ID")] = None,
 ):
-    """Idempotently delete an owner-scoped asset and every source-linked descendant."""
+    """Idempotently delete an owner-scoped asset or a preallocated try-on orphan."""
     owner = owner_user_id.strip()
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
     row = db.execute(
-        select(AssetRow).where(
-            AssetRow.asset_id == asset_id,
-            AssetRow.owner_user_id == owner,
-        ).with_for_update()
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
     ).scalar_one_or_none()
     if row is None:
+        # Virtual Try-On persists a client-generated opaque ID before object upload.
+        # If its upload failed after writing bytes but before metadata commit, the
+        # deterministic private key can still be purged and HEAD-verified. This
+        # recovery path is restricted to that exact purpose and parent-bound call.
+        if expected_purpose != "try_on_output" or not expected_parent_id or len(expected_parent_id) > 160:
+            raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+        client, bucket = _object_store()
+        orphan_key = f"private/{asset_id[:2]}/{asset_id}.png"
+        try:
+            try:
+                head = client.head_object(Bucket=bucket, Key=orphan_key)
+            except ClientError as exc:
+                error_code = str(exc.response.get("Error", {}).get("Code", ""))
+                status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+                if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
+                    return Response(status_code=204)
+                raise
+            expected_scope = _asset_scope_digest(owner, expected_purpose, expected_parent_id)
+            if head.get("Metadata", {}).get("scope-sha256") != expected_scope:
+                raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+            _delete_object_and_verify(client, bucket, orphan_key, db)
+        except HTTPException:
+            raise
+        except (BotoCoreError, ClientError, SQLAlchemyError) as exc:
+            raise HTTPException(503, detail={"code": "ASSET_ORPHAN_DELETE_UNCONFIRMED"}) from exc
+        return Response(status_code=204)
+    if row.owner_user_id != owner:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if expected_purpose is not None and row.purpose != expected_purpose:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if expected_parent_id is not None and row.parent_id != expected_parent_id:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
 
     # Lock the source first. Derivative uploads take the same lock through their
