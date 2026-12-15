@@ -313,7 +313,7 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-12T18:36:10Z",
+    "observed_at": "2026-12-15T17:17:37Z",
     "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "fixed_denominator": 23,
     "passed_count": 1,
@@ -323,7 +323,7 @@
       "in_progress": 15,
       "blocked": 7
     },
-    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement. Origin deletion strengthened: all provider delete paths now require a subsequent HEAD request returning an explicit missing-object status before purge_completed_at is written; ambiguous/denied HEAD results remain pending for retry. New tests prove DeleteObject acknowledgement alone is insufficient. Exact code candidate 36235615efdce5aff6452bd9561346b9210a5677 passed 83 Asset Service tests and 83 dedicated quarantine tests (3 warnings each); PostgreSQL 17 migration/RLS/role assertions and Asset Service container builds passed. Supabase org plan verified tier_free; Smart CDN/manual purge Pro-only. Current code uses private S3-compatible object operations and authenticated no-store content delivery, but historical URL origin enumeration remains incomplete. No real staging object test or CDN/backup/merchant/shared-link proof.",
+    "gate_movement": "2026-12-15 evening REL-14 execution: code head 00e82f613e374d4aac9c76e52d5ce1eda65ddf21 passed all four exact-head workflow groups: Asset Service 121 passed/1 skipped/3 warnings; PostgreSQL catalog-policy integration 1 passed/2 warnings; Privacy Governance, Appearance and the 22-image container matrix all passed. Fresh read-only Supabase checks confirm the private bucket, disabled versioning and storage.objects RLS, but no runtime roles, no migrations 0005/0006 and no asset/object rows. Render inventory confirms no deployed Asset Service. Free-plan Smart CDN/manual purge remain unavailable; no staging mutation or paid provisioning. PR #464 is now 94 commits ahead of main; child #465 adds 36 commits; combined stack 130 unique commits. Independent review remains absent. REL-14 remains IN_PROGRESS; no gate moved.",
     "code_validation_not_acceptance": [
       {
         "pr": 386,
@@ -871,8 +871,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-12 REL-14 evening execution: added the authenticated, purpose-bound Asset Service image-rights reference resolver and regression tests on PR #459. Candidate eceb2c336f6052f5a85a656e6320ad2912fa57da is 53 commits ahead / 0 behind main. Five of six hosted workflow groups passed at ledger refresh (Architecture, Privacy Governance, Asset/VTON including PostgreSQL 17 migrations 0001-0004, isolated restore and Asset Service image, and Appearance); full container image matrix remains in progress at Vision Intelligence. Live Supabase read-only checks confirm private bucket and client-role denial, but service_role still has direct DML and BYPASSRLS; dedicated runtime role absent. Render has no Asset Service deployment; private-service Free plan is not supported by current Render free-tier terms. No staging mutation, deployment, independent review, gate acceptance or merge. REL-14 remains IN_PROGRESS; counts unchanged. 2026-12-12 REL-14 quarantine implementation: added per-request persistent holds, authenticated quarantine/unquarantine, same-owner derivative-tree propagation, multiple-hold concurrency, fail-closed release semantics and UTC-normalized retention handling on PR #459. Code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 passed 81 Asset Service regression tests (3 warnings), PostgreSQL 17 migrations/RLS/role assertions and Asset Service container build; existing Asset Service suite also passed 81 tests, with PostgreSQL migration/restore and private container build. Architecture, Privacy Governance, Virtual Try-On and Appearance passed; global container image matrix remained in progress. Quarantine explicitly reports origin-only and external_propagation_complete=false. No CDN/cache/merchant/shared-link/backup proof, no staging mutation/deployment, no independent review, no merge and no gate movement. Origin deletion strengthened: all provider delete paths now require a subsequent HEAD request returning an explicit missing-object status before purge_completed_at is written; ambiguous/denied HEAD results remain pending for retry. New tests prove DeleteObject acknowledgement alone is insufficient. Exact code candidate 36235615efdce5aff6452bd9561346b9210a5677 passed 83 Asset Service tests and 83 dedicated quarantine tests (3 warnings each); PostgreSQL 17 migration/RLS/role assertions and Asset Service container builds passed. Supabase org plan verified tier_free; Smart CDN/manual purge Pro-only. Current code uses private S3-compatible object operations and authenticated no-store content delivery, but historical URL origin enumeration remains incomplete. No real staging object test or CDN/backup/merchant/shared-link proof.",
-    "observed_at": "2026-12-12T18:36:10Z",
+    "gate_movement": "2026-12-15 evening REL-14 execution: code head 00e82f613e374d4aac9c76e52d5ce1eda65ddf21 passed all four exact-head workflow groups: Asset Service 121 passed/1 skipped/3 warnings; PostgreSQL catalog-policy integration 1 passed/2 warnings; Privacy Governance, Appearance and the 22-image container matrix all passed. Fresh read-only Supabase checks confirm the private bucket, disabled versioning and storage.objects RLS, but no runtime roles, no migrations 0005/0006 and no asset/object rows. Render inventory confirms no deployed Asset Service. Free-plan Smart CDN/manual purge remain unavailable; no staging mutation or paid provisioning. PR #464 is now 94 commits ahead of main; child #465 adds 36 commits; combined stack 130 unique commits. Independent review remains absent. REL-14 remains IN_PROGRESS; no gate moved.",
+    "observed_at": "2026-12-15T17:17:37Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -950,49 +950,56 @@
         "deployed_asset_service": false,
         "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
         "evidence_note_commit": "e81fbf72902025385f651358d1aadea1e0dc28b0"
+      },
+      {
+        "pr": 464,
+        "head_sha": "f8e217957d8de9e42d6d9095d5091ac8c6193718",
+        "state": "open",
+        "compare": "94 ahead / 0 behind main",
+        "exact_head_workflows": "6/6 successful",
+        "independent_review": false,
+        "decision": "REL-14 consolidated parent; preserve and hold for independent security review; source PR #459 is included and must not be merged separately."
+      },
+      {
+        "pr": 465,
+        "head_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+        "state": "open",
+        "base_pr": 464,
+        "compare": "36 ahead / 0 behind parent #464; combined stack 130 ahead / 0 behind main",
+        "exact_head_workflows": "4/4 successful: Asset Service 121 passed/1 skipped, PostgreSQL policy integration 1 passed, Privacy Governance, Appearance, and 22 service images",
+        "independent_review": false,
+        "decision": "REL-14 child project-binding/read-path hardening; preserve in active PR; no gate acceptance pending deployed provider deletion/cache propagation and independent assessment."
       }
     ],
     "live_inventory_observation": {
-      "observed_at": "2026-12-12T18:36:10Z",
-      "branch_refs": 456,
-      "branch_pages": [
-        100,
-        100,
-        100,
-        100,
-        56
-      ],
-      "unique_branch_head_shas": 452,
+      "observed_at": "2026-12-15T17:17:37Z",
+      "branch_refs": 461,
+      "unique_branch_head_shas": 457,
       "duplicate_branch_head_refs": 4,
-      "protected_branch_count": 0,
-      "main_protected": false,
-      "pull_requests_total": 426,
-      "open_pull_requests": 9,
+      "branch_pagination_pages": [
+        100,
+        100,
+        100,
+        100,
+        61
+      ],
+      "pull_requests_total": 431,
+      "open_pull_requests": 14,
       "merged_pull_requests": 274,
       "closed_unmerged_pull_requests": 143,
-      "open_pr_numbers": [
-        463,
-        462,
-        461,
-        459,
-        403,
-        394,
-        390,
-        388,
-        365
-      ],
       "issues_total": 37,
       "open_issues": 34,
       "closed_issues": 3,
-      "branch_disposition_register": "docs/audits/branch-register-2026-11-30.json",
-      "branch_register_commit": "09c1b18584b3e10ba6a5e3bb07749478626bb908",
-      "branch_disposition_summary": "456 refs / 452 unique head SHAs / 4 duplicate refs. Dispositions reconcile: 1 main, 224 merged into main, 10 incorporated into active PRs, 13 archived after preservation, 181 pending disposition, 6 incorporated into main, 21 superseded by mainline. Nineteen newly observed refs are linked to merged PR merge commits verified as main ancestors; four in active PRs #459/#461/#462/#463; four pending (#441/#454/#456 and the REL-14 scratch branch).",
-      "branch_commit_disposition": "Paginated inventory complete. Unique commit SHA enumeration remains incomplete: 155 pending branches require SHA-level enumeration; 121 closed-unmerged PRs remain for commit reconciliation. Four newly active PRs have exact ahead/behind counts but unique SHA sets are not fully enumerated. No branch deletion or force-push."
+      "disposition_register": "docs/audits/branch-register-2026-11-30.json",
+      "branch_commit_sha_enumeration": "Complete remote branch heads; 181 branches remain pending final disposition. Unique commit SHA enumeration for the 11 other open PRs remains pending; REL-14 stack SHA counts refreshed.",
+      "no_branch_deletions": true,
+      "force_pushes": 0,
+      "direct_main_commits": 0
     },
     "schedule_owner": "evening",
     "owned_gate": "REL-14",
-    "last_verified_sha": "36235615efdce5aff6452bd9561346b9210a5677",
-    "next_action": "Run a bounded real Supabase S3 lifecycle verification with one disposable staging object: upload, HEAD 200, DeleteObject, HEAD 404, and confirm the authenticated Asset Service route remains 404. Do this only after explicit staging-object mutation approval and after PR #463 runtime-role work is independently reviewed/reconciled."
+    "last_verified_sha": "00e82f613e374d4aac9c76e52d5ce1eda65ddf21",
+    "next_action": "After independent security review and approved staging-only least-privilege runtime identity, implement and execute the authenticated source-and-derivative deletion vertical slice against the real deployed Asset Service, including retry/recovery and cache/derivative access-denial verification."
   },
   "gate_status_counts": {
     "passed": 1,
