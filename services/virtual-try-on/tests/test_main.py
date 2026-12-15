@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import os
 from uuid import UUID
 
 import pytest
@@ -387,7 +388,7 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert first.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_PENDING"
     assert delete_attempts["count"] == 1
 
-    persisted = TryOnStore(__import__("os").environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+    persisted = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
         "subject-test-001", "request-test-0001"
     )
     assert persisted["status"] == "cleanup_pending"
@@ -406,7 +407,7 @@ def test_failed_output_cleanup_is_durable_and_retried_before_rerender(client, mo
     assert cleanup.json()["detail"]["code"] == "VTON_OUTPUT_CLEANUP_COMPLETED_RETRY"
     assert delete_attempts["count"] == 2
 
-    cleared = TryOnStore(__import__("os").environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
+    cleared = TryOnStore(os.environ["VIRTUAL_TRY_ON_DATABASE_URL"]).get(
         "subject-test-001", "request-test-0001"
     )
     assert cleared["status"] == "failed"
