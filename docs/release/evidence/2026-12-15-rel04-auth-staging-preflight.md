@@ -80,3 +80,14 @@ No new code defect was established in this run, so no speculative code edit was 
 6. Independent review and all required exact-head CI on the final candidate.
 
 **Gate decision:** REL-04 remains `in_progress`; `verified_commit` remains null. Newly accepted gates: **0**. No percentage of the accepted remaining-work baseline is claimed.
+
+## Additional database authorization verification — same execution
+
+A second read-only PostgreSQL catalog query examined the two `auth_private` tables directly:
+
+| Table | RLS | Owner | Policy | anon/authenticated SELECT | `cirvanna_bff_auth_app` |
+|---|---|---|---|---|---|
+| `pending_auth` | Enabled | postgres | `auth_private_bff_service_all`, role `cirvanna_bff_auth`, ALL | Both denied | SELECT/INSERT/UPDATE/DELETE granted |
+| `sessions` | Enabled | postgres | `auth_private_bff_service_all`, role `cirvanna_bff_auth`, ALL | Both denied | SELECT/INSERT/UPDATE/DELETE granted |
+
+This confirms the database-side least-privilege shape for the existing BFF group policy and denies direct Supabase client-role access. It does **not** prove a runtime connection because `cirvanna_bff_auth_runtime` is absent and the app role is NOLOGIN. No role or grant was changed.
