@@ -25,23 +25,23 @@ while (($#)); do
     *) shift ;;
   esac
 done
-printf '%s %s\\n' "$method" "$url" >> "$CURL_MARKER"
+printf '%s %s\n' "$method" "$url" >> "$CURL_MARKER"
 if [[ "$method" == "GET" && "$url" == */branches ]]; then
   if [[ "${PITR_EXISTING:-false}" == "true" ]]; then
-    jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \\
+    jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \
       '{branches:[{id:"br-main",name:"main"},{id:"br-test-pitr",name:$name,parent_timestamp:$timestamp}]} ' > "$output"
   else
-    jq -cn --argjson count "${PITR_BRANCH_COUNT:-6}" \\
+    jq -cn --argjson count "${PITR_BRANCH_COUNT:-6}" \
       '{branches:[range(0;$count)|{id:("br-existing-"+tostring),name:("existing-"+tostring)}]} ' > "$output"
   fi
   printf '200'
 elif [[ "$method" == "POST" ]]; then
   printf '%s' "$data" > "$PITR_PAYLOAD_FILE"
-  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \\
+  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" \
     '{branch:{id:"br-test-pitr",name:$name,parent_timestamp:$timestamp}}' > "$output"
   printf '201'
 elif [[ "$method" == "GET" && "$url" == */branches/* ]]; then
-  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" --arg created "$PITR_CREATED_AT" \\
+  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_EXPECTED_TIMESTAMP" --arg created "$PITR_CREATED_AT" \
     '{branch:{id:"br-test-pitr",name:$name,current_state:"ready",parent_id:"br-main",parent_timestamp:$timestamp,parent_lsn:"0/5A3F348",created_at:$created}}' > "$output"
   printf '200'
 else
@@ -76,7 +76,7 @@ common_env=(
 )
 
 # Missing owner policy and an explicitly unapproved policy must fail before provider traffic.
-if env "${common_env[@]}" NEON_PITR_POLICY_APPROVED=false \\
+if env "${common_env[@]}" NEON_PITR_POLICY_APPROVED=false \
   bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/unapproved.log" 2>&1; then
   echo "Expected unapproved PITR policy to fail closed" >&2; exit 1
 fi
@@ -84,9 +84,9 @@ grep -q "not owner-approved" "$tmp/unapproved.log"
 [[ ! -e "$tmp/curl-called" ]] || { echo "Provider traffic occurred before policy approval" >&2; exit 1; }
 
 # Missing credentials must fail before any provider traffic.
-if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-secret-called" \\
-  "NEON_PROJECT_ID=twilight-leaf-50209271" "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" \\
-  "NEON_PITR_POLICY_APPROVED=true" \\
+if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-secret-called" \
+  "NEON_PROJECT_ID=twilight-leaf-50209271" "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" \
+  "NEON_PITR_POLICY_APPROVED=true" \
   bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/missing.log" 2>&1; then
   echo "Expected missing API key to fail closed" >&2; exit 1
 fi
