@@ -41,7 +41,7 @@ The visual result is not a fit guarantee. The pinned FASHN VTON 1.5 worker uses 
 - `ASSET_SERVICE_URL` / `ASSET_SERVICE_TOKEN`: private Asset Service.
 - `VTON_WORKER_URL` / `VTON_WORKER_TOKEN`: private GPU worker.
 
-Apply `migrations/0001_virtual_try_on_jobs.sql` through approved migrations. Do not auto-create production schema.
+Apply `migrations/0001_virtual_try_on_jobs.sql` followed by `migrations/0002_output_cleanup_pending.sql` through approved migrations. The second migration broadens the existing job-state constraint to support durable private-output deletion retries; it is forward-only because reverting while cleanup work is pending would discard retryable deletion state. Do not auto-create production schema.
 
 ## Validation
 
