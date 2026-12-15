@@ -300,6 +300,34 @@ def _supabase_storage_project_ref(db: Session, client) -> str:
     return db_project_ref
 
 
+def _supabase_storage_objects_are_private(db: Session) -> bool:
+    """Require RLS and no client-applicable read policy on the object catalog."""
+    storage_rls_enabled = db.execute(
+        sql_text(
+            "SELECT relrowsecurity FROM pg_class "
+            "WHERE oid = 'storage.objects'::regclass"
+        )
+    ).scalar_one_or_none()
+    if storage_rls_enabled is not True:
+        return False
+    client_read_policies = db.execute(
+        sql_text(
+            "SELECT COUNT(*) FROM pg_policies "
+            "WHERE schemaname = 'storage' AND tablename = 'objects' "
+            "AND cmd IN ('SELECT', 'ALL') "
+            "AND ("
+            "'public' = ANY(roles) "
+            "OR EXISTS ("
+            "SELECT 1 FROM unnest(roles) AS policy_roles(role_name) "
+            "WHERE policy_roles.role_name <> 'public' "
+            "AND (pg_has_role('anon', policy_roles.role_name, 'MEMBER') "
+            "OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')) "
+            "))"
+        )
+    ).scalar_one_or_none()
+    return client_read_policies == 0
+
+
 def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None:
     """Fail closed unless the configured storage bucket is safe and project-bound."""
     provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
@@ -316,6 +344,7 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
                 ),
                 {"bucket": bucket},
             ).mappings().first()
+            objects_private = _supabase_storage_objects_are_private(db)
         except HTTPException:
             raise
         except (SQLAlchemyError, AttributeError, TypeError, ValueError) as exc:
@@ -327,6 +356,8 @@ def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None
             or row["relrowsecurity"] is not True
         ):
             raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        if not objects_private:
+            raise HTTPException(503, detail={"code": "ASSET_STORAGE_OBJECTS_POLICY_UNSAFE"})
         return
     if provider == "s3":
         try:
@@ -394,38 +425,9 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
                 or bucket_row["relrowsecurity"] is not True
             ):
                 return False
-            # Client roles have SQL privileges on storage.objects in Supabase.
-            # Those grants are safe only while PostgreSQL RLS is enabled; without
-            # RLS, the absence of client policies does not deny direct table access.
-            storage_rls_enabled = db.execute(
-                sql_text(
-                    "SELECT relrowsecurity FROM pg_class "
-                    "WHERE oid = 'storage.objects'::regclass"
-                )
-            ).scalar_one_or_none()
-            if storage_rls_enabled is not True:
-                return False
-            # The Asset Service is the only supported read boundary. Any client-
-            # applicable SELECT/ALL policy on storage.objects could bypass its
-            # owner/purpose/parent checks, even while the bucket remains private.
-            # Do not attempt to parse arbitrary SQL policy expressions: fail
-            # closed until direct client reads are independently reviewed.
-            client_read_policies = db.execute(
-                sql_text(
-                    "SELECT COUNT(*) FROM pg_policies "
-                    "WHERE schemaname = 'storage' AND tablename = 'objects' "
-                    "AND cmd IN ('SELECT', 'ALL') "
-                    "AND ("
-                    "'public' = ANY(roles) "
-                    "OR EXISTS ("
-                    "SELECT 1 FROM unnest(roles) AS policy_roles(role_name) "
-                    "WHERE policy_roles.role_name <> 'public' "
-                    "AND (pg_has_role('anon', policy_roles.role_name, 'MEMBER') "
-                    "OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')) "
-                    "))"
-                )
-            ).scalar_one_or_none()
-            return client_read_policies == 0
+            # The Asset Service is the only supported read boundary. The same
+            # object-catalog policy guard is rechecked on every mutation path.
+            return _supabase_storage_objects_are_private(db)
         except (HTTPException, SQLAlchemyError, AttributeError, TypeError, ValueError):
             return False
     if provider != "s3":
