@@ -34,6 +34,7 @@ Every operation is private and requires `ASSET_SERVICE_TOKEN`. Cross-tenant or w
 ## Configuration
 
 - `ASSET_DATABASE_URL`: existing managed PostgreSQL URL (SQLite test-only).
+- `ASSET_DATABASE_SSLROOTCERT`: required readable CA certificate file for every PostgreSQL runtime connection. The service overrides URL-provided SSL settings and forces `sslmode=verify-full` plus `gssencmode=disable`; missing/unreadable CA files fail closed. For Supabase, mount the project's database CA certificate downloaded from Database Settings as a secret file and set this variable to its mounted path.
 - `ASSET_SERVICE_TOKEN`: unique internal bearer token, at least 32 bytes.
 - `ASSET_S3_BUCKET`, `ASSET_S3_ACCESS_KEY_ID`, `ASSET_S3_SECRET_ACCESS_KEY`, `ASSET_S3_REGION`.
 - `ASSET_S3_ENDPOINT_URL`: optional S3-compatible endpoint; non-local endpoints must use HTTPS. For Supabase, set `ASSET_STORAGE_PROVIDER=supabase`, use the project S3 endpoint (`https://<project-ref>.storage.supabase.co/storage/v1/s3`), the project's exact region, and server-only generated S3 access keys. `ASSET_DATABASE_URL` must connect to that same Supabase project so readiness can verify the exact `storage.buckets` row is private (`public=false`). Supabase does not support S3 versioning; its S3 compatibility implementation supports `DeleteObject`. Unknown providers and unverifiable bucket metadata remain not-ready.
