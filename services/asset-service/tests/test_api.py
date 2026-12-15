@@ -105,8 +105,12 @@ def client(tmp_path, monkeypatch):
     main._engine.cache_clear()
 
 
-def test_postgres_engine_fails_closed_without_a_readable_ca_certificate(monkeypatch, tmp_path):
-    monkeypatch.delenv("ASSET_DATABASE_SSLROOTCERT", raising=False)
+@pytest.mark.parametrize("root_cert", [None, "/path/that/does/not/exist/supabase-ca.crt"])
+def test_postgres_engine_fails_closed_without_a_readable_ca_certificate(monkeypatch, root_cert):
+    if root_cert is None:
+        monkeypatch.delenv("ASSET_DATABASE_SSLROOTCERT", raising=False)
+    else:
+        monkeypatch.setenv("ASSET_DATABASE_SSLROOTCERT", root_cert)
     main._engine.cache_clear()
     url = "postgresql+psycopg://asset:secret@db.example.supabase.co:5432/postgres?sslmode=disable"
     with pytest.raises(ValueError, match="ASSET_DATABASE_SSLROOTCERT"):
