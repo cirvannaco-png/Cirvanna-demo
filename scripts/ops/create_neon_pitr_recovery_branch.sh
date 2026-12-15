@@ -20,7 +20,7 @@ fail() {
 
 for command_name in curl jq date sleep seq head; do
   command -v "$command_name" >/dev/null 2>&1 || fail "$command_name is required."
-fi
+done
 
 api="https://console.neon.tech/api/v2"
 branch_name="cirvanna-rel10-pitr-${GITHUB_RUN_ID}"
