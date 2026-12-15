@@ -44,12 +44,12 @@ CREATE POLICY asset_service_quarantine_holds_private_all
 -- The Asset Service must read only its own bucket's versioning state before
 -- writes/deletes. This prevents DeleteObject + HEAD 404 from being mistaken for
 -- permanent erasure when versioning is Enabled or Suspended.
-DO $
+DO $asset_bucket_check$
 BEGIN
     IF (SELECT relrowsecurity FROM pg_class WHERE oid = 'storage.buckets'::regclass) IS NOT TRUE THEN
         RAISE EXCEPTION 'storage.buckets RLS must remain enabled for private bucket configuration access';
     END IF;
-END $;
+END $asset_bucket_check$;
 
 GRANT USAGE ON SCHEMA storage TO asset_service_service;
 GRANT SELECT ON TABLE storage.buckets TO asset_service_service;

@@ -69,7 +69,81 @@ jobs:
           fi
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "CREATE SCHEMA storage; CREATE TABLE storage.buckets (id text PRIMARY KEY, name text NOT NULL, public boolean NOT NULL, versioning_status text NOT NULL); ALTER TABLE storage.buckets ENABLE ROW LEVEL SECURITY; GRANT USAGE ON SCHEMA storage TO anon, authenticated, service_role; GRANT SELECT ON TABLE storage.buckets TO anon, authenticated, service_role; INSERT INTO storage.buckets (id,name,public,versioning_status) VALUES ('cirvanna-private-assets','cirvanna-private-assets',false,'DISABLED'), ('other-private-assets','other-private-assets',false,'ENABLED');"
           psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -f migrations/0006_asset_quarantine_holds.sql
-          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.asset_objects'::regclass AND conname='asset_objects_status_check' AND pg_get_constraintdef(oid) LIKE '%quarantined%') THEN RAISE EXCEPTION 'quarantined asset status constraint missing'; END IF; IF to_regclass('public.asset_quarantine_holds') IS NULL THEN RAISE EXCEPTION 'asset quarantine holds table missing'; END IF; IF NOT EXISTS (SELECT 1 FROM pg_policy WHERE polrelid='public.asset_quarantine_holds'::regclass AND polname='asset_service_quarantine_holds_private_all') THEN RAISE EXCEPTION 'quarantine holds RLS policy missing'; END IF; IF (SELECT relrowsecurity FROM pg_class WHERE oid='public.asset_quarantine_holds'::regclass) IS NOT TRUE THEN RAISE EXCEPTION 'quarantine holds RLS is disabled'; END IF; IF has_table_privilege('anon','public.asset_quarantine_holds','SELECT') OR has_table_privilege('authenticated','public.asset_quarantine_holds','SELECT') OR has_table_privilege('service_role','public.asset_quarantine_holds','SELECT') THEN RAISE EXCEPTION 'client or Supabase service_role can read quarantine holds'; END IF; IF NOT has_table_privilege('asset_service_service','public.asset_quarantine_holds','SELECT') THEN RAISE EXCEPTION 'dedicated Asset Service role cannot read quarantine holds'; END IF; IF (SELECT relrowsecurity FROM pg_class WHERE oid='storage.buckets'::regclass) IS NOT TRUE THEN RAISE EXCEPTION 'storage bucket RLS is disabled'; END IF; IF NOT has_table_privilege('asset_service_app','storage.buckets','SELECT') THEN RAISE EXCEPTION 'Asset Service app cannot read bucket versioning state'; END IF; IF has_table_privilege('asset_service_app','storage.buckets','UPDATE') THEN RAISE EXCEPTION 'Asset Service app has bucket mutation privilege'; END IF; IF NOT EXISTS (SELECT 1 FROM pg_policy WHERE polrelid='storage.buckets'::regclass AND polname='asset_service_private_bucket_config_read') THEN RAISE EXCEPTION 'private bucket config RLS policy missing'; END IF; IF (SELECT rolbypassrls FROM pg_roles WHERE rolname='asset_service_app') IS TRUE THEN RAISE EXCEPTION 'Asset Service app unexpectedly bypasses RLS'; END IF; END \$\$;"
-          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 -c "SET ROLE asset_service_app; DO \$\$ DECLARE visible_count integer; BEGIN SELECT count(*) INTO visible_count FROM storage.buckets; IF visible_count <> 1 OR NOT EXISTS (SELECT 1 FROM storage.buckets WHERE id='cirvanna-private-assets' AND versioning_status='DISABLED') THEN RAISE EXCEPTION 'Asset Service app must see only its disabled-versioning private bucket'; END IF; END \$\$; RESET ROLE; SET ROLE anon; DO \$\$ DECLARE visible_count integer; BEGIN SELECT count(*) INTO visible_count FROM storage.buckets; IF visible_count <> 0 THEN RAISE EXCEPTION 'anon must not see bucket metadata'; END IF; END \$\$; RESET ROLE; SET ROLE authenticated; DO \$\$ DECLARE visible_count integer; BEGIN SELECT count(*) INTO visible_count FROM storage.buckets; IF visible_count <> 0 THEN RAISE EXCEPTION 'authenticated must not see bucket metadata'; END IF; END \$\$; RESET ROLE;"
+          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 <<'SQL'
+          DO $quarantine_assert$
+          BEGIN
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_constraint
+              WHERE conrelid='public.asset_objects'::regclass
+                AND conname='asset_objects_status_check'
+                AND pg_get_constraintdef(oid) LIKE '%quarantined%'
+            ) THEN RAISE EXCEPTION 'quarantined asset status constraint missing'; END IF;
+            IF to_regclass('public.asset_quarantine_holds') IS NULL THEN
+              RAISE EXCEPTION 'asset quarantine holds table missing';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_policy
+              WHERE polrelid='public.asset_quarantine_holds'::regclass
+                AND polname='asset_service_quarantine_holds_private_all'
+            ) THEN RAISE EXCEPTION 'quarantine holds RLS policy missing'; END IF;
+            IF (SELECT relrowsecurity FROM pg_class WHERE oid='public.asset_quarantine_holds'::regclass) IS NOT TRUE THEN
+              RAISE EXCEPTION 'quarantine holds RLS is disabled';
+            END IF;
+            IF has_table_privilege('anon','public.asset_quarantine_holds','SELECT')
+              OR has_table_privilege('authenticated','public.asset_quarantine_holds','SELECT')
+              OR has_table_privilege('service_role','public.asset_quarantine_holds','SELECT') THEN
+              RAISE EXCEPTION 'client or Supabase service_role can read quarantine holds';
+            END IF;
+            IF NOT has_table_privilege('asset_service_service','public.asset_quarantine_holds','SELECT') THEN
+              RAISE EXCEPTION 'dedicated Asset Service role cannot read quarantine holds';
+            END IF;
+            IF (SELECT relrowsecurity FROM pg_class WHERE oid='storage.buckets'::regclass) IS NOT TRUE THEN
+              RAISE EXCEPTION 'storage bucket RLS is disabled';
+            END IF;
+            IF NOT has_table_privilege('asset_service_app','storage.buckets','SELECT') THEN
+              RAISE EXCEPTION 'Asset Service app cannot read bucket versioning state';
+            END IF;
+            IF has_table_privilege('asset_service_app','storage.buckets','UPDATE') THEN
+              RAISE EXCEPTION 'Asset Service app has bucket mutation privilege';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_policy
+              WHERE polrelid='storage.buckets'::regclass
+                AND polname='asset_service_private_bucket_config_read'
+            ) THEN RAISE EXCEPTION 'private bucket config RLS policy missing'; END IF;
+            IF (SELECT rolbypassrls FROM pg_roles WHERE rolname='asset_service_app') IS TRUE THEN
+              RAISE EXCEPTION 'Asset Service app unexpectedly bypasses RLS';
+            END IF;
+          END $quarantine_assert$;
+          SQL
+          psql -h localhost -U cirvanna_test -d cirvanna_assets -v ON_ERROR_STOP=1 <<'SQL'
+          SET ROLE asset_service_app;
+          DO $quarantine_assert$
+          DECLARE visible_count integer;
+          BEGIN
+            SELECT count(*) INTO visible_count FROM storage.buckets;
+            IF visible_count <> 1 OR NOT EXISTS (
+              SELECT 1 FROM storage.buckets
+              WHERE id='cirvanna-private-assets' AND versioning_status='DISABLED'
+            ) THEN RAISE EXCEPTION 'Asset Service app must see only its disabled-versioning private bucket'; END IF;
+          END $quarantine_assert$;
+          RESET ROLE;
+          SET ROLE anon;
+          DO $quarantine_assert$
+          DECLARE visible_count integer;
+          BEGIN
+            SELECT count(*) INTO visible_count FROM storage.buckets;
+            IF visible_count <> 0 THEN RAISE EXCEPTION 'anon must not see bucket metadata'; END IF;
+          END $quarantine_assert$;
+          RESET ROLE;
+          SET ROLE authenticated;
+          DO $quarantine_assert$
+          DECLARE visible_count integer;
+          BEGIN
+            SELECT count(*) INTO visible_count FROM storage.buckets;
+            IF visible_count <> 0 THEN RAISE EXCEPTION 'authenticated must not see bucket metadata'; END IF;
+          END $quarantine_assert$;
+          RESET ROLE;
+          SQL
       - name: Build Asset Service container
         run: docker build -f services/asset-service/Dockerfile -t cirvanna-asset-service:quarantine-ci .
