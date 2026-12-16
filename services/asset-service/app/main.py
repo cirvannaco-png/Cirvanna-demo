@@ -652,6 +652,15 @@ def _asset_scope_digest(owner_user_id: str, purpose: str, parent_id: str) -> str
     return hashlib.sha256(value).hexdigest()
 
 
+def _lock_preallocated_asset_id(db: Session, asset_id: str) -> None:
+    """Serialize caller-preallocated IDs across provider I/O and metadata commit."""
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(
+            sql_text("SELECT pg_advisory_xact_lock(hashtextextended(:asset_id, 0))"),
+            {"asset_id": asset_id},
+        )
+
+
 def _lifecycle_metadata(row: AssetRow) -> dict:
     return {
         "asset_role": row.asset_role,
@@ -1032,6 +1041,12 @@ async def upload_asset(
     if not re.fullmatch(ASSET_ID_PATTERN, asset_id_value):
         raise HTTPException(422, detail={"code": "ASSET_ID_INVALID"})
     digest = hashlib.sha256(normalized).hexdigest()
+    caller_preallocated_asset_id = asset_id is not None
+    if caller_preallocated_asset_id:
+        # A missing row cannot be locked with SELECT FOR UPDATE. Serialize the
+        # preallocated key before HEAD/PUT so concurrent replays cannot overwrite
+        # provider bytes while another transaction is committing metadata.
+        _lock_preallocated_asset_id(db, asset_id_value)
     existing = db.scalar(
         select(AssetRow).where(AssetRow.asset_id == asset_id_value).with_for_update()
     )
@@ -1113,10 +1128,14 @@ async def upload_asset(
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
-        try:
-            _delete_object_and_verify(client, bucket, object_key, db)
-        except Exception:
-            pass
+        # A caller-preallocated ID may have a retry waiting on the advisory lock.
+        # Do not race that retry by deleting its deterministic object after rollback;
+        # the caller knows the ID and can retry or invoke the scoped orphan purge.
+        if not caller_preallocated_asset_id:
+            try:
+                _delete_object_and_verify(client, bucket, object_key, db)
+            except Exception:
+                pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
     return {
         "asset_id": asset_id, "owner_user_id": owner, "purpose": purpose,
