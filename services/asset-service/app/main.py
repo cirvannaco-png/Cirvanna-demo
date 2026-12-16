@@ -1426,7 +1426,11 @@ def delete_asset(
                     return Response(status_code=204)
                 raise
             expected_scope = _asset_scope_digest(owner, expected_purpose, expected_parent_id)
-            if head.get("Metadata", {}).get("scope-sha256") != expected_scope:
+            metadata = head.get("Metadata", {})
+            if (
+                metadata.get("asset-id") != asset_id
+                or metadata.get("scope-sha256") != expected_scope
+            ):
                 raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
             _delete_object_and_verify(client, bucket, orphan_key, db)
         except HTTPException:
