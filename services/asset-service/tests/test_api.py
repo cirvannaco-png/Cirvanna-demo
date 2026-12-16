@@ -1779,3 +1779,29 @@ def test_storage_head_permission_failure_never_marks_purge_complete(client):
         headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-denied-001"},
     )
     assert retried.status_code == 204
+
+
+
+def test_preallocated_try_on_orphan_delete_rejects_mismatched_object_identity(client):
+    response, store = client
+    asset_id = "7e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    object_key = f"private/{asset_id[:2]}/{asset_id}.png"
+    store.objects[("cirvanna-test", object_key)] = png()
+    store.metadata[("cirvanna-test", object_key)] = {
+        # The scope digest alone is insufficient: the object must also attest
+        # the exact preallocated asset ID whose deterministic key is being purged.
+        "asset-id": "6e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d",
+        "scope-sha256": main._asset_scope_digest("subject-001", "try_on_output", "twin-001"),
+    }
+    denied = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "Idempotency-Key": "vton-rollback-identity-mismatch-001",
+            "X-Asset-Expected-Purpose": "try_on_output",
+            "X-Asset-Expected-Parent-ID": "twin-001",
+        },
+    )
+    assert denied.status_code == 404
+    assert store.objects[("cirvanna-test", object_key)] == png()
