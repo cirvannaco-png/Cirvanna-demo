@@ -566,6 +566,57 @@ def test_preallocated_try_on_orphan_delete_removes_object_without_metadata(clien
     assert fake.objects == {}
 
 
+def test_single_asset_delete_enforces_expected_purpose_and_parent_when_supplied(client):
+    response, store = client
+    asset = upload(
+        response,
+        purpose="try_on_output",
+        parent_id="twin-vton-scope-guard-001",
+    ).json()
+    asset_id = asset["asset_id"]
+
+    wrong_purpose = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "X-Asset-Expected-Purpose": "twin_source_image",
+            "X-Asset-Expected-Parent-ID": "twin-vton-scope-guard-001",
+            "Idempotency-Key": "delete-wrong-purpose-guard-001",
+        },
+    )
+    wrong_parent = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "X-Asset-Expected-Purpose": "try_on_output",
+            "X-Asset-Expected-Parent-ID": "another-twin-001",
+            "Idempotency-Key": "delete-wrong-parent-guard-001",
+        },
+    )
+    assert wrong_purpose.status_code == 404
+    assert wrong_parent.status_code == 404
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        row = db.get(main.AssetRow, asset_id)
+        assert row.status == "active"
+        assert row.purge_completed_at is None
+    assert len(store.objects) == 1
+
+    correct_scope = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "X-Asset-Expected-Purpose": "try_on_output",
+            "X-Asset-Expected-Parent-ID": "twin-vton-scope-guard-001",
+            "Idempotency-Key": "delete-correct-scope-guard-001",
+        },
+    )
+    assert correct_scope.status_code == 204
+    assert store.objects == {}
+
+
 def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(client):
     response, fake = client
     source = upload(response).json()["asset_id"]
