@@ -2,7 +2,7 @@ name: Asset quarantine lifecycle checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "fix/rel14-*"]
     paths:
       - "services/asset-service/**"
       - ".github/workflows/asset-quarantine-lifecycle.yml"
