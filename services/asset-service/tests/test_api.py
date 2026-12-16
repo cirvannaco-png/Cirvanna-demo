@@ -1805,3 +1805,22 @@ def test_preallocated_try_on_orphan_delete_rejects_mismatched_object_identity(cl
     )
     assert denied.status_code == 404
     assert store.objects[("cirvanna-test", object_key)] == png()
+
+
+
+def test_preallocated_try_on_orphan_missing_object_fails_closed_when_bucket_versioning_enabled(client):
+    response, store = client
+    asset_id = "5e7a22a4-2f3b-4fb7-86a2-4a0e83dcf26d"
+    store.versioning_status = "Enabled"
+    denied = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "Idempotency-Key": "vton-rollback-versioned-missing-001",
+            "X-Asset-Expected-Purpose": "try_on_output",
+            "X-Asset-Expected-Parent-ID": "twin-001",
+        },
+    )
+    assert denied.status_code == 503
+    assert denied.json()["detail"]["code"] == "ASSET_BUCKET_VERSIONING_UNSAFE"
