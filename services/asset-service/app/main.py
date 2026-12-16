@@ -1417,6 +1417,11 @@ def delete_asset(
         client, bucket = _object_store()
         orphan_key = f"private/{asset_id[:2]}/{asset_id}.png"
         try:
+            # Even a missing current object must not be reported as fully purged
+            # until versioning and provider/project privacy controls are verified.
+            # A versioned bucket can return HEAD 404 while older object versions
+            # remain recoverable behind a delete marker.
+            _ensure_bucket_versioning_disabled(db, client, bucket)
             try:
                 head = client.head_object(Bucket=bucket, Key=orphan_key)
             except ClientError as exc:
