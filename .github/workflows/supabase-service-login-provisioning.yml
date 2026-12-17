@@ -52,6 +52,9 @@ jobs:
           CREATE ROLE twin_registry_service NOLOGIN;
           CREATE ROLE twin_registry_app NOLOGIN;
           GRANT twin_registry_service TO twin_registry_app;
+          CREATE ROLE asset_service_service NOLOGIN INHERIT;
+          CREATE ROLE asset_service_app NOLOGIN INHERIT;
+          GRANT asset_service_service TO asset_service_app WITH ADMIN FALSE, INHERIT TRUE, SET TRUE;
           SQL
       - name: Assert missing application group fails before any LOGIN role is created
         run: |
@@ -68,7 +71,8 @@ jobs:
                   WHERE rolname IN (
                       'cirvanna_identity_learning_login',
                       'cirvanna_twin_registry_login',
-                      'cirvanna_bff_auth_login'
+                      'cirvanna_bff_auth_login',
+                      'cirvanna_asset_service_login'
                   )
               ) THEN
                   RAISE EXCEPTION 'Incomplete group preflight left LOGIN roles behind';
@@ -85,7 +89,7 @@ jobs:
           SQL
       - name: Prove interruption before password completion leaves all principals NOLOGIN
         run: |
-          awk '/^-- Only after all three interactive password prompts succeed/ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
+          awk '/^-- Only after all four interactive password prompts succeed/ { exit } { print }' services/supabase-operations/provision-staging-service-logins.sql \
             | sed '/^\\password /d' \
             | psql -X --set=ON_ERROR_STOP=1
           psql -X --set=ON_ERROR_STOP=1 <<'SQL'
@@ -95,8 +99,9 @@ jobs:
                   WHERE rolname IN (
                       'cirvanna_identity_learning_login',
                       'cirvanna_twin_registry_login',
-                      'cirvanna_bff_auth_login'
-                  )) <> 3 THEN
+                      'cirvanna_bff_auth_login',
+                      'cirvanna_asset_service_login'
+                  )) <> 4 THEN
                   RAISE EXCEPTION 'Interrupted setup did not create all expected principals';
               END IF;
               IF EXISTS (
@@ -104,7 +109,8 @@ jobs:
                   WHERE rolname IN (
                       'cirvanna_identity_learning_login',
                       'cirvanna_twin_registry_login',
-                      'cirvanna_bff_auth_login'
+                      'cirvanna_bff_auth_login',
+                      'cirvanna_asset_service_login'
                   ) AND rolcanlogin
               ) THEN
                   RAISE EXCEPTION 'Interrupted password setup left a LOGIN-enabled principal';
@@ -114,6 +120,7 @@ jobs:
           DROP ROLE cirvanna_identity_learning_login;
           DROP ROLE cirvanna_twin_registry_login;
           DROP ROLE cirvanna_bff_auth_login;
+          DROP ROLE cirvanna_asset_service_login;
           SQL
       - name: Reject unexpected application-group membership before provisioning
         run: |
@@ -133,7 +140,8 @@ jobs:
                   WHERE rolname IN (
                       'cirvanna_identity_learning_login',
                       'cirvanna_twin_registry_login',
-                      'cirvanna_bff_auth_login'
+                      'cirvanna_bff_auth_login',
+                      'cirvanna_asset_service_login'
                   )
               ) THEN
                   RAISE EXCEPTION 'Unsafe app-group membership left LOGIN roles behind';
@@ -160,7 +168,8 @@ jobs:
                   WHERE rolname IN (
                       'cirvanna_identity_learning_login',
                       'cirvanna_twin_registry_login',
-                      'cirvanna_bff_auth_login'
+                      'cirvanna_bff_auth_login',
+                      'cirvanna_asset_service_login'
                   )
               ) THEN
                   RAISE EXCEPTION 'Unsafe service-group membership left LOGIN roles behind';
@@ -185,7 +194,8 @@ jobs:
                   SELECT * FROM (VALUES
                       ('cirvanna_identity_learning_login', 'identity_learning_app'),
                       ('cirvanna_twin_registry_login', 'twin_registry_app'),
-                      ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app')
+                      ('cirvanna_bff_auth_login', 'cirvanna_bff_auth_app'),
+                      ('cirvanna_asset_service_login', 'asset_service_app')
                   ) AS v(login_role, group_role)
               LOOP
                   SELECT * INTO actual FROM pg_roles WHERE rolname = expected.login_role;
