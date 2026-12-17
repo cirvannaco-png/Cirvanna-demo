@@ -331,7 +331,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
         ))
         connection.execute(
             text("INSERT INTO alembic_version (version_num) VALUES (:revision)"),
-            {"revision": "20261130_0017"},
+            {"revision": "20261217_0018"},
         )
 
     ready = client.get("/ready")
@@ -344,7 +344,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
     assert payload["payment_configured"] is True
     assert payload["migrations_required"] is True
     assert payload["migrations_applied"] is True
-    assert payload["schema_revision"] == "20261130_0017"
+    assert payload["schema_revision"] == "20261217_0018"
     assert payload["ready"] is True
 
 
@@ -5880,3 +5880,45 @@ def test_shopify_compensation_reconciles_provider_acceptance_after_response_leas
     assert order.fulfillment_state == "manual_review"
     assert len(cancel_calls) == 1
     db.close()
+
+
+def test_business_tenant_reads_are_derived_from_verified_subject_and_active_membership(client):
+    organization_id = str(uuid.uuid4())
+    foreign_organization_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add_all([
+        main.BusinessOrganization(id=organization_id, organization_type="brand", legal_name="Example Brand Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"),
+        main.BusinessOrganization(id=foreign_organization_id, organization_type="distributor", legal_name="Other Distributor Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"),
+        main.BusinessMembership(id=str(uuid.uuid4()), organization_id=organization_id, subject_user_id="brand-owner", role="owner", status="active", granted_at=main.now()),
+        main.BusinessMembership(id=str(uuid.uuid4()), organization_id=foreign_organization_id, subject_user_id="someone-else", role="owner", status="active", granted_at=main.now()),
+    ])
+    db.commit()
+    db.close()
+    own = client.get("/business/organizations/me", headers=auth("brand-owner"))
+    assert own.status_code == 200
+    assert [item["organization_id"] for item in own.json()["items"]] == [organization_id]
+    assert own.json()["items"][0]["organization_type"] == "brand"
+    own_detail = client.get(f"/business/organizations/{organization_id}", headers=auth("brand-owner"))
+    assert own_detail.status_code == 200 and own_detail.json()["membership_role"] == "owner"
+    foreign = client.get(f"/business/organizations/{foreign_organization_id}", headers=auth("brand-owner"))
+    missing = client.get(f"/business/organizations/{uuid.uuid4()}", headers=auth("brand-owner"))
+    assert foreign.status_code == 404 and missing.status_code == 404
+    assert foreign.json() == missing.json()
+
+
+def test_business_tenant_reads_exclude_revoked_memberships(client):
+    organization_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.BusinessOrganization(id=organization_id, organization_type="merchant", legal_name="Dormant Merchant Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"))
+    db.add(main.BusinessMembership(id=str(uuid.uuid4()), organization_id=organization_id, subject_user_id="revoked-user", role="owner", status="revoked", revoked_at=main.now()))
+    db.commit()
+    db.close()
+    response = client.get("/business/organizations/me", headers=auth("revoked-user"))
+    detail = client.get(f"/business/organizations/{organization_id}", headers=auth("revoked-user"))
+    assert response.status_code == 200 and response.json()["items"] == []
+    assert detail.status_code == 404
+
+
+def test_business_tenant_routes_require_authentication(client):
+    assert client.get("/business/organizations/me").status_code == 401
+    assert client.get(f"/business/organizations/{uuid.uuid4()}").status_code == 401
