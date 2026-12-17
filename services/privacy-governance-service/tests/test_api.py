@@ -800,7 +800,8 @@ def test_rights_approval_requires_verified_authority_and_full_deletion_propagati
     }]
 
 
-def test_rights_review_does_not_mark_completed_when_version_or_backup_purge_is_unconfirmed(client, monkeypatch):
+@pytest.mark.parametrize("missing_surface", ["object_versions", "backups"])
+def test_rights_review_does_not_mark_completed_when_any_version_or_backup_surface_is_unconfirmed(client, monkeypatch, missing_surface):
     async def content(name, path, payload):
         if name == "RIGHTS_AUTHORITY_VERIFICATION":
             return {
@@ -812,12 +813,10 @@ def test_rights_review_does_not_mark_completed_when_version_or_backup_purge_is_u
             }
         if path.endswith("/resolve"):
             return {"found": True, "active": True, "asset_id": "asset-opaque-005"}
-        # A provider-level "complete" flag is insufficient when its report omits
-        # historical object versions and backup copies from the required surfaces.
-        return {"propagation_complete": True, "deleted_surfaces": [
-            "source", "derivatives", "replicas", "cache", "cdn",
-            "merchant_surfaces", "shared_links",
-        ]}
+        # A provider-level "complete" flag must not hide omission of either
+        # historical object versions or backup copies independently.
+        reported_surfaces = sorted(main.REQUIRED_REMOVAL_SURFACES - {missing_surface})
+        return {"propagation_complete": True, "deleted_surfaces": reported_surfaces}
 
     monkeypatch.setattr(main, "post_trusted", content)
     created = client.post(
