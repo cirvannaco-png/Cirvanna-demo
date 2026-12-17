@@ -142,7 +142,20 @@ def seed_offer(stock: int = 8, price_minor: int = 250, image_urls: list[str] | N
     variant = main.Variant(id=str(uuid.uuid4()), listing_id=listing.id, sku="LINEN-S",
         options={"size": "S", "color": "blue"}, price_minor=price_minor, currency="KES",
         on_hand=stock, reserved_qty=0, state="active", version=1)
-    db.add_all([merchant, listing, variant])
+    created_at = main.now()
+    organization = main.BusinessOrganization(
+        id=merchant.id, organization_type="merchant", legal_name=merchant.legal_name,
+        jurisdiction_code=merchant.country_code,
+        verification_status="verified" if merchant.state == "approved" else "pending",
+        lifecycle_state="active" if merchant.state == "approved" else "pending",
+        created_at=created_at, updated_at=created_at,
+    )
+    membership = main.BusinessMembership(
+        id=f"merchant-owner:{merchant.id}", organization_id=merchant.id,
+        subject_user_id=owner_user_id, role="owner", status="active", granted_at=created_at,
+        created_at=created_at,
+    )
+    db.add_all([merchant, organization, membership, listing, variant])
     db.commit()
     result = {"merchant_id": merchant.id, "listing_id": listing.id, "variant_id": variant.id,
         "catalog_product_id": listing.catalog_product_id}
@@ -331,7 +344,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
         ))
         connection.execute(
             text("INSERT INTO alembic_version (version_num) VALUES (:revision)"),
-            {"revision": "20261130_0017"},
+            {"revision": "20261217_0018"},
         )
 
     ready = client.get("/ready")
@@ -344,7 +357,7 @@ def test_readiness_requires_current_migration_before_production_ready(client, mo
     assert payload["payment_configured"] is True
     assert payload["migrations_required"] is True
     assert payload["migrations_applied"] is True
-    assert payload["schema_revision"] == "20261130_0017"
+    assert payload["schema_revision"] == "20261217_0018"
     assert payload["ready"] is True
 
 
@@ -431,6 +444,20 @@ def test_merchant_application_is_persisted_and_approval_requires_verification(cl
     created = client.post("/merchants/applications", json=body, headers=seller)
     assert created.status_code == 201
     assert created.json()["status"] == "pending"
+    db = TEST_SESSION()
+    organization = db.get(main.BusinessOrganization, created.json()["merchant_id"])
+    membership = db.scalar(select(main.BusinessMembership).where(
+        main.BusinessMembership.organization_id == created.json()["merchant_id"],
+        main.BusinessMembership.subject_user_id == "new-seller",
+    ))
+    assert organization is not None and organization.organization_type == "merchant"
+    assert organization.verification_status == "pending" and organization.lifecycle_state == "pending"
+    assert membership is not None and membership.role == "owner" and membership.status == "active"
+    assert db.scalar(select(main.BusinessAuditEvent).where(
+        main.BusinessAuditEvent.organization_id == created.json()["merchant_id"],
+        main.BusinessAuditEvent.event_type == "organization_created",
+    )) is not None
+    db.close()
     again = client.post("/merchants/applications", json=body, headers=seller)
     assert again.status_code == 409
     pending = created.json()["merchant_id"]
@@ -1690,6 +1717,17 @@ def test_admin_merchant_directory_and_decision_history_are_admin_only(client):
         json={"decision": "suspend", "commission_bps": 350, "note": "Compliance review opened."},
     )
     assert suspended.status_code == 200
+    db = TEST_SESSION()
+    organization = db.get(main.BusinessOrganization, merchant_id)
+    assert organization is not None
+    assert organization.verification_status == "suspended"
+    assert organization.lifecycle_state == "suspended"
+    decisions = list(db.scalars(select(main.BusinessAuditEvent).where(
+        main.BusinessAuditEvent.organization_id == merchant_id,
+        main.BusinessAuditEvent.event_type == "verification_decided",
+    )).all())
+    assert len(decisions) == 2
+    db.close()
     history = client.get(f"/admin/merchant-decisions?merchant_id={merchant_id}&limit=10", headers=admin)
     assert history.status_code == 200
     records = history.json()["items"]
@@ -1723,7 +1761,20 @@ def test_merchant_orders_do_not_disclose_other_merchants_order_totals(client, mo
         id=str(uuid.uuid4()), listing_id=other_listing.id, sku="OTHER-1", options={"size":"M"},
         price_minor=9000, currency="KES", on_hand=4, reserved_qty=0, state="active", version=1,
     )
-    other_db.add_all([other_merchant, other_listing, other_variant])
+    other_db.add_all([
+        other_merchant,
+        main.BusinessOrganization(
+            id=other_merchant.id, organization_type="merchant", legal_name=other_merchant.legal_name,
+            jurisdiction_code=other_merchant.country_code, verification_status="verified",
+            lifecycle_state="active",
+        ),
+        main.BusinessMembership(
+            id=f"merchant-owner:{other_merchant.id}", organization_id=other_merchant.id,
+            subject_user_id=other_merchant.owner_user_id, role="owner", status="active",
+            granted_at=main.now(),
+        ),
+        other_listing, other_variant,
+    ])
     other_db.commit()
     other_variant_id = other_variant.id
     other_db.close()
@@ -5880,3 +5931,59 @@ def test_shopify_compensation_reconciles_provider_acceptance_after_response_leas
     assert order.fulfillment_state == "manual_review"
     assert len(cancel_calls) == 1
     db.close()
+
+
+def test_business_tenant_reads_are_derived_from_verified_subject_and_active_membership(client):
+    organization_id = str(uuid.uuid4())
+    foreign_organization_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add_all([
+        main.BusinessOrganization(id=organization_id, organization_type="brand", legal_name="Example Brand Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"),
+        main.BusinessOrganization(id=foreign_organization_id, organization_type="distributor", legal_name="Other Distributor Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"),
+        main.BusinessMembership(id=str(uuid.uuid4()), organization_id=organization_id, subject_user_id="brand-owner", role="owner", status="active", granted_at=main.now()),
+        main.BusinessMembership(id=str(uuid.uuid4()), organization_id=foreign_organization_id, subject_user_id="someone-else", role="owner", status="active", granted_at=main.now()),
+    ])
+    db.commit()
+    db.close()
+    own = client.get("/business/organizations/me", headers=auth("brand-owner"))
+    assert own.status_code == 200
+    assert [item["organization_id"] for item in own.json()["items"]] == [organization_id]
+    assert own.json()["items"][0]["organization_type"] == "brand"
+    own_detail = client.get(f"/business/organizations/{organization_id}", headers=auth("brand-owner"))
+    assert own_detail.status_code == 200 and own_detail.json()["membership_role"] == "owner"
+    foreign = client.get(f"/business/organizations/{foreign_organization_id}", headers=auth("brand-owner"))
+    missing = client.get(f"/business/organizations/{uuid.uuid4()}", headers=auth("brand-owner"))
+    assert foreign.status_code == 404 and missing.status_code == 404
+    assert foreign.json() == missing.json()
+
+
+def test_business_tenant_reads_exclude_revoked_memberships(client):
+    organization_id = str(uuid.uuid4())
+    db = TEST_SESSION()
+    db.add(main.BusinessOrganization(id=organization_id, organization_type="merchant", legal_name="Dormant Merchant Ltd", jurisdiction_code="KE", verification_status="verified", lifecycle_state="active"))
+    db.add(main.BusinessMembership(id=str(uuid.uuid4()), organization_id=organization_id, subject_user_id="revoked-user", role="owner", status="revoked", revoked_at=main.now()))
+    db.commit()
+    db.close()
+    response = client.get("/business/organizations/me", headers=auth("revoked-user"))
+    detail = client.get(f"/business/organizations/{organization_id}", headers=auth("revoked-user"))
+    assert response.status_code == 200 and response.json()["items"] == []
+    assert detail.status_code == 404
+
+
+def test_business_tenant_routes_require_authentication(client):
+    assert client.get("/business/organizations/me").status_code == 401
+    assert client.get(f"/business/organizations/{uuid.uuid4()}").status_code == 401
+
+
+def test_business_tenant_index_names_fit_postgresql_identifier_limit():
+    tenant_tables = (
+        main.BusinessOrganization,
+        main.BusinessMembership,
+        main.BrandAccount,
+        main.DistributorAccount,
+        main.BrandDistributionAuthorization,
+        main.BusinessAuditEvent,
+    )
+    for model in tenant_tables:
+        for index in model.__table__.indexes:
+            assert len(index.name) <= 63, (model.__tablename__, index.name)
