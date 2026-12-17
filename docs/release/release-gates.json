@@ -196,7 +196,8 @@
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-click-it-look-it-route-containment.md",
         "docs/release/evidence/2026-12-07-rel-14-in-progress-promotion.md",
-        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md"
+        "docs/release/evidence/2026-12-08-authentication-and-privacy-purge-promotion.md",
+        "docs/release/evidence/2026-12-17-rel14-version-backup-deletion-contract.md"
       ],
       "verified_commit": null
     },
