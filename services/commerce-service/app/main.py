@@ -198,11 +198,14 @@ class BrandDistributionAuthorization(Base):
         CheckConstraint("length(territory_country_code) = 2 AND territory_country_code = upper(territory_country_code)", name="ck_brand_distribution_territory"),
         CheckConstraint("length(contract_reference_digest) = 64", name="ck_brand_distribution_contract_digest"),
         CheckConstraint("status <> 'active' OR approved_by_user_id IS NOT NULL", name="ck_brand_distribution_approval"),
+        Index("ix_brand_dist_auth_brand", "brand_organization_id"),
+        Index("ix_brand_dist_auth_dist", "distributor_organization_id"),
+        Index("ix_brand_dist_auth_status", "status"),
         Index("ix_brand_distribution_active_scope", "brand_organization_id", "territory_country_code", "status"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    brand_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_brand_accounts.organization_id", ondelete="RESTRICT"), nullable=False, index=True)
-    distributor_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_distributor_accounts.organization_id", ondelete="RESTRICT"), nullable=False, index=True)
+    brand_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_brand_accounts.organization_id", ondelete="RESTRICT"), nullable=False)
+    distributor_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_distributor_accounts.organization_id", ondelete="RESTRICT"), nullable=False)
     territory_country_code: Mapped[str] = mapped_column(String(2), nullable=False)
     channel: Mapped[str] = mapped_column(String(40), nullable=False)
     product_scope: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
@@ -210,7 +213,7 @@ class BrandDistributionAuthorization(Base):
     contract_reference_digest: Mapped[str] = mapped_column(String(64), nullable=False)
     effective_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", index=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
     approved_by_user_id: Mapped[str | None] = mapped_column(String(128))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now, onupdate=now)
