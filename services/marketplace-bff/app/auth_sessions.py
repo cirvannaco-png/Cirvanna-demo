@@ -350,61 +350,61 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
                     )
                     rejected = True
                 else:
-                try:
-                    tokens = response.json()
-                except (ValueError, TypeError):
-                    tokens = None
-                new_access = tokens.get("access_token") if isinstance(tokens, dict) else None
-                new_refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
-                if not isinstance(new_access, str) or not new_access or not isinstance(new_refresh, str) or not new_refresh:
-                    await conn.execute(
-                        "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
-                        _hash(session_id),
-                    )
-                    refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_RESPONSE_INVALID"})
-                else:
                     try:
-                        claims = await asyncio.to_thread(_verify_jwt, new_access)
-                    except HTTPException:
-                        # A successful provider response may already have consumed the
-                        # prior refresh token. Commit revocation instead of rolling it back.
+                        tokens = response.json()
+                    except (ValueError, TypeError):
+                        tokens = None
+                    new_access = tokens.get("access_token") if isinstance(tokens, dict) else None
+                    new_refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
+                    if not isinstance(new_access, str) or not new_access or not isinstance(new_refresh, str) or not new_refresh:
                         await conn.execute(
                             "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                             _hash(session_id),
                         )
-                        refresh_error = HTTPException(401, detail={"code": "AUTH_REFRESH_TOKEN_INVALID"})
+                        refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_RESPONSE_INVALID"})
                     else:
-                        if claims.get("sub") != str(user_id):
-                            # Commit revocation before raising outside the transaction.
+                        try:
+                            claims = await asyncio.to_thread(_verify_jwt, new_access)
+                        except HTTPException:
+                            # A successful provider response may already have consumed the
+                            # prior refresh token. Commit revocation instead of rolling it back.
                             await conn.execute(
                                 "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                                 _hash(session_id),
                             )
-                            subject_mismatch = True
+                            refresh_error = HTTPException(401, detail={"code": "AUTH_REFRESH_TOKEN_INVALID"})
                         else:
-                            expires_in = tokens.get("expires_in")
-                            if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
+                            if claims.get("sub") != str(user_id):
+                                # Commit revocation before raising outside the transaction.
                                 await conn.execute(
                                     "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                                     _hash(session_id),
                                 )
-                                refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
+                                subject_mismatch = True
                             else:
-                                encrypted = _encrypt(json.dumps({
-                                    "access_token": new_access,
-                                    "refresh_token": new_refresh,
-                                    "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
-                                    "user_id": str(user_id),
-                                    "app_role": claims.get("app_role", "customer"),
-                                }, separators=(",", ":")))
-                                await conn.execute(
-                                    """UPDATE auth_private.sessions SET token_ciphertext=$2,
-                                       expires_at=now()+($3 * interval '1 second'), updated_at=now()
-                                       WHERE session_hash=$1 AND revoked_at IS NULL""",
-                                    _hash(session_id), encrypted, session_ttl,
-                                )
-                                profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
-                                rejected = False
+                                expires_in = tokens.get("expires_in")
+                                if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
+                                    await conn.execute(
+                                        "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                                        _hash(session_id),
+                                    )
+                                    refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
+                                else:
+                                    encrypted = _encrypt(json.dumps({
+                                        "access_token": new_access,
+                                        "refresh_token": new_refresh,
+                                        "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
+                                        "user_id": str(user_id),
+                                        "app_role": claims.get("app_role", "customer"),
+                                    }, separators=(",", ":")))
+                                    await conn.execute(
+                                        """UPDATE auth_private.sessions SET token_ciphertext=$2,
+                                           expires_at=now()+($3 * interval '1 second'), updated_at=now()
+                                           WHERE session_hash=$1 AND revoked_at IS NULL""",
+                                        _hash(session_id), encrypted, session_ttl,
+                                    )
+                                    profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
+                                    rejected = False
     if subject_mismatch:
         raise HTTPException(401, detail={"code": "AUTH_REFRESH_SUBJECT_CHANGED"})
     if refresh_error is not None:
