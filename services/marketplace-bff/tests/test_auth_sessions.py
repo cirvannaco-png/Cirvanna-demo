@@ -571,8 +571,6 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
             return None
 
         async def post(self, *args, **kwargs):
-            if failure == "transport_error":
-                raise auth_sessions.httpx.ReadTimeout("simulated lost refresh response")
             return RefreshResponse()
 
     monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
@@ -658,6 +656,8 @@ def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, fai
             return None
 
         async def post(self, *args, **kwargs):
+            if failure == "transport_error":
+                raise auth_sessions.httpx.ReadTimeout("simulated lost refresh response")
             return RefreshResponse()
 
     monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
