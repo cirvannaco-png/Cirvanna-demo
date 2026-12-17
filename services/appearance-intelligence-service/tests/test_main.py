@@ -720,6 +720,8 @@ def test_delete_look_revokes_exact_consent_and_deletes_private_source_asset(clie
     ]
     assert len(asset_calls) == 1
     assert asset_calls[0][2]["X-Asset-Owner-ID"] == SUBJECT
+    assert asset_calls[0][2]["X-Asset-Expected-Purpose"] == "appearance_source_image"
+    assert asset_calls[0][2]["X-Asset-Expected-Parent-ID"] == LOOK_ID
     assert asset_calls[0][2]["Idempotency-Key"].startswith("appearance-delete-")
 
     hidden = client.get(
