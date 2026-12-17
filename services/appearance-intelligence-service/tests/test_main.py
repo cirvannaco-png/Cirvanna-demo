@@ -648,6 +648,8 @@ def test_compensation_deletes_only_unreferenced_owner_bound_source_asset(client)
     assert len(deletes) == 1
     assert deletes[0][1].endswith("/v1/assets/" + SOURCE_ASSET)
     assert deletes[0][2]["X-Asset-Owner-ID"] == SUBJECT
+    assert deletes[0][2]["X-Asset-Expected-Purpose"] == "appearance_source_image"
+    assert deletes[0][2]["X-Asset-Expected-Parent-ID"] == "look-orphaned-upload-001"
 
 
 def test_compensation_refuses_source_asset_adopted_by_saved_look(client):
