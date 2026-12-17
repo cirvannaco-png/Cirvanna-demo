@@ -63,7 +63,9 @@
         "docs/release/evidence/2026-12-10-rel04-verified-postgres-tls.md",
         "docs/release/evidence/2026-12-13-rel04-session-refresh.md",
         "docs/release/evidence/2026-12-15-rel04-auth-staging-preflight.md",
-        "docs/release/evidence/2026-12-15-daily-23-gate-matrix.md"
+        "docs/release/evidence/2026-12-15-daily-23-gate-matrix.md",
+        "docs/release/evidence/2026-12-17-rel04-auth-staging-preflight.md",
+        "docs/release/evidence/2026-12-17-daily-23-gate-matrix.md"
       ],
       "verified_commit": null
     },
