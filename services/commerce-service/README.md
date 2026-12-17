@@ -63,7 +63,7 @@ Local run from this directory:
     pip install -r requirements.txt
     uvicorn app.main:app --host 127.0.0.1 --port 8081
 
-Historical migration ordering: `20261107_0004` introduced the verified-purchase outbox and `20261107_0005` added refund snapshots. The prior Commerce schema head was `20261121_0016`; migration `20261130_0017` adds a durable, separate admin acknowledgment record for manual-review alerts. The current Commerce schema head is `20261130_0017`; always apply the full Alembic chain with `alembic upgrade head`:
+Historical migration ordering: `20261107_0004` introduced the verified-purchase outbox and `20261107_0005` added refund snapshots. The prior Commerce schema head was `20261121_0016`; migration `20261130_0017` adds a durable, separate admin acknowledgment record for manual-review alerts. The previous Commerce schema head was `20261130_0017`; the current head is `20261217_0018`. Always apply the full Alembic chain with `alembic upgrade head`:
 
     export COMMERCE_DATABASE_URL='postgresql+psycopg://runtime-role:...'
     export COMMERCE_MIGRATION_DATABASE_URL='postgresql+psycopg://schema-owner:...'
@@ -178,3 +178,8 @@ The optional Shopify adapter is documented in [the Shopify Commerce connector co
 ## Yoti age evidence for cart and checkout
 
 The BFF Commerce proxy forwards the three `X-Cirvanna-Age-*` headers only on cart/checkout purchase paths. Commerce validates that the signed attestation subject equals the authenticated buyer and that its request ID matches the companion header, then forwards it to the internal Decision Gateway as part of the candidate-bound CAL purchase authorization. The Gateway verifies the active EEPL policy and consumes the one-time attestation JTI before it can authorize an age-restricted candidate. A single attestation can cover at most 25 unique Catalog products in one purchase-authorization request; larger carts fail closed with `AGE_EVIDENCE_SINGLE_REQUEST_LIMIT_EXCEEDED` rather than reusing a one-time attestation across batches. Without verified evidence, age-restricted candidates remain REVIEW and cannot be added or checked out.
+
+
+## Typed business tenant foundation (migration 20261217_0018)
+
+Commerce now has separate typed organization records for brands, distributors and merchants, subject-bound memberships, brand/distributor account tables, scoped brand-distribution authorization records, and append-only business audit events. Existing merchant records are backfilled one-to-one only from the existing unique owner_user_id relationship; no brand or distributor identity is inferred. Authenticated organization reads resolve only through active memberships. This is the data-model foundation, not a completed invitation workflow, brand/distributor portal, or production tenant-isolation certification.
