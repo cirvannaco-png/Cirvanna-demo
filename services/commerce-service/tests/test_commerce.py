@@ -5973,3 +5973,17 @@ def test_business_tenant_reads_exclude_revoked_memberships(client):
 def test_business_tenant_routes_require_authentication(client):
     assert client.get("/business/organizations/me").status_code == 401
     assert client.get(f"/business/organizations/{uuid.uuid4()}").status_code == 401
+
+
+def test_business_tenant_index_names_fit_postgresql_identifier_limit():
+    tenant_tables = (
+        main.BusinessOrganization,
+        main.BusinessMembership,
+        main.BrandAccount,
+        main.DistributorAccount,
+        main.BrandDistributionAuthorization,
+        main.BusinessAuditEvent,
+    )
+    for model in tenant_tables:
+        for index in model.__table__.indexes:
+            assert len(index.name) <= 63, (model.__tablename__, index.name)
