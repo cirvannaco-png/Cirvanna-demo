@@ -2,7 +2,7 @@ name: Asset quarantine lifecycle checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "fix/rel14-*"]
     paths:
       - "services/asset-service/**"
       - ".github/workflows/asset-quarantine-lifecycle.yml"
@@ -50,6 +50,11 @@ jobs:
         env:
           ASSET_SERVICE_TOKEN: asset-service-quarantine-test-token-at-least-32-bytes
         run: python -m pytest tests -q
+      - name: Verify preallocated asset ID advisory lock on PostgreSQL
+        working-directory: services/asset-service
+        env:
+          ASSET_TEST_POSTGRES_URL: postgresql+psycopg://cirvanna_test:test-secret-assets@localhost:5432/cirvanna_assets
+        run: python -m pytest tests/test_preallocated_asset_lock_postgres.py -q
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - name: Apply ordered PostgreSQL 17 migration chain
