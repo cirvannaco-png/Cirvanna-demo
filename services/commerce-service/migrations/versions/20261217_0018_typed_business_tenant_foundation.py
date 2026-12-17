@@ -49,7 +49,7 @@ def upgrade() -> None:
         sa.UniqueConstraint("organization_id", "subject_user_id", name="uq_business_membership_subject"),
         sa.CheckConstraint("role IN ('owner','admin','operator','finance','viewer')", name="ck_business_membership_role"),
         sa.CheckConstraint("status IN ('invited','active','revoked')", name="ck_business_membership_status"),
-        sa.CheckConstraint("(status <> 'active' OR granted_at IS NOT NULL) AND (status <> 'revoked' OR revoked_at IS NOT NULL)", name="ck_business_membership_timestamps"),
+        sa.CheckConstraint("(status <> 'active' OR granted_at IS NOT NULL) AND (status <> 'revoked' OR revoked_at IS NOT NULL) AND (status = 'revoked' OR revoked_at IS NULL)", name="ck_business_membership_timestamps"),
     )
     op.create_index("ix_commerce_business_memberships_organization_id", "commerce_business_memberships", ["organization_id"])
     op.create_index("ix_commerce_business_memberships_subject_user_id", "commerce_business_memberships", ["subject_user_id"])
@@ -63,6 +63,7 @@ def upgrade() -> None:
         sa.Column("home_country_code", sa.String(2), nullable=False),
         sa.Column("ownership_evidence_digest", sa.String(64)),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
+        sa.CheckConstraint("length(home_country_code) = 2 AND home_country_code = upper(home_country_code)", name="ck_brand_account_home_country"),
     )
     op.create_table(
         "commerce_distributor_accounts",
@@ -90,6 +91,9 @@ def upgrade() -> None:
         sa.UniqueConstraint("brand_organization_id", "distributor_organization_id", "territory_country_code", "channel", name="uq_brand_distributor_scope"),
         sa.CheckConstraint("status IN ('pending','active','suspended','expired','revoked')", name="ck_brand_distribution_status"),
         sa.CheckConstraint("expires_at > effective_at", name="ck_brand_distribution_window"),
+        sa.CheckConstraint("length(territory_country_code) = 2 AND territory_country_code = upper(territory_country_code)", name="ck_brand_distribution_territory"),
+        sa.CheckConstraint("length(contract_reference_digest) = 64", name="ck_brand_distribution_contract_digest"),
+        sa.CheckConstraint("status <> 'active' OR approved_by_user_id IS NOT NULL", name="ck_brand_distribution_approval"),
     )
     op.create_index("ix_commerce_brand_distribution_authorizations_brand_organization_id", "commerce_brand_distribution_authorizations", ["brand_organization_id"])
     op.create_index("ix_commerce_brand_distribution_authorizations_distributor_organization_id", "commerce_brand_distribution_authorizations", ["distributor_organization_id"])
