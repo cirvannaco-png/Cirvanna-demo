@@ -2,7 +2,7 @@
 
 The machine-readable source of truth is [release-gates.json](release-gates.json). It contains 23 required gates and is **blocked** because there is no complete, verified production evidence package in this repository. The canonical provider-neutral deployment inventory is [infrastructure/deployment/canonical-stack.json](../../infrastructure/deployment/canonical-stack.json); it is not an executable deployment or operational proof.
 
-The current registry has **23/23 required gates blocked** and no exact-release-commit evidence references. This is the correct state: CI success and implementation foundations do not satisfy provider approval, production infrastructure, identity, payment, privacy, operational recovery or deployed end-to-end acceptance.
+The current machine-readable registry snapshot (2026-12-12) records **1/23 passed, 15/23 in progress and 7/23 blocked**. Production release remains blocked. The registry's `latest_verification` timestamp and evidence references must be refreshed through reviewed PRs as new exact-main evidence is accepted. CI success and implementation foundations do not satisfy provider approval, production infrastructure, identity, payment, privacy, operational recovery or deployed end-to-end acceptance.
 
 ## How to close a gate
 
