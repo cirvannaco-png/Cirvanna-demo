@@ -56,7 +56,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sess
 
 
 SERVICE = "cirvanna-commerce-service"
-EXPECTED_SCHEMA_REVISION = "20261130_0017"
+EXPECTED_SCHEMA_REVISION = "20261217_0018"
 READINESS_PROBE_CAPACITY = 6
 _READINESS_PROBE_EXECUTOR = ThreadPoolExecutor(max_workers=READINESS_PROBE_CAPACITY, thread_name_prefix="commerce-readiness")
 _READINESS_PROBE_SLOTS = BoundedSemaphore(READINESS_PROBE_CAPACITY)
@@ -129,6 +129,101 @@ class Merchant(Base):
     decision_note: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now, onupdate=now)
+
+
+class BusinessOrganization(Base):
+    __tablename__ = "commerce_business_organizations"
+    __table_args__ = (
+        CheckConstraint("organization_type IN ('brand','distributor','merchant')", name="ck_business_org_type"),
+        CheckConstraint("verification_status IN ('pending','verified','rejected','suspended')", name="ck_business_org_verification"),
+        CheckConstraint("lifecycle_state IN ('pending','active','suspended','closed')", name="ck_business_org_lifecycle"),
+        CheckConstraint("length(jurisdiction_code) = 2 AND jurisdiction_code = upper(jurisdiction_code)", name="ck_business_org_jurisdiction"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    organization_type: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    legal_name: Mapped[str] = mapped_column(String(180), nullable=False)
+    jurisdiction_code: Mapped[str] = mapped_column(String(2), nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", index=True)
+    lifecycle_state: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now, onupdate=now)
+
+
+class BusinessMembership(Base):
+    __tablename__ = "commerce_business_memberships"
+    __table_args__ = (
+        UniqueConstraint("organization_id", "subject_user_id", name="uq_business_membership_subject"),
+        CheckConstraint("role IN ('owner','admin','operator','finance','viewer')", name="ck_business_membership_role"),
+        CheckConstraint("status IN ('invited','active','revoked')", name="ck_business_membership_status"),
+        CheckConstraint("(status <> 'active' OR granted_at IS NOT NULL) AND (status <> 'revoked' OR revoked_at IS NOT NULL)", name="ck_business_membership_timestamps"),
+        Index("ix_business_membership_subject_status", "subject_user_id", "status"),
+    )
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_business_organizations.id", ondelete="RESTRICT"), nullable=False, index=True)
+    subject_user_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="invited", index=True)
+    invited_by_user_id: Mapped[str | None] = mapped_column(String(128))
+    granted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+
+
+class BrandAccount(Base):
+    __tablename__ = "commerce_brand_accounts"
+    organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_business_organizations.id", ondelete="RESTRICT"), primary_key=True)
+    brand_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    home_country_code: Mapped[str] = mapped_column(String(2), nullable=False)
+    ownership_evidence_digest: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+
+
+class DistributorAccount(Base):
+    __tablename__ = "commerce_distributor_accounts"
+    organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_business_organizations.id", ondelete="RESTRICT"), primary_key=True)
+    operating_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    service_profile: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+
+
+class BrandDistributionAuthorization(Base):
+    __tablename__ = "commerce_brand_distribution_authorizations"
+    __table_args__ = (
+        UniqueConstraint("brand_organization_id", "distributor_organization_id", "territory_country_code", "channel", name="uq_brand_distributor_scope"),
+        CheckConstraint("status IN ('pending','active','suspended','expired','revoked')", name="ck_brand_distribution_status"),
+        CheckConstraint("expires_at > effective_at", name="ck_brand_distribution_window"),
+        Index("ix_brand_distribution_active_scope", "brand_organization_id", "territory_country_code", "status"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    brand_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_brand_accounts.organization_id", ondelete="RESTRICT"), nullable=False, index=True)
+    distributor_organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_distributor_accounts.organization_id", ondelete="RESTRICT"), nullable=False, index=True)
+    territory_country_code: Mapped[str] = mapped_column(String(2), nullable=False)
+    channel: Mapped[str] = mapped_column(String(40), nullable=False)
+    product_scope: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    sku_scope: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    contract_reference_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    effective_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", index=True)
+    approved_by_user_id: Mapped[str | None] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now, onupdate=now)
+
+
+class BusinessAuditEvent(Base):
+    __tablename__ = "commerce_business_audit_events"
+    __table_args__ = (
+        CheckConstraint("event_type IN ('organization_created','membership_invited','membership_granted','membership_revoked','verification_decided','distribution_authorized','distribution_revoked','legacy_merchant_backfill')", name="ck_business_audit_event_type"),
+        Index("ix_business_audit_org_created", "organization_id", "created_at"),
+    )
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_business_organizations.id", ondelete="RESTRICT"), nullable=False, index=True)
+    actor_user_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    subject_reference: Mapped[str | None] = mapped_column(String(128))
+    evidence_digest: Mapped[str | None] = mapped_column(String(64))
+    details: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=now)
 
 
 class Listing(Base):
@@ -2189,6 +2284,63 @@ def startup() -> None:
 def get_current_actor(actor: Annotated[Actor, Depends(require_actor)]) -> dict[str, Any]:
     """Return the actor derived from a verified signed token, never caller-supplied IDs."""
     return {"user_id": actor.user_id, "role": actor.role, "email": actor.email}
+
+
+@app.get("/business/organizations/me", tags=["business tenants"])
+def my_business_organizations(
+    actor: Annotated[Actor, Depends(require_actor)],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """List only active business memberships belonging to the verified subject."""
+    rows = db.execute(
+        select(BusinessOrganization, BusinessMembership)
+        .join(BusinessMembership, BusinessMembership.organization_id == BusinessOrganization.id)
+        .where(
+            BusinessMembership.subject_user_id == actor.user_id,
+            BusinessMembership.status == "active",
+            BusinessOrganization.lifecycle_state == "active",
+        )
+        .order_by(BusinessOrganization.organization_type, BusinessOrganization.legal_name, BusinessOrganization.id)
+    ).all()
+    return {"items": [{
+        "organization_id": org.id,
+        "organization_type": org.organization_type,
+        "legal_name": org.legal_name,
+        "jurisdiction_code": org.jurisdiction_code,
+        "verification_status": org.verification_status,
+        "membership_role": membership.role,
+    } for org, membership in rows]}
+
+
+@app.get("/business/organizations/{organization_id}", tags=["business tenants"])
+def get_business_organization(
+    organization_id: uuid.UUID,
+    actor: Annotated[Actor, Depends(require_actor)],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """Resolve an organization only through the caller's active membership."""
+    row = db.execute(
+        select(BusinessOrganization, BusinessMembership)
+        .join(BusinessMembership, BusinessMembership.organization_id == BusinessOrganization.id)
+        .where(
+            BusinessOrganization.id == str(organization_id),
+            BusinessMembership.subject_user_id == actor.user_id,
+            BusinessMembership.status == "active",
+            BusinessOrganization.lifecycle_state == "active",
+        )
+    ).first()
+    if row is None:
+        # Same response for absent and foreign tenants prevents enumeration.
+        raise HTTPException(404, detail={"code": "BUSINESS_ORGANIZATION_NOT_FOUND"})
+    org, membership = row
+    return {
+        "organization_id": org.id,
+        "organization_type": org.organization_type,
+        "legal_name": org.legal_name,
+        "jurisdiction_code": org.jurisdiction_code,
+        "verification_status": org.verification_status,
+        "membership_role": membership.role,
+    }
 
 
 @app.get("/health")
