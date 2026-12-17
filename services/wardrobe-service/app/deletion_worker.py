@@ -60,6 +60,8 @@ def process_once(*, http_client_factory=httpx.Client) -> str:
                     "Authorization": f"Bearer {token}",
                     "Idempotency-Key": job.command_id,
                     "X-Asset-Owner-ID": job.owner_user_id,
+                    "X-Asset-Expected-Purpose": "wardrobe_garment_flat_lay",
+                    "X-Asset-Expected-Parent-ID": job.item_id,
                 },
             )
         if 200 <= response.status_code < 300 or response.status_code == 404:
