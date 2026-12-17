@@ -155,7 +155,7 @@ class BusinessMembership(Base):
         UniqueConstraint("organization_id", "subject_user_id", name="uq_business_membership_subject"),
         CheckConstraint("role IN ('owner','admin','operator','finance','viewer')", name="ck_business_membership_role"),
         CheckConstraint("status IN ('invited','active','revoked')", name="ck_business_membership_status"),
-        CheckConstraint("(status <> 'active' OR granted_at IS NOT NULL) AND (status <> 'revoked' OR revoked_at IS NOT NULL)", name="ck_business_membership_timestamps"),
+        CheckConstraint("(status <> 'active' OR granted_at IS NOT NULL) AND (status <> 'revoked' OR revoked_at IS NOT NULL) AND (status = 'revoked' OR revoked_at IS NULL)", name="ck_business_membership_timestamps"),
         Index("ix_business_membership_subject_status", "subject_user_id", "status"),
     )
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -171,6 +171,9 @@ class BusinessMembership(Base):
 
 class BrandAccount(Base):
     __tablename__ = "commerce_brand_accounts"
+    __table_args__ = (
+        CheckConstraint("length(home_country_code) = 2 AND home_country_code = upper(home_country_code)", name="ck_brand_account_home_country"),
+    )
     organization_id: Mapped[str] = mapped_column(ForeignKey("commerce_business_organizations.id", ondelete="RESTRICT"), primary_key=True)
     brand_name: Mapped[str] = mapped_column(String(120), nullable=False)
     home_country_code: Mapped[str] = mapped_column(String(2), nullable=False)
@@ -192,6 +195,9 @@ class BrandDistributionAuthorization(Base):
         UniqueConstraint("brand_organization_id", "distributor_organization_id", "territory_country_code", "channel", name="uq_brand_distributor_scope"),
         CheckConstraint("status IN ('pending','active','suspended','expired','revoked')", name="ck_brand_distribution_status"),
         CheckConstraint("expires_at > effective_at", name="ck_brand_distribution_window"),
+        CheckConstraint("length(territory_country_code) = 2 AND territory_country_code = upper(territory_country_code)", name="ck_brand_distribution_territory"),
+        CheckConstraint("length(contract_reference_digest) = 64", name="ck_brand_distribution_contract_digest"),
+        CheckConstraint("status <> 'active' OR approved_by_user_id IS NOT NULL", name="ck_brand_distribution_approval"),
         Index("ix_brand_distribution_active_scope", "brand_organization_id", "territory_country_code", "status"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
@@ -2499,7 +2505,30 @@ def apply_merchant(payload: MerchantApplication, actor: Annotated[Actor, Depends
         display_name=payload.display_name, legal_name=payload.legal_name, country_code=legacy_country,
         brand_home_country_code=payload.brand_home_country_code, legal_country_code=legal_country,
         contact_email=payload.contact_email, verification_reference=None, state="pending")
+    created_at = now()
     db.add(merchant)
+    db.add(BusinessOrganization(
+        id=merchant.id, organization_type="merchant", legal_name=merchant.legal_name,
+        jurisdiction_code=legal_country, verification_status="pending", lifecycle_state="pending",
+        created_at=created_at, updated_at=created_at,
+    ))
+    db.add(BusinessMembership(
+        id=f"merchant-owner:{merchant.id}", organization_id=merchant.id,
+        subject_user_id=actor.user_id, role="owner", status="active", granted_at=created_at,
+        created_at=created_at,
+    ))
+    db.add(BusinessAuditEvent(
+        id=str(uuid.uuid4()), organization_id=merchant.id, actor_user_id=actor.user_id,
+        event_type="organization_created", subject_reference=merchant.id,
+        details={"source": "merchant_application", "organization_type": "merchant"},
+        created_at=created_at,
+    ))
+    db.add(BusinessAuditEvent(
+        id=str(uuid.uuid4()), organization_id=merchant.id, actor_user_id=actor.user_id,
+        event_type="membership_granted", subject_reference=actor.user_id,
+        details={"role": "owner", "source": "merchant_application"},
+        created_at=created_at,
+    ))
     for market_country in payload.operating_markets:
         db.add(MerchantOperatingMarket(
             id=str(uuid.uuid4()), merchant_id=merchant.id, market_country_code=market_country,
@@ -2600,6 +2629,33 @@ def decide_merchant(merchant_id: uuid.UUID, payload: MerchantDecision,
     if verification_audit_note:
         audit_note = (audit_note + " | " if audit_note else "") + verification_audit_note
         audit_note = audit_note[:500]
+    organization = db.get(BusinessOrganization, merchant.id)
+    if organization is None:
+        db.rollback()
+        raise HTTPException(409, detail={"code": "BUSINESS_ORGANIZATION_MISSING"})
+    previous_verification_status = organization.verification_status
+    previous_lifecycle_state = organization.lifecycle_state
+    organization.verification_status = {
+        "approved": "verified", "rejected": "rejected", "suspended": "suspended",
+    }[merchant.state]
+    organization.lifecycle_state = {
+        "approved": "active", "rejected": "closed", "suspended": "suspended",
+    }[merchant.state]
+    organization.updated_at = merchant.updated_at
+    verification_digest = hashlib.sha256(verified_reference.encode()).hexdigest() if verified_reference else None
+    db.add(BusinessAuditEvent(
+        id=str(uuid.uuid4()), organization_id=organization.id, actor_user_id=actor.user_id,
+        event_type="verification_decided", subject_reference=merchant.id,
+        evidence_digest=verification_digest,
+        details={
+            "decision": payload.decision,
+            "previous_verification_status": previous_verification_status,
+            "verification_status": organization.verification_status,
+            "previous_lifecycle_state": previous_lifecycle_state,
+            "lifecycle_state": organization.lifecycle_state,
+        },
+        created_at=merchant.updated_at,
+    ))
     db.add(MerchantDecisionAudit(
         id=str(uuid.uuid4()),
         merchant_id=merchant.id,
