@@ -1077,12 +1077,25 @@ async def _process_deletion_job(job_id: str) -> dict:
             ) as client:
                 for reference in pending:
                     asset_id = reference["asset_id"]
+                    expected_purpose = reference.get("purpose")
+                    expected_parent_id = reference.get("parent_id")
+                    if (
+                        expected_purpose not in {"appearance_source_image", "appearance_render_output"}
+                        or not isinstance(expected_parent_id, str)
+                        or not expected_parent_id.strip()
+                        or len(expected_parent_id) > 160
+                    ):
+                        remaining.append(reference)
+                        failures.append("ASSET_DELETE_SCOPE_INVALID")
+                        continue
                     try:
                         response = await client.delete(
                             asset_base + f"/v1/assets/{asset_id}",
                             headers={
                                 "Authorization": "Bearer " + asset_token,
                                 "X-Asset-Owner-ID": subject_id,
+                                "X-Asset-Expected-Purpose": expected_purpose,
+                                "X-Asset-Expected-Parent-ID": expected_parent_id,
                                 "Idempotency-Key": f"appearance-delete-{job_id}-{asset_id}",
                             },
                         )
