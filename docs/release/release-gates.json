@@ -219,13 +219,14 @@
       "id": "REL-16",
       "name": "Canonical system deployment and operational recovery",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Platform / SRE owner",
       "acceptance": "One approved canonical deployment is running the exact release commit with immutable image digests, the full private/public service graph, versioned schemas, approved providers, secret-manager bindings, managed databases, encrypted backups and successful isolated restores, RPO/RTO, central logs/metrics/traces, actionable alerts, on-call/contact ownership, runbooks, dependency failure drills, rollback and staging-to-production promotion evidence. Rollback evidence must prove restoration of the last-known-good per-service immutable image digests (not a rebuild), safe database compatibility or isolated restore/reconciliation, successful traffic reversal, and post-rollback identity, discovery/CAL, commerce/payment, privacy, queue and observability checks with measured RTO/RPO and zero unresolved reconciliation gaps.",
       "evidence_refs": [
         "docs/release/evidence/2026-11-26-staging-database-security-verification.md",
         "docs/release/evidence/2026-11-26-neon-snapshot-restore-drill.md",
-        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md"
+        "docs/release/evidence/2026-11-26-exact-head-ci-and-catalog-staging-plan.md",
+        "docs/release/evidence/2026-12-17-rel16-deployment-recovery-foundation.md"
       ],
       "verified_commit": null
     },
@@ -822,13 +823,13 @@
     "fixed_denominator": 23,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 21,
-      "blocked": 1
+      "in_progress": 22,
+      "blocked": 0
     },
-    "blocked_count": 1,
+    "blocked_count": 0,
     "passed_count": 1,
-    "gate_movement": "2026-12-17 implementation promotion: REL-11, REL-13, REL-17, REL-18, REL-19 and REL-22 moved from blocked to in_progress based on active implementation PRs, exact-head CI, and Commerce provider-adapter test evidence. No gate passed; real provider-backed staging acceptance and independent reviews remain outstanding.",
-    "observed_at": "2026-12-17T14:20:00+03:00",
+    "gate_movement": "2026-12-17 implementation promotion: REL-11, REL-13, REL-16, REL-17, REL-18, REL-19 and REL-22 moved from blocked to in_progress based on active implementation, exact-head CI, read-only staging infrastructure inspection, and explicit remaining acceptance criteria. No gate passed. All 23 gates are now either passed or in_progress; REL-16 canonical deployment and recovery remain unaccepted and production remains blocked.",
+    "observed_at": "2026-12-17T14:30:00+03:00",
     "pull_requests": [
       {
         "pr": 450,
@@ -892,8 +893,8 @@
   },
   "gate_status_counts": {
     "passed": 1,
-    "in_progress": 21,
-    "blocked": 1
+    "in_progress": 22,
+    "blocked": 0
   },
   "notes": [
     "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
