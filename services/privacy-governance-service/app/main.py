@@ -52,8 +52,8 @@ DECLARATION_SCOPES = {
 }
 URGENT_REASONS = {"unmasked_face", "possible_minor", "nonconsensual"}
 REQUIRED_REMOVAL_SURFACES = {
-    "source", "derivatives", "replicas", "cache", "cdn",
-    "merchant_surfaces", "shared_links",
+    "source", "derivatives", "object_versions", "replicas", "cache", "cdn",
+    "merchant_surfaces", "shared_links", "backups",
 }
 
 
@@ -1244,6 +1244,9 @@ async def review_image_rights_request(
                 "request_id": request_id,
                 "resolution_code": payload.resolution_code,
                 "delete_derivatives": True,
+                "delete_object_versions": True,
+                "purge_backups_when_permitted": True,
+                "respect_backup_retention_and_legal_holds": True,
                 "invalidate_caches": True,
                 "unpublish_shared_links": True,
             },

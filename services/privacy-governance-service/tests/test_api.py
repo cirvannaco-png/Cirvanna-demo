@@ -747,6 +747,7 @@ def test_rights_status_token_is_one_time_and_only_its_hash_is_stored(client, mon
 
 def test_rights_approval_requires_verified_authority_and_full_deletion_propagation(client, monkeypatch):
     authority_confirmed = False
+    deletion_requests = []
     async def content(name, path, payload):
         if name == "RIGHTS_AUTHORITY_VERIFICATION":
             return {
@@ -758,6 +759,7 @@ def test_rights_approval_requires_verified_authority_and_full_deletion_propagati
             }
         if path.endswith("/resolve"):
             return {"found": True, "active": True, "asset_id": "asset-opaque-004"}
+        deletion_requests.append(payload)
         return {"propagation_complete": True, "deleted_surfaces": sorted(main.REQUIRED_REMOVAL_SURFACES)}
 
     monkeypatch.setattr(main, "post_trusted", content)
@@ -786,9 +788,20 @@ def test_rights_approval_requires_verified_authority_and_full_deletion_propagati
     assert approved.status_code == 200
     assert approved.json()["deletion_propagated"] is True
     assert approved.json()["status"] == "completed"
+    assert deletion_requests == [{
+        "request_id": created["request_id"],
+        "resolution_code": "privacy-approved",
+        "delete_derivatives": True,
+        "delete_object_versions": True,
+        "purge_backups_when_permitted": True,
+        "respect_backup_retention_and_legal_holds": True,
+        "invalidate_caches": True,
+        "unpublish_shared_links": True,
+    }]
 
 
-def test_rights_review_does_not_mark_completed_when_deletion_is_partial(client, monkeypatch):
+@pytest.mark.parametrize("missing_surface", ["object_versions", "backups"])
+def test_rights_review_does_not_mark_completed_when_any_version_or_backup_surface_is_unconfirmed(client, monkeypatch, missing_surface):
     async def content(name, path, payload):
         if name == "RIGHTS_AUTHORITY_VERIFICATION":
             return {
@@ -800,7 +813,10 @@ def test_rights_review_does_not_mark_completed_when_deletion_is_partial(client, 
             }
         if path.endswith("/resolve"):
             return {"found": True, "active": True, "asset_id": "asset-opaque-005"}
-        return {"propagation_complete": False, "deleted_surfaces": ["source", "cdn"]}
+        # A provider-level "complete" flag must not hide omission of either
+        # historical object versions or backup copies independently.
+        reported_surfaces = sorted(main.REQUIRED_REMOVAL_SURFACES - {missing_surface})
+        return {"propagation_complete": True, "deleted_surfaces": reported_surfaces}
 
     monkeypatch.setattr(main, "post_trusted", content)
     created = client.post(
