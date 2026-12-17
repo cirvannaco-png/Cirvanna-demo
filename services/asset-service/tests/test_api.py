@@ -524,7 +524,7 @@ def test_asset_bytes_are_returned_only_with_owner_and_resource_binding(client):
 def test_delete_is_owner_scoped_and_idempotent(client):
     response, fake = client
     asset_id = upload(response).json()["asset_id"]
-    headers = {**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-command-001"}
+    headers = {**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-command-001"}
     first = response.delete(f"/v1/assets/{asset_id}", headers=headers)
     second = response.delete(f"/v1/assets/{asset_id}", headers=headers)
     assert first.status_code == 204
@@ -564,6 +564,40 @@ def test_preallocated_try_on_orphan_delete_removes_object_without_metadata(clien
     assert deleted.status_code == 204
     assert replay.status_code == 204
     assert fake.objects == {}
+
+
+@pytest.mark.parametrize(
+    "scope_headers",
+    [
+        {"X-Asset-Expected-Parent-ID": "twin-vton-scope-guard-001"},
+        {"X-Asset-Expected-Purpose": "try_on_output"},
+        {},
+    ],
+    ids=["purpose-omitted", "parent-omitted", "both-omitted"],
+)
+def test_single_asset_delete_rejects_missing_expected_scope_headers(client, scope_headers):
+    response, store = client
+    asset_id = upload(
+        response,
+        purpose="try_on_output",
+        parent_id="twin-vton-scope-guard-001",
+    ).json()["asset_id"]
+    result = response.delete(
+        f"/v1/assets/{asset_id}",
+        headers={
+            **auth(),
+            "X-Asset-Owner-ID": "subject-001",
+            "Idempotency-Key": "delete-missing-scope-" + asset_id,
+            **scope_headers,
+        },
+    )
+    assert result.status_code == 422
+    with main._sessions(response.app.state.asset_test_database_url)() as db:
+        row = db.get(main.AssetRow, asset_id)
+        assert row.status == "active"
+        assert row.purge_completed_at is None
+    assert len(store.objects) == 1
+    assert store.delete_calls == 0
 
 
 def test_single_asset_delete_enforces_expected_purpose_and_parent_when_supplied(client):
@@ -628,6 +662,8 @@ def test_authenticated_single_asset_delete_cascades_source_linked_derivatives(cl
     derivative = derivative_response.json()["asset_id"]
     headers = {
         **auth(), "X-Asset-Owner-ID": "subject-001",
+        "X-Asset-Expected-Purpose": "twin_source_image",
+        "X-Asset-Expected-Parent-ID": "twin-001",
         "Idempotency-Key": "delete-source-command-002",
     }
 
@@ -1151,6 +1187,8 @@ def test_deleting_approved_asset_revokes_publication_metadata(client, monkeypatc
         headers={
             **auth(),
             "X-Asset-Owner-ID": "subject-001",
+            "X-Asset-Expected-Purpose": "appearance_source_image",
+            "X-Asset-Expected-Parent-ID": "look-delete-published-001",
             "Idempotency-Key": "delete-published-001",
         },
     )
@@ -1281,7 +1319,7 @@ def test_single_asset_delete_tombstones_before_provider_failure_and_retry_purges
 
     failed = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-asset-001"},
     )
     assert failed.status_code == 503
     assert failed.json()["detail"]["code"] == "ASSET_OBJECT_DELETE_PENDING"
@@ -1298,7 +1336,7 @@ def test_single_asset_delete_tombstones_before_provider_failure_and_retry_purges
     store.fail_delete = False
     retried = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-asset-001"},
     )
     assert retried.status_code == 204
     assert store.objects == {}
@@ -1309,7 +1347,7 @@ def test_single_asset_delete_tombstones_before_provider_failure_and_retry_purges
     calls_after_success = store.delete_calls
     repeated = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-asset-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-asset-001"},
     )
     assert repeated.status_code == 204
     assert store.delete_calls == calls_after_success
@@ -1405,7 +1443,7 @@ def test_scheduled_purge_retries_tombstones_and_tombstones_expired_assets_before
     store.fail_delete = True
     deletion = response.delete(
         f"/v1/assets/{pending_asset}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-pending-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-pending-001"},
     )
     assert deletion.status_code == 503
 
@@ -1739,7 +1777,7 @@ def test_single_asset_delete_requires_verified_origin_absence_before_completion(
 
     failed = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-check-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-head-check-001"},
     )
     assert failed.status_code == 503
     assert failed.json()["detail"]["code"] == "ASSET_OBJECT_DELETE_PENDING"
@@ -1751,7 +1789,7 @@ def test_single_asset_delete_requires_verified_origin_absence_before_completion(
     store.ignore_delete = False
     retried = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-check-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-head-check-001"},
     )
     assert retried.status_code == 204
     with main._sessions(response.app.state.asset_test_database_url)() as db:
@@ -1765,7 +1803,7 @@ def test_storage_head_permission_failure_never_marks_purge_complete(client):
 
     failed = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-denied-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-head-denied-001"},
     )
     assert failed.status_code == 503
     with main._sessions(response.app.state.asset_test_database_url)() as db:
@@ -1776,6 +1814,6 @@ def test_storage_head_permission_failure_never_marks_purge_complete(client):
     store.fail_head = False
     retried = response.delete(
         f"/v1/assets/{asset_id}",
-        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "Idempotency-Key": "delete-head-denied-001"},
+        headers={**auth(), "X-Asset-Owner-ID": "subject-001", "X-Asset-Expected-Purpose": "twin_source_image", "X-Asset-Expected-Parent-ID": "twin-001", "Idempotency-Key": "delete-head-denied-001"},
     )
     assert retried.status_code == 204
