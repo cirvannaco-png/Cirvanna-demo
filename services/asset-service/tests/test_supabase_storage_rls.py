@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+from app import main
+
+
+class FakeSupabaseDatabase:
+    def __init__(self, *, rls_enabled: bool | None):
+        self.rls_enabled = rls_enabled
+        self.statements: list[str] = []
+
+    def get_bind(self):
+        return SimpleNamespace(
+            url=SimpleNamespace(
+                host="db.opmfudcofezmatqqsfho.supabase.co",
+                username="postgres",
+            )
+        )
+
+    def execute(self, statement, params=None):
+        sql = str(statement)
+        self.statements.append(sql)
+
+        class Result:
+            def __init__(self, value):
+                self.value = value
+
+            def scalar_one_or_none(self):
+                return self.value
+
+        if "storage.buckets" in sql:
+            assert params == {"bucket": "cirvanna-private-assets"}
+            return Result(False)
+        if "pg_class" in sql and "storage.objects" in sql:
+            return Result(self.rls_enabled)
+        if "pg_policies" in sql and "storage" in sql:
+            return Result(0)
+        raise AssertionError(f"Unexpected SQL during readiness check: {sql}")
+
+
+def test_supabase_private_bucket_rejects_storage_objects_when_rls_is_disabled(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = SimpleNamespace(
+        meta=SimpleNamespace(
+            endpoint_url=(
+                "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+            )
+        )
+    )
+    database = FakeSupabaseDatabase(rls_enabled=False)
+
+    assert main._verify_private_bucket(
+        client, "cirvanna-private-assets", database
+    ) is False
+    assert any("relrowsecurity" in sql for sql in database.statements)
+
+
+def test_supabase_private_bucket_requires_rls_metadata_to_be_present(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = SimpleNamespace(
+        meta=SimpleNamespace(
+            endpoint_url=(
+                "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+            )
+        )
+    )
+    database = FakeSupabaseDatabase(rls_enabled=None)
+
+    assert main._verify_private_bucket(
+        client, "cirvanna-private-assets", database
+    ) is False
+
+
+def test_supabase_private_bucket_accepts_enabled_rls_without_client_read_policies(monkeypatch):
+    monkeypatch.setenv("ASSET_STORAGE_PROVIDER", "supabase")
+    client = SimpleNamespace(
+        meta=SimpleNamespace(
+            endpoint_url=(
+                "https://opmfudcofezmatqqsfho.storage.supabase.co/storage/v1/s3"
+            )
+        )
+    )
+    database = FakeSupabaseDatabase(rls_enabled=True)
+
+    assert main._verify_private_bucket(
+        client, "cirvanna-private-assets", database
+    ) is True

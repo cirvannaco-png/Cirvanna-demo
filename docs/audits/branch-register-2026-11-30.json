@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-08",
+  "snapshot_date": "2026-12-12",
   "repository": "cirvannaco-png/Cirvanna-demo",
   "canonical_main": {
     "branch": "main",
-    "head_sha": "e3dad6df6717e71f9b821a33fa978e9e608f6a38"
+    "head_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0"
   },
   "inventory": {
-    "branch_count": 429,
-    "pull_request_count": 402,
+    "branch_count": 456,
+    "pull_request_count": 426,
     "open_pull_requests": 9,
-    "closed_pull_requests": 393,
-    "merged_pull_requests": 257,
-    "closed_unmerged_pull_requests": 136,
+    "closed_pull_requests": 417,
+    "merged_pull_requests": 274,
+    "closed_unmerged_pull_requests": 143,
     "issue_count": 37,
     "open_issues": 34,
     "closed_issues": 3
   },
   "disposition_counts": {
-    "total_branches": 429,
+    "total_branches": 456,
     "main_branches": 1,
-    "merged_into_main": 205,
-    "incorporated_into_active_pr": 6,
+    "merged_into_main": 224,
+    "incorporated_into_active_pr": 10,
     "archived_after_preservation": 13,
-    "pending_disposition": 177,
+    "pending_disposition": 181,
     "first_orphan_batch": {
       "audited": 31,
       "behind_only_no_unique_commits": 12,
@@ -87,7 +87,10 @@
     "2026-12-01 evening branch audit: exact commit SHA sets are now enumerated for 26/122 pending branches; 96 remain. The ledger covers 865 pending-branch ahead commits and 784 distinct SHAs, with 2 overlaps into open PRs. All 374 branch names are represented and all 122 pending branches remain preserved.",
     "2026-12-01 exact-head audit validation: PR #385 head 62261cb5d854a78f9bf85566f957671c0ff1fee5 passed Architecture validation 1/1; the branch register now records its 18 pre-refresh commits and exact current head. The following self-ledger commit is intentionally tracked as the next head and must pass fresh CI.",
     "2026-12-01 closed-PR reconciliation: found PR #371 as the one closed-unmerged PR not previously attached to a branch row. Its one unique documentation commit and exact SHA are now recorded. The 356-entry historical register is fully represented in the newer 374-branch PR #385 register, so #371 is explicitly superseded rather than silently omitted. All 125 closed-unmerged PRs now have branch associations; 22 have commit-set SHA enumeration and 103 remain.",
-    "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence."
+    "2026-12-01 Supabase staging read-only audit: confirmed ACTIVE_HEALTHY PostgreSQL 17.12 in Frankfurt, 23 applied migrations matching the 17 Identity + 5 Twin Registry + 1 BFF Auth migration files on main, 16 private tables with RLS and 16 service policies, zero critical/warning advisor issues and 30 informational unused-index findings. All Cirvanna service group roles are NOLOGIN; no dedicated service LOGIN roles or deployed service connections exist. FORCE RLS is false and postgres owns/bypasses the tables. No DDL/DML, role creation, credentials or migrations were changed; managed-Postgres acceptance remains blocked pending dedicated non-owner LOGINs, service connections and restore evidence.",
+    "2026-12-12 full paginated refresh: 456 remote branch refs across five pages; 452 unique branch-head SHAs; 426 PRs (9 open, 274 merged, 143 closed-unmerged); 37 issues (34 open). Added 27 previously unregistered branch refs with exact head SHAs and PR associations. Nineteen new refs are tied to merged PR merge commits verified as ancestors of main; four are preserved in active PRs #459/#461/#462/#463; four remain pending disposition (#441/#454/#456 and the REL-14 scratch branch). Total disposition counts now reconcile to 456. Unique commit SHA enumeration remains incomplete for pending branches and the four newly active PRs; no branch was deleted or force-pushed.",
+    "PR #459 branch ref refreshed after REL-14 quarantine implementation/evidence updates: pre-register documentation head 5c8c222c0b49a2ea38f340f752ddc6e3bead2583; tested code candidate 9519bbdd97227ebe9e5fc088306cd86bc3b07548 (69 ahead / 0 behind). Subsequent branch-register and release-ledger documentation commits are preserved on the same active PR branch; final exact-head checks are required.",
+    "2026-12-12 PR #459 updated to code candidate 36235615efdce5aff6452bd9561346b9210a5677 (76 ahead / 0 behind). Exact-head checks: 83 Asset Service tests and 83 quarantine lifecycle tests passed (3 warnings each); PostgreSQL 17 migration/RLS/role checks and Asset Service container build passed; architecture, privacy and Virtual Try-On passed; Appearance and full image matrix still in progress. PR #459 and active PR #463 overlap on .github/workflows/virtual-try-on.yml, services/asset-service/migrations/0004_asset_objects_rls.sql and services/asset-service/tests/test_api.py. Shared-file changes are frozen until PR #463 owner reconciles; no merge."
   ],
   "orphan_batch": [
     {
@@ -11276,6 +11279,844 @@
       "active_pr": null,
       "disposition_reason": "Unique work and downstream integration not yet fully audited.",
       "review_required": true
+    },
+    {
+      "branch": "audit/branch-register-refresh-2026-12-08",
+      "head_sha": "0de209a3827f8deafcb50f6c6d03aeac4544665c",
+      "last_activity_at": "2026-12-08T04:44:48Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 440,
+          "title": "audit: refresh complete branch and pull request inventory",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "0de209a3827f8deafcb50f6c6d03aeac4544665c",
+          "merged_at": "2026-12-08T04:44:48Z",
+          "updated_at": "2026-12-08T04:44:48Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/440",
+          "merge_commit_sha": "94e562045b6ffeece9eb06c2c5d231a611a26d79"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 2,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #440 merged; merge commit 94e562045b6ffeece9eb06c2c5d231a611a26d79 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "94e562045b6ffeece9eb06c2c5d231a611a26d79",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "chore/refresh-three-gate-ledger-2026-12-08",
+      "head_sha": "c5ccdee34484b55c717ece32d196c76b997fd6c0",
+      "last_activity_at": "2026-12-08T20:51:13Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 453,
+          "title": "chore(release): refresh three-gate mainline ledger",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "c5ccdee34484b55c717ece32d196c76b997fd6c0",
+          "merged_at": "2026-12-08T20:51:13Z",
+          "updated_at": "2026-12-08T20:51:13Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/453",
+          "merge_commit_sha": "76cfd1242345e9977aff6c8cb941f28b0f511ed3"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 1,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #453 merged; merge commit 76cfd1242345e9977aff6c8cb941f28b0f511ed3 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "76cfd1242345e9977aff6c8cb941f28b0f511ed3",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "feat/rel14-asset-quarantine-unquarantine-2026-12-12",
+      "head_sha": "fb55cca62c40db69d88fe60906e90f98d53ad34f",
+      "last_activity_at": null,
+      "last_activity_source": "branch head timestamp not separately verified",
+      "associated_prs": [],
+      "unique_commits_vs_main": 44,
+      "changed_files_count": 13,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "Temporary REL-14 implementation branch created from PR #463 head. Quarantine implementation was transferred to PR #459 with additional safeguards; branch preserved as a source snapshot. It includes PR #463 ancestry plus separate commits; exact commit overlap and final disposition remain pending. No PR, deletion or force-push.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 44,
+        "behind_by": 0,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "feat/rel14-supabase-private-storage",
+      "head_sha": "206b62f03c6a1ab686c2fff9fede8528baf5ecde",
+      "last_activity_at": "2026-12-09T18:19:02Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 451,
+          "title": "feat(asset-service): support Supabase private storage readiness",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "206b62f03c6a1ab686c2fff9fede8528baf5ecde",
+          "merged_at": "2026-12-09T18:19:01Z",
+          "updated_at": "2026-12-09T18:19:02Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/451",
+          "merge_commit_sha": "77e01144ff97116ce0f996607400e346e7cb5eed"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 3,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #451 merged; merge commit 77e01144ff97116ce0f996607400e346e7cb5eed independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "77e01144ff97116ce0f996607400e346e7cb5eed",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "feat/rel15-intermodel-calibration-validator",
+      "head_sha": "10b773bfaa5bcf6cf465e94fa4790df71dd3e766",
+      "last_activity_at": "2026-12-09T10:10:21Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 455,
+          "title": "feat(evaluation): add per-model participant-disjoint calibration validator",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "10b773bfaa5bcf6cf465e94fa4790df71dd3e766",
+          "merged_at": "2026-12-09T10:10:21Z",
+          "updated_at": "2026-12-09T10:10:21Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/455",
+          "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 2,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #455 merged; merge commit 645fa02ec48ff45697555ef52ccfe7994640955b independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "feat/rel20-consented-cil-outcome-adapter",
+      "head_sha": "ef880275de69af79d056004e82338bc8b727ee5d",
+      "last_activity_at": "2026-12-09T10:14:19Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 454,
+          "title": "feat(cil): add consented CAL-bound suitability outcome intake",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "ef880275de69af79d056004e82338bc8b727ee5d",
+          "merged_at": null,
+          "updated_at": "2026-12-09T10:14:19Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/454"
+        }
+      ],
+      "unique_commits_vs_main": 4,
+      "changed_files_count": 2,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "PR #454 closed unmerged; branch preserved. Compare: 4 ahead / 5 behind. Unique commit/content disposition still requires review; no deletion or discard.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 4,
+        "behind_by": 5,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "feat/rel21-rotation-state-contract",
+      "head_sha": "ab09576e3271b4d8a14ac435a17b2672125dd4c7",
+      "last_activity_at": "2026-12-09T10:14:56Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 456,
+          "title": "feat(pnelly): add owner-bound wardrobe rotation state contract",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "ab09576e3271b4d8a14ac435a17b2672125dd4c7",
+          "merged_at": null,
+          "updated_at": "2026-12-09T10:14:56Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/456"
+        }
+      ],
+      "unique_commits_vs_main": 2,
+      "changed_files_count": 2,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "PR #456 closed unmerged; branch preserved. Compare: 2 ahead / 5 behind. Unique commit/content disposition still requires review; no deletion or discard.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 2,
+        "behind_by": 5,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "fix/rel04-refresh-subject-mismatch-revoke-2026-12-08",
+      "head_sha": "4b3a2b953f6022b2ca7f4e7066c43709a16f9dc8",
+      "last_activity_at": "2026-12-08T18:01:43Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 447,
+          "title": "fix(auth): persist revocation after refresh subject mismatch",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4b3a2b953f6022b2ca7f4e7066c43709a16f9dc8",
+          "merged_at": "2026-12-08T18:01:43Z",
+          "updated_at": "2026-12-08T18:01:43Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/447",
+          "merge_commit_sha": "4002dd08e8c3d40d7cdbf7a340e08d8f05ddcf78"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 2,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #447 merged; merge commit 4002dd08e8c3d40d7cdbf7a340e08d8f05ddcf78 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "4002dd08e8c3d40d7cdbf7a340e08d8f05ddcf78",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "fix/rel04-verified-postgres-tls-2026-12-10",
+      "head_sha": "9f1526bdafcbfe75d962807487d71e3be1c0dfd8",
+      "last_activity_at": "2026-12-12T17:37:20Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 461,
+          "title": "fix(auth): verify PostgreSQL peer identity for BFF sessions",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9f1526bdafcbfe75d962807487d71e3be1c0dfd8",
+          "updated_at": "2026-12-12T17:37:20Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/461"
+        }
+      ],
+      "unique_commits_vs_main": 7,
+      "changed_files_count": 4,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 461,
+      "disposition_reason": "Preserved in active PR #461; compare against canonical main: 7 ahead / 0 behind. Independent review and release-gate acceptance remain pending.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 7,
+        "behind_by": 0,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "fix/rel07-fail-closed-missing-cil-cal-review-2026-12-08",
+      "head_sha": "73130a0b310e72e480bb5ef52f076e3cfe786af4",
+      "last_activity_at": "2026-12-08T20:47:46Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 450,
+          "title": "fix(cal): fail closed when context-scoped CIL review is missing",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "73130a0b310e72e480bb5ef52f076e3cfe786af4",
+          "merged_at": "2026-12-08T20:47:46Z",
+          "updated_at": "2026-12-08T20:47:46Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/450",
+          "merge_commit_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 6,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #450 merged; merge commit a89e0acf66a45a07b616fdf404d72e3c230c8116 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "fix/rel14-durable-purge-retry-2026-12-08",
+      "head_sha": "8d33960a4493fcd66b2ffec0a150428821c26abb",
+      "last_activity_at": "2026-12-08T18:01:57Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 446,
+          "title": "fix(privacy): reconcile tombstoned asset purges",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "8d33960a4493fcd66b2ffec0a150428821c26abb",
+          "merged_at": "2026-12-08T18:01:57Z",
+          "updated_at": "2026-12-08T18:01:57Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/446",
+          "merge_commit_sha": "9b64f37379268c84a69c235c43e85b70c13fbf66"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 4,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #446 merged; merge commit 9b64f37379268c84a69c235c43e85b70c13fbf66 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "9b64f37379268c84a69c235c43e85b70c13fbf66",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "fix/rel14-purge-worker-claims",
+      "head_sha": "4c3fc171c49400eaae617232d1d3cf17870572b7",
+      "last_activity_at": "2026-12-08T19:11:08Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 448,
+          "title": "fix(asset-service): serialize scheduled privacy purges across workers",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4c3fc171c49400eaae617232d1d3cf17870572b7",
+          "merged_at": "2026-12-08T18:53:09Z",
+          "updated_at": "2026-12-08T19:11:08Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/448",
+          "merge_commit_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 3,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #448 merged; merge commit 9cdaf1bbe05590fd543bd21c951e73164afba612 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "fix/rel14-supabase-rls-readiness-current-main-2026-12-09",
+      "head_sha": "36235615efdce5aff6452bd9561346b9210a5677",
+      "last_activity_at": "2026-12-12T18:34:44Z",
+      "last_activity_source": "REL-14 origin deletion HEAD-verification implementation and 83-test exact-candidate CI",
+      "associated_prs": [
+        {
+          "number": 459,
+          "title": "fix(rel14): fail closed on Supabase client-readable storage policies",
+          "state": "open",
+          "draft": false,
+          "base": "main",
+          "head_sha": "9519bbdd97227ebe9e5fc088306cd86bc3b07548",
+          "updated_at": "2026-12-12T18:21:41Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/459"
+        }
+      ],
+      "unique_commits_vs_main": 76,
+      "changed_files_count": 20,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 459,
+      "disposition_reason": "Preserved in active PR #459; exact implementation candidate 36235615efdce5aff6452bd9561346b9210a5677 is 76 ahead / 0 behind canonical main. Hosted Asset Service and quarantine suites each pass 83 tests (3 warnings); PostgreSQL migration/RLS/role assertions and Asset Service container build pass. Full 17-service container matrix and Appearance check are still running. Independent review and release-gate acceptance remain pending. PR #459 overlaps PR #463 on virtual-try-on workflow, migration 0004 and test_api.py; do not further edit those shared paths until REL-17 owner reconciles/merges.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 69,
+        "behind_by": 0,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "fix/rel15-calibration-temporal-boundary",
+      "head_sha": "b21936a5a0bf0aa12a590f6adc9bd0082ad18a69",
+      "last_activity_at": "2026-12-09T10:16:15Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 457,
+          "title": "fix(evaluation): close calibration time-leakage and pool-parity gaps",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "b21936a5a0bf0aa12a590f6adc9bd0082ad18a69",
+          "merged_at": "2026-12-09T10:16:15Z",
+          "updated_at": "2026-12-09T10:16:15Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/457",
+          "merge_commit_sha": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": 2,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #457 merged; merge commit 736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "fix/rel17-asset-service-runtime-role",
+      "head_sha": "e632ef2e266b673aab9da4b96d2d37197c4921d7",
+      "last_activity_at": "2026-12-12T08:40:27Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 463,
+          "title": "feat(rel17): isolate Asset Service database privileges",
+          "state": "open",
+          "draft": true,
+          "base": "main",
+          "head_sha": "e632ef2e266b673aab9da4b96d2d37197c4921d7",
+          "updated_at": "2026-12-12T08:40:27Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/463"
+        }
+      ],
+      "unique_commits_vs_main": 36,
+      "changed_files_count": 9,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 463,
+      "disposition_reason": "Preserved in active PR #463; compare against canonical main: 36 ahead / 0 behind. Independent review and release-gate acceptance remain pending.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 36,
+        "behind_by": 0,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "fix/rel17-deletion-outbox-worker-claim",
+      "head_sha": "a01ead9d903b83569af95743ff05920c084622ae",
+      "last_activity_at": "2026-12-12T08:40:28Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 462,
+          "title": "fix(rel17): serialize Twin deletion outbox workers",
+          "state": "open",
+          "draft": true,
+          "base": "main",
+          "head_sha": "a01ead9d903b83569af95743ff05920c084622ae",
+          "updated_at": "2026-12-12T08:40:28Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/462"
+        }
+      ],
+      "unique_commits_vs_main": 9,
+      "changed_files_count": 3,
+      "disposition": "incorporated_into_active_pr",
+      "active_pr": 462,
+      "disposition_reason": "Preserved in active PR #462; compare against canonical main: 9 ahead / 0 behind. Independent review and release-gate acceptance remain pending.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 9,
+        "behind_by": 0,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "release/promote-rel07-rel08-rel12-2026-12-08",
+      "head_sha": "4920056cd55eb03c9346fffc074ff46c0ecd48e5",
+      "last_activity_at": "2026-12-08T20:49:49Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 452,
+          "title": "release: promote REL-07, REL-08 and REL-12 implementation",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4920056cd55eb03c9346fffc074ff46c0ecd48e5",
+          "merged_at": "2026-12-08T20:49:49Z",
+          "updated_at": "2026-12-08T20:49:49Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/452",
+          "merge_commit_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #452 merged; merge commit 8b1ec6a58f22291b939669c4bc5abcab695c96c8 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09-v2",
+      "head_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+      "last_activity_at": null,
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 455,
+          "title": "feat(evaluation): add per-model participant-disjoint calibration validator",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "10b773bfaa5bcf6cf465e94fa4790df71dd3e766",
+          "merged_at": "2026-12-09T10:10:21Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/455",
+          "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "Branch head equals PR #455 merge commit 645fa02ec48ff45697555ef52ccfe7994640955b, verified as an ancestor of current main.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09-v3",
+      "head_sha": "1f23d963dcf95de51b8cc6cd26cc476b7ce22e03",
+      "last_activity_at": "2026-12-09T10:17:33Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 458,
+          "title": "release: promote REL-15 REL-20 REL-21 implementation evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "1f23d963dcf95de51b8cc6cd26cc476b7ce22e03",
+          "merged_at": "2026-12-09T10:17:33Z",
+          "updated_at": "2026-12-09T10:17:33Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/458",
+          "merge_commit_sha": "4fbb25512365a4bcf28137f47bd6b369c42136d4"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #458 merged; merge commit 4fbb25512365a4bcf28137f47bd6b369c42136d4 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "4fbb25512365a4bcf28137f47bd6b369c42136d4",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09",
+      "head_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+      "last_activity_at": null,
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 455,
+          "title": "feat(evaluation): add per-model participant-disjoint calibration validator",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "10b773bfaa5bcf6cf465e94fa4790df71dd3e766",
+          "merged_at": "2026-12-09T10:10:21Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/455",
+          "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "Branch head equals PR #455 merge commit 645fa02ec48ff45697555ef52ccfe7994640955b, verified as an ancestor of current main.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/refresh-ledger-after-privacy-compat-merge-2026-12-08",
+      "head_sha": "cba903f5a7c5efd6be6cc50364f2b1a7788eb909",
+      "last_activity_at": "2026-12-08T07:13:28Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 445,
+          "title": "docs(release): refresh ledger after Privacy Governance compatibility merge",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "cba903f5a7c5efd6be6cc50364f2b1a7788eb909",
+          "merged_at": "2026-12-08T07:13:28Z",
+          "updated_at": "2026-12-08T07:13:28Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/445",
+          "merge_commit_sha": "fd839202fb45f29f64d8d61744fe5110caebea5f"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #445 merged; merge commit fd839202fb45f29f64d8d61744fe5110caebea5f independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "fd839202fb45f29f64d8d61744fe5110caebea5f",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/refresh-ledger-after-rel02-backup-2026-12-08",
+      "head_sha": "77912457a253566ab82e2af6846ef4349c34b803",
+      "last_activity_at": "2026-12-08T07:11:36Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 444,
+          "title": "docs(release): refresh 23-gate ledger after REL-02 backup merge",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "77912457a253566ab82e2af6846ef4349c34b803",
+          "merged_at": "2026-12-08T07:11:36Z",
+          "updated_at": "2026-12-08T07:11:36Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/444",
+          "merge_commit_sha": "86ff04714abbcf30dbba2ee72f6ce670f29ada7b"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #444 merged; merge commit 86ff04714abbcf30dbba2ee72f6ce670f29ada7b independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "86ff04714abbcf30dbba2ee72f6ce670f29ada7b",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/rel02-supabase-split-backup-current-main-2026-12-08",
+      "head_sha": "4f5cf915efb7229a372535482a0dd8554666049d",
+      "last_activity_at": "2026-12-08T07:06:04Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 442,
+          "title": "fix(ops): reconcile Supabase split backups on current main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "4f5cf915efb7229a372535482a0dd8554666049d",
+          "merged_at": "2026-12-08T07:06:04Z",
+          "updated_at": "2026-12-08T07:06:04Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/442",
+          "merge_commit_sha": "4587e60a8b29046806103d0bc061d0c3c5d107d7"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #442 merged; merge commit 4587e60a8b29046806103d0bc061d0c3c5d107d7 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "4587e60a8b29046806103d0bc061d0c3c5d107d7",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/rel09-otel-compat-current-main-2026-12-08",
+      "head_sha": "284ad9e959f14afdf094660a0558316525429d9e",
+      "last_activity_at": "2026-12-08T07:07:14Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 441,
+          "title": "fix(privacy): reconcile OpenTelemetry compatibility on current main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "284ad9e959f14afdf094660a0558316525429d9e",
+          "merged_at": null,
+          "updated_at": "2026-12-08T07:07:14Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/441"
+        }
+      ],
+      "unique_commits_vs_main": 2,
+      "changed_files_count": null,
+      "disposition": "pending_disposition",
+      "active_pr": null,
+      "disposition_reason": "PR #441 closed unmerged; branch preserved. Compare: 2 ahead / 16 behind. Unique commit/content disposition still requires review; no deletion or discard.",
+      "review_required": true,
+      "compare_to_main": {
+        "ahead_by": 2,
+        "behind_by": 16,
+        "merge_commit_sha": null,
+        "merge_commit_ancestor_of_main": false
+      }
+    },
+    {
+      "branch": "release/rel09-otel-compat-current-main-r2-2026-12-08",
+      "head_sha": "5d9e77bfe6c93146d7f3db189330133c3f649b2e",
+      "last_activity_at": "2026-12-08T07:12:07Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 443,
+          "title": "fix(privacy): rebase OpenTelemetry compatibility on latest main",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "5d9e77bfe6c93146d7f3db189330133c3f649b2e",
+          "merged_at": "2026-12-08T07:12:07Z",
+          "updated_at": "2026-12-08T07:12:07Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/443",
+          "merge_commit_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #443 merged; merge commit ef33b58d5b2fd12fdb300a491713ab4a7f2d625a independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/rel14-supabase-storage-mainline-2026-12-09",
+      "head_sha": "d0c3824b239466d7c354b50f9986c68407cbeadd",
+      "last_activity_at": "2026-12-09T18:19:59Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 460,
+          "title": "release: reconcile REL-14 Supabase storage implementation evidence",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "d0c3824b239466d7c354b50f9986c68407cbeadd",
+          "merged_at": "2026-12-09T18:19:59Z",
+          "updated_at": "2026-12-09T18:19:59Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/460",
+          "merge_commit_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #460 merged; merge commit e15ad0717b1ac6635f0e249753f4025f9d0142f0 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "merge_commit_ancestor_of_main": true
+      }
+    },
+    {
+      "branch": "release/2026-12-08-auth-privacy-purge-evidence",
+      "head_sha": "0c9f54281f1d3a6e8ac7ad2495eca611f1c001a1",
+      "last_activity_at": "2026-12-08T18:54:15Z",
+      "last_activity_source": "latest associated PR updated_at",
+      "associated_prs": [
+        {
+          "number": 449,
+          "title": "docs(release): record auth and privacy purge gate promotion",
+          "state": "closed",
+          "draft": false,
+          "base": "main",
+          "head_sha": "0c9f54281f1d3a6e8ac7ad2495eca611f1c001a1",
+          "merged_at": "2026-12-08T18:54:15Z",
+          "updated_at": "2026-12-08T18:54:15Z",
+          "html_url": "https://github.com/cirvannaco-png/Cirvanna-demo/pull/449",
+          "merge_commit_sha": "81d3de713145b91096ee05d0247a075c879f6723"
+        }
+      ],
+      "unique_commits_vs_main": null,
+      "changed_files_count": null,
+      "disposition": "merged_into_main",
+      "active_pr": null,
+      "disposition_reason": "PR #449 merged; merge commit 81d3de713145b91096ee05d0247a075c879f6723 independently compared with main and verified as an ancestor (0 ahead). Branch ref preserved; squash/rebase divergence does not invalidate merged PR content.",
+      "review_required": false,
+      "compare_to_main": {
+        "ahead_by": null,
+        "behind_by": null,
+        "merge_commit_sha": "81d3de713145b91096ee05d0247a075c879f6723",
+        "merge_commit_ancestor_of_main": true
+      }
     }
   ],
   "recent_closed_unmerged_pr_audit": [
@@ -11473,16 +12314,16 @@
     }
   ],
   "execution_snapshot": {
-    "observed_at": "2026-12-08T04:43:21.681Z",
-    "canonical_main_sha": "e3dad6df6717e71f9b821a33fa978e9e608f6a38",
+    "observed_at": "2026-12-12T18:22:53Z",
+    "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
     "inventory": {
-      "branches": 429,
-      "pull_requests": 402,
+      "branches": 456,
+      "pull_requests": 426,
       "open_pull_requests": 9,
-      "pending_branch_dispositions": 177
+      "pending_branch_dispositions": 181
     },
-    "disposition_totals_reconcile": false,
-    "closed_unmerged_prs": 125,
+    "disposition_totals_reconcile": true,
+    "closed_unmerged_prs": 143,
     "closed_pr_367": {
       "unique_commits": 9,
       "changed_paths": 1,
@@ -11502,11 +12343,106 @@
       {
         "number": 369,
         "merge_sha": "12f457838266b37a115775de2af679b4466e2c83"
+      },
+      {
+        "number": 440,
+        "merge_sha": "94e562045b6ffeece9eb06c2c5d231a611a26d79",
+        "branch": "audit/branch-register-refresh-2026-12-08"
+      },
+      {
+        "number": 453,
+        "merge_sha": "76cfd1242345e9977aff6c8cb941f28b0f511ed3",
+        "branch": "chore/refresh-three-gate-ledger-2026-12-08"
+      },
+      {
+        "number": 451,
+        "merge_sha": "77e01144ff97116ce0f996607400e346e7cb5eed",
+        "branch": "feat/rel14-supabase-private-storage"
+      },
+      {
+        "number": 455,
+        "merge_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "branch": "feat/rel15-intermodel-calibration-validator"
+      },
+      {
+        "number": 447,
+        "merge_sha": "4002dd08e8c3d40d7cdbf7a340e08d8f05ddcf78",
+        "branch": "fix/rel04-refresh-subject-mismatch-revoke-2026-12-08"
+      },
+      {
+        "number": 450,
+        "merge_sha": "a89e0acf66a45a07b616fdf404d72e3c230c8116",
+        "branch": "fix/rel07-fail-closed-missing-cil-cal-review-2026-12-08"
+      },
+      {
+        "number": 446,
+        "merge_sha": "9b64f37379268c84a69c235c43e85b70c13fbf66",
+        "branch": "fix/rel14-durable-purge-retry-2026-12-08"
+      },
+      {
+        "number": 448,
+        "merge_sha": "9cdaf1bbe05590fd543bd21c951e73164afba612",
+        "branch": "fix/rel14-purge-worker-claims"
+      },
+      {
+        "number": 457,
+        "merge_sha": "736bca1e5a6e74e85e19415d8d99f3f4d1bf2d70",
+        "branch": "fix/rel15-calibration-temporal-boundary"
+      },
+      {
+        "number": 452,
+        "merge_sha": "8b1ec6a58f22291b939669c4bc5abcab695c96c8",
+        "branch": "release/promote-rel07-rel08-rel12-2026-12-08"
+      },
+      {
+        "number": 458,
+        "merge_sha": "4fbb25512365a4bcf28137f47bd6b369c42136d4",
+        "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09-v3"
+      },
+      {
+        "number": 445,
+        "merge_sha": "fd839202fb45f29f64d8d61744fe5110caebea5f",
+        "branch": "release/refresh-ledger-after-privacy-compat-merge-2026-12-08"
+      },
+      {
+        "number": 444,
+        "merge_sha": "86ff04714abbcf30dbba2ee72f6ce670f29ada7b",
+        "branch": "release/refresh-ledger-after-rel02-backup-2026-12-08"
+      },
+      {
+        "number": 442,
+        "merge_sha": "4587e60a8b29046806103d0bc061d0c3c5d107d7",
+        "branch": "release/rel02-supabase-split-backup-current-main-2026-12-08"
+      },
+      {
+        "number": 443,
+        "merge_sha": "ef33b58d5b2fd12fdb300a491713ab4a7f2d625a",
+        "branch": "release/rel09-otel-compat-current-main-r2-2026-12-08"
+      },
+      {
+        "number": 460,
+        "merge_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+        "branch": "release/rel14-supabase-storage-mainline-2026-12-09"
+      },
+      {
+        "number": 449,
+        "merge_sha": "81d3de713145b91096ee05d0247a075c879f6723",
+        "branch": "release/2026-12-08-auth-privacy-purge-evidence"
+      },
+      {
+        "number": 455,
+        "merge_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09-v2"
+      },
+      {
+        "number": 455,
+        "merge_sha": "645fa02ec48ff45697555ef52ccfe7994640955b",
+        "branch": "release/promote-rel15-rel20-rel21-implementation-2026-12-09"
       }
     ],
     "branch_reconciliation": {
       "pending_branches_with_exact_commit_sha_sets": 26,
-      "pending_branches_remaining_for_sha_enumeration": 151,
+      "pending_branches_remaining_for_sha_enumeration": 155,
       "pending_ahead_commits_enumerated": 865,
       "pending_distinct_shas_enumerated": 784,
       "open_pr_unique_commits": 138,
@@ -11516,13 +12452,22 @@
       "branches_deleted": 0,
       "force_pushes": 0,
       "newly_observed_branches_pending_disposition": 55,
-      "live_branch_inventory_source": "GitHub REST /branches, paginated to completion on 2026-12-08; exact head SHA captured for every returned branch.",
+      "live_branch_inventory_source": "GitHub REST /branches paginated to completion across five pages on 2026-12-12; 456 branch refs, 452 unique head SHAs, four duplicate refs; exact head SHA recorded for every returned branch.",
       "live_pr_inventory": {
         "total": 402,
         "open": 9,
         "merged": 257,
         "closed_unmerged": 136
-      }
+      },
+      "remote_branches": 456,
+      "total_pull_requests": 426,
+      "open_pull_requests": 9,
+      "pending_dispositions": 181,
+      "closed_unmerged_prs_total": 143,
+      "closed_unmerged_prs_remaining_for_commit_reconciliation": 121,
+      "new_branches_added_to_register": 82,
+      "new_branches_pending_commit_reconciliation": 4,
+      "last_inventory_observed_on": "2026-12-12"
     },
     "main_protection": {
       "protected": false,
@@ -17173,8 +18118,8 @@
     }
   ],
   "commit_ledger_summary": {
-    "observed_against_main": "c3f52450306dbd77c5cbdba6687a3a65bbef8f4e",
-    "open_prs": 4,
+    "observed_against_main": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+    "open_prs": 9,
     "open_pr_ahead_commits": 138,
     "open_pr_unique_commits": 138,
     "open_pr_duplicate_commits": 0,
@@ -17185,13 +18130,13 @@
     "pending_branch_unique_commits": 784,
     "pending_branch_commits_also_in_open_prs": 2,
     "known_distinct_commits_across_open_closed_and_selected_pending": 930,
-    "pending_branch_dispositions_total": 122,
-    "pending_branches_with_no_compare_count": 96,
-    "note": "Exact SHA ledger covers all 4 open PRs, closed PRs #367 and #371, and 26 of 122 pending branches. 96 pending branches still need unique-commit SHA enumeration; 103 of 125 closed-unmerged PRs still need their own commit-set reconciliation. Their exact branch heads and reasons remain preserved; no work is presumed empty or discarded.",
+    "pending_branch_dispositions_total": 181,
+    "pending_branches_with_no_compare_count": 100,
+    "note": "The existing exact SHA ledger still covers the previously enumerated four open PRs, closed PRs #367/#371 and 26 pending branches. Current inventory is 9 open PRs and 143 closed-unmerged PRs; four additional active PRs (#459/#461/#462/#463) have exact ahead/behind counts but their unique commit SHA sets still require enumeration. Four newly registered branches remain pending unique-commit disposition. No work is presumed empty or discarded.",
     "closed_pr_371_unique_commits": 1,
-    "closed_unmerged_prs_total": 125,
+    "closed_unmerged_prs_total": 143,
     "closed_unmerged_prs_with_commit_sha_enumeration": 22,
-    "closed_unmerged_prs_remaining_for_commit_reconciliation": 103,
+    "closed_unmerged_prs_remaining_for_commit_reconciliation": 121,
     "closed_unmerged_prs_missing_branch_association": 0
   }
 }

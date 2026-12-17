@@ -21,9 +21,9 @@ from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, String, and_, create_engine, or_, select, text as sql_text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String, and_, create_engine, func, or_, select, text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, aliased, mapped_column, sessionmaker
 
 SERVICE = "cirvanna-asset-service"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -60,6 +60,22 @@ class PublicationApprovalIn(StrictInput):
 class PublicationRevocationIn(StrictInput):
     subject_id: str = Field(min_length=3, max_length=128)
     reason_code: Literal["consent_revoked", "user_request", "policy_changed", "rights_request", "admin_action"]
+
+
+class AssetReferenceResolveIn(StrictInput):
+    asset_reference: str = Field(min_length=36, max_length=36)
+    purpose: Literal["image_rights_request"]
+
+
+class AssetQuarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    reason_code: Literal["unmasked_face", "possible_minor", "nonconsensual"]
+    unpublish_required: Literal[True]
+
+
+class AssetUnquarantineIn(StrictInput):
+    request_id: str = Field(min_length=36, max_length=36, pattern=ASSET_ID_PATTERN)
+    resolution_code: str = Field(min_length=3, max_length=64)
 
 
 class AssetRow(Base):
@@ -110,6 +126,22 @@ class AssetRow(Base):
     purge_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Lease scheduled purge work across provider I/O; expired leases recover crashed workers.
     purge_claimed_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AssetQuarantineHold(Base):
+    __tablename__ = "asset_quarantine_holds"
+    __table_args__ = (
+        Index("ix_asset_quarantine_holds_active", "asset_id", "released_at"),
+        Index("ix_asset_quarantine_holds_request", "request_id"),
+        CheckConstraint("reason_code IN ('unmasked_face','possible_minor','nonconsensual')", name="ck_asset_quarantine_reason"),
+        CheckConstraint("released_at IS NULL OR resolution_code IS NOT NULL", name="ck_asset_quarantine_release_resolution"),
+    )
+    asset_id: Mapped[str] = mapped_column(ForeignKey("asset_objects.asset_id", ondelete="CASCADE"), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    reason_code: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolution_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 @lru_cache(maxsize=4)
@@ -198,14 +230,73 @@ def _object_store():
     return boto3.client("s3", **options), bucket
 
 
+def _ensure_bucket_versioning_disabled(db: Session, client, bucket: str) -> None:
+    """Fail closed unless the configured bucket has never enabled object versioning."""
+    provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
+    if provider == "supabase":
+        try:
+            row = db.execute(
+                sql_text(
+                    "SELECT b.public, b.versioning_status, c.relrowsecurity "
+                    "FROM storage.buckets AS b CROSS JOIN pg_class AS c "
+                    "WHERE b.id = :bucket AND b.name = :bucket "
+                    "AND c.oid = 'storage.buckets'::regclass"
+                ),
+                {"bucket": bucket},
+            ).mappings().first()
+        except SQLAlchemyError as exc:
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
+        if (
+            row is None
+            or row["public"] is not False
+            or str(row["versioning_status"] or "").upper() != "DISABLED"
+            or row["relrowsecurity"] is not True
+        ):
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        return
+    if provider == "s3":
+        try:
+            versioning = client.get_bucket_versioning(Bucket=bucket)
+        except (BotoCoreError, ClientError) as exc:
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNVERIFIED"}) from exc
+        if versioning.get("Status") not in (None, "Disabled"):
+            raise HTTPException(503, detail={"code": "ASSET_BUCKET_VERSIONING_UNSAFE"})
+        return
+    raise HTTPException(503, detail={"code": "ASSET_STORAGE_PROVIDER_UNSUPPORTED"})
+
+
+def _delete_object_and_verify(client, bucket: str, key: str, db: Session) -> None:
+    """Delete only from a non-versioned bucket, then prove the origin no longer serves it."""
+    _ensure_bucket_versioning_disabled(db, client, bucket)
+    client.delete_object(Bucket=bucket, Key=key)
+    try:
+        client.head_object(Bucket=bucket, Key=key)
+    except ClientError as exc:
+        error_code = str(exc.response.get("Error", {}).get("Code", ""))
+        status_code = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+        if status_code == 404 and error_code in {"404", "NoSuchKey", "NotFound"}:
+            return
+        raise
+    raise ClientError(
+        {
+            "Error": {
+                "Code": "ObjectStillPresent",
+                "Message": "Provider acknowledged DeleteObject but HEAD still returns the object",
+            },
+            "ResponseMetadata": {"HTTPStatusCode": 409},
+        },
+        "HeadObject",
+    )
+
+
 def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bool:
     """Verify provider-specific privacy controls; unknown providers fail closed.
 
-    Supabase does not implement several AWS bucket-control APIs and does not support
-    S3 versioning. For Supabase, require an exact bucket-row match in the same
-    PostgreSQL database used by the asset service and require public=false. The
-    service still serves bytes only through its authenticated, owner-bound routes.
-    CDN/origin and deployment-level checks remain separate acceptance evidence.
+    Supabase exposes bucket-level object versioning. Require public=false and
+    versioning_status=DISABLED on the exact bucket row; a suspended or unknown state
+    is unsafe because DeleteObject may leave recoverable prior versions. The runtime
+    deletion path rechecks this state before every upload and purge. The service
+    serves bytes only through authenticated, owner-bound, no-store routes.
     """
     provider = os.getenv("ASSET_STORAGE_PROVIDER", "s3").strip().lower()
     if provider == "supabase":
@@ -229,14 +320,54 @@ def _verify_private_bucket(client, bucket: str, db: Session | None = None) -> bo
             endpoint_project_ref = endpoint_host.split("://", 1)[-1].split("/", 1)[0][:-len(suffix)]
             if not endpoint_project_ref or endpoint_project_ref != db_project_ref:
                 return False
-            is_public = db.execute(
+            bucket_row = db.execute(
                 sql_text(
-                    "SELECT public FROM storage.buckets "
-                    "WHERE id = :bucket AND name = :bucket"
+                    "SELECT b.public, b.versioning_status, c.relrowsecurity "
+                    "FROM storage.buckets AS b CROSS JOIN pg_class AS c "
+                    "WHERE b.id = :bucket AND b.name = :bucket "
+                    "AND c.oid = 'storage.buckets'::regclass"
                 ),
                 {"bucket": bucket},
+            ).mappings().first()
+            if (
+                bucket_row is None
+                or bucket_row["public"] is not False
+                or str(bucket_row["versioning_status"] or "").upper() != "DISABLED"
+                or bucket_row["relrowsecurity"] is not True
+            ):
+                return False
+            # Client roles have SQL privileges on storage.objects in Supabase.
+            # Those grants are safe only while PostgreSQL RLS is enabled; without
+            # RLS, the absence of client policies does not deny direct table access.
+            storage_rls_enabled = db.execute(
+                sql_text(
+                    "SELECT relrowsecurity FROM pg_class "
+                    "WHERE oid = 'storage.objects'::regclass"
+                )
             ).scalar_one_or_none()
-            return is_public is False
+            if storage_rls_enabled is not True:
+                return False
+            # The Asset Service is the only supported read boundary. Any client-
+            # applicable SELECT/ALL policy on storage.objects could bypass its
+            # owner/purpose/parent checks, even while the bucket remains private.
+            # Do not attempt to parse arbitrary SQL policy expressions: fail
+            # closed until direct client reads are independently reviewed.
+            client_read_policies = db.execute(
+                sql_text(
+                    "SELECT COUNT(*) FROM pg_policies "
+                    "WHERE schemaname = 'storage' AND tablename = 'objects' "
+                    "AND cmd IN ('SELECT', 'ALL') "
+                    "AND ("
+                    "'public' = ANY(roles) "
+                    "OR EXISTS ("
+                    "SELECT 1 FROM unnest(roles) AS policy_roles(role_name) "
+                    "WHERE policy_roles.role_name <> 'public' "
+                    "AND (pg_has_role('anon', policy_roles.role_name, 'MEMBER') "
+                    "OR pg_has_role('authenticated', policy_roles.role_name, 'MEMBER')) "
+                    "))"
+                )
+            ).scalar_one_or_none()
+            return client_read_policies == 0
         except (SQLAlchemyError, AttributeError, TypeError, ValueError):
             return False
     if provider != "s3":
@@ -514,16 +645,51 @@ async def _evaluate_publication_with_privacy_governance(payload: dict) -> dict:
         raise HTTPException(503, detail={"code": "PUBLICATION_PRIVACY_GATE_UNAVAILABLE"}) from exc
 
 
+def _utc_datetime(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def _owned_asset(db: Session, asset_id: str, owner: str, purpose: str, parent_id: str) -> AssetRow:
     row = db.get(AssetRow, asset_id)
+    retention_until = _utc_datetime(row.retention_until) if row is not None else None
     if (
         row is None or row.status != "active" or row.owner_user_id != owner
         or row.purpose != purpose or row.parent_id != parent_id
-        or (row.retention_until is not None and row.retention_until <= datetime.now(timezone.utc))
+        or (retention_until is not None and retention_until <= datetime.now(timezone.utc))
     ):
         # 404 deliberately prevents cross-tenant and resource-existence probing.
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
     return row
+
+
+def _lock_asset_descendants(db: Session, root: AssetRow) -> list[AssetRow]:
+    """Lock the same-owner derivative tree in stable order for lifecycle transitions."""
+    by_id = {root.asset_id: root}
+    frontier = {root.asset_id}
+    while frontier:
+        remaining = 1001 - len(by_id)
+        children = list(db.scalars(
+            select(AssetRow)
+            .where(
+                AssetRow.owner_user_id == root.owner_user_id,
+                AssetRow.source_asset_id.in_(frontier),
+            )
+            .order_by(AssetRow.asset_id)
+            .limit(remaining)
+            .with_for_update()
+        ).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id not in by_id:
+                by_id[child.asset_id] = child
+                frontier.add(child.asset_id)
+        if len(by_id) > 1000:
+            raise HTTPException(409, detail={"code": "ASSET_DERIVATIVE_TREE_TOO_LARGE"})
+    return [by_id[key] for key in sorted(by_id)]
 
 
 @app.on_event("startup")
@@ -538,6 +704,172 @@ def startup() -> None:
 @app.get("/health")
 def health():
     return {"status": "alive", "service": SERVICE}
+
+
+@app.post("/internal/v1/assets/resolve", dependencies=[Depends(require_internal_token)])
+def resolve_asset_reference(
+    payload: AssetReferenceResolveIn,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """Resolve an opaque asset reference for the authenticated image-rights workflow.
+
+    Return no owner, purpose, parent, object key, or content metadata. Expired and
+    tombstoned assets are deliberately indistinguishable from unknown references.
+    """
+    reference = payload.asset_reference.strip().lower()
+    if not re.fullmatch(ASSET_ID_PATTERN, reference):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    now = datetime.now(timezone.utc)
+    row = db.scalar(
+        select(AssetRow.asset_id).where(
+            AssetRow.asset_id == reference,
+            AssetRow.status == "active",
+            AssetRow.content_type == "image/png",
+            AssetRow.asset_role.in_(("source", "derivative")),
+            or_(AssetRow.retention_until.is_(None), AssetRow.retention_until > now),
+        )
+    )
+    if row is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    return {"asset_id": row, "found": True, "active": True}
+
+
+@app.post("/internal/v1/assets/{asset_id}/quarantine", dependencies=[Depends(require_internal_token)])
+def quarantine_asset(
+    asset_id: str,
+    payload: AssetQuarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Persist an urgent rights hold and block origin reads/publication for its derivative tree."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    if root.status == "deleted" or root.purge_completed_at is not None:
+        raise HTTPException(409, detail={"code": "ASSET_ALREADY_DELETED"})
+
+    now = datetime.now(timezone.utc)
+    affected = _lock_asset_descendants(db, root)
+    quarantined_count = 0
+    for item in affected:
+        if item.status == "deleted" or item.purge_completed_at is not None:
+            continue
+        hold = db.get(AssetQuarantineHold, (item.asset_id, payload.request_id))
+        if hold is not None and hold.reason_code != payload.reason_code:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_CONFLICT"})
+        if hold is not None and hold.released_at is not None:
+            raise HTTPException(409, detail={"code": "QUARANTINE_REQUEST_ALREADY_RELEASED"})
+        if hold is None:
+            db.add(AssetQuarantineHold(
+                asset_id=item.asset_id,
+                request_id=payload.request_id,
+                reason_code=payload.reason_code,
+                created_at=now,
+            ))
+        item.status = "quarantined"
+        # Publicly approved bytes return only to review; release never republishes them.
+        if item.publication_state in {"approved", "published"}:
+            item.publication_state = "pending_review"
+        quarantined_count += 1
+
+    if root.status != "quarantined":
+        raise HTTPException(409, detail={"code": "ASSET_QUARANTINE_NOT_APPLIED"})
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_QUARANTINE_COMMIT_FAILED"}) from exc
+    return {
+        "quarantined": True,
+        "unpublished": True,
+        "origin_unpublished": True,
+        "quarantined_asset_count": quarantined_count,
+        "origin_only": True,
+        "external_propagation_complete": False,
+    }
+
+
+@app.post("/internal/v1/assets/{asset_id}/unquarantine", dependencies=[Depends(require_internal_token)])
+def unquarantine_asset(
+    asset_id: str,
+    payload: AssetUnquarantineIn,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict:
+    """Release one request's hold; never undo deletion, expiry, or consent revocation."""
+    if not re.fullmatch(ASSET_ID_PATTERN, asset_id):
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    root = db.execute(
+        select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
+    ).scalar_one_or_none()
+    if root is None:
+        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
+    affected = _lock_asset_descendants(db, root)
+    asset_ids = [item.asset_id for item in affected]
+    holds = list(db.scalars(
+        select(AssetQuarantineHold)
+        .where(
+            AssetQuarantineHold.request_id == payload.request_id,
+            AssetQuarantineHold.asset_id.in_(asset_ids),
+        )
+        .order_by(AssetQuarantineHold.asset_id)
+        .with_for_update()
+    ).all())
+    root_hold = next((hold for hold in holds if hold.asset_id == root.asset_id), None)
+    if root_hold is None:
+        raise HTTPException(404, detail={"code": "QUARANTINE_HOLD_NOT_FOUND"})
+
+    now = datetime.now(timezone.utc)
+    for hold in holds:
+        if hold.released_at is None:
+            hold.released_at = now
+            hold.resolution_code = payload.resolution_code
+    try:
+        db.flush()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
+
+    active_holds_by_asset = {
+        asset_id: count
+        for asset_id, count in db.execute(
+            select(AssetQuarantineHold.asset_id, func.count())
+            .where(
+                AssetQuarantineHold.asset_id.in_(asset_ids),
+                AssetQuarantineHold.released_at.is_(None),
+            )
+            .group_by(AssetQuarantineHold.asset_id)
+        ).all()
+    }
+    for item in affected:
+        active_count = active_holds_by_asset.get(item.asset_id, 0)
+        if active_count > 0:
+            item.status = "quarantined"
+        elif (
+            item.status == "quarantined"
+            and item.publication_state != "revoked"
+            and item.deleted_at is None
+            and item.purge_completed_at is None
+            and (_utc_datetime(item.retention_until) is None or _utc_datetime(item.retention_until) > now)
+        ):
+            item.status = "active"
+
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(503, detail={"code": "ASSET_UNQUARANTINE_COMMIT_FAILED"}) from exc
+
+    root_holds = active_holds_by_asset.get(root.asset_id, 0)
+    return {
+        "unquarantined": True,
+        "still_quarantined": root.status == "quarantined",
+        "active_quarantine_holds": root_holds,
+        "asset_available": root.status == "active",
+        "publication_state": root.publication_state,
+    }
 
 
 @app.get("/ready")
@@ -582,6 +914,7 @@ async def upload_asset(
     parent_id: Annotated[str, Form(min_length=3, max_length=160)],
     file: Annotated[UploadFile, File()],
     retention_days: Annotated[int | None, Form(ge=1, le=3650)] = None,
+    source_asset_id: Annotated[str | None, Form(min_length=36, max_length=36)] = None,
     db: Session = Depends(get_db),
 ):
     owner = owner_user_id.strip()
@@ -589,6 +922,26 @@ async def upload_asset(
     if purpose == "twin_representation":
         await file.close()
         raise HTTPException(422, detail={"code": "MESH_UPLOAD_REQUIRES_GLB_ENDPOINT"})
+    source_row = None
+    if source_asset_id is not None:
+        if _asset_role(purpose) != "derivative":
+            await file.close()
+            raise HTTPException(422, detail={"code": "SOURCE_ASSET_NOT_ALLOWED_FOR_PURPOSE"})
+        # Serialize derivative creation against expiry/deletion workers. The source
+        # row lock is held through object upload and metadata commit, so a purge
+        # worker cannot tombstone the source between validation and child creation.
+        source_row = db.scalar(
+            select(AssetRow)
+            .where(AssetRow.asset_id == source_asset_id.strip(), AssetRow.owner_user_id == owner)
+            .with_for_update()
+        )
+        if (
+            source_row is None or source_row.owner_user_id != owner
+            or source_row.status != "active" or source_row.asset_role not in {"source", "derivative"}
+            or (_utc_datetime(source_row.retention_until) is not None and _utc_datetime(source_row.retention_until) <= datetime.now(timezone.utc))
+        ):
+            await file.close()
+            raise HTTPException(404, detail={"code": "SOURCE_ASSET_NOT_FOUND_OR_NOT_AUTHORIZED"})
     try:
         raw = await file.read(MAX_IMAGE_BYTES + 1)
     finally:
@@ -602,16 +955,20 @@ async def upload_asset(
     retention_until = now + timedelta(days=retention_days) if retention_days else None
     client, bucket = _object_store()
     try:
+        _ensure_bucket_versioning_disabled(db, client, bucket)
         client.put_object(
             Bucket=bucket, Key=object_key, Body=normalized,
-            ContentType="image/png", Metadata={"sha256": digest, "asset-id": asset_id},
+            ContentType="image/png", CacheControl="private, no-store, max-age=0",
+            Metadata={"sha256": digest, "asset-id": asset_id},
         )
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
     row = AssetRow(
         asset_id=asset_id, owner_user_id=owner, purpose=purpose, parent_id=parent,
         object_key=object_key, content_type="image/png", byte_size=len(normalized),
-        sha256=digest, source_sha256=source_digest, asset_role=_asset_role(purpose),
+        sha256=digest, source_sha256=source_row.sha256 if source_row is not None else source_digest,
+        source_asset_id=source_row.asset_id if source_row is not None else None,
+        asset_role=_asset_role(purpose),
         publication_scope="private_only", publication_state="private_only",
         status="active", created_at=now, retention_until=retention_until,
     )
@@ -621,7 +978,7 @@ async def upload_asset(
     except SQLAlchemyError as exc:
         db.rollback()
         try:
-            client.delete_object(Bucket=bucket, Key=object_key)
+            _delete_object_and_verify(client, bucket, object_key, db)
         except Exception:
             pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
@@ -629,7 +986,8 @@ async def upload_asset(
         "asset_id": asset_id, "owner_user_id": owner, "purpose": purpose,
         "parent_id": parent, "content_type": row.content_type,
         "byte_size": row.byte_size, "sha256": row.sha256,
-        "asset_role": row.asset_role, "source_sha256": row.source_sha256,
+        "asset_role": row.asset_role, "source_asset_id": row.source_asset_id,
+        "source_sha256": row.source_sha256,
         "publication_scope": row.publication_scope, "publication_state": row.publication_state,
         "status": row.status, "retention_until": retention_until.isoformat() if retention_until else None,
     }
@@ -659,9 +1017,11 @@ async def upload_twin_mesh(
     now = datetime.now(timezone.utc)
     client, bucket = _object_store()
     try:
+        _ensure_bucket_versioning_disabled(db, client, bucket)
         client.put_object(
             Bucket=bucket, Key=object_key, Body=validated,
-            ContentType=GLB_CONTENT_TYPE, Metadata={"sha256": digest, "asset-id": asset_id},
+            ContentType=GLB_CONTENT_TYPE, CacheControl="private, no-store, max-age=0",
+            Metadata={"sha256": digest, "asset-id": asset_id},
         )
     except (BotoCoreError, ClientError) as exc:
         raise HTTPException(503, detail={"code": "ASSET_OBJECT_WRITE_FAILED"}) from exc
@@ -678,7 +1038,7 @@ async def upload_twin_mesh(
     except SQLAlchemyError as exc:
         db.rollback()
         try:
-            client.delete_object(Bucket=bucket, Key=object_key)
+            _delete_object_and_verify(client, bucket, object_key, db)
         except Exception:
             pass
         raise HTTPException(503, detail={"code": "ASSET_METADATA_WRITE_FAILED"}) from exc
@@ -706,9 +1066,7 @@ async def approve_asset_publication(
         select(AssetRow).where(AssetRow.asset_id == asset_id).with_for_update()
     ).scalar_one_or_none()
     now = datetime.now(timezone.utc)
-    retention_until = row.retention_until if row is not None else None
-    if retention_until is not None and retention_until.tzinfo is None:
-        retention_until = retention_until.replace(tzinfo=timezone.utc)
+    retention_until = _utc_datetime(row.retention_until) if row is not None else None
     if (
         row is None or row.owner_user_id != owner
         or row.status != "active" or row.content_type != "image/png"
@@ -891,39 +1249,75 @@ def delete_asset(
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
     db: Annotated[Session, Depends(get_db)],
 ):
-    row = db.get(AssetRow, asset_id)
-    if row is None or row.owner_user_id != owner_user_id.strip():
+    """Idempotently delete an owner-scoped asset and every source-linked descendant."""
+    owner = owner_user_id.strip()
+    row = db.execute(
+        select(AssetRow).where(
+            AssetRow.asset_id == asset_id,
+            AssetRow.owner_user_id == owner,
+        ).with_for_update()
+    ).scalar_one_or_none()
+    if row is None:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    if row.purge_completed_at is not None:
-        return Response(status_code=204)
 
-    # Commit access revocation and retry state before touching object storage.
+    # Lock the source first. Derivative uploads take the same lock through their
+    # metadata commit, so this query sees every derivative committed before us;
+    # uploads arriving later will observe the tombstone and fail closed.
+    by_id = {row.asset_id: row}
+    frontier = {row.asset_id}
+    while frontier:
+        children = list(db.scalars(
+            select(AssetRow)
+            .where(
+                AssetRow.owner_user_id == owner,
+                AssetRow.source_asset_id.in_(frontier),
+            )
+            .order_by(AssetRow.asset_id)
+            .with_for_update()
+        ).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id not in by_id:
+                by_id[child.asset_id] = child
+                frontier.add(child.asset_id)
+    rows = [by_id[key] for key in sorted(by_id)]
+
     now = datetime.now(timezone.utc)
-    if row.status != "deleted":
-        row.status = "deleted"
-        row.deleted_at = now
-    if row.publication_state != "revoked":
-        _mark_publication_revoked(row, now)
-    row.purge_attempted_at = now
+    pending_rows = []
+    for item in rows:
+        if item.status != "deleted":
+            item.status = "deleted"
+            item.deleted_at = now
+        if item.publication_state != "revoked":
+            _mark_publication_revoked(item, now)
+        if item.purge_completed_at is None:
+            item.purge_attempted_at = now
+            pending_rows.append(item)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
         raise HTTPException(503, detail={"code": "ASSET_DELETION_TOMBSTONE_FAILED"}) from exc
 
+    if not pending_rows:
+        return Response(status_code=204)
     client, bucket = _object_store()
-    try:
-        client.delete_object(Bucket=bucket, Key=row.object_key)
-    except (BotoCoreError, ClientError) as exc:
-        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING"}) from exc
-    row.purge_completed_at = datetime.now(timezone.utc)
+    failed = []
+    for item in pending_rows:
+        try:
+            _delete_object_and_verify(client, bucket, item.object_key, db)
+            item.purge_completed_at = datetime.now(timezone.utc)
+        except (BotoCoreError, ClientError):
+            failed.append(item.asset_id)
     try:
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
-        # The provider may already have deleted the object. Leave completion NULL
+        # Provider deletion may already have succeeded. Leave completion NULL
         # so the scheduled reconciler safely retries the idempotent DeleteObject.
         raise HTTPException(503, detail={"code": "ASSET_PURGE_RESULT_COMMIT_FAILED"}) from exc
+    if failed:
+        raise HTTPException(503, detail={"code": "ASSET_OBJECT_DELETE_PENDING", "failed_asset_ids": failed})
     return Response(status_code=204)
 
 
@@ -950,7 +1344,10 @@ def delete_assets(
     ):
         raise HTTPException(422, detail={"code": "ASSET_DELETION_INPUT_INVALID"})
     requested = sorted(x.strip() for x in asset_ids)
-    rows = list(db.scalars(select(AssetRow).where(AssetRow.asset_id.in_(requested))).all())
+    rows = list(db.scalars(
+        select(AssetRow).where(AssetRow.asset_id.in_(requested))
+        .order_by(AssetRow.asset_id).with_for_update()
+    ).all())
     if len(rows) != len(requested) or any(row.owner_user_id != owner.strip() for row in rows):
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
     parents = {row.parent_id for row in rows}
@@ -959,12 +1356,32 @@ def delete_assets(
     parent_id = parent_id.strip()
     parent_rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner.strip(), AssetRow.parent_id == parent_id,
-    )).all())
+    ).order_by(AssetRow.asset_id).with_for_update()).all())
     allowed_purposes = {
         "twin_source_image", "twin_person_image", "twin_representation", "try_on_output",
+        "appearance_source_image", "appearance_render_output",
     }
     if any(row.purpose not in allowed_purposes for row in parent_rows):
         raise HTTPException(409, detail={"code": "ASSET_PARENT_CONTAINS_UNRELATED_PURPOSE"})
+
+    # Follow explicit source_asset_id edges as well as same-parent membership.
+    # Every hop is constrained to the same owner; never cascade across tenants.
+    cascade_rows = {row.asset_id: row for row in parent_rows}
+    frontier = {row.asset_id for row in parent_rows}
+    while frontier:
+        children = list(db.scalars(select(AssetRow).where(
+            AssetRow.owner_user_id == owner.strip(),
+            AssetRow.source_asset_id.in_(frontier),
+        ).order_by(AssetRow.asset_id).with_for_update()).all())
+        frontier = set()
+        for child in children:
+            if child.asset_id in cascade_rows:
+                continue
+            if child.purpose not in allowed_purposes:
+                raise HTTPException(409, detail={"code": "ASSET_DERIVATIVE_CONTAINS_UNRELATED_PURPOSE"})
+            cascade_rows[child.asset_id] = child
+            frontier.add(child.asset_id)
+    parent_rows = list(cascade_rows.values())
 
     now = datetime.now(timezone.utc)
     pending_rows: list[AssetRow] = []
@@ -991,7 +1408,7 @@ def delete_assets(
         client, bucket = _object_store()
         for row in pending_rows:
             try:
-                client.delete_object(Bucket=bucket, Key=row.object_key)
+                _delete_object_and_verify(client, bucket, row.object_key, db)
                 row.purge_completed_at = datetime.now(timezone.utc)
                 deleted_ids.append(row.asset_id)
             except (BotoCoreError, ClientError):
@@ -1025,10 +1442,26 @@ def delete_parent_assets(
     rows = list(db.scalars(select(AssetRow).where(
         AssetRow.owner_user_id == owner_user_id.strip(),
         AssetRow.parent_id == parent_id,
-        AssetRow.status.in_({"active", "deleted"}),
-    )).all())
+        AssetRow.status.in_({"active", "quarantined", "deleted"}),
+    ).order_by(AssetRow.asset_id).with_for_update()).all())
     if not rows:
         return {"status": "deleted", "deleted_count": 0}
+
+    # Include source-linked derivatives even when they were stored under a
+    # different parent (for example, a separate try-on render session).
+    by_id = {row.asset_id: row for row in rows}
+    frontier = set(by_id)
+    while frontier:
+        descendants = list(db.scalars(select(AssetRow).where(
+            AssetRow.owner_user_id == owner_user_id.strip(),
+            AssetRow.source_asset_id.in_(frontier),
+        ).order_by(AssetRow.asset_id).with_for_update()).all())
+        frontier = set()
+        for descendant in descendants:
+            if descendant.asset_id not in by_id:
+                by_id[descendant.asset_id] = descendant
+                frontier.add(descendant.asset_id)
+    rows = list(by_id.values())
 
     now = datetime.now(timezone.utc)
     pending_rows: list[AssetRow] = []
@@ -1056,7 +1489,7 @@ def delete_parent_assets(
         client, bucket = _object_store()
         for row in pending_rows:
             try:
-                client.delete_object(Bucket=bucket, Key=row.object_key)
+                _delete_object_and_verify(client, bucket, row.object_key, db)
                 row.purge_completed_at = datetime.now(timezone.utc)
                 deleted += 1
             except (BotoCoreError, ClientError):
@@ -1077,12 +1510,24 @@ def delete_parent_assets(
 
 def _pending_asset_purge_query(now: datetime):
     """Return bounded, fair work for expired assets and incomplete tombstone purges."""
+    deleted_source = aliased(AssetRow)
     pending = or_(
         and_(AssetRow.status == "deleted", AssetRow.purge_completed_at.is_(None)),
         and_(
-            AssetRow.status == "active",
+            AssetRow.status.in_({"active", "quarantined"}),
             AssetRow.retention_until.is_not(None),
             AssetRow.retention_until <= now,
+        ),
+        # A same-owner child whose source was tombstoned by another worker (or
+        # prior bounded batch) is pending even when its own retention is longer.
+        and_(
+            AssetRow.status.in_({"active", "quarantined"}),
+            AssetRow.source_asset_id.in_(
+                select(deleted_source.asset_id).where(
+                    deleted_source.status == "deleted",
+                    deleted_source.owner_user_id == AssetRow.owner_user_id,
+                )
+            ),
         ),
     )
     return (
@@ -1112,6 +1557,39 @@ def purge_expired_assets(
     if not candidates:
         return {"status": "complete", "purged_count": 0, "failed_count": 0}
 
+    # Expand each claimed source/deleted asset to its same-owner derivative
+    # descendants. Lock and lease every discovered row in this transaction.
+    # The bounded batch may leave locked/capped descendants for a later run;
+    # _pending_asset_purge_query also discovers active children of tombstones.
+    seen_ids = {row.asset_id for row in candidates}
+    frontier = [(row.asset_id, row.owner_user_id) for row in candidates]
+    while frontier and len(candidates) < 1000:
+        next_frontier = []
+        owners = {}
+        for asset_id, owner_id in frontier:
+            owners.setdefault(owner_id, []).append(asset_id)
+        for owner_id, source_ids in owners.items():
+            remaining = 1000 - len(candidates)
+            children = list(db.scalars(
+                select(AssetRow)
+                .where(
+                    AssetRow.source_asset_id.in_(source_ids),
+                    AssetRow.owner_user_id == owner_id,
+                    AssetRow.status.in_({"active", "quarantined"}),
+                    or_(AssetRow.purge_claimed_until.is_(None), AssetRow.purge_claimed_until <= now),
+                )
+                .order_by(AssetRow.created_at, AssetRow.asset_id)
+                .limit(remaining)
+                .with_for_update(skip_locked=True)
+            ).all())
+            for child in children:
+                if child.asset_id in seen_ids:
+                    continue
+                seen_ids.add(child.asset_id)
+                candidates.append(child)
+                next_frontier.append((child.asset_id, child.owner_user_id))
+        frontier = next_frontier
+
     # Access revocation is the durable first step for expiry-driven deletion too.
     # Commit before any provider I/O so a storage outage cannot leave expired data readable.
     for row in candidates:
@@ -1132,7 +1610,7 @@ def purge_expired_assets(
     failed = 0
     for row in candidates:
         try:
-            client.delete_object(Bucket=bucket, Key=row.object_key)
+            _delete_object_and_verify(client, bucket, row.object_key, db)
             row.purge_completed_at = datetime.now(timezone.utc)
             row.purge_claimed_until = None
             purged += 1
