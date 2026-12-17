@@ -95,9 +95,9 @@ def upgrade() -> None:
         sa.CheckConstraint("length(contract_reference_digest) = 64", name="ck_brand_distribution_contract_digest"),
         sa.CheckConstraint("status <> 'active' OR approved_by_user_id IS NOT NULL", name="ck_brand_distribution_approval"),
     )
-    op.create_index("ix_commerce_brand_distribution_authorizations_brand_organization_id", "commerce_brand_distribution_authorizations", ["brand_organization_id"])
-    op.create_index("ix_commerce_brand_distribution_authorizations_distributor_organization_id", "commerce_brand_distribution_authorizations", ["distributor_organization_id"])
-    op.create_index("ix_commerce_brand_distribution_authorizations_status", "commerce_brand_distribution_authorizations", ["status"])
+    op.create_index("ix_brand_dist_auth_brand", "commerce_brand_distribution_authorizations", ["brand_organization_id"])
+    op.create_index("ix_brand_dist_auth_dist", "commerce_brand_distribution_authorizations", ["distributor_organization_id"])
+    op.create_index("ix_brand_dist_auth_status", "commerce_brand_distribution_authorizations", ["status"])
     op.create_index("ix_brand_distribution_active_scope", "commerce_brand_distribution_authorizations", ["brand_organization_id", "territory_country_code", "status"])
 
     op.create_table(
@@ -314,9 +314,9 @@ def downgrade() -> None:
     op.drop_index("ix_commerce_business_audit_events_organization_id", table_name=AUDIT_TABLE)
     op.drop_table(AUDIT_TABLE)
     op.drop_index("ix_brand_distribution_active_scope", table_name="commerce_brand_distribution_authorizations")
-    op.drop_index("ix_commerce_brand_distribution_authorizations_status", table_name="commerce_brand_distribution_authorizations")
-    op.drop_index("ix_commerce_brand_distribution_authorizations_distributor_organization_id", table_name="commerce_brand_distribution_authorizations")
-    op.drop_index("ix_commerce_brand_distribution_authorizations_brand_organization_id", table_name="commerce_brand_distribution_authorizations")
+    op.drop_index("ix_brand_dist_auth_status", table_name="commerce_brand_distribution_authorizations")
+    op.drop_index("ix_brand_dist_auth_dist", table_name="commerce_brand_distribution_authorizations")
+    op.drop_index("ix_brand_dist_auth_brand", table_name="commerce_brand_distribution_authorizations")
     op.drop_table("commerce_brand_distribution_authorizations")
     op.drop_table("commerce_distributor_accounts")
     op.drop_table("commerce_brand_accounts")
