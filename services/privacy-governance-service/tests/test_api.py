@@ -793,7 +793,8 @@ def test_rights_approval_requires_verified_authority_and_full_deletion_propagati
         "resolution_code": "privacy-approved",
         "delete_derivatives": True,
         "delete_object_versions": True,
-        "purge_backups": True,
+        "purge_backups_when_permitted": True,
+        "respect_backup_retention_and_legal_holds": True,
         "invalidate_caches": True,
         "unpublish_shared_links": True,
     }]
