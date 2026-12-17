@@ -1,4 +1,9 @@
+import sys
+from pathlib import Path
 from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "packages"))
 
 from app import deletion_worker
 
@@ -50,7 +55,7 @@ class FakeHttpClient:
 
 
 def test_worker_binds_asset_delete_to_wardrobe_item_purpose_and_parent(monkeypatch):
-    monkeypatch.setenv("WARDROBE_DATABASE_URL", "postgresql+psycopg://user:pass@localhost/wardrobe")
+    monkeypatch.setenv("WARDROBE_DATABASE_URL", "postgresql+psycopg://localhost/wardrobe")
     monkeypatch.setenv("WARDROBE_ASSET_SERVICE_URL", "https://asset-service.example.test")
     monkeypatch.setenv("WARDROBE_ASSET_SERVICE_TOKEN", "wardrobe-test-token-that-is-long-enough")
     monkeypatch.setattr(deletion_worker, "engine_for_url", lambda _url: object())
