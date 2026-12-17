@@ -1,8 +1,9 @@
 """Background consumer for Wardrobe's durable asset-deletion outbox.
 
-Only calls the configured internal asset service at a fixed path. Deletion is
-idempotent; 404 is accepted as already deleted. The worker never fetches URLs
-stored in wardrobe data or logs asset/user identifiers.
+Only calls the configured internal asset service at a fixed path. Only a 204
+response confirms deletion; a 404 can mean a purpose/parent mismatch and must
+remain pending. The worker never fetches URLs stored in wardrobe data or logs
+asset/user identifiers.
 """
 from __future__ import annotations
 import logging
@@ -14,7 +15,7 @@ import httpx
 from app.store import WardrobeDeletionQueue, engine_for_url
 
 logger = logging.getLogger("wardrobe.deletion_worker")
-ASSET_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{2,159}$")
+ASSET_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
 WORKER_ID = os.getenv("WARDROBE_DELETION_WORKER_ID", "wardrobe-deletion-worker")[:128]
 
 def trusted_base_url(value: str) -> bool:
@@ -60,9 +61,11 @@ def process_once(*, http_client_factory=httpx.Client) -> str:
                     "Authorization": f"Bearer {token}",
                     "Idempotency-Key": job.command_id,
                     "X-Asset-Owner-ID": job.owner_user_id,
+                    "X-Asset-Expected-Purpose": "wardrobe_garment_flat_lay",
+                    "X-Asset-Expected-Parent-ID": job.item_id,
                 },
             )
-        if 200 <= response.status_code < 300 or response.status_code == 404:
+        if response.status_code == 204:
             if queue.complete(job):
                 return "completed"
             return "lease_lost"
