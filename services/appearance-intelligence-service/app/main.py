@@ -1185,6 +1185,8 @@ async def compensate_unreferenced_source_asset(payload: CompensateSourceAssetIn)
                 headers={
                     "Authorization": "Bearer " + token,
                     "X-Asset-Owner-ID": payload.subject_id,
+                    "X-Asset-Expected-Purpose": "appearance_source_image",
+                    "X-Asset-Expected-Parent-ID": payload.parent_look_id,
                     "Idempotency-Key": "appearance-create-compensation-" + asset_id,
                 },
             )
