@@ -142,7 +142,20 @@ def seed_offer(stock: int = 8, price_minor: int = 250, image_urls: list[str] | N
     variant = main.Variant(id=str(uuid.uuid4()), listing_id=listing.id, sku="LINEN-S",
         options={"size": "S", "color": "blue"}, price_minor=price_minor, currency="KES",
         on_hand=stock, reserved_qty=0, state="active", version=1)
-    db.add_all([merchant, listing, variant])
+    created_at = main.now()
+    organization = main.BusinessOrganization(
+        id=merchant.id, organization_type="merchant", legal_name=merchant.legal_name,
+        jurisdiction_code=merchant.country_code,
+        verification_status="verified" if merchant.state == "approved" else "pending",
+        lifecycle_state="active" if merchant.state == "approved" else "pending",
+        created_at=created_at, updated_at=created_at,
+    )
+    membership = main.BusinessMembership(
+        id=f"merchant-owner:{merchant.id}", organization_id=merchant.id,
+        subject_user_id=owner_user_id, role="owner", status="active", granted_at=created_at,
+        created_at=created_at,
+    )
+    db.add_all([merchant, organization, membership, listing, variant])
     db.commit()
     result = {"merchant_id": merchant.id, "listing_id": listing.id, "variant_id": variant.id,
         "catalog_product_id": listing.catalog_product_id}
@@ -431,6 +444,20 @@ def test_merchant_application_is_persisted_and_approval_requires_verification(cl
     created = client.post("/merchants/applications", json=body, headers=seller)
     assert created.status_code == 201
     assert created.json()["status"] == "pending"
+    db = TEST_SESSION()
+    organization = db.get(main.BusinessOrganization, created.json()["merchant_id"])
+    membership = db.scalar(select(main.BusinessMembership).where(
+        main.BusinessMembership.organization_id == created.json()["merchant_id"],
+        main.BusinessMembership.subject_user_id == "new-seller",
+    ))
+    assert organization is not None and organization.organization_type == "merchant"
+    assert organization.verification_status == "pending" and organization.lifecycle_state == "pending"
+    assert membership is not None and membership.role == "owner" and membership.status == "active"
+    assert db.scalar(select(main.BusinessAuditEvent).where(
+        main.BusinessAuditEvent.organization_id == created.json()["merchant_id"],
+        main.BusinessAuditEvent.event_type == "organization_created",
+    )) is not None
+    db.close()
     again = client.post("/merchants/applications", json=body, headers=seller)
     assert again.status_code == 409
     pending = created.json()["merchant_id"]
@@ -1690,6 +1717,17 @@ def test_admin_merchant_directory_and_decision_history_are_admin_only(client):
         json={"decision": "suspend", "commission_bps": 350, "note": "Compliance review opened."},
     )
     assert suspended.status_code == 200
+    db = TEST_SESSION()
+    organization = db.get(main.BusinessOrganization, merchant_id)
+    assert organization is not None
+    assert organization.verification_status == "suspended"
+    assert organization.lifecycle_state == "suspended"
+    decisions = list(db.scalars(select(main.BusinessAuditEvent).where(
+        main.BusinessAuditEvent.organization_id == merchant_id,
+        main.BusinessAuditEvent.event_type == "verification_decided",
+    )).all())
+    assert len(decisions) == 2
+    db.close()
     history = client.get(f"/admin/merchant-decisions?merchant_id={merchant_id}&limit=10", headers=admin)
     assert history.status_code == 200
     records = history.json()["items"]
@@ -1723,7 +1761,20 @@ def test_merchant_orders_do_not_disclose_other_merchants_order_totals(client, mo
         id=str(uuid.uuid4()), listing_id=other_listing.id, sku="OTHER-1", options={"size":"M"},
         price_minor=9000, currency="KES", on_hand=4, reserved_qty=0, state="active", version=1,
     )
-    other_db.add_all([other_merchant, other_listing, other_variant])
+    other_db.add_all([
+        other_merchant,
+        main.BusinessOrganization(
+            id=other_merchant.id, organization_type="merchant", legal_name=other_merchant.legal_name,
+            jurisdiction_code=other_merchant.country_code, verification_status="verified",
+            lifecycle_state="active",
+        ),
+        main.BusinessMembership(
+            id=f"merchant-owner:{other_merchant.id}", organization_id=other_merchant.id,
+            subject_user_id=other_merchant.owner_user_id, role="owner", status="active",
+            granted_at=main.now(),
+        ),
+        other_listing, other_variant,
+    ])
     other_db.commit()
     other_variant_id = other_variant.id
     other_db.close()
