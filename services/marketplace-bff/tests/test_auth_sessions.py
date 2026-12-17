@@ -571,6 +571,8 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
             return None
 
         async def post(self, *args, **kwargs):
+            if failure == "transport_error":
+                raise httpx.ReadTimeout("simulated lost refresh response")
             return RefreshResponse()
 
     monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
@@ -597,6 +599,7 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
         ("invalid_token", "AUTH_REFRESH_TOKEN_INVALID"),
         ("malformed_response", "AUTH_REFRESH_RESPONSE_INVALID"),
         ("invalid_expiry", "AUTH_REFRESH_EXPIRY_INVALID"),
+        ("transport_error", "AUTH_REFRESH_UNAVAILABLE"),
     ],
 )
 def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, failure, expected_code):
@@ -676,7 +679,7 @@ def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, fai
     with pytest.raises(HTTPException) as exc:
         asyncio.run(auth_sessions._rotate("opaque-session"))
 
-    assert exc.value.status_code in {401, 502}
+    assert exc.value.status_code in {401, 502, 503}
     assert exc.value.detail["code"] == expected_code
     assert state["revoked"] is True
     assert state["committed"] is True
