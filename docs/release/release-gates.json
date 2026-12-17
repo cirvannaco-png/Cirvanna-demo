@@ -181,10 +181,12 @@
       "id": "REL-13",
       "name": "Multi-market offer comparison and checkout",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Commerce / marketplace owner",
       "acceptance": "The multi-market implementation is based on current main and one migration chain after 20261109_0007. It proves market-specific merchant capability, source/payable/display currency separation, fresh provider-sourced FX, shipping/courier/merchant delivery/collection/local transport, authoritative jurisdiction-matched tax, payment-method capability, exact cross-market canonical product/variant identity, like-for-like comparison, stale/missing-evidence unavailable reasons, radius behavior and checkout-time quote revalidation with consistent order/Stripe/webhook totals. Fulfilment is not quote-only: each enabled market/mode demonstrates provider-authenticated serviceability/quote, order-bound idempotent booking, shipment tracking, cancellation/exception handling and provider reconciliation. No quote or booking is inferred from merchant-supplied data. In staging/production, each FX, tax, payment-capability and fulfilment quote/capability ingestion request must be attested by its configured trusted adapter against the exact variant, merchant, market, destination, value, currency, provider reference and validity window; internal HMAC/service tokens alone are not third-party evidence.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-17-in-progress-promotions-rel13-rel22.md"
+      ],
       "verified_commit": null
     },
     {
@@ -293,10 +295,12 @@
       "id": "REL-22",
       "name": "Merchant verification and fulfilment execution lifecycle",
       "required": true,
-      "status": "blocked",
+      "status": "in_progress",
       "owner_role": "Commerce / merchant operations / logistics owner",
       "acceptance": "An approved provider is selected for each operating market. Merchant onboarding uses independent legal-entity/representative and required beneficial-owner verification, authenticated provider results, revocation/re-verification and auditable human approval; unverified merchants cannot activate listings or markets. Fulfilment supports provider-authenticated serviceability and fresh zone-bound quotes, order/quote binding, idempotent booking, shipment tracking, cancellation/exceptions, webhooks, settlement/reconciliation and operational holds. Sandbox plus controlled live-staging transactions prove the complete path; mocks and quote-row ingestion alone do not pass.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        "docs/release/evidence/2026-12-17-in-progress-promotions-rel13-rel22.md"
+      ],
       "verified_commit": null
     },
     {
@@ -818,13 +822,13 @@
     "fixed_denominator": 23,
     "gate_status_counts": {
       "passed": 1,
-      "in_progress": 19,
-      "blocked": 3
+      "in_progress": 21,
+      "blocked": 1
     },
-    "blocked_count": 3,
+    "blocked_count": 1,
     "passed_count": 1,
-    "gate_movement": "2026-12-17 implementation promotion: REL-11, REL-17, REL-18 and REL-19 moved from blocked to in_progress based on active implementation PRs and successful exact-head CI. No gate passed; deployed staging, provider-backed acceptance and independent reviews remain outstanding.",
-    "observed_at": "2026-12-17T14:00:00+03:00",
+    "gate_movement": "2026-12-17 implementation promotion: REL-11, REL-13, REL-17, REL-18, REL-19 and REL-22 moved from blocked to in_progress based on active implementation PRs, exact-head CI, and Commerce provider-adapter test evidence. No gate passed; real provider-backed staging acceptance and independent reviews remain outstanding.",
+    "observed_at": "2026-12-17T14:20:00+03:00",
     "pull_requests": [
       {
         "pr": 450,
@@ -888,8 +892,8 @@
   },
   "gate_status_counts": {
     "passed": 1,
-    "in_progress": 19,
-    "blocked": 3
+    "in_progress": 21,
+    "blocked": 1
   },
   "notes": [
     "2026-12-08 ledger refresh: PR #450 merged as a89e0acf66a45a07b616fdf404d72e3c230c8116; exact-head CI 7/7 passed. PR #452 merged as 8b1ec6a58f22291b939669c4bc5abcab695c96c8; exact-head Architecture Validation and post-merge Architecture Validation passed. Mainline post-merge container image matrix for #450 was still running at refresh. REL-07, REL-08 and REL-12 are IN_PROGRESS only; independent safety/FCI reports, deployed provider/staging evidence and product-owner scope approval remain outstanding.",
