@@ -326,19 +326,30 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
             current = json.loads(_decrypt(row["token_ciphertext"]))
             user_id = row["user_id"]
             base, key = _supabase()
-            async with httpx.AsyncClient(timeout=12, trust_env=False, follow_redirects=False) as client:
-                response = await client.post(
-                    base + "/auth/v1/token?grant_type=refresh_token",
-                    headers={"apikey": key, "Content-Type": "application/json"},
-                    json={"refresh_token": current["refresh_token"]},
-                )
-            if response.status_code != 200:
+            try:
+                async with httpx.AsyncClient(timeout=12, trust_env=False, follow_redirects=False) as client:
+                    response = await client.post(
+                        base + "/auth/v1/token?grant_type=refresh_token",
+                        headers={"apikey": key, "Content-Type": "application/json"},
+                        json={"refresh_token": current["refresh_token"]},
+                    )
+            except httpx.HTTPError:
+                # A transport failure is ambiguous: the provider may have rotated the
+                # single-use refresh token before the response was lost. Revoke locally
+                # and commit rather than retrying a potentially consumed token.
                 await conn.execute(
                     "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                     _hash(session_id),
                 )
-                rejected = True
+                refresh_error = HTTPException(503, detail={"code": "AUTH_REFRESH_UNAVAILABLE"})
             else:
+                if response.status_code != 200:
+                    await conn.execute(
+                        "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                        _hash(session_id),
+                    )
+                    rejected = True
+                else:
                 try:
                     tokens = response.json()
                 except (ValueError, TypeError):
