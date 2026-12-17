@@ -663,15 +663,29 @@ def revoke_twin_consent(payload: TwinConsentRevocation, db: Session = Depends(ge
     }
 
 
+def _pending_twin_deletions_query(limit: int):
+    """Claim pending deletion work without allowing two workers to process the same row."""
+    return (
+        select(TwinDeletionOutbox)
+        .where(TwinDeletionOutbox.status == "pending")
+        .order_by(TwinDeletionOutbox.created_at, TwinDeletionOutbox.outbox_id)
+        .limit(limit)
+        .with_for_update(skip_locked=True)
+    )
+
+
 @app.post("/internal/v1/twins/deletions/dispatch", dependencies=[Depends(require_deletion_token)])
 async def dispatch_twin_deletions(db: Session = Depends(get_db), limit: int = 20):
     if limit < 1 or limit > 100:
         raise HTTPException(422, detail={"code": "INVALID_DELETION_BATCH_SIZE"})
-    pending = db.scalars(select(TwinDeletionOutbox).where(
-        TwinDeletionOutbox.status == "pending"
-    ).order_by(TwinDeletionOutbox.created_at).limit(limit)).all()
+    # Keep row locks until provider results and outbox state commit together. If the
+    # worker crashes, PostgreSQL releases the transaction and the rows remain pending.
+    pending = db.scalars(_pending_twin_deletions_query(limit)).all()
     completed = failed = 0
     for item in pending:
+        # Count every provider invocation, not only failures. This is durable
+        # operational evidence for successful first attempts and later retries.
+        item.attempts += 1
         try:
             await _delete_assets(
                 item.subject_id, item.twin_id, list(item.asset_ids),
@@ -689,11 +703,9 @@ async def dispatch_twin_deletions(db: Session = Depends(get_db), limit: int = 20
             completed += 1
         except HTTPException as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
-            item.attempts += 1
             item.last_error_code = str(detail.get("code", "TWIN_ASSET_DELETION_FAILED"))[:80]
             failed += 1
         except Exception:
-            item.attempts += 1
             item.last_error_code = "TWIN_ASSET_DELETION_FAILED"
             failed += 1
     db.commit()
