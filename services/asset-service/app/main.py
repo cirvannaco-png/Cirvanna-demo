@@ -1397,8 +1397,8 @@ def delete_asset(
     owner_user_id: Annotated[str, Header(alias="X-Asset-Owner-ID", min_length=3, max_length=128)],
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=8, max_length=128)],
     db: Annotated[Session, Depends(get_db)],
-    expected_purpose: Annotated[str | None, Header(alias="X-Asset-Expected-Purpose")] = None,
-    expected_parent_id: Annotated[str | None, Header(alias="X-Asset-Expected-Parent-ID")] = None,
+    expected_purpose: Annotated[AssetPurpose, Header(alias="X-Asset-Expected-Purpose")],
+    expected_parent_id: Annotated[str, Header(alias="X-Asset-Expected-Parent-ID", min_length=1, max_length=160)],
 ):
     """Idempotently delete an owner-scoped asset or a preallocated try-on orphan."""
     owner = owner_user_id.strip()
@@ -1436,9 +1436,7 @@ def delete_asset(
         return Response(status_code=204)
     if row.owner_user_id != owner:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    if expected_purpose is not None and row.purpose != expected_purpose:
-        raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
-    if expected_parent_id is not None and row.parent_id != expected_parent_id:
+    if row.purpose != expected_purpose or row.parent_id != expected_parent_id:
         raise HTTPException(404, detail={"code": "ASSET_NOT_FOUND"})
 
     # Lock the source first. Derivative uploads take the same lock through their
