@@ -27,6 +27,8 @@ from pydantic import BaseModel, Field
 router = APIRouter(tags=["authentication"])
 COOKIE_NAME = "__Host-cirvanna_session"
 OAUTH_STATE_COOKIE = "__Host-cirvanna_oauth_state"
+# Covers the 12s refresh HTTP timeout plus the 5s JWKS lookup timeout and commit margin.
+REFRESH_LOCK_WAIT_SECONDS = 20
 PROVIDERS = {"google": "google", "apple": "apple", "microsoft": "azure", "email": "email"}
 ALLOWED_APP_ROLES = {"customer", "merchant", "admin"}
 _pool: asyncpg.Pool | None = None
@@ -319,6 +321,7 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
                    WHERE session_hash=$1 AND revoked_at IS NULL AND expires_at > now()
                    FOR UPDATE""",
                 _hash(session_id),
+                timeout=REFRESH_LOCK_WAIT_SECONDS,
             )
             if row is None:
                 raise HTTPException(401, detail={"code": "AUTH_SESSION_INVALID"})

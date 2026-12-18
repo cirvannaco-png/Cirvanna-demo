@@ -519,7 +519,7 @@ def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
 
 
 def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
-    state = {"revoked": False, "committed": False}
+    state = {"revoked": False, "committed": False, "lock_timeout": None}
 
     class Transaction:
         async def __aenter__(self):
@@ -536,7 +536,8 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
         def transaction(self):
             return Transaction()
 
-        async def fetchrow(self, query, *args):
+        async def fetchrow(self, query, *args, **kwargs):
+            state["lock_timeout"] = kwargs.get("timeout")
             return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
 
         async def execute(self, query, *args):
@@ -589,6 +590,7 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_REFRESH_SUBJECT_CHANGED"
     assert state["revoked"] is True
     assert state["committed"] is True
+    assert state["lock_timeout"] == auth_sessions.REFRESH_LOCK_WAIT_SECONDS
 
 
 @pytest.mark.parametrize(
@@ -601,7 +603,7 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     ],
 )
 def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, failure, expected_code):
-    state = {"revoked": False, "committed": False}
+    state = {"revoked": False, "committed": False, "lock_timeout": None}
 
     class Transaction:
         async def __aenter__(self):
@@ -617,7 +619,8 @@ def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, fai
         def transaction(self):
             return Transaction()
 
-        async def fetchrow(self, query, *args):
+        async def fetchrow(self, query, *args, **kwargs):
+            state["lock_timeout"] = kwargs.get("timeout")
             return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
 
         async def execute(self, query, *args):
@@ -683,3 +686,4 @@ def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, fai
     assert exc.value.detail["code"] == expected_code
     assert state["revoked"] is True
     assert state["committed"] is True
+    assert state["lock_timeout"] == auth_sessions.REFRESH_LOCK_WAIT_SECONDS
