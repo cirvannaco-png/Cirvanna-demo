@@ -413,3 +413,50 @@ def test_fulfillment_distance_precision_handles_extreme_decimal_scales():
     assert adapters.fulfillment_distance_has_centikilometre_precision(Decimal("1." + "0" * 1000))
     assert not adapters.fulfillment_distance_has_centikilometre_precision(Decimal("30.004"))
     assert not adapters.fulfillment_distance_has_centikilometre_precision(Decimal("1." + "0" * 1000 + "1"))
+
+
+@pytest.mark.parametrize(
+    "verifier,prefix,provider,reference,stale_code",
+    [
+        (adapters.verify_fulfillment_market, "FULFILLMENT_ADAPTER", "carrier-001", "service-zone-ref", "FULFILLMENT_MARKET_PROVIDER_EVIDENCE_STALE"),
+        (adapters.verify_tax_market_capability, "TAX_ADAPTER", "tax-provider", "tax-ref-ke", "TAX_MARKET_PROVIDER_EVIDENCE_STALE"),
+    ],
+)
+@pytest.mark.parametrize("window", ["future_observation", "expiry_before_observation"])
+def test_market_capability_rejects_invalid_provider_observation_window(
+    monkeypatch, verifier, prefix, provider, reference, stale_code, window,
+):
+    monkeypatch.setenv("COMMERCE_ENVIRONMENT", "staging")
+    monkeypatch.setenv(prefix + "_URL", "https://provider-adapter.example.test")
+    monkeypatch.setenv(prefix + "_TOKEN", FULFILLMENT_TOKEN)
+    current = datetime.now(timezone.utc)
+    if window == "future_observation":
+        observed = current + timedelta(minutes=10)
+        expires = current + timedelta(hours=1)
+    else:
+        observed = current + timedelta(minutes=10)
+        expires = current + timedelta(minutes=5)
+    response = {
+        "status": "verified",
+        "merchant_id": "merchant-001",
+        "market_country_code": "KE",
+        "provider": provider,
+        "provider_reference": reference,
+        "serviceability_confirmed": True,
+        "tax_capability_confirmed": True,
+        "observed_at": observed.isoformat(),
+        "expires_at": expires.isoformat(),
+        "evidence_sha256": DIGEST,
+    }
+    monkeypatch.setattr(adapters, "_adapter_post", lambda *_args, **_kwargs: response)
+    with pytest.raises(HTTPException) as error:
+        verifier(
+            merchant_id="merchant-001",
+            market_country_code="KE",
+            provider=provider,
+            provider_reference=reference,
+            observed_at=observed,
+            expires_at=expires,
+        )
+    assert error.value.status_code == 409
+    assert error.value.detail["code"] == stale_code
