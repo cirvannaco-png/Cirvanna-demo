@@ -808,7 +808,7 @@
   },
   "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-07, REL-08, REL-09, REL-10, REL-14, REL-15, REL-20, REL-21 and REL-23 in progress; 7 of 23 required gates remain blocked. Production release remains blocked.",
   "latest_verification": {
-    "canonical_main_sha": "e15ad0717b1ac6635f0e249753f4025f9d0142f0",
+    "canonical_main_sha": "399ba6c32df7292fa30ed73b2e78dd2113eaa3d5",
     "fixed_denominator": 23,
     "gate_status_counts": {
       "passed": 1,
@@ -817,8 +817,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed. REL-14 Supabase private-storage readiness implementation PR #451 merged as 77e01144ff97116ce0f996607400e346e7cb5eed after all 6 exact-head checks passed; post-merge container image build queued. REL-14 remains in_progress; no provider-backed deletion, CDN/cache/derivative propagation, or independent privacy assessment is claimed. 2026-12-15 REL-10: PR #468 adds explicit owner-policy gating to the Neon PITR workflow and script, with a regression test proving unapproved policy produces no provider traffic. Exact-head REL-10 contract and Architecture workflows passed on c9a8cd2be422ce50426dd2388ba52153af7b7766; Supabase LOGIN provisioning contract was still running at that exact-head check. This is code-level safety hardening only: REL-10 remains in_progress, verified_commit remains null, and no gate acceptance is claimed.",
-    "observed_at": "2026-12-15T05:31:00Z",
+    "gate_movement": "2026-12-09 implementation promotion: REL-15 moved from blocked to in_progress after PR #455 and calibration-leakage/pool-parity fix #457 merged; exact-head Architecture and evaluator checks passed on both. REL-20 moved from blocked to in_progress based on the existing signed-receipt, durable, idempotent CIL outcome intake and 30-contributor/CAL-review contracts; the trusted BFF adapter and real identity/service integration remain missing. REL-21 moved from blocked to in_progress based on the existing Commerce-subject-bound BFF daily-looks flow, persistent Wardrobe rotation CAS, and export/deletion paths; CIL outcome integration and deployed staging journey remain missing. No gate passed. REL-14 Supabase private-storage readiness implementation PR #451 merged as 77e01144ff97116ce0f996607400e346e7cb5eed after all 6 exact-head checks passed; post-merge container image build queued. REL-14 remains in_progress; no provider-backed deletion, CDN/cache/derivative propagation, or independent privacy assessment is claimed. 2026-12-15 REL-10: PR #468 adds explicit owner-policy gating to the Neon PITR workflow and script, with a regression test proving unapproved policy produces no provider traffic. Exact-head REL-10 contract and Architecture workflows passed on c9a8cd2be422ce50426dd2388ba52153af7b7766; Supabase LOGIN provisioning contract was still running at that exact-head check. This is code-level safety hardening only: REL-10 remains in_progress, verified_commit remains null, and no gate acceptance is claimed. 2026-12-18 REL-10: hostile review found that an existing run-scoped PITR branch could be reused without matching the requested timestamp; PR #468 now checks timestamp fidelity on retries and includes a regression test. Exact-head Architecture, REL-10 contract and Supabase LOGIN provisioning workflows passed on 60e1371d017a88ab0bdf0c594ff9d0f22a7d3fef. Provider PITR branch creation was performed on the Neon Free staging project, but provider metadata returned a parent_timestamp two days earlier than requested; historical target fidelity remains unverified. REL-10 stays in_progress with verified_commit null.",
+    "observed_at": "2026-12-18T03:03:00Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -880,11 +880,11 @@
       },
       {
         "number": 468,
-        "head_sha": "d6008d6b22241dd903687abd611ecef8282685f9",
+        "head_sha": "60e1371d017a88ab0bdf0c594ff9d0f22a7d3fef",
         "state": "open",
-        "exact_head_workflows": "Prior exact head c9a8cd2be422ce50426dd2388ba52153af7b7766: REL-10 PITR contract tests and Architecture Validation passed; Supabase LOGIN provisioning was still in progress. Additional missing-policy regression test added; final exact-head rerun pending.",
+        "exact_head_workflows": "3/3 successful on 60e1371d017a88ab0bdf0c594ff9d0f22a7d3fef: REL-10 PITR contract, Architecture Validation, Supabase LOGIN provisioning contracts.",
         "independent_review": false,
-        "decision": "REL-10 explicit owner-policy gate hardening; provider execution skipped absent owner approval; no acceptance movement; independent review and owner policy/credential remain outstanding."
+        "decision": "REL-10 PITR approval guard and exact-timestamp idempotent-retry validation implemented; real provider PITR target fidelity, full DB/application recovery and independent review remain outstanding. No gate acceptance."
       }
     ]
   },
