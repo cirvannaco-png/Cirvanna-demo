@@ -22,6 +22,36 @@ def make_client():
     return TestClient(app)
 
 
+
+
+@pytest.mark.parametrize("key", ["sb_secret_test", "not-a-supabase-key"])
+def test_supabase_rejects_secret_and_malformed_api_keys(monkeypatch, key):
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_rejects_legacy_service_role_jwt(monkeypatch):
+    privileged_key = jwt.encode({"role": "service_role"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", privileged_key)
+    with pytest.raises(HTTPException) as exc:
+        auth_sessions._supabase()
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "SUPABASE_PUBLISHABLE_KEY_INVALID"
+
+
+def test_supabase_accepts_modern_publishable_and_legacy_anon_keys(monkeypatch):
+    legacy_anon_key = jwt.encode({"role": "anon"}, "test-signing-secret", algorithm="HS256")
+    monkeypatch.setenv("SUPABASE_URL", "https://project.supabase.co")
+    for key in ("sb_publishable_test", legacy_anon_key):
+        monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", key)
+        assert auth_sessions._supabase() == ("https://project.supabase.co", key)
+
+
 def test_pkce_challenge_uses_sha256_base64url_without_padding():
     verifier = "a" * 64
     expected = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
@@ -461,8 +491,35 @@ def test_jwt_verifier_rejects_untrusted_application_role(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_APP_ROLE_INVALID"
 
 
+
+def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
+    captured = {}
+
+    async def create_pool(**kwargs):
+        captured.update(kwargs)
+        return object()
+
+    monkeypatch.setenv(
+        "AUTH_SESSION_DATABASE_URL",
+        "postgresql://bff@db.example.supabase.co:5432/postgres",
+    )
+    monkeypatch.setattr(auth_sessions.asyncpg, "create_pool", create_pool)
+    monkeypatch.setattr(auth_sessions, "_pool", None)
+
+    async def exercise():
+        monkeypatch.setattr(auth_sessions, "_pool_lock", asyncio.Lock())
+        await auth_sessions._db()
+
+    asyncio.run(exercise())
+    assert captured["ssl"] is True
+    assert captured["min_size"] == 1
+    assert captured["max_size"] == 5
+    assert captured["command_timeout"] == 5
+
+
+
 def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
-    state = {"revoked": False, "committed": False}
+    state = {"revoked": False, "committed": False, "lock_timeout": None}
 
     class Transaction:
         async def __aenter__(self):
@@ -479,7 +536,8 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
         def transaction(self):
             return Transaction()
 
-        async def fetchrow(self, query, *args):
+        async def fetchrow(self, query, *args, **kwargs):
+            state["lock_timeout"] = kwargs.get("timeout")
             return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
 
         async def execute(self, query, *args):
@@ -519,6 +577,7 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
     monkeypatch.setattr(auth_sessions, "_decrypt", lambda value: '{"refresh_token":"old-refresh"}')
     monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "publishable"))
+    monkeypatch.setattr(auth_sessions, "_fernet", lambda: object())
     monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", HttpClient)
     monkeypatch.setattr(
         auth_sessions, "_verify_jwt",
@@ -531,3 +590,100 @@ def test_refresh_subject_mismatch_commits_session_revocation(monkeypatch):
     assert exc.value.detail["code"] == "AUTH_REFRESH_SUBJECT_CHANGED"
     assert state["revoked"] is True
     assert state["committed"] is True
+    assert state["lock_timeout"] == auth_sessions.REFRESH_LOCK_WAIT_SECONDS
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected_code"),
+    [
+        ("invalid_token", "AUTH_REFRESH_TOKEN_INVALID"),
+        ("malformed_response", "AUTH_REFRESH_RESPONSE_INVALID"),
+        ("invalid_expiry", "AUTH_REFRESH_EXPIRY_INVALID"),
+        ("transport_error", "AUTH_REFRESH_UNAVAILABLE"),
+    ],
+)
+def test_unusable_successful_refresh_commits_session_revocation(monkeypatch, failure, expected_code):
+    state = {"revoked": False, "committed": False, "lock_timeout": None}
+
+    class Transaction:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, traceback):
+            if exc_type is None:
+                state["committed"] = True
+            else:
+                state["revoked"] = False
+
+    class Connection:
+        def transaction(self):
+            return Transaction()
+
+        async def fetchrow(self, query, *args, **kwargs):
+            state["lock_timeout"] = kwargs.get("timeout")
+            return {"user_id": "expected-subject", "token_ciphertext": b"encrypted"}
+
+        async def execute(self, query, *args):
+            if "SET revoked_at=now()" in query:
+                state["revoked"] = True
+
+    class Acquire:
+        async def __aenter__(self):
+            return Connection()
+
+        async def __aexit__(self, *args):
+            return None
+
+    class Pool:
+        def acquire(self):
+            return Acquire()
+
+    class RefreshResponse:
+        status_code = 200
+
+        def json(self):
+            if failure == "malformed_response":
+                return {"access_token": "new-access"}
+            if failure == "invalid_expiry":
+                return {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": True}
+            return {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 3600}
+
+    class HttpClient:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, *args, **kwargs):
+            if failure == "transport_error":
+                raise auth_sessions.httpx.ReadTimeout("simulated lost refresh response")
+            return RefreshResponse()
+
+    monkeypatch.setattr(auth_sessions, "_db", lambda: asyncio.sleep(0, result=Pool()))
+    monkeypatch.setattr(auth_sessions, "_decrypt", lambda value: '{"refresh_token":"old-refresh"}')
+    monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "publishable"))
+    monkeypatch.setattr(auth_sessions, "_session_ttl", lambda: 3600)
+    monkeypatch.setattr(auth_sessions, "_fernet", lambda: object())
+    monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", HttpClient)
+    if failure == "invalid_token":
+        def invalid_token(token):
+            raise HTTPException(401, detail={"code": "AUTH_ACCESS_TOKEN_INVALID"})
+        monkeypatch.setattr(auth_sessions, "_verify_jwt", invalid_token)
+    else:
+        monkeypatch.setattr(
+            auth_sessions, "_verify_jwt",
+            lambda token: {"sub": "expected-subject", "app_role": "customer"},
+        )
+
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(auth_sessions._rotate("opaque-session"))
+
+    assert exc.value.status_code in {401, 502, 503}
+    assert exc.value.detail["code"] == expected_code
+    assert state["revoked"] is True
+    assert state["committed"] is True
+    assert state["lock_timeout"] == auth_sessions.REFRESH_LOCK_WAIT_SECONDS
