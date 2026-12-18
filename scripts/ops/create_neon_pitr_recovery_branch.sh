@@ -99,7 +99,7 @@ created_epoch="$(date -u -d "$created_at" '+%s' 2>/dev/null)" || fail "Neon retu
 delta=$((created_epoch - parent_epoch))
 (( delta >= 0 && delta <= 21600 )) || fail "PITR parent timestamp was not within the six-hour history window at branch creation."
 
-if [[ -n "${REL10_PITR_TIMESTAMP:-}" && "$existing_id" == "" ]]; then
+if [[ -n "${REL10_PITR_TIMESTAMP:-}" ]]; then
   expected_delta=$((parent_epoch - target_epoch))
   (( expected_delta < 0 )) && expected_delta=$((-expected_delta))
   (( expected_delta <= 60 )) || fail "Neon branch parent timestamp differs from the requested PITR timestamp by more than 60 seconds."
