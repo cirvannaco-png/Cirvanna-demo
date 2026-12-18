@@ -99,6 +99,13 @@ def _validate_evidence_digest(value: Any, code: str) -> str:
     return value
 
 
+def _validate_provider_window(observed: datetime, expires: datetime, code: str) -> None:
+    """Reject provider capability evidence outside a valid observation window."""
+    current = datetime.now(timezone.utc)
+    if observed > current + timedelta(minutes=5) or expires <= current or expires <= observed:
+        raise HTTPException(409, detail={"code": code})
+
+
 def verify_merchant_approval(
     merchant: Any,
     verification_reference: str,
@@ -180,6 +187,7 @@ def verify_fulfillment_market(
     digest = _validate_evidence_digest(result.get("evidence_sha256"), "FULFILLMENT_CAPABILITY_DIGEST_INVALID")
     result_observed = _parse_aware(result.get("observed_at"), "FULFILLMENT_CAPABILITY_TIMESTAMP_INVALID")
     result_expires = _parse_aware(result.get("expires_at"), "FULFILLMENT_CAPABILITY_TIMESTAMP_INVALID")
+    _validate_provider_window(result_observed, result_expires, "FULFILLMENT_MARKET_PROVIDER_EVIDENCE_STALE")
     if not (
         result.get("status") == "verified"
         and result.get("merchant_id") == merchant_id
@@ -189,7 +197,6 @@ def verify_fulfillment_market(
         and result.get("serviceability_confirmed") is True
         and result_observed == observed_at.astimezone(timezone.utc)
         and result_expires == expires_at.astimezone(timezone.utc)
-        and result_expires > datetime.now(timezone.utc)
         and digest
     ):
         raise HTTPException(409, detail={"code": "FULFILLMENT_MARKET_PROVIDER_EVIDENCE_MISMATCH"})
@@ -322,6 +329,7 @@ def verify_tax_market_capability(
     _validate_evidence_digest(result.get("evidence_sha256"), "TAX_MARKET_CAPABILITY_DIGEST_INVALID")
     result_observed = _parse_aware(result.get("observed_at"), "TAX_MARKET_CAPABILITY_TIMESTAMP_INVALID")
     result_expires = _parse_aware(result.get("expires_at"), "TAX_MARKET_CAPABILITY_TIMESTAMP_INVALID")
+    _validate_provider_window(result_observed, result_expires, "TAX_MARKET_PROVIDER_EVIDENCE_STALE")
     if not (
         result.get("status") == "verified"
         and result.get("merchant_id") == merchant_id
@@ -331,7 +339,6 @@ def verify_tax_market_capability(
         and result.get("tax_capability_confirmed") is True
         and result_observed == observed_at.astimezone(timezone.utc)
         and result_expires == expires_at.astimezone(timezone.utc)
-        and result_expires > datetime.now(timezone.utc)
     ):
         raise HTTPException(409, detail={"code": "TAX_MARKET_PROVIDER_EVIDENCE_MISMATCH"})
 
