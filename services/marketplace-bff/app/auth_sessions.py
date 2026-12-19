@@ -91,6 +91,17 @@ async def close_auth_pool() -> None:
         _pool = None
 
 
+AUTH_RUNTIME_DB_ROLE = "cirvanna_bff_auth_runtime"
+
+
+def _auth_runtime_principal_verified(row: Any) -> bool:
+    """Require the BFF to connect as its dedicated, least-privilege LOGIN role."""
+    try:
+        return row["current_user"] == AUTH_RUNTIME_DB_ROLE
+    except (KeyError, TypeError):
+        return False
+
+
 def _hash(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
@@ -703,6 +714,7 @@ async def auth_readiness() -> dict[str, Any]:
         async with pool.acquire() as conn:
             db = await conn.fetchrow(
                 """SELECT
+                    current_user AS current_user,
                     to_regclass('auth_private.pending_auth') IS NOT NULL AS pending_exists,
                     to_regclass('auth_private.sessions') IS NOT NULL AS sessions_exists,
                     has_schema_privilege(current_user, 'auth_private', 'USAGE') AS schema_usage,
@@ -753,7 +765,13 @@ async def auth_readiness() -> dict[str, Any]:
             "authenticated_pending_insert", "authenticated_pending_update", "authenticated_pending_delete",
         ))
         result["client_access_denied"] = client_access_denied
-        result["database_ready"] = bool(db) and all(bool(db[name]) for name in required_database_checks) and client_access_denied
+        result["runtime_principal_verified"] = _auth_runtime_principal_verified(db)
+        result["database_ready"] = (
+            bool(db)
+            and result["runtime_principal_verified"]
+            and all(bool(db[name]) for name in required_database_checks)
+            and client_access_denied
+        )
         async with httpx.AsyncClient(timeout=5, trust_env=False, follow_redirects=False) as client:
             jwks_response = await client.get(expected_jwks)
             settings_response = await client.get(
