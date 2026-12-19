@@ -9,6 +9,7 @@ from __future__ import annotations
 import hmac
 import os
 import re
+from datetime import datetime, timezone
 import httpx
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -21,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from xari.routing import ROUTES, plan_route
 
 SERVICE = "cirvanna-pnelly"
+LOOK_IT_CONSENT_VERSION = "pnelly-look-it-2026-11-v1"
 bearer = HTTPBearer(auto_error=False)
 app = FastAPI(
     title="Cirvanna PNELLY API",
@@ -165,6 +167,18 @@ async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id:
     except ValueError as exc:
         raise HTTPException(502, detail={"code": "LOOK_IT_CONSENT_RESPONSE_INVALID"}) from exc
     scopes = receipt.get("granted_scopes") if isinstance(receipt, dict) else None
+    expires_at = receipt.get("expires_at") if isinstance(receipt, dict) else None
+    try:
+        expiry = (
+            datetime.fromisoformat(expires_at.replace("Z", "+00:00"))
+            if isinstance(expires_at, str) else None
+        )
+    except ValueError:
+        expiry = None
+    # A timestamp without an explicit timezone is ambiguous and must never be
+    # interpreted using the worker's local clock.
+    if expiry is not None and (expiry.tzinfo is None or expiry.utcoffset() is None):
+        expiry = None
     if not (
         isinstance(receipt, dict)
         and receipt.get("verified") is True
@@ -172,10 +186,11 @@ async def _verify_look_it_consent(subject_id: str, consent_id: str, resource_id:
         and receipt.get("subject_id") == subject_id
         and receipt.get("consent_id") == consent_id
         and receipt.get("resource_id") == resource_id
+        and receipt.get("consent_version") == LOOK_IT_CONSENT_VERSION
         and isinstance(scopes, list)
         and {"image_processing", "look_it"}.issubset(set(scopes))
-        and isinstance(receipt.get("consent_version"), str)
-        and bool(receipt.get("consent_version"))
+        and expiry is not None
+        and expiry.astimezone(timezone.utc) > datetime.now(timezone.utc)
     ):
         raise HTTPException(403, detail={"code": "LOOK_IT_CONSENT_NOT_VERIFIED"})
 

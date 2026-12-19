@@ -229,3 +229,105 @@ def test_look_it_rejects_request_when_consent_is_incomplete(monkeypatch):
     )
     assert response.status_code == 403
     assert response.json()["detail"]["code"] == "EXPLICIT_LOOK_IT_CONSENT_REQUIRED"
+
+
+
+def _run_look_it_consent_verification(monkeypatch, receipt):
+    import asyncio
+
+    monkeypatch.setenv("CONSENT_API_URL", "https://identity.example.test")
+    monkeypatch.setenv("CONSENT_API_TOKEN", "identity-consent-token-with-at-least-32-bytes")
+
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return receipt
+
+    class FakeClient:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, **kwargs):
+            assert url == "https://identity.example.test/internal/v1/consents/verify"
+            assert kwargs["json"] == {
+                "subject_id": "customer-123",
+                "consent_id": "consent-look-it-0001",
+                "resource_id": "look-it-request-0001",
+                "required_scopes": ["image_processing", "look_it"],
+            }
+            return FakeResponse()
+
+    monkeypatch.setattr(main.httpx, "AsyncClient", lambda **_kwargs: FakeClient())
+    return asyncio.run(main._verify_look_it_consent(
+        "customer-123", "consent-look-it-0001", "look-it-request-0001"
+    ))
+
+
+def _look_it_receipt(**overrides):
+    from datetime import datetime, timedelta, timezone
+
+    receipt = {
+        "verified": True,
+        "active": True,
+        "subject_id": "customer-123",
+        "consent_id": "consent-look-it-0001",
+        "resource_id": "look-it-request-0001",
+        "consent_version": "pnelly-look-it-2026-11-v1",
+        "granted_scopes": ["image_processing", "look_it"],
+        "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(),
+    }
+    receipt.update(overrides)
+    return receipt
+
+
+def test_pnelly_look_it_requires_exact_consent_version_and_future_expiry(monkeypatch):
+    assert _run_look_it_consent_verification(monkeypatch, _look_it_receipt()) is None
+
+
+def test_pnelly_look_it_rejects_wrong_consent_version(monkeypatch):
+    from fastapi import HTTPException
+
+    try:
+        _run_look_it_consent_verification(
+            monkeypatch, _look_it_receipt(consent_version="look-it-v0")
+        )
+    except HTTPException as exc:
+        assert exc.status_code == 403
+        assert exc.detail["code"] == "LOOK_IT_CONSENT_NOT_VERIFIED"
+    else:
+        raise AssertionError("PNELLY accepted a non-canonical Look It consent version")
+
+
+def test_pnelly_look_it_rejects_expired_consent(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from fastapi import HTTPException
+
+    expired = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+    try:
+        _run_look_it_consent_verification(
+            monkeypatch, _look_it_receipt(expires_at=expired)
+        )
+    except HTTPException as exc:
+        assert exc.status_code == 403
+        assert exc.detail["code"] == "LOOK_IT_CONSENT_NOT_VERIFIED"
+    else:
+        raise AssertionError("PNELLY accepted an expired Look It consent")
+
+
+def test_pnelly_look_it_rejects_missing_or_timezone_naive_expiry(monkeypatch):
+    from fastapi import HTTPException
+
+    for expiry in (None, "2099-01-01T00:00:00"):
+        try:
+            _run_look_it_consent_verification(
+                monkeypatch, _look_it_receipt(expires_at=expiry)
+            )
+        except HTTPException as exc:
+            assert exc.status_code == 403
+            assert exc.detail["code"] == "LOOK_IT_CONSENT_NOT_VERIFIED"
+        else:
+            raise AssertionError("PNELLY accepted an ambiguous or missing expiry")
