@@ -56,3 +56,36 @@ No provider object was created, changed or deleted. No destructive staging test,
 - Exact release-commit evidence before REL-14 can pass.
 
 This record documents implementation and read-only provider observations only. It does not change the REL-14 status or Click It enablement rule.
+
+
+---
+
+## Execution refresh — 2026-12-19 21:09 Africa/Nairobi
+
+### Exact repository and PR state
+- Main baseline verified from PR base metadata: `399ba6c32df7292fa30ed73b2e78dd2113eaa3d5`.
+- PR #478 head before this evidence refresh: `bd065e045fb9649ba7025ac809e26187702b58f6`; PR comparison reports 8 commits ahead and 0 behind.
+- Exact-head CI: Architecture validation run `50127666378` SUCCESS; Privacy Governance Service checks run `50127666606` SUCCESS; Container image builds run `50127666217` SUCCESS.
+- GitHub review submissions: none. CI is not independent approval.
+- This refresh is evidence-only; it does not represent provider integration or gate acceptance.
+
+### Hostile caller/provider contract trace
+- Privacy Governance calls `POST /internal/v1/assets/{asset_id}/delete` with a JSON payload containing `request_id`, `resolution_code`, and deletion flags.
+- The Asset Service code inspected on the active REL-14 stack exposes `DELETE /v1/assets/{asset_id}`, which requires `X-Asset-Owner-ID` and `Idempotency-Key`, with expected-purpose and expected-parent headers available on the hardened branch.
+- The Asset Service also exposes `POST /internal/v1/assets/delete` for parent-scoped bulk deletion; that contract requires trusted `subject_id`, `asset_ids`, `purpose`, `parent_id` and `idempotency_key`.
+- No asset-specific `POST /internal/v1/assets/{asset_id}/delete` route was found in the inspected Asset Service implementation. Privacy Governance's resolve operation returns an opaque `asset_id`, not owner, purpose or parent. The caller therefore cannot safely synthesize the single-asset request from its current response.
+- Do not copy requester identity into the owner header or infer purpose/parent. The caller and Asset Service need a compatible authenticated rights-removal contract that derives the authoritative scope inside Asset Service and binds retries to the rights `request_id`.
+
+### Current provider checks (read-only)
+- Supabase project `cirvanna-staging` (`opmfudcofezmatqqsfho`) is `ACTIVE_HEALTHY`; project region `eu-central-1`.
+- Bucket `cirvanna-private-assets` is private, versioning is `DISABLED`, and its current object count is 0.
+- RLS is enabled on `storage.objects`, `storage.buckets` and `public.asset_objects`; the queried policy inventory is empty. Supabase security lint reports one informational `rls_enabled_no_policy` finding for `public.asset_objects`.
+- Supabase staging has no deployed Edge Functions.
+- The inspected Cirvanna Render workspace has no private services. The installed Render private-service guidance states private services require paid plans; the checked repository blueprint's `plan: free` cannot satisfy the private-service requirement. No public-web substitution or paid provisioning is acceptable under the current zero-cost authorization.
+
+### Disposition
+- PR #478 remains OPEN and unmerged; REL-14 remains `in_progress`.
+- This is an implemented code change with green CI, but it is **not verified in staging**.
+- No database writes, storage mutations, object deletion, backup purge, deployment, credential changes or production operations were performed.
+- Independent privacy/security review remains absent.
+- Required next action: implement and verify a real, authenticated Asset Service rights-removal contract with server-derived owner/purpose/parent, request-id idempotency and truthful per-surface receipts; then execute the synthetic staging drill only after a compatible zero-cost private runtime is available.
