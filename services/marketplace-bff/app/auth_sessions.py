@@ -690,6 +690,7 @@ async def auth_readiness() -> dict[str, Any]:
         "missing_configuration": missing,
         "database_ready": False,
         "client_access_denied": False,
+        "runtime_principal_verified": False,
         "jwks_ready": False,
         "providers": {"google": False, "apple": False, "microsoft": False},
         "email_delivery_verified": os.getenv("AUTH_EMAIL_DELIVERY_VERIFIED", "").lower() == "true",
