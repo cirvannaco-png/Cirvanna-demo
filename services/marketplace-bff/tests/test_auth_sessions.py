@@ -353,6 +353,7 @@ def test_auth_readiness_fails_closed_when_runtime_secrets_are_missing(monkeypatc
     assert result["ready"] is False
     assert "AUTH_SESSION_DATABASE_URL" in result["missing_configuration"]
     assert result["database_ready"] is False
+    assert result["runtime_principal_verified"] is False
     assert result["jwks_ready"] is False
 
 
