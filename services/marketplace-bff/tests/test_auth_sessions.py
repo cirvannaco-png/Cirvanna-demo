@@ -322,6 +322,21 @@ def test_email_magic_link_callback_rejects_external_next_url(monkeypatch):
     assert response.status_code == 400
     assert response.json()["detail"]["code"] == "AUTH_CALLBACK_STATE_MISSING"
 
+@pytest.mark.parametrize(
+    ("principal", "expected"),
+    [
+        ("cirvanna_bff_auth_runtime", True),
+        ("cirvanna_bff_auth_app", False),
+        ("postgres", False),
+        ("authenticator", False),
+        (None, False),
+    ],
+)
+def test_auth_readiness_requires_dedicated_runtime_login_principal(principal, expected):
+    row = {"current_user": principal} if principal is not None else {}
+    assert auth_sessions._auth_runtime_principal_verified(row) is expected
+
+
 def test_auth_readiness_fails_closed_when_runtime_secrets_are_missing(monkeypatch):
     for name in [
         "SUPABASE_URL",
