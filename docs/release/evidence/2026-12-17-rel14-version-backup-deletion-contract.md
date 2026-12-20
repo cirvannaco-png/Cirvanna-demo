@@ -89,3 +89,40 @@ This record documents implementation and read-only provider observations only. I
 - No database writes, storage mutations, object deletion, backup purge, deployment, credential changes or production operations were performed.
 - Independent privacy/security review remains absent.
 - Required next action: implement and verify a real, authenticated Asset Service rights-removal contract with server-derived owner/purpose/parent, request-id idempotency and truthful per-surface receipts; then execute the synthetic staging drill only after a compatible zero-cost private runtime is available.
+
+
+---
+
+## Execution refresh — 2026-12-20 20:29 Africa/Nairobi
+
+### Shared ownership and disposition
+- Schedule owner: Evening execution.
+- Exclusive gate: REL-14 — Click It / Look It privacy, masking, authenticated deletion and propagation.
+- Gate state: IMPLEMENTED-UNVERIFIED; main registry remains `in_progress` and Click It remains disabled.
+- Main baseline: `399ba6c32df7292fa30ed73b2e78dd2113eaa3d5`.
+- Focused PR: #478, branch `fix/rel14-require-version-and-backup-purge-2026-12-17`.
+- Implementation commit: `d28e89d3f464f8ba81e68b8403574960ec44a722`.
+- Regression-test commit: `3ed534bf5e5e90500d481611dbf9c502e594186e` (head when this refresh was authored).
+
+### Additional production-safety fix
+The deletion completion predicate now requires the content-lifecycle response to echo the exact current rights `request_id` and `asset_id`. It rejects non-string entries in `deleted_surfaces` before set comparison. Regression tests cover mismatched request IDs, mismatched asset IDs, malformed surface entries, and verify that a rejected receipt leaves the rights case in `under_review` rather than completing it.
+
+### Exact-head validation
+On head `3ed534bf5e5e90500d481611dbf9c502e594186e`:
+- Privacy Governance workflow run `50657473926`: SUCCESS; 54 tests passed, 3 warnings.
+- Architecture workflow run `50657473948`: SUCCESS; source-lineage integrity passed for 544 candidate provenance entries; architecture tests and secret-pattern scan passed. Release remains blocked by the fixed 23-gate acceptance requirements.
+- Container image workflow run `50657473905`: IN PROGRESS when this refresh was authored; 23 service image build steps are part of the workflow.
+- GitHub review submissions: none.
+- Reviewer request to project-approved `@malibanks` was not registered; repository collaborator permission lookup returned null. No independent approval is claimed.
+
+### Hostile review and provider boundary
+- The new response-identity check closes a concrete stale/cross-request receipt acceptance defect in Privacy Governance.
+- The existing Asset Service route inventory still does not expose the Privacy Governance caller's `/internal/v1/assets/{asset_id}/delete` contract. The rights caller cannot safely manufacture owner, purpose or parent identifiers; do not copy requester identity into owner scope or infer those fields.
+- The external provider qualification registry still marks PRIV-02 content lifecycle/CDN revocation as blocked.
+- Read-only Supabase checks: project `opmfudcofezmatqqsfho` is `ACTIVE_HEALTHY`; `cirvanna-private-assets` is private; storage and asset tables have RLS enabled, zero matching policies, and zero stored objects. These observations do not prove the runtime authorization or deletion path.
+- Read-only Render inventory in Cirvanna `My Workspace`: no private services; only the existing free catalog web service is present among Cirvanna services. No compatible zero-cost private Asset/Privacy runtime is available in that workspace.
+
+### Remaining acceptance and next action
+A real, authenticated content-lifecycle/Asset Service rights-removal contract must derive owner, purpose and parent from authoritative server-side asset metadata, bind retries/idempotency to the rights request ID, and return exact asset/request-bound per-surface receipts. It must be exercised against an authorized zero-cost private runtime and real provider before any deletion completion can be trusted. CDN/cache, backup retention/legal hold, origin stale-read and restore-path evidence remain absent.
+
+No staging database mutation, storage object creation/deletion, backup purge, CDN invalidation, production deployment, paid provisioning or privacy safeguard weakening occurred. No release-gate state was changed.
