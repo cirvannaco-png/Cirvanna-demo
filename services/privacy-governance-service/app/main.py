@@ -1252,7 +1252,14 @@ async def review_image_rights_request(
             },
         )
         surfaces = deletion.get("deleted_surfaces")
-        complete = deletion.get("propagation_complete") is True and isinstance(surfaces, list) and REQUIRED_REMOVAL_SURFACES.issubset(set(surfaces))
+        complete = (
+            deletion.get("propagation_complete") is True
+            and deletion.get("request_id") == request_id
+            and deletion.get("asset_id") == row.asset_id
+            and isinstance(surfaces, list)
+            and all(isinstance(surface, str) for surface in surfaces)
+            and REQUIRED_REMOVAL_SURFACES.issubset(set(surfaces))
+        )
         if not complete:
             raise HTTPException(503, detail={"code": "IMAGE_RIGHTS_DELETION_PROPAGATION_INCOMPLETE"})
         row.status = "completed"
