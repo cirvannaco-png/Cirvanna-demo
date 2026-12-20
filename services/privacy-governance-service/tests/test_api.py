@@ -760,7 +760,12 @@ def test_rights_approval_requires_verified_authority_and_full_deletion_propagati
         if path.endswith("/resolve"):
             return {"found": True, "active": True, "asset_id": "asset-opaque-004"}
         deletion_requests.append(payload)
-        return {"propagation_complete": True, "deleted_surfaces": sorted(main.REQUIRED_REMOVAL_SURFACES)}
+        return {
+            "propagation_complete": True,
+            "request_id": payload["request_id"],
+            "asset_id": "asset-opaque-004",
+            "deleted_surfaces": sorted(main.REQUIRED_REMOVAL_SURFACES),
+        }
 
     monkeypatch.setattr(main, "post_trusted", content)
     created = client.post(
@@ -816,7 +821,12 @@ def test_rights_review_does_not_mark_completed_when_any_version_or_backup_surfac
         # A provider-level "complete" flag must not hide omission of either
         # historical object versions or backup copies independently.
         reported_surfaces = sorted(main.REQUIRED_REMOVAL_SURFACES - {missing_surface})
-        return {"propagation_complete": True, "deleted_surfaces": reported_surfaces}
+        return {
+            "propagation_complete": True,
+            "request_id": payload["request_id"],
+            "asset_id": "asset-opaque-005",
+            "deleted_surfaces": reported_surfaces,
+        }
 
     monkeypatch.setattr(main, "post_trusted", content)
     created = client.post(
@@ -833,6 +843,93 @@ def test_rights_review_does_not_mark_completed_when_any_version_or_backup_surfac
         f"/internal/v1/image-rights/requests/{created['request_id']}/review",
         headers=reviewer(),
         json={"decision": "approve", "verification_reference": "verification-ticket-456", "resolution_code": "privacy-approved"},
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "IMAGE_RIGHTS_DELETION_PROPAGATION_INCOMPLETE"
+
+
+@pytest.mark.parametrize("mismatched_field", ["request_id", "asset_id"])
+def test_rights_review_rejects_deletion_receipt_for_different_request_or_asset(client, monkeypatch, mismatched_field):
+    async def content_provider(name, path, payload):
+        if name == "RIGHTS_AUTHORITY_VERIFICATION":
+            return {
+                "verified": True, "active": True,
+                "request_id": payload["request_id"],
+                "asset_id": payload["asset_id"],
+                "requester_relationship": payload["requester_relationship"],
+                "authority_confirmed": True,
+            }
+        if path.endswith("/resolve"):
+            return {"found": True, "active": True, "asset_id": "asset-opaque-006"}
+        receipt = {
+            "propagation_complete": True,
+            "request_id": payload["request_id"],
+            "asset_id": "asset-opaque-006",
+            "deleted_surfaces": sorted(main.REQUIRED_REMOVAL_SURFACES),
+        }
+        receipt[mismatched_field] = "different-" + mismatched_field
+        return receipt
+
+    monkeypatch.setattr(main, "post_trusted", content_provider)
+    created = client.post(
+        "/internal/v1/image-rights/requests",
+        headers=internal(),
+        json={
+            "asset_reference": "cirvanna-share-identity-006",
+            "request_type": "removal",
+            "reason_code": "privacy_concern",
+            "requester_relationship": "photographed_person",
+        },
+    ).json()
+    response = client.post(
+        f"/internal/v1/image-rights/requests/{created['request_id']}/review",
+        headers=reviewer(),
+        json={"decision": "approve", "verification_reference": "verification-ticket-006", "resolution_code": "privacy-approved"},
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "IMAGE_RIGHTS_DELETION_PROPAGATION_INCOMPLETE"
+    status = client.get(
+        f"/internal/v1/image-rights/requests/{created['request_id']}",
+        headers={**internal(), "X-Requester-Status-Token": created["status_token"]},
+    )
+    assert status.status_code == 200
+    assert status.json()["status"] == "under_review"
+
+
+def test_rights_review_rejects_malformed_deletion_surface_entries(client, monkeypatch):
+    async def content_provider(name, path, payload):
+        if name == "RIGHTS_AUTHORITY_VERIFICATION":
+            return {
+                "verified": True, "active": True,
+                "request_id": payload["request_id"],
+                "asset_id": payload["asset_id"],
+                "requester_relationship": payload["requester_relationship"],
+                "authority_confirmed": True,
+            }
+        if path.endswith("/resolve"):
+            return {"found": True, "active": True, "asset_id": "asset-opaque-007"}
+        return {
+            "propagation_complete": True,
+            "request_id": payload["request_id"],
+            "asset_id": "asset-opaque-007",
+            "deleted_surfaces": [*sorted(main.REQUIRED_REMOVAL_SURFACES), {"surface": "backups"}],
+        }
+
+    monkeypatch.setattr(main, "post_trusted", content_provider)
+    created = client.post(
+        "/internal/v1/image-rights/requests",
+        headers=internal(),
+        json={
+            "asset_reference": "cirvanna-share-malformed-007",
+            "request_type": "removal",
+            "reason_code": "privacy_concern",
+            "requester_relationship": "photographed_person",
+        },
+    ).json()
+    response = client.post(
+        f"/internal/v1/image-rights/requests/{created['request_id']}/review",
+        headers=reviewer(),
+        json={"decision": "approve", "verification_reference": "verification-ticket-007", "resolution_code": "privacy-approved"},
     )
     assert response.status_code == 503
     assert response.json()["detail"]["code"] == "IMAGE_RIGHTS_DELETION_PROPAGATION_INCOMPLETE"
