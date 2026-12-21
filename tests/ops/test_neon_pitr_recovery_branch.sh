@@ -126,14 +126,14 @@ grep -q "id=br-test-pitr" "$tmp/reuse.log"
 
 # Reusing an existing run-scoped branch must still match the requested PITR point.
 # A stale branch within the retention window is not an acceptable idempotent replay.
-stale="$(date -u -d '10 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
+stale="$(date -u -d '30 seconds ago' '+%Y-%m-%dT%H:%M:%SZ')"
 : > "$tmp/reuse-mismatch-called"
 if env "${common_env[@]}" PITR_EXISTING=true PITR_EXPECTED_TIMESTAMP="$stale" \
   CURL_MARKER="$tmp/reuse-mismatch-called" \
   bash "$root/scripts/ops/create_neon_pitr_recovery_branch.sh" >"$tmp/reuse-mismatch.log" 2>&1; then
   echo "Expected reused branch with a mismatched PITR timestamp to fail" >&2; exit 1
 fi
-grep -q "differs from the requested PITR timestamp" "$tmp/reuse-mismatch.log"
+grep -q "does not exactly match the requested PITR timestamp" "$tmp/reuse-mismatch.log"
 [[ "$(grep -c '^POST ' "$tmp/reuse-mismatch-called" || true)" == "0" ]]
 # The Free plan's ten-branch cap is enforced before creation.
 : > "$tmp/curl-called"
