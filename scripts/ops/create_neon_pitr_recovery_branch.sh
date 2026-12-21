@@ -102,7 +102,7 @@ delta=$((created_epoch - parent_epoch))
 if [[ -n "${REL10_PITR_TIMESTAMP:-}" ]]; then
   expected_delta=$((parent_epoch - target_epoch))
   (( expected_delta < 0 )) && expected_delta=$((-expected_delta))
-  (( expected_delta <= 60 )) || fail "Neon branch parent timestamp differs from the requested PITR timestamp by more than 60 seconds."
+  (( expected_delta == 0 )) || fail "Neon branch parent timestamp does not exactly match the requested PITR timestamp."
 fi
 
 printf 'Verified Neon historical PITR branch: id=%s name=%s parent=%s parent_timestamp=%s parent_lsn=%s created_at=%s compute_endpoint=none\n' \
