@@ -41,7 +41,7 @@ jobs:
 
   staging-pitr:
     needs: test
-    if: ${{ github.event_name != 'pull_request' && vars.NEON_REL10_PITR_POLICY_APPROVED == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.NEON_REL10_PITR_POLICY_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
