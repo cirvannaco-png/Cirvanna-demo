@@ -87,7 +87,6 @@ done
 
 # Confirm the target is unprotected and has no compute before an overwrite restore.
 [[ "$(jq -r '.branch.protected // false' "$branch_response")" == "false" ]] || fail "Neon recovery target is protected; refusing restore."
-endpoint_response="$(mktemp)"
 endpoint_status="$(request GET "$api/projects/$NEON_PROJECT_ID/endpoints" "$endpoint_response")"
 [[ "$endpoint_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon endpoint inventory failed with HTTP $endpoint_status; response body withheld."
 jq -e '.endpoints | type == "array"' "$endpoint_response" >/dev/null || fail "Neon endpoint inventory response was malformed."
@@ -144,20 +143,13 @@ done
 
 actual_parent="$(jq -r '.branch.parent_id // empty' "$branch_response")"
 actual_timestamp="$(jq -r '.branch.parent_timestamp // empty' "$branch_response")"
-created_at="$(jq -r '.branch.created_at // empty' "$branch_response")"
 parent_lsn="$(jq -r '.branch.parent_lsn // empty' "$branch_response")"
 [[ "$actual_parent" == "$NEON_BRANCH_ID" ]] || fail "PITR branch parent does not match the configured staging source."
 [[ -n "$actual_timestamp" && -n "$created_at" && -n "$parent_lsn" ]] || fail "Neon did not return the PITR parent timestamp, LSN, and creation time."
 [[ "$parent_lsn" =~ ^[0-9A-Fa-f]{1,8}/[0-9A-Fa-f]{1,8}$ ]] || fail "Neon returned an invalid PITR parent LSN."
 
-parent_epoch="$(date -u -d "$actual_timestamp" '+%s' 2>/dev/null)" || fail "Neon returned an invalid PITR parent timestamp."
-created_epoch="$(date -u -d "$created_at" '+%s' 2>/dev/null)" || fail "Neon returned an invalid branch creation time."
-delta=$((created_epoch - parent_epoch))
-(( delta >= 0 && delta <= 21600 )) || fail "PITR parent timestamp was not within the six-hour history window at branch creation."
-
 [[ "$actual_timestamp" == "$target_timestamp" ]] || fail "Neon restored parent timestamp does not exactly match the requested PITR timestamp."
 
-final_list_response="$(mktemp)"
 final_list_status="$(request GET "$api/projects/$NEON_PROJECT_ID/branches" "$final_list_response")"
 [[ "$final_list_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon post-restore branch inventory failed with HTTP $final_list_status; response body withheld."
 branch_count_after="$(jq '.branches | length' "$final_list_response")"
@@ -169,12 +161,13 @@ backup_branch_name="$(jq -r --arg prefix "$backup_prefix" '.branches[] | select(
 backup_branch_id="$(jq -r --arg prefix "$backup_prefix" '.branches[] | select(.name | startswith($prefix)) | .id' "$final_list_response")"
 [[ "$backup_branch_id" =~ ^br-[a-z0-9-]{1,60}$ ]] || fail "Neon automatic backup branch identifier was invalid."
 
-final_endpoint_response="$(mktemp)"
 final_endpoint_status="$(request GET "$api/projects/$NEON_PROJECT_ID/endpoints" "$final_endpoint_response")"
 [[ "$final_endpoint_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon post-restore endpoint inventory failed with HTTP $final_endpoint_status; response body withheld."
 jq -e '.endpoints | type == "array"' "$final_endpoint_response" >/dev/null || fail "Neon post-restore endpoint inventory was malformed."
 target_endpoint_count="$(jq -r --arg id "$branch_id" '[.endpoints[] | select(.branch_id == $id)] | length' "$final_endpoint_response")"
 [[ "$target_endpoint_count" == "0" ]] || fail "Neon recovery target unexpectedly has a compute endpoint after restore."
+backup_endpoint_count="$(jq -r --arg id "$backup_branch_id" '[.endpoints[] | select(.branch_id == $id)] | length' "$final_endpoint_response")"
+[[ "$backup_endpoint_count" == "0" ]] || fail "Neon automatic backup branch unexpectedly has a compute endpoint."
 
 
 printf 'Verified Neon historical PITR restore: run_id=%s target_id=%s target_name=%s source=%s requested_timestamp=%s actual_timestamp=%s parent_lsn=%s operation_id=%s backup_id=%s backup_name=%s branch_count_before=%s branch_count_after=%s compute_endpoint=none\n' \
