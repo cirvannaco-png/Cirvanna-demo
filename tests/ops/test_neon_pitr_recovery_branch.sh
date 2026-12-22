@@ -184,7 +184,7 @@ grep -q "does not exactly match the requested PITR timestamp" "$tmp/mismatch.log
 if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=backup-missing >"$tmp/backup-missing.log" 2>&1; then
   echo "Expected missing automatic backup branch to fail closed" >&2; exit 1
 fi
-grep -q "exactly one automatic backup branch" "$tmp/backup-missing.log"
+grep -q "branch inventory changed unexpectedly" "$tmp/backup-missing.log"
 
 # The six-hour history window is enforced before provider traffic.
 : > "$tmp/curl-called"
