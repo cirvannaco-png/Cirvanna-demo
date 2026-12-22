@@ -77,6 +77,7 @@ target_id="br-raspy-butterfly-bh586ohg"
 target_name="cirvanna-rel10-exact-pitr-check-2026-12-22-0338z"
 
 run_base() {
+  rm -f "$tmp/restore-payload.json"
   env \
     "PATH=$tmp/bin:$PATH" \
     "CURL_MARKER=$tmp/curl-called" \
