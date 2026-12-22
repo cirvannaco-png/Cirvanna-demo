@@ -115,8 +115,8 @@ for attempt in $(seq 1 12); do
   operation_state="$(jq -r '.operation.status // .status // empty' "$operation_response")"
   case "$operation_state" in
     finished) operation_finished=true; break ;;
-    failed|cancelled) fail "Neon restore operation ended in terminal state: $operation_state." ;;
-    scheduling|running|cancelling|skipped) sleep 5 ;;
+    failed|cancelled|skipped) fail "Neon restore operation ended in terminal state: $operation_state." ;;
+    scheduling|running|cancelling) sleep 5 ;;
     *) fail "Neon restore operation returned an unknown status." ;;
   esac
 done
