@@ -159,7 +159,7 @@ if run_base NEON_PITR_POLICY_APPROVED=true PITR_BRANCH_COUNT=10 >"$tmp/limit.log
   echo "Expected branch quota to fail closed" >&2; exit 1
 fi
 grep -q "branch limit reached" "$tmp/limit.log"
-[[ "$(grep -c '^POST ' "$tmp/curl-called" || echo 0)" == "0" ]]
+[[ "$(grep -c '^POST ' "$tmp/curl-called" || true)" == "0" ]]
 : > "$tmp/curl-called"
 if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$old" >"$tmp/old.log" 2>&1; then
   echo "Expected stale PITR timestamp to fail closed" >&2; exit 1
