@@ -35,10 +35,14 @@ now_epoch="$(date -u '+%s')"
 (( target_epoch >= now_epoch - 21600 )) || fail "PITR timestamp is outside the Neon Free six-hour history window."
 
 list_response="$(mktemp)"
+target_response="$(mktemp)"
+endpoint_response="$(mktemp)"
 restore_response="$(mktemp)"
 operation_response="$(mktemp)"
 branch_response="$(mktemp)"
-trap 'rm -f "$list_response" "$restore_response" "$operation_response" "$branch_response"' EXIT
+final_list_response="$(mktemp)"
+final_endpoint_response="$(mktemp)"
+trap 'rm -f "$list_response" "$target_response" "$endpoint_response" "$restore_response" "$operation_response" "$branch_response" "$final_list_response" "$final_endpoint_response"' EXIT
 
 request() {
   local method="$1" url="$2" output="$3" data="${4:-}"
@@ -145,7 +149,7 @@ actual_parent="$(jq -r '.branch.parent_id // empty' "$branch_response")"
 actual_timestamp="$(jq -r '.branch.parent_timestamp // empty' "$branch_response")"
 parent_lsn="$(jq -r '.branch.parent_lsn // empty' "$branch_response")"
 [[ "$actual_parent" == "$NEON_BRANCH_ID" ]] || fail "PITR branch parent does not match the configured staging source."
-[[ -n "$actual_timestamp" && -n "$created_at" && -n "$parent_lsn" ]] || fail "Neon did not return the PITR parent timestamp, LSN, and creation time."
+[[ -n "$actual_timestamp" && -n "$parent_lsn" ]] || fail "Neon did not return the PITR parent timestamp and LSN."
 [[ "$parent_lsn" =~ ^[0-9A-Fa-f]{1,8}/[0-9A-Fa-f]{1,8}$ ]] || fail "Neon returned an invalid PITR parent LSN."
 
 [[ "$actual_timestamp" == "$target_timestamp" ]] || fail "Neon restored parent timestamp does not exactly match the requested PITR timestamp."
