@@ -90,6 +90,12 @@ for attempt in $(seq 1 12); do
 done
 [[ "$ready" == "true" ]] || fail "PITR branch did not reach ready state within 60 seconds."
 
+# Never restore a branch unless its run-scoped identity and parent are verified first.
+pre_restore_name="$(jq -r '.branch.name // empty' "$branch_response")"
+pre_restore_parent="$(jq -r '.branch.parent_id // empty' "$branch_response")"
+[[ "$pre_restore_name" == "$branch_name" ]] || fail "Existing PITR branch name does not match this workflow run."
+[[ "$pre_restore_parent" == "$NEON_BRANCH_ID" ]] || fail "Existing PITR branch parent does not match the configured staging source."
+
 # Use Neon's documented branch-restore endpoint for timestamp-to-WAL mapping.
 # Branch creation alone is not treated as proof of a historical restore point.
 restore_payload="$(jq -cn --arg source "$NEON_BRANCH_ID" --arg timestamp "$target_timestamp" \
