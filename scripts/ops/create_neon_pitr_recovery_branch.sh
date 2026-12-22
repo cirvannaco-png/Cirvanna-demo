@@ -35,14 +35,13 @@ now_epoch="$(date -u '+%s')"
 (( target_epoch >= now_epoch - 21600 )) || fail "PITR timestamp is outside the Neon Free six-hour history window."
 
 list_response="$(mktemp)"
-target_response="$(mktemp)"
 endpoint_response="$(mktemp)"
 restore_response="$(mktemp)"
 operation_response="$(mktemp)"
 branch_response="$(mktemp)"
 final_list_response="$(mktemp)"
 final_endpoint_response="$(mktemp)"
-trap 'rm -f "$list_response" "$target_response" "$endpoint_response" "$restore_response" "$operation_response" "$branch_response" "$final_list_response" "$final_endpoint_response"' EXIT
+trap 'rm -f "$list_response" "$endpoint_response" "$restore_response" "$operation_response" "$branch_response" "$final_list_response" "$final_endpoint_response"' EXIT
 
 request() {
   local method="$1" url="$2" output="$3" data="${4:-}"
@@ -100,7 +99,7 @@ target_endpoint_count="$(jq -r --arg id "$branch_id" '[.endpoints[] | select(.br
 # Verify target identity and parent before restore.
 pre_restore_name="$(jq -r '.branch.name // empty' "$branch_response")"
 pre_restore_parent="$(jq -r '.branch.parent_id // empty' "$branch_response")"
-[[ "$pre_restore_name" == "$branch_name" ]] || fail "Existing PITR branch name does not match this workflow run."
+[[ "$pre_restore_name" == "$branch_name" ]] || fail "Existing recovery target name does not match the configured branch."
 [[ "$pre_restore_parent" == "$NEON_BRANCH_ID" ]] || fail "Existing PITR branch parent does not match the configured staging source."
 
 # Use Neon's documented branch-restore endpoint for timestamp-to-WAL mapping.
