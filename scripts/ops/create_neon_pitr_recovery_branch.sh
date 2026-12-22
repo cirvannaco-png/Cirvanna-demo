@@ -13,6 +13,7 @@ fail() {
 : "${NEON_PROJECT_ID:?NEON_PROJECT_ID is required}"
 : "${NEON_BRANCH_ID:?NEON_BRANCH_ID is required}"
 : "${GITHUB_RUN_ID:?GITHUB_RUN_ID is required}"
+: "${REL10_PITR_TIMESTAMP:?Exact UTC recovery target is required}"
 
 [[ "$NEON_PROJECT_ID" =~ ^[a-z0-9-]{1,60}$ ]] || fail "Invalid Neon project identifier."
 [[ "$NEON_BRANCH_ID" =~ ^[a-z0-9-]{1,60}$ ]] || fail "Invalid Neon source branch identifier."
@@ -24,7 +25,8 @@ done
 
 api="https://console.neon.tech/api/v2"
 branch_name="cirvanna-rel10-pitr-${GITHUB_RUN_ID}"
-target_timestamp="${REL10_PITR_TIMESTAMP:-$(date -u -d '5 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')}"
+target_timestamp="$REL10_PITR_TIMESTAMP"
+[[ "$target_timestamp" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] || fail "PITR timestamp must use exact UTC format YYYY-MM-DDTHH:MM:SSZ."
 target_epoch="$(date -u -d "$target_timestamp" '+%s' 2>/dev/null)" || fail "PITR timestamp is not a valid UTC date."
 now_epoch="$(date -u '+%s')"
 (( target_epoch <= now_epoch - 60 )) || fail "PITR timestamp must be at least 60 seconds in the past."
@@ -32,8 +34,9 @@ now_epoch="$(date -u '+%s')"
 
 list_response="$(mktemp)"
 create_response="$(mktemp)"
+restore_response="$(mktemp)"
 branch_response="$(mktemp)"
-trap 'rm -f "$list_response" "$create_response" "$branch_response"' EXIT
+trap 'rm -f "$list_response" "$create_response" "$restore_response" "$branch_response"' EXIT
 
 request() {
   local method="$1" url="$2" output="$3" data="${4:-}"
@@ -59,8 +62,8 @@ if [[ -n "$existing_id" ]]; then
 else
   branch_count="$(jq '.branches | length' "$list_response")"
   (( branch_count < 10 )) || fail "Neon Free branch limit reached; no recovery branch was created."
-  payload="$(jq -cn --arg parent "$NEON_BRANCH_ID" --arg name "$branch_name" --arg timestamp "$target_timestamp" \
-    '{branch:{parent_id:$parent,name:$name,parent_timestamp:$timestamp}}')"
+  payload="$(jq -cn --arg parent "$NEON_BRANCH_ID" --arg name "$branch_name" \
+    '{branch:{parent_id:$parent,name:$name}}')"
   # Deliberately omit endpoints: this PITR branch is created without a compute endpoint.
   create_status="$(request POST "$api/projects/$NEON_PROJECT_ID/branches" "$create_response" "$payload")"
   [[ "$create_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon PITR branch creation failed with HTTP $create_status; response body withheld."
@@ -87,12 +90,37 @@ for attempt in $(seq 1 12); do
 done
 [[ "$ready" == "true" ]] || fail "PITR branch did not reach ready state within 60 seconds."
 
+# Use Neon's documented branch-restore endpoint for timestamp-to-WAL mapping.
+# Branch creation alone is not treated as proof of a historical restore point.
+restore_payload="$(jq -cn --arg source "$NEON_BRANCH_ID" --arg timestamp "$target_timestamp" \
+  '{source_branch_id:$source,source_timestamp:$timestamp}')"
+restore_status="$(request POST "$api/projects/$NEON_PROJECT_ID/branches/$branch_id/restore" "$restore_response" "$restore_payload")"
+[[ "$restore_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon historical restore failed with HTTP $restore_status; response body withheld."
+
+restored=false
+for attempt in $(seq 1 12); do
+  status="$(request GET "$api/projects/$NEON_PROJECT_ID/branches/$branch_id" "$branch_response")"
+  [[ "$status" =~ ^2[0-9][0-9]$ ]] || fail "PITR branch post-restore verification failed with HTTP $status; response body withheld."
+  jq -e '.branch | type == "object"' "$branch_response" >/dev/null || fail "Neon post-restore branch response was malformed."
+  current_state="$(jq -r '.branch.current_state // empty' "$branch_response")"
+  if [[ "$current_state" == "ready" ]]; then
+    restored=true
+    break
+  fi
+  if [[ "$current_state" == "failed" || "$current_state" == "deleted" ]]; then
+    fail "Neon PITR branch entered terminal state after restore: $current_state."
+  fi
+  sleep 5
+done
+[[ "$restored" == "true" ]] || fail "PITR branch did not return to ready state after historical restore."
+
 actual_parent="$(jq -r '.branch.parent_id // empty' "$branch_response")"
 actual_timestamp="$(jq -r '.branch.parent_timestamp // empty' "$branch_response")"
 created_at="$(jq -r '.branch.created_at // empty' "$branch_response")"
 parent_lsn="$(jq -r '.branch.parent_lsn // empty' "$branch_response")"
 [[ "$actual_parent" == "$NEON_BRANCH_ID" ]] || fail "PITR branch parent does not match the configured staging source."
-[[ -n "$actual_timestamp" && -n "$created_at" ]] || fail "Neon did not return the PITR parent timestamp and creation time."
+[[ -n "$actual_timestamp" && -n "$created_at" && -n "$parent_lsn" ]] || fail "Neon did not return the PITR parent timestamp, LSN, and creation time."
+[[ "$parent_lsn" =~ ^[0-9A-Fa-f]{1,8}/[0-9A-Fa-f]{1,8}$ ]] || fail "Neon returned an invalid PITR parent LSN."
 
 parent_epoch="$(date -u -d "$actual_timestamp" '+%s' 2>/dev/null)" || fail "Neon returned an invalid PITR parent timestamp."
 created_epoch="$(date -u -d "$created_at" '+%s' 2>/dev/null)" || fail "Neon returned an invalid branch creation time."
