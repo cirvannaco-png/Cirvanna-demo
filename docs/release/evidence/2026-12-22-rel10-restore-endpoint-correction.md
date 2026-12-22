@@ -70,3 +70,31 @@ All three exact-head code/contract checks passed. None is live provider restore 
 Neon API references:
 - https://neon.com/docs/reference/api/key-concepts (operation IDs and polling)
 - https://neon.com/docs/postgres/backup-restore/branch-restore (restore request and source timestamp)
+
+
+## Branch-cap-safe restore design — 2026-12-22
+
+A further quota review found that Neon instant restore automatically preserves the pre-restore state in a backup branch. The Free staging project has nine of ten branch slots used. Creating a new recovery target and then restoring it would require two additional branch records and exceed the cap.
+
+The workflow was corrected to reuse the existing dedicated target:
+- Source root: \`br-empty-unit-bhpa7igy\` (\`main\`).
+- Existing target: \`br-raspy-butterfly-bh586ohg\`, \`cirvanna-rel10-exact-pitr-check-2026-12-22-0338z\`.
+- Read-only provider inspection confirms the target is ready, unprotected, has no children, and has no compute endpoint. It is a child of the source root.
+- Current branch inventory: nine records; one slot remains.
+- The script creates no new target branch. It validates source/target identity, parent, child count, protection and endpoint inventory before calling the restore API.
+- Neon restore creates the automatic pre-restore backup branch. The script verifies that exactly one branch was added, the backup name matches the target's \`_old_\` naming pattern, and neither target nor backup has a compute endpoint. The expected branch count is nine before and ten after.
+- The script refuses to run if the project is already at ten branches, if the target is protected/has children/has compute, if the restore operation fails, if the timestamp/LSN read-back differs, or if the automatic backup is missing.
+
+The target branch will be overwritten by the staging restore; Neon preserves its previous contents in the automatic backup branch. No restore has been dispatched yet.
+
+On PR head \`55625a135563994d8137909ec169d8f4a871ea30\`:
+- REL-10 contract run \`50989109156\`: **success**.
+- Architecture validation run \`50989109164\`: **success**.
+- Supabase LOGIN provisioning run \`50989109153\`: **success**.
+- Provider staging job was skipped because this was a pull-request event.
+
+Time Travel Assist was not run. Neon documents that it creates a temporary 0.50-CU compute endpoint and contributes to usage; no zero-cost quota confirmation was available. It remains optional pre-restore validation, not claimed evidence.
+
+Neon restore and Time Travel references:
+- https://neon.com/docs/postgres/backup-restore/branch-restore
+- https://neon.com/docs/postgres/backup-restore/time-travel-assist
