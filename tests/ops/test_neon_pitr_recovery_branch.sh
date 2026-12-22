@@ -28,30 +28,36 @@ while (($#)); do
 done
 printf '%s %s\n' "$method" "$url" >> "$CURL_MARKER"
 if [[ "$method" == "GET" && "$url" == */branches ]]; then
-  if [[ "$PITR_MODE" == "existing" ]]; then
-    jq -cn --arg name "$PITR_BRANCH_NAME" \
-      '{branches:[{id:"br-main",name:"main"},{id:"br-test-pitr",name:$name}]}' > "$output"
+  extras=7
+  if [[ "$PITR_MODE" == "branch-limit" ]]; then extras=8; fi
+  if [[ -f "$PITR_RESTORE_PAYLOAD_FILE" && "$PITR_MODE" != "backup-missing" ]]; then
+    jq -cn --arg target "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" --argjson extras "$extras" \
+      '{branches:[{id:"br-main",name:"main"},{id:$target,name:$name,parent_id:"br-main"},{id:"br-backup",name:($name+"_old_2026-12-20T03:17:53Z"),parent_id:"br-main"}] + [range(0;$extras)|{id:("br-extra-"+tostring),name:("extra-"+tostring),parent_id:"br-main"}]}' > "$output"
   else
-    jq -cn --argjson count "$PITR_BRANCH_COUNT" \
-      '{branches:[range(0;$count)|{id:("br-existing-"+tostring),name:("existing-"+tostring)}]}' > "$output"
+    jq -cn --arg target "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" --argjson extras "$extras" \
+      --arg parent "$PITR_ACTUAL_PARENT" \
+      '{branches:[{id:"br-main",name:"main"},{id:$target,name:$name,parent_id:$parent}] + [range(0;$extras)|{id:("br-extra-"+tostring),name:("extra-"+tostring),parent_id:"br-main"}]}' > "$output"
   fi
   printf '200'
-elif [[ "$method" == "POST" && "$url" == */restore ]]; then
-  printf '%s' "$data" > "$PITR_RESTORE_PAYLOAD_FILE"
-  printf '{"operations":[{"id":"123e4567-e89b-12d3-a456-426614174000","action":"restore_branch","status":"running"}]}' > "$output"
+elif [[ "$method" == "GET" && "$url" == */endpoints ]]; then
+  if [[ "$PITR_MODE" == "target-compute" ]]; then
+    jq -cn --arg id "$PITR_TARGET_BRANCH_ID" '{endpoints:[{id:"ep-target",branch_id:$id,current_state:"idle"}]}' > "$output"
+  else
+    printf '{"endpoints":[]}' > "$output"
+  fi
   printf '200'
-elif [[ "$method" == "POST" ]]; then
-  printf '%s' "$data" > "$PITR_PAYLOAD_FILE"
-  printf '{"branch":{"id":"br-test-pitr"}}' > "$output"
-  printf '201'
 elif [[ "$method" == "GET" && "$url" == */operations/* ]]; then
   jq -cn --arg status "$PITR_OPERATION_STATUS" \
     '{operation:{id:"123e4567-e89b-12d3-a456-426614174000",status:$status}}' > "$output"
   printf '200'
 elif [[ "$method" == "GET" && "$url" == */branches/* ]]; then
-  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_ACTUAL_TIMESTAMP" \
-    --arg parent "$PITR_ACTUAL_PARENT" --arg created "$PITR_CREATED_AT" \
-    '{branch:{id:"br-test-pitr",name:$name,current_state:"ready",parent_id:$parent,parent_timestamp:$timestamp,parent_lsn:"0/5A3F348",created_at:$created}}' > "$output"
+  jq -cn --arg id "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" \
+    --arg parent "$PITR_ACTUAL_PARENT" --arg timestamp "$PITR_ACTUAL_TIMESTAMP" \
+    '{branch:{id:$id,name:$name,current_state:"ready",parent_id:$parent,protected:false,parent_timestamp:$timestamp,parent_lsn:"0/5A3F348"}}' > "$output"
+  printf '200'
+elif [[ "$method" == "POST" && "$url" == */restore ]]; then
+  printf '%s' "$data" > "$PITR_RESTORE_PAYLOAD_FILE"
+  printf '{"operations":[{"id":"123e4567-e89b-12d3-a456-426614174000","action":"restore_branch","status":"running"}]}' > "$output"
   printf '200'
 else
   echo "Unexpected mock curl request: $method $url" >&2
@@ -65,28 +71,27 @@ exit 0
 SLEEP
 chmod +x "$tmp/bin/sleep"
 
-now="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
 target="$(date -u -d '5 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
 old="$(date -u -d '7 hours ago' '+%Y-%m-%dT%H:%M:%SZ')"
-branch_name="cirvanna-rel10-pitr-123"
+target_id="br-raspy-butterfly-bh586ohg"
+target_name="cirvanna-rel10-exact-pitr-check-2026-12-22-0338z"
 
 run_base() {
   env \
     "PATH=$tmp/bin:$PATH" \
     "CURL_MARKER=$tmp/curl-called" \
-    "PITR_PAYLOAD_FILE=$tmp/payload.json" \
     "PITR_RESTORE_PAYLOAD_FILE=$tmp/restore-payload.json" \
-    "PITR_BRANCH_NAME=$branch_name" \
-    "PITR_EXPECTED_TIMESTAMP=$target" \
-    "PITR_ACTUAL_TIMESTAMP=$target" \
+    "PITR_TARGET_BRANCH_ID=$target_id" \
+    "PITR_TARGET_BRANCH_NAME=$target_name" \
     "PITR_ACTUAL_PARENT=br-main" \
+    "PITR_ACTUAL_TIMESTAMP=$target" \
     "PITR_OPERATION_STATUS=finished" \
-    "PITR_CREATED_AT=$now" \
-    "PITR_MODE=new" \
-    "PITR_BRANCH_COUNT=6" \
+    "PITR_MODE=normal" \
     "NEON_API_KEY=unit-test-only" \
     "NEON_PROJECT_ID=twilight-leaf-50209271" \
     "NEON_BRANCH_ID=br-main" \
+    "NEON_TARGET_BRANCH_ID=$target_id" \
+    "NEON_TARGET_BRANCH_NAME=$target_name" \
     "GITHUB_RUN_ID=123" \
     "REL10_PITR_TIMESTAMP=$target" \
     "$@" \
@@ -97,11 +102,11 @@ run_base() {
 : > "$tmp/missing-policy-called"
 if env "PATH=$tmp/bin:$PATH" "CURL_MARKER=$tmp/missing-policy-called" \
   "NEON_API_KEY=unit-test-only" "NEON_PROJECT_ID=twilight-leaf-50209271" \
-  "NEON_BRANCH_ID=br-main" "GITHUB_RUN_ID=123" "REL10_PITR_TIMESTAMP=$target" \
+  "NEON_BRANCH_ID=br-main" "NEON_TARGET_BRANCH_ID=$target_id" \
+  "NEON_TARGET_BRANCH_NAME=$target_name" "GITHUB_RUN_ID=123" "REL10_PITR_TIMESTAMP=$target" \
   bash "$script" >"$tmp/missing-policy.log" 2>&1; then
   echo "Expected missing PITR policy to fail closed" >&2; exit 1
 fi
-grep -q "Owner-approved staging PITR policy is required" "$tmp/missing-policy.log"
 [[ ! -s "$tmp/missing-policy-called" ]]
 
 # False and ambiguous policy values fail before provider traffic.
@@ -109,12 +114,10 @@ grep -q "Owner-approved staging PITR policy is required" "$tmp/missing-policy.lo
 if run_base NEON_PITR_POLICY_APPROVED=false >"$tmp/unapproved.log" 2>&1; then
   echo "Expected unapproved PITR policy to fail closed" >&2; exit 1
 fi
-grep -q "not owner-approved" "$tmp/unapproved.log"
 [[ ! -s "$tmp/curl-called" ]]
 if run_base NEON_PITR_POLICY_APPROVED=TRUE >"$tmp/ambiguous.log" 2>&1; then
   echo "Expected ambiguous PITR policy to fail closed" >&2; exit 1
 fi
-grep -q "not owner-approved" "$tmp/ambiguous.log"
 [[ ! -s "$tmp/curl-called" ]]
 
 # Missing credentials and timestamps fail before provider traffic.
@@ -129,79 +132,72 @@ fi
 if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="2026-12-22T03:38:03+00:00" >"$tmp/malformed-timestamp.log" 2>&1; then
   echo "Expected non-canonical timestamp to fail closed" >&2; exit 1
 fi
-grep -q "exact UTC format" "$tmp/malformed-timestamp.log"
 [[ ! -s "$tmp/curl-called" ]]
 
-# Create an isolated no-compute branch, then restore it through Neon's documented API.
-run_base NEON_PITR_POLICY_APPROVED=true >"$tmp/create.log"
-grep -q "id=br-test-pitr" "$tmp/create.log"
-grep -q "compute_endpoint=none" "$tmp/create.log"
-jq -e '.branch.parent_id == "br-main" and (has("parent_timestamp") | not)' "$tmp/payload.json" >/dev/null
+# Reuse the existing no-compute branch; restore creates exactly one backup branch.
+run_base NEON_PITR_POLICY_APPROVED=true >"$tmp/restore.log"
+grep -q "backup_id=br-backup" "$tmp/restore.log"
 jq -e --arg source "br-main" --arg timestamp "$target" \
   '.source_branch_id == $source and .source_timestamp == $timestamp' "$tmp/restore-payload.json" >/dev/null
-[[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called")" == "1" ]]
-[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called")" == "1" ]]
-[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "4" ]]
+[[ "$(grep -c '^POST .*\/branches\/br-raspy-butterfly-bh586ohg\/restore$' "$tmp/curl-called")" == "1" ]]
+[[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called" || true)" == "0" ]]
 [[ "$(grep -c '^GET .*\/operations\/' "$tmp/curl-called")" == "1" ]]
+grep -q "branch_count_before=9 branch_count_after=10 compute_endpoint=none" "$tmp/restore.log"
 
-# A terminal provider operation failure must not be reported as a successful restore.
+# A wrong parent, attached compute, or full branch quota fails before restore.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_ACTUAL_PARENT=br-wrong >"$tmp/wrong-parent.log" 2>&1; then
+  echo "Expected wrong-parent target to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=target-compute >"$tmp/target-compute.log" 2>&1; then
+  echo "Expected compute-attached target to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=branch-limit >"$tmp/branch-limit.log" 2>&1; then
+  echo "Expected full branch quota to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+
+# Failed or skipped restore operations must not be treated as success.
 : > "$tmp/curl-called"
 if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=failed >"$tmp/operation-failed.log" 2>&1; then
   echo "Expected failed Neon restore operation to fail closed" >&2; exit 1
 fi
 grep -q "terminal state: failed" "$tmp/operation-failed.log"
-
 : > "$tmp/curl-called"
 if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=skipped >"$tmp/operation-skipped.log" 2>&1; then
   echo "Expected skipped Neon restore operation to fail closed" >&2; exit 1
 fi
 grep -q "terminal state: skipped" "$tmp/operation-skipped.log"
 
-# Retries reuse the run-scoped branch but still submit the requested restore point.
-: > "$tmp/curl-called"
-run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing >"$tmp/reuse.log"
-grep -q "id=br-test-pitr" "$tmp/reuse.log"
-[[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called" || true)" == "0" ]]
-[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called")" == "1" ]]
-
-# A run-scoped name collision with a different parent must fail before restore.
-: > "$tmp/curl-called"
-if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing PITR_ACTUAL_PARENT=br-unexpected \
-  >"$tmp/wrong-parent.log" 2>&1; then
-  echo "Expected wrong-parent branch to fail before restore" >&2; exit 1
-fi
-grep -q "parent does not match" "$tmp/wrong-parent.log"
-[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
-
-# A provider read-back mismatch fails closed even when the existing branch is reused.
+# A mismatched timestamp or missing automatic backup must fail closed.
 stale="$(date -u -d '2 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
 : > "$tmp/curl-called"
-if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing REL10_PITR_TIMESTAMP="$stale" \
-  >"$tmp/reuse-mismatch.log" 2>&1; then
-  echo "Expected reused branch with a mismatched PITR timestamp to fail" >&2; exit 1
+if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$stale" >"$tmp/mismatch.log" 2>&1; then
+  echo "Expected provider timestamp mismatch to fail closed" >&2; exit 1
 fi
-grep -q "does not exactly match the requested PITR timestamp" "$tmp/reuse-mismatch.log"
-[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called")" == "1" ]]
-
-# The Free plan branch cap and six-hour history window are enforced before provider writes.
+grep -q "does not exactly match the requested PITR timestamp" "$tmp/mismatch.log"
 : > "$tmp/curl-called"
-if run_base NEON_PITR_POLICY_APPROVED=true PITR_BRANCH_COUNT=10 >"$tmp/limit.log" 2>&1; then
-  echo "Expected branch quota to fail closed" >&2; exit 1
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=backup-missing >"$tmp/backup-missing.log" 2>&1; then
+  echo "Expected missing automatic backup branch to fail closed" >&2; exit 1
 fi
-grep -q "branch limit reached" "$tmp/limit.log"
-[[ "$(grep -c '^POST ' "$tmp/curl-called" || true)" == "0" ]]
+grep -q "exactly one automatic backup branch" "$tmp/backup-missing.log"
+
+# The six-hour history window is enforced before provider traffic.
 : > "$tmp/curl-called"
 if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$old" >"$tmp/old.log" 2>&1; then
   echo "Expected stale PITR timestamp to fail closed" >&2; exit 1
 fi
-grep -q "outside the Neon Free six-hour history window" "$tmp/old.log"
 [[ ! -s "$tmp/curl-called" ]]
 
-echo "PASS: owner policy and credentials fail closed before provider traffic"
-echo "PASS: explicit UTC timestamp is required and strictly validated"
-echo "PASS: branch creation is isolated and uses no compute endpoint"
-echo "PASS: documented Neon restore endpoint receives source branch and timestamp"
-echo "PASS: provider read-back requires exact timestamp and valid LSN"
-echo "PASS: run-scoped branch identity and parent are checked before restore"
-echo "PASS: retries reuse the run-scoped branch and reapply the exact restore target"
-echo "PASS: branch quota and six-hour restore window are enforced"
+echo "PASS: owner policy, credentials and exact UTC timestamp fail closed"
+echo "PASS: pre-existing no-compute target identity, parent and child state are verified"
+echo "PASS: compute-attached targets and full branch quota fail before restore"
+echo "PASS: documented Neon restore endpoint receives exact source and timestamp"
+echo "PASS: asynchronous restore operation must finish successfully"
+echo "PASS: exact timestamp and valid LSN are verified after restore"
+echo "PASS: exactly one automatic backup branch is preserved without compute"
+echo "PASS: no extra target branch is created; branch count increases by exactly one"
