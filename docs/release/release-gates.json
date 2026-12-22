@@ -148,7 +148,8 @@
         ".github/workflows/cirvanna-supabase-backup.yml",
         ".github/workflows/rel10-neon-staging-snapshot.yml",
         "scripts/ops/create_neon_recovery_snapshot.sh",
-        "tests/ops/test_neon_recovery_snapshot.sh"
+        "tests/ops/test_neon_recovery_snapshot.sh",
+        "docs/release/evidence/2026-12-22-rel10-exact-target-investigation.md"
       ],
       "verified_commit": null
     },
