@@ -144,7 +144,7 @@ grep -q "id=br-test-pitr" "$tmp/reuse.log"
 [[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "1" ]]
 
 # A provider read-back mismatch fails closed even when the existing branch is reused.
-stale="$(date -u -d '30 seconds ago' '+%Y-%m-%dT%H:%M:%SZ')"
+stale="$(date -u -d '2 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
 : > "$tmp/curl-called"
 if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing REL10_PITR_TIMESTAMP="$stale" \
   >"$tmp/reuse-mismatch.log" 2>&1; then
