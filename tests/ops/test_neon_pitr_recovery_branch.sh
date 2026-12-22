@@ -45,8 +45,8 @@ elif [[ "$method" == "POST" ]]; then
   printf '{"branch":{"id":"br-test-pitr"}}' > "$output"
   printf '201'
 elif [[ "$method" == "GET" && "$url" == */branches/* ]]; then
-  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_ACTUAL_TIMESTAMP" --arg created "$PITR_CREATED_AT" \
-    '{branch:{id:"br-test-pitr",name:$name,current_state:"ready",parent_id:"br-main",parent_timestamp:$timestamp,parent_lsn:"0/5A3F348",created_at:$created}}' > "$output"
+  jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_ACTUAL_TIMESTAMP" --arg parent "$PITR_ACTUAL_PARENT" --arg created "$PITR_CREATED_AT" \
+    '{branch:{id:"br-test-pitr",name:$name,current_state:"ready",parent_id:$parent,parent_timestamp:$timestamp,parent_lsn:"0/5A3F348",created_at:$created}}' > "$output"
   printf '200'
 else
   echo "Unexpected mock curl request: $method $url" >&2
@@ -74,6 +74,7 @@ run_base() {
     "PITR_BRANCH_NAME=$branch_name" \
     "PITR_EXPECTED_TIMESTAMP=$target" \
     "PITR_ACTUAL_TIMESTAMP=$target" \
+    "PITR_ACTUAL_PARENT=br-main" \
     "PITR_CREATED_AT=$now" \
     "PITR_MODE=new" \
     "PITR_BRANCH_COUNT=6" \
@@ -142,6 +143,45 @@ run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing >"$tmp/reuse.log"
 grep -q "id=br-test-pitr" "$tmp/reuse.log"
 [[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called" || true)" == "0" ]]
 [[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "1" ]]
+
+# A run-scoped name collision with a different parent must fail before restore.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing PITR_ACTUAL_PARENT=br-unexpected   >"$tmp/wrong-parent.log" 2>&1; then
+  echo "Expected wrong-parent branch to fail before restore" >&2; exit 1
+fi
+grep -q "parent does not match" "$tmp/wrong-parent.log"
+[[ "$(grep -c '^POST .*\/restore
+stale="$(date -u -d '2 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing REL10_PITR_TIMESTAMP="$stale" \
+  >"$tmp/reuse-mismatch.log" 2>&1; then
+  echo "Expected reused branch with a mismatched PITR timestamp to fail" >&2; exit 1
+fi
+grep -q "does not exactly match the requested PITR timestamp" "$tmp/reuse-mismatch.log"
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "1" ]]
+
+# The Free plan branch cap and six-hour history window are enforced before provider writes.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_BRANCH_COUNT=10 >"$tmp/limit.log" 2>&1; then
+  echo "Expected branch quota to fail closed" >&2; exit 1
+fi
+grep -q "branch limit reached" "$tmp/limit.log"
+[[ "$(grep -c '^POST ' "$tmp/curl-called" || true)" == "0" ]]
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$old" >"$tmp/old.log" 2>&1; then
+  echo "Expected stale PITR timestamp to fail closed" >&2; exit 1
+fi
+grep -q "outside the Neon Free six-hour history window" "$tmp/old.log"
+[[ ! -s "$tmp/curl-called" ]]
+
+echo "PASS: owner policy and credentials fail closed before provider traffic"
+echo "PASS: explicit UTC timestamp is required and strictly validated"
+echo "PASS: branch creation is isolated and uses no compute endpoint"
+echo "PASS: documented Neon restore endpoint receives source branch and timestamp"
+echo "PASS: provider read-back requires exact timestamp and valid LSN"
+echo "PASS: retries reuse the run-scoped branch and reapply the exact restore target"
+echo "PASS: branch quota and six-hour restore window are enforced"
+ "$tmp/curl-called" || true)" == "0" ]]
 
 # A provider read-back mismatch fails closed even when the existing branch is reused.
 stale="$(date -u -d '2 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
