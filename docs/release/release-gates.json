@@ -808,7 +808,7 @@
     },
     "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-09, REL-10, REL-14 and REL-23 in progress; 13 of 23 required gates remain blocked. Production release remains blocked."
   },
-  "release_boundary": "REL-01 passed; REL-02, REL-03, REL-04, REL-05, REL-06, REL-07, REL-08, REL-09, REL-10, REL-14, REL-15, REL-20, REL-21 and REL-23 in progress; 7 of 23 required gates remain blocked. Production release remains blocked.",
+  "release_boundary": "REL-01 passed; 15 of 23 required gates are in_progress and 7 of 23 are blocked. REL-10 remains in_progress; production release remains blocked.",
   "latest_verification": {
     "canonical_main_sha": "399ba6c32df7292fa30ed73b2e78dd2113eaa3d5",
     "fixed_denominator": 23,
