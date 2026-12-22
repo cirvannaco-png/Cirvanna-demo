@@ -57,6 +57,8 @@ jobs:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           NEON_PROJECT_ID: twilight-leaf-50209271
           NEON_BRANCH_ID: br-empty-unit-bhpa7igy
+          NEON_TARGET_BRANCH_ID: br-raspy-butterfly-bh586ohg
+          NEON_TARGET_BRANCH_NAME: cirvanna-rel10-exact-pitr-check-2026-12-22-0338z
           NEON_PITR_POLICY_APPROVED: ${{ vars.NEON_REL10_PITR_POLICY_APPROVED }}
           REL10_PITR_TIMESTAMP: ${{ inputs.restore_timestamp }}
           GITHUB_RUN_ID: ${{ github.run_id }}
