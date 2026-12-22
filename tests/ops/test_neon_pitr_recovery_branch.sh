@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+trap 'rc=$?; printf "FAIL: test line %s (exit %s)\\n" "$LINENO" "$rc" >&2' ERR
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 script="$root/scripts/ops/create_neon_pitr_recovery_branch.sh"
