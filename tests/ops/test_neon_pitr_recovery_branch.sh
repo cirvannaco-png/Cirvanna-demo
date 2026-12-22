@@ -133,7 +133,7 @@ jq -e --arg source "br-main" --arg timestamp "$target" \
   '.source_branch_id == $source and .source_timestamp == $timestamp' "$tmp/restore-payload.json" >/dev/null
 [[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called")" == "1" ]]
 [[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called")" == "1" ]]
-[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "2" ]]
+[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "3" ]]
 
 # Retries reuse the run-scoped branch but still submit the requested restore point.
 : > "$tmp/curl-called"
