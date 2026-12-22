@@ -44,3 +44,13 @@ The shell contract test now asserts the create request has no fake \`parent_time
 3. Prove isolated Render application recovery and readiness against the recovered branch.
 4. Exercise restart, rollback, authenticated recovery/deletion, alert acknowledgement, traffic reversal and measure RPO/RTO.
 5. Obtain independent recovery/security review.
+
+
+## Exact-head code validation — 2026-12-22
+
+On PR head \`f5769a0e41526e3e872a051557a34bb1cf9969b2\`:
+- REL-10 provider-contract workflow run \`50987364857\`: **success**. Its provider \`staging-pitr\` job was **skipped** because the event was a pull request.
+- Architecture validation run \`50987364856\`: **success**.
+- Supabase LOGIN provisioning contract run \`50987364946\`: **success**.
+
+These are exact-head code/contract checks. They do not establish a live Neon restore, application recovery, business-data integrity, measured RPO/RTO or independent review. No provider workflow dispatch was made.
