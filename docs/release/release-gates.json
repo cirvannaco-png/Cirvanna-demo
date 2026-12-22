@@ -149,7 +149,8 @@
         ".github/workflows/rel10-neon-staging-snapshot.yml",
         "scripts/ops/create_neon_recovery_snapshot.sh",
         "tests/ops/test_neon_recovery_snapshot.sh",
-        "docs/release/evidence/2026-12-22-rel10-exact-target-investigation.md"
+        "docs/release/evidence/2026-12-22-rel10-exact-target-investigation.md",
+        "docs/release/evidence/2026-12-22-rel10-restore-endpoint-correction.md"
       ],
       "verified_commit": null
     },
@@ -902,6 +903,7 @@
     "2026-12-09: REL-15, REL-20 and REL-21 moved from blocked to in_progress on evidence-backed implementation slices. REL-15 has merged calibration code and temporal/pool leakage protections; REL-20 has signed-receipt CIL ingestion, durable idempotency and 30-contributor CAL-review logic but no trusted BFF adapter; REL-21 has authenticated wardrobe discovery, persistent rotation CAS and export/deletion but no receipt-bound CIL feedback. None is passed. PRs #454 and #456 were closed after live-main reconciliation showed they duplicated existing code or failed to integrate the missing path.",
     "2026-12-09: PR #451 merged to main as 77e01144ff97116ce0f996607400e346e7cb5eed after all six exact-head CI checks passed. Supabase private-bucket readiness support is implementation evidence only; REL-14 remains in_progress pending deployed provider verification, end-to-end deletion propagation and independent privacy assessment.",
     "2026-12-15: Fresh main verification is e15ad0717b1ac6635f0e249753f4025f9d0142f0. REL-10 PR #468 adds a mandatory NEON_REL10_PITR_POLICY_APPROVED repository variable gate and a script-level fail-closed guard before network traffic. Exact code head c9a8cd2be422ce50426dd2388ba52153af7b7766 passed REL-10 PITR contract and Architecture workflows; Supabase LOGIN provisioning contract was still running at that snapshot. Regression coverage now includes both missing and explicitly false policy values. Workflow path filters include the release registry so the final update is validated on the exact PR head. Provider job correctly skipped without owner approval. This is implementation evidence only; REL-10 remains in_progress with verified_commit null.",
-    "2026-12-22 REL-10 exact-target investigation: docs/release/evidence/2026-12-22-rel10-exact-target-investigation.md records a second Neon provider timestamp mismatch, explicit workflow input correction and current Render/Supabase recovery blockers. No gate pass; verified_commit remains null."
+    "2026-12-22 REL-10 exact-target investigation: docs/release/evidence/2026-12-22-rel10-exact-target-investigation.md records a second Neon provider timestamp mismatch, explicit workflow input correction and current Render/Supabase recovery blockers. No gate pass; verified_commit remains null.",
+    "2026-12-22 REL-10 provider operation audit: read-only Neon operation history for both previous recovery branches shows create_branch operations but no restore operation. The former script incorrectly relied on parent_timestamp in branch creation rather than invoking the documented branch /restore endpoint with source_timestamp. PR #468 now creates a no-compute branch, calls the documented restore endpoint with the explicit target, waits for readiness and verifies exact timestamp plus LSN. Strict UTC timestamp validation and regression coverage added. No live restore has yet run through this corrected flow; exact-head CI and independent review remain required. REL-10 stays in_progress; verified_commit remains null."
   ]
 }
