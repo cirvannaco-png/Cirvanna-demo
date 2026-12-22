@@ -16,6 +16,9 @@ class Rel10NeonPitrRecoveryContractTests(unittest.TestCase):
             "if: ${{ github.event_name != 'pull_request' && vars.NEON_REL10_PITR_POLICY_APPROVED == 'true' }}",
             workflow,
         )
+        self.assertIn("restore_timestamp:", workflow)
+        self.assertIn("required: true", workflow)
+        self.assertIn("REL10_PITR_TIMESTAMP: ${{ inputs.restore_timestamp }}", workflow)
 
     def test_shell_contract_fails_closed_and_creates_only_zero_compute_branch(self):
         root = Path(__file__).resolve().parents[2]
