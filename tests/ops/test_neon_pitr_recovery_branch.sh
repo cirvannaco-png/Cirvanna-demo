@@ -38,12 +38,16 @@ if [[ "$method" == "GET" && "$url" == */branches ]]; then
   printf '200'
 elif [[ "$method" == "POST" && "$url" == */restore ]]; then
   printf '%s' "$data" > "$PITR_RESTORE_PAYLOAD_FILE"
-  printf '{"branch":{"id":"br-test-pitr"}}' > "$output"
+  printf '{"operations":[{"id":"123e4567-e89b-12d3-a456-426614174000","action":"restore_branch","status":"running"}]}' > "$output"
   printf '200'
 elif [[ "$method" == "POST" ]]; then
   printf '%s' "$data" > "$PITR_PAYLOAD_FILE"
   printf '{"branch":{"id":"br-test-pitr"}}' > "$output"
   printf '201'
+elif [[ "$method" == "GET" && "$url" == */operations/* ]]; then
+  jq -cn --arg status "$PITR_OPERATION_STATUS" \
+    '{operation:{id:"123e4567-e89b-12d3-a456-426614174000",status:$status}}' > "$output"
+  printf '200'
 elif [[ "$method" == "GET" && "$url" == */branches/* ]]; then
   jq -cn --arg name "$PITR_BRANCH_NAME" --arg timestamp "$PITR_ACTUAL_TIMESTAMP" \
     --arg parent "$PITR_ACTUAL_PARENT" --arg created "$PITR_CREATED_AT" \
@@ -76,6 +80,7 @@ run_base() {
     "PITR_EXPECTED_TIMESTAMP=$target" \
     "PITR_ACTUAL_TIMESTAMP=$target" \
     "PITR_ACTUAL_PARENT=br-main" \
+    "PITR_OPERATION_STATUS=finished" \
     "PITR_CREATED_AT=$now" \
     "PITR_MODE=new" \
     "PITR_BRANCH_COUNT=6" \
@@ -136,7 +141,15 @@ jq -e --arg source "br-main" --arg timestamp "$target" \
   '.source_branch_id == $source and .source_timestamp == $timestamp' "$tmp/restore-payload.json" >/dev/null
 [[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called")" == "1" ]]
 [[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called")" == "1" ]]
-[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "3" ]]
+[[ "$(grep -c '^GET ' "$tmp/curl-called")" == "4" ]]
+[[ "$(grep -c '^GET .*\/operations\/' "$tmp/curl-called")" == "1" ]]
+
+# A terminal provider operation failure must not be reported as a successful restore.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=failed >"$tmp/operation-failed.log" 2>&1; then
+  echo "Expected failed Neon restore operation to fail closed" >&2; exit 1
+fi
+grep -q "terminal state: failed" "$tmp/operation-failed.log"
 
 # Retries reuse the run-scoped branch but still submit the requested restore point.
 : > "$tmp/curl-called"
