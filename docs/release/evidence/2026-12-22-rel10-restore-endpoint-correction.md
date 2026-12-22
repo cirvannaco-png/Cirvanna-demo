@@ -54,3 +54,19 @@ On PR head \`f5769a0e41526e3e872a051557a34bb1cf9969b2\`:
 - Supabase LOGIN provisioning contract run \`50987364946\`: **success**.
 
 These are exact-head code/contract checks. They do not establish a live Neon restore, application recovery, business-data integrity, measured RPO/RTO or independent review. No provider workflow dispatch was made.
+
+
+## Asynchronous operation tracking and final exact-head checks
+
+Neon documents that control-plane operations are asynchronous and exposes an operation ID in the restore response. The workflow now requires that operation ID, polls \`GET /projects/{project_id}/operations/{operation_id}\`, and proceeds only after \`finished\`. It fails closed on \`failed\`, \`cancelled\`, \`skipped\`, unknown states, HTTP errors or timeout. It then reads the branch again and verifies exact target timestamp and LSN.
+
+On PR head \`0d8f860cdbdcd201e3abaa7bf676614410803f41\`:
+- REL-10 provider-contract workflow run \`50987792494\`: **success**; the provider \`staging-pitr\` job was **skipped** because this was a pull-request event.
+- Architecture validation run \`50987792473\`: **success**.
+- Supabase LOGIN provisioning contract run \`50987792355\`: **success**.
+
+All three exact-head code/contract checks passed. None is live provider restore or application-recovery evidence. No provider workflow dispatch was made.
+
+Neon API references:
+- https://neon.com/docs/reference/api/key-concepts (operation IDs and polling)
+- https://neon.com/docs/postgres/backup-restore/branch-restore (restore request and source timestamp)
