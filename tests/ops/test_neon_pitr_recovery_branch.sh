@@ -151,6 +151,12 @@ if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=failed >"$tmp/o
 fi
 grep -q "terminal state: failed" "$tmp/operation-failed.log"
 
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=skipped >"$tmp/operation-skipped.log" 2>&1; then
+  echo "Expected skipped Neon restore operation to fail closed" >&2; exit 1
+fi
+grep -q "terminal state: skipped" "$tmp/operation-skipped.log"
+
 # Retries reuse the run-scoped branch but still submit the requested restore point.
 : > "$tmp/curl-called"
 run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing >"$tmp/reuse.log"
