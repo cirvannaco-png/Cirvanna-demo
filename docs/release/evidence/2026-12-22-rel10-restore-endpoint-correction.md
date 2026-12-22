@@ -98,3 +98,14 @@ Time Travel Assist was not run. Neon documents that it creates a temporary 0.50-
 Neon restore and Time Travel references:
 - https://neon.com/docs/postgres/backup-restore/branch-restore
 - https://neon.com/docs/postgres/backup-restore/time-travel-assist
+
+
+## Current PR validation refresh — 2026-12-22
+
+On current PR head \`d2784b993fc3f81e5129f135e9797a5791d199a4\`:
+- REL-10 contract run \`50989312779\`: **success**.
+- Architecture validation run \`50989312858\`: **success**.
+- Supabase LOGIN provisioning run \`50989312802\`: **success**.
+- The live \`staging-pitr\` job was **skipped** on the pull-request event.
+
+The code is validated, but no live restore, backup-branch creation, data-integrity comparison, application recovery, RPO/RTO measurement or independent review is claimed. The existing target branch remains untouched and the project remains at nine of ten branch slots.
