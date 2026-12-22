@@ -35,8 +35,9 @@ now_epoch="$(date -u '+%s')"
 list_response="$(mktemp)"
 create_response="$(mktemp)"
 restore_response="$(mktemp)"
+operation_response="$(mktemp)"
 branch_response="$(mktemp)"
-trap 'rm -f "$list_response" "$create_response" "$restore_response" "$branch_response"' EXIT
+trap 'rm -f "$list_response" "$create_response" "$restore_response" "$operation_response" "$branch_response"' EXIT
 
 request() {
   local method="$1" url="$2" output="$3" data="${4:-}"
@@ -102,6 +103,24 @@ restore_payload="$(jq -cn --arg source "$NEON_BRANCH_ID" --arg timestamp "$targe
   '{source_branch_id:$source,source_timestamp:$timestamp}')"
 restore_status="$(request POST "$api/projects/$NEON_PROJECT_ID/branches/$branch_id/restore" "$restore_response" "$restore_payload")"
 [[ "$restore_status" =~ ^2[0-9][0-9]$ ]] || fail "Neon historical restore failed with HTTP $restore_status; response body withheld."
+jq -e '.operations | type == "array" and length >= 1' "$restore_response" >/dev/null || fail "Neon restore response did not include an operation to track."
+restore_operation_id="$(jq -r '.operations[0].id // empty' "$restore_response")"
+[[ "$restore_operation_id" =~ ^[0-9a-fA-F-]{36}$ ]] || fail "Neon restore response did not include a valid operation identifier."
+
+# Neon control-plane operations are asynchronous; wait for the restore operation itself.
+operation_finished=false
+for attempt in $(seq 1 12); do
+  operation_http="$(request GET "$api/projects/$NEON_PROJECT_ID/operations/$restore_operation_id" "$operation_response")"
+  [[ "$operation_http" =~ ^2[0-9][0-9]$ ]] || fail "Neon restore operation lookup failed with HTTP $operation_http; response body withheld."
+  operation_state="$(jq -r '.operation.status // .status // empty' "$operation_response")"
+  case "$operation_state" in
+    finished) operation_finished=true; break ;;
+    failed|cancelled) fail "Neon restore operation ended in terminal state: $operation_state." ;;
+    scheduling|running|cancelling|skipped) sleep 5 ;;
+    *) fail "Neon restore operation returned an unknown status." ;;
+  esac
+done
+[[ "$operation_finished" == "true" ]] || fail "Neon restore operation did not finish within 60 seconds."
 
 restored=false
 for attempt in $(seq 1 12); do
