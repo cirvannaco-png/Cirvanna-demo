@@ -349,9 +349,21 @@ async def post_trusted(name: str, path: str, payload: dict) -> dict:
             trust_env=False,
             follow_redirects=False,
         ) as client:
+            headers = {"Authorization": "Bearer " + token, "Accept": "application/json"}
+            request_id = payload.get("request_id") if isinstance(payload, dict) else None
+            if (
+                name == "CONTENT_LIFECYCLE"
+                and path.endswith("/delete")
+                and isinstance(request_id, str)
+                and request_id.strip()
+            ):
+                # A rights-review retry must replay the same provider operation.
+                # The provider must persist/deduplicate this key before reporting
+                # deletion completion; the request_id remains in the signed scope.
+                headers["Idempotency-Key"] = request_id
             response = await client.post(
                 base + path,
-                headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+                headers=headers,
                 json=payload,
             )
     except httpx.TimeoutException as exc:
