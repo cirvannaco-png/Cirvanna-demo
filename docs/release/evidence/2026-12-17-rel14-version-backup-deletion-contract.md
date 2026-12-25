@@ -126,3 +126,43 @@ On head `3ed534bf5e5e90500d481611dbf9c502e594186e`:
 A real, authenticated content-lifecycle/Asset Service rights-removal contract must derive owner, purpose and parent from authoritative server-side asset metadata, bind retries/idempotency to the rights request ID, and return exact asset/request-bound per-surface receipts. It must be exercised against an authorized zero-cost private runtime and real provider before any deletion completion can be trusted. CDN/cache, backup retention/legal hold, origin stale-read and restore-path evidence remain absent.
 
 No staging database mutation, storage object creation/deletion, backup purge, CDN invalidation, production deployment, paid provisioning or privacy safeguard weakening occurred. No release-gate state was changed.
+
+---
+
+## Execution refresh — 2026-12-25 18:52 Africa/Nairobi
+
+### Exact repository and branch reconciliation
+- Canonical main: `399ba6c32df7292fa30ed73b2e78dd2113eaa3d5`.
+- Remote branches: 471; unique branch head SHAs: 466 (GitHub branch API, five fully paginated pages).
+- Pull requests: 441 total; 23 open, 418 closed (275 merged, 143 closed unmerged). The full REST collection was paginated; closed PR search counts were cross-checked in date partitions.
+- PR #478 remains open, based on main, and now has 14 commits ahead. New code/test head: `bee92782f990e0dc26a3b5c7b719c621dbca0a76`.
+- PR #474 remains an active stacked Asset Service dependency. No overlapping Asset Service files were edited.
+
+### New retry/idempotency hardening
+- The CONTENT_LIFECYCLE deletion POST now sends `Idempotency-Key: <rights request_id>` for `/delete` operations only.
+- The same stable rights request ID is already included in the deletion body. Replays after timeouts or a database commit failure therefore present the provider with the same operation key.
+- Non-delete provider calls do not receive this header.
+- Added a regression test that exercises the real `post_trusted` HTTP wrapper with a fake transport and verifies the stable header is present only on deletion calls.
+- This is caller-side idempotency-key propagation, not proof that the external provider persists or honors the key. Provider-side deduplication and a real retry/timeout drill remain required.
+
+### Exact-head hosted validation
+For head `bee92782f990e0dc26a3b5c7b719c621dbca0a76`:
+- Privacy Governance Service checks: run `51810516231`, SUCCESS; 55 tests passed, 3 warnings; PostgreSQL migration, seed, dump and isolated restore steps passed.
+- Architecture validation: run `51810516206`, SUCCESS.
+- Container image builds: run `51810516202`, IN PROGRESS at evidence-record time.
+- Local test execution was attempted by cloning the public repository, but the runtime could not resolve github.com; no local test result is claimed.
+- GitHub review submissions: 0; independent privacy/security review remains absent.
+
+### Fresh provider and deployment qualification
+- Supabase `cirvanna-staging` is ACTIVE_HEALTHY. Security advisor reports one INFO `rls_enabled_no_policy` finding on `public.asset_objects`. No provider data or policies were changed.
+- Supabase docs checked 25 Dec: object versioning is Public Alpha; delete without version ID leaves a delete marker; permanent per-version removal requires version ID; `emptyBucket` removes every version/marker asynchronously and is destructive; SQL deletion of `storage.objects` is not a valid object-deletion method. Free plan has no automatic database backups. Manual Smart CDN purge is Pro+.
+- Render read-only inventory: no private services in the Cirvanna workspace; current blueprint deploys catalog only and does not deploy Privacy Governance or a Content Lifecycle provider. Render Free web services cannot receive private network traffic; private services have no Free compute tier.
+- Cloudflare read-only account check: one account, two R2 buckets named `pamasmma-production` and `pamasmma-staging`; no zones. No Cirvanna R2 bucket or Cloudflare CDN zone is configured in this account. No resources were changed.
+
+### REL-14 disposition
+- Gate remains IN_PROGRESS / IMPLEMENTED-UNVERIFIED; no gate movement.
+- Privacy Governance README explicitly describes the service as not production-enabled and requires five authenticated provider health checks. The Render blueprint contains no Privacy Governance deployment or CONTENT_LIFECYCLE provider.
+- The code-level idempotency key is now transmitted, but the provider's deduplication contract, deployed identity/configuration, real deletion surfaces, cache/origin stale-read probes, backup retention/restore behavior, and independent review remain unverified.
+- Click It remains disabled; Look It remains separate.
+- No deployment, paid resource, database mutation, storage mutation, CDN purge, backup purge or production operation was performed.
+
