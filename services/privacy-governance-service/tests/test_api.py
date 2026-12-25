@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import json
@@ -1280,3 +1281,50 @@ def test_click_it_consent_does_not_imply_publication_consent(client, monkeypatch
     )
     assert response.status_code == 403
     assert response.json()["detail"]["code"] == "PUBLICATION_CONSENT_SCOPE_MISMATCH"
+
+def test_content_lifecycle_delete_reuses_rights_request_id_as_idempotency_key(monkeypatch):
+    monkeypatch.setenv("CONTENT_LIFECYCLE_API_URL", "https://content-lifecycle.example.test")
+    monkeypatch.setenv("CONTENT_LIFECYCLE_API_TOKEN", "content-lifecycle-test-token-long-enough")
+
+    calls = []
+
+    class FakeResponse:
+        status_code = 200
+
+        @staticmethod
+        def json():
+            return {"accepted": True}
+
+    class FakeAsyncClient:
+        def __init__(self, **_kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_args):
+            return False
+
+        async def post(self, url, *, headers, json):
+            calls.append((url, headers, json))
+            return FakeResponse()
+
+    monkeypatch.setattr(main.httpx, "AsyncClient", FakeAsyncClient)
+
+    request_id = "8a5d9a4e-6b8c-4b7e-a95a-8e20a7a7c501"
+    deletion_payload = {"request_id": request_id, "delete_derivatives": True}
+    asyncio.run(main.post_trusted(
+        "CONTENT_LIFECYCLE",
+        "/internal/v1/assets/asset-opaque-004/delete",
+        deletion_payload,
+    ))
+    asyncio.run(main.post_trusted(
+        "CONTENT_LIFECYCLE",
+        "/internal/v1/assets/asset-opaque-004/resolve",
+        {"request_id": request_id},
+    ))
+
+    assert calls[0][1]["Idempotency-Key"] == request_id
+    assert calls[0][2] == deletion_payload
+    assert "Idempotency-Key" not in calls[1][1]
+
