@@ -135,7 +135,7 @@ No staging database mutation, storage object creation/deletion, backup purge, CD
 - Canonical main: `399ba6c32df7292fa30ed73b2e78dd2113eaa3d5`.
 - Remote branches: 471; unique branch head SHAs: 466 (GitHub branch API, five fully paginated pages).
 - Pull requests: 441 total; 23 open, 418 closed (275 merged, 143 closed unmerged). The full REST collection was paginated; closed PR search counts were cross-checked in date partitions.
-- PR #478 remains open, based on main, and now has 15 commits ahead. New code/test head: `bee92782f990e0dc26a3b5c7b719c621dbca0a76`.
+- PR #478 remains open and based on main. New code/test head: `bee92782f990e0dc26a3b5c7b719c621dbca0a76`; the latest evidence-only branch commit follows it.
 - PR #474 remains an active stacked Asset Service dependency. No overlapping Asset Service files were edited.
 
 ### New retry/idempotency hardening
