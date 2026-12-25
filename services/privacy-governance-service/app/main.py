@@ -52,8 +52,8 @@ DECLARATION_SCOPES = {
 }
 URGENT_REASONS = {"unmasked_face", "possible_minor", "nonconsensual"}
 REQUIRED_REMOVAL_SURFACES = {
-    "source", "derivatives", "replicas", "cache", "cdn",
-    "merchant_surfaces", "shared_links",
+    "source", "derivatives", "object_versions", "replicas", "cache", "cdn",
+    "merchant_surfaces", "shared_links", "backups",
 }
 
 
@@ -349,9 +349,21 @@ async def post_trusted(name: str, path: str, payload: dict) -> dict:
             trust_env=False,
             follow_redirects=False,
         ) as client:
+            headers = {"Authorization": "Bearer " + token, "Accept": "application/json"}
+            request_id = payload.get("request_id") if isinstance(payload, dict) else None
+            if (
+                name == "CONTENT_LIFECYCLE"
+                and path.endswith("/delete")
+                and isinstance(request_id, str)
+                and request_id.strip()
+            ):
+                # A rights-review retry must replay the same provider operation.
+                # The provider must persist/deduplicate this key before reporting
+                # deletion completion; the request_id remains in the signed scope.
+                headers["Idempotency-Key"] = request_id
             response = await client.post(
                 base + path,
-                headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+                headers=headers,
                 json=payload,
             )
     except httpx.TimeoutException as exc:
@@ -1244,12 +1256,22 @@ async def review_image_rights_request(
                 "request_id": request_id,
                 "resolution_code": payload.resolution_code,
                 "delete_derivatives": True,
+                "delete_object_versions": True,
+                "purge_backups_when_permitted": True,
+                "respect_backup_retention_and_legal_holds": True,
                 "invalidate_caches": True,
                 "unpublish_shared_links": True,
             },
         )
         surfaces = deletion.get("deleted_surfaces")
-        complete = deletion.get("propagation_complete") is True and isinstance(surfaces, list) and REQUIRED_REMOVAL_SURFACES.issubset(set(surfaces))
+        complete = (
+            deletion.get("propagation_complete") is True
+            and deletion.get("request_id") == request_id
+            and deletion.get("asset_id") == row.asset_id
+            and isinstance(surfaces, list)
+            and all(isinstance(surface, str) for surface in surfaces)
+            and REQUIRED_REMOVAL_SURFACES.issubset(set(surfaces))
+        )
         if not complete:
             raise HTTPException(503, detail={"code": "IMAGE_RIGHTS_DELETION_PROPAGATION_INCOMPLETE"})
         row.status = "completed"
