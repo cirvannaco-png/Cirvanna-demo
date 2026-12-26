@@ -531,6 +531,32 @@ def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
     assert captured["min_size"] == 1
     assert captured["max_size"] == 5
     assert captured["command_timeout"] == 5
+    assert captured["setup"] is auth_sessions._verify_auth_runtime_connection
+
+
+@pytest.mark.parametrize(
+    ("principal", "accepted"),
+    [
+        ("cirvanna_bff_auth_runtime", True),
+        ("cirvanna_bff_auth_app", False),
+        ("postgres", False),
+        ("authenticator", False),
+    ],
+)
+def test_every_auth_pool_acquisition_enforces_runtime_principal(principal, accepted):
+    class FakeConnection:
+        async def fetchval(self, query):
+            assert query == "SELECT current_user"
+            return principal
+
+    async def exercise():
+        if accepted:
+            await auth_sessions._verify_auth_runtime_connection(FakeConnection())
+        else:
+            with pytest.raises(RuntimeError, match="dedicated runtime principal"):
+                await auth_sessions._verify_auth_runtime_connection(FakeConnection())
+
+    asyncio.run(exercise())
 
 
 
