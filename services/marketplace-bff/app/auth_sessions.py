@@ -27,6 +27,8 @@ from pydantic import BaseModel, Field
 router = APIRouter(tags=["authentication"])
 COOKIE_NAME = "__Host-cirvanna_session"
 OAUTH_STATE_COOKIE = "__Host-cirvanna_oauth_state"
+# Covers the 12s refresh HTTP timeout plus the 5s JWKS lookup timeout and commit margin.
+REFRESH_LOCK_WAIT_SECONDS = 20
 PROVIDERS = {"google": "google", "apple": "apple", "microsoft": "azure", "email": "email"}
 ALLOWED_APP_ROLES = {"customer", "merchant", "admin"}
 _pool: asyncpg.Pool | None = None
@@ -42,12 +44,25 @@ def _required(name: str) -> str:
     return value
 
 
+def _is_publishable_key(key: str) -> bool:
+    """Accept only a Supabase publishable key or a legacy anon JWT."""
+    if key.startswith("sb_publishable_"):
+        return len(key) > len("sb_publishable_")
+    try:
+        claims = jwt.decode(key, options={"verify_signature": False, "verify_aud": False})
+    except (jwt.PyJWTError, TypeError, ValueError):
+        return False
+    return isinstance(claims, dict) and claims.get("role") == "anon"
+
+
 def _supabase() -> tuple[str, str]:
     base = _required("SUPABASE_URL").rstrip("/")
     key = _required("SUPABASE_PUBLISHABLE_KEY")
     parts = urlsplit(base)
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment or parts.path not in {"", "/"}:
         raise HTTPException(503, detail={"code": "SUPABASE_URL_INVALID"})
+    if not _is_publishable_key(key):
+        raise HTTPException(503, detail={"code": "SUPABASE_PUBLISHABLE_KEY_INVALID"})
     return base, key
 
 
@@ -59,13 +74,38 @@ def _fernet() -> Fernet:
         raise HTTPException(503, detail={"code": "AUTH_SESSION_ENCRYPTION_KEY_INVALID"}) from exc
 
 
+AUTH_RUNTIME_DB_ROLE = "cirvanna_bff_auth_runtime"
+
+
+def _auth_runtime_principal_verified(row: Any) -> bool:
+    """Require the BFF to connect as its dedicated, least-privilege LOGIN role."""
+    try:
+        return row["current_user"] == AUTH_RUNTIME_DB_ROLE
+    except (KeyError, TypeError):
+        return False
+
+
+async def _verify_auth_runtime_connection(conn: asyncpg.Connection) -> None:
+    """Reject every acquired pool connection that is not the dedicated BFF LOGIN."""
+    current_user = await conn.fetchval("SELECT current_user")
+    if not _auth_runtime_principal_verified({"current_user": current_user}):
+        raise RuntimeError("Marketplace BFF database connection requires the dedicated runtime principal")
+
+
 async def _db() -> asyncpg.Pool:
     global _pool
     dsn = _required("AUTH_SESSION_DATABASE_URL")
     if _pool is None:
         async with _pool_lock:
             if _pool is None:
-                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl="require")
+                _pool = await asyncpg.create_pool(
+                    dsn=dsn,
+                    min_size=1,
+                    max_size=5,
+                    command_timeout=5,
+                    ssl=True,
+                    setup=_verify_auth_runtime_connection,
+                )
     return _pool
 
 
@@ -291,9 +331,14 @@ async def _load_session(session_id: str) -> tuple[str, dict[str, Any]]:
 
 
 async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
-    """Serialize refresh-token rotation per session to prevent concurrent reuse."""
+    """Serialize refresh-token rotation and commit revocation for unusable provider responses."""
     pool = await _db()
     subject_mismatch = False
+    refresh_error: HTTPException | None = None
+    rejected = False
+    # Validate local configuration before consuming a single-use provider refresh token.
+    session_ttl = _session_ttl()
+    _fernet()
     async with pool.acquire() as conn:
         async with conn.transaction():
             row = await conn.fetchrow(
@@ -301,6 +346,7 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
                    WHERE session_hash=$1 AND revoked_at IS NULL AND expires_at > now()
                    FOR UPDATE""",
                 _hash(session_id),
+                timeout=REFRESH_LOCK_WAIT_SECONDS,
             )
             if row is None:
                 raise HTTPException(401, detail={"code": "AUTH_SESSION_INVALID"})
@@ -308,55 +354,89 @@ async def _rotate(session_id: str) -> tuple[dict[str, Any], int]:
             current = json.loads(_decrypt(row["token_ciphertext"]))
             user_id = row["user_id"]
             base, key = _supabase()
-            async with httpx.AsyncClient(timeout=12, trust_env=False, follow_redirects=False) as client:
-                response = await client.post(
-                    base + "/auth/v1/token?grant_type=refresh_token",
-                    headers={"apikey": key, "Content-Type": "application/json"},
-                    json={"refresh_token": current["refresh_token"]},
-                )
-            if response.status_code != 200:
+            try:
+                async with httpx.AsyncClient(timeout=12, trust_env=False, follow_redirects=False) as client:
+                    response = await client.post(
+                        base + "/auth/v1/token?grant_type=refresh_token",
+                        headers={"apikey": key, "Content-Type": "application/json"},
+                        json={"refresh_token": current["refresh_token"]},
+                    )
+            except httpx.HTTPError:
+                # A transport failure is ambiguous: the provider may have rotated the
+                # single-use refresh token before the response was lost. Revoke locally
+                # and commit rather than retrying a potentially consumed token.
                 await conn.execute(
                     "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                     _hash(session_id),
                 )
-                rejected = True
+                refresh_error = HTTPException(503, detail={"code": "AUTH_REFRESH_UNAVAILABLE"})
             else:
-                tokens = response.json()
-                new_access = tokens.get("access_token") if isinstance(tokens, dict) else None
-                new_refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
-                if not new_access or not new_refresh:
-                    raise HTTPException(502, detail={"code": "AUTH_REFRESH_RESPONSE_INVALID"})
-                claims = await asyncio.to_thread(_verify_jwt, new_access)
-                if claims.get("sub") != str(user_id):
-                    # Commit revocation before raising. Raising inside the transaction
-                    # would roll this UPDATE back and leave the mismatched session live.
+                if response.status_code != 200:
                     await conn.execute(
                         "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
                         _hash(session_id),
                     )
-                    subject_mismatch = True
+                    rejected = True
                 else:
-                    expires_in = tokens.get("expires_in")
-                    if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
-                        raise HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
-                    encrypted = _encrypt(json.dumps({
-                        "access_token": new_access,
-                        "refresh_token": new_refresh,
-                        "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
-                        "user_id": str(user_id),
-                        "app_role": claims.get("app_role", "customer"),
-                    }, separators=(",", ":")))
-                    session_ttl = _session_ttl()
-                    await conn.execute(
-                        """UPDATE auth_private.sessions SET token_ciphertext=$2,
-                           expires_at=now()+($3 * interval '1 second'), updated_at=now()
-                           WHERE session_hash=$1 AND revoked_at IS NULL""",
-                        _hash(session_id), encrypted, session_ttl,
-                    )
-                    profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
-                    rejected = False
+                    try:
+                        tokens = response.json()
+                    except (ValueError, TypeError):
+                        tokens = None
+                    new_access = tokens.get("access_token") if isinstance(tokens, dict) else None
+                    new_refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
+                    if not isinstance(new_access, str) or not new_access or not isinstance(new_refresh, str) or not new_refresh:
+                        await conn.execute(
+                            "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                            _hash(session_id),
+                        )
+                        refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_RESPONSE_INVALID"})
+                    else:
+                        try:
+                            claims = await asyncio.to_thread(_verify_jwt, new_access)
+                        except HTTPException:
+                            # A successful provider response may already have consumed the
+                            # prior refresh token. Commit revocation instead of rolling it back.
+                            await conn.execute(
+                                "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                                _hash(session_id),
+                            )
+                            refresh_error = HTTPException(401, detail={"code": "AUTH_REFRESH_TOKEN_INVALID"})
+                        else:
+                            if claims.get("sub") != str(user_id):
+                                # Commit revocation before raising outside the transaction.
+                                await conn.execute(
+                                    "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                                    _hash(session_id),
+                                )
+                                subject_mismatch = True
+                            else:
+                                expires_in = tokens.get("expires_in")
+                                if isinstance(expires_in, bool) or not isinstance(expires_in, int) or expires_in < 60:
+                                    await conn.execute(
+                                        "UPDATE auth_private.sessions SET revoked_at=now(), updated_at=now() WHERE session_hash=$1",
+                                        _hash(session_id),
+                                    )
+                                    refresh_error = HTTPException(502, detail={"code": "AUTH_REFRESH_EXPIRY_INVALID"})
+                                else:
+                                    encrypted = _encrypt(json.dumps({
+                                        "access_token": new_access,
+                                        "refresh_token": new_refresh,
+                                        "expires_at": int(datetime.now(timezone.utc).timestamp()) + expires_in,
+                                        "user_id": str(user_id),
+                                        "app_role": claims.get("app_role", "customer"),
+                                    }, separators=(",", ":")))
+                                    await conn.execute(
+                                        """UPDATE auth_private.sessions SET token_ciphertext=$2,
+                                           expires_at=now()+($3 * interval '1 second'), updated_at=now()
+                                           WHERE session_hash=$1 AND revoked_at IS NULL""",
+                                        _hash(session_id), encrypted, session_ttl,
+                                    )
+                                    profile = {"user_id": str(user_id), "app_role": claims.get("app_role", "customer")}
+                                    rejected = False
     if subject_mismatch:
         raise HTTPException(401, detail={"code": "AUTH_REFRESH_SUBJECT_CHANGED"})
+    if refresh_error is not None:
+        raise refresh_error
     if rejected:
         raise HTTPException(401, detail={"code": "AUTH_REFRESH_REJECTED"})
     return profile, session_ttl
@@ -624,6 +704,7 @@ async def auth_readiness() -> dict[str, Any]:
         "missing_configuration": missing,
         "database_ready": False,
         "client_access_denied": False,
+        "runtime_principal_verified": False,
         "jwks_ready": False,
         "providers": {"google": False, "apple": False, "microsoft": False},
         "email_delivery_verified": os.getenv("AUTH_EMAIL_DELIVERY_VERIFIED", "").lower() == "true",
@@ -648,6 +729,7 @@ async def auth_readiness() -> dict[str, Any]:
         async with pool.acquire() as conn:
             db = await conn.fetchrow(
                 """SELECT
+                    current_user AS current_user,
                     to_regclass('auth_private.pending_auth') IS NOT NULL AS pending_exists,
                     to_regclass('auth_private.sessions') IS NOT NULL AS sessions_exists,
                     has_schema_privilege(current_user, 'auth_private', 'USAGE') AS schema_usage,
@@ -698,7 +780,13 @@ async def auth_readiness() -> dict[str, Any]:
             "authenticated_pending_insert", "authenticated_pending_update", "authenticated_pending_delete",
         ))
         result["client_access_denied"] = client_access_denied
-        result["database_ready"] = bool(db) and all(bool(db[name]) for name in required_database_checks) and client_access_denied
+        result["runtime_principal_verified"] = _auth_runtime_principal_verified(db)
+        result["database_ready"] = (
+            bool(db)
+            and result["runtime_principal_verified"]
+            and all(bool(db[name]) for name in required_database_checks)
+            and client_access_denied
+        )
         async with httpx.AsyncClient(timeout=5, trust_env=False, follow_redirects=False) as client:
             jwks_response = await client.get(expected_jwks)
             settings_response = await client.get(
