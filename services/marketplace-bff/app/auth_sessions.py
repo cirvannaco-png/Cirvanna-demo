@@ -74,23 +74,6 @@ def _fernet() -> Fernet:
         raise HTTPException(503, detail={"code": "AUTH_SESSION_ENCRYPTION_KEY_INVALID"}) from exc
 
 
-async def _db() -> asyncpg.Pool:
-    global _pool
-    dsn = _required("AUTH_SESSION_DATABASE_URL")
-    if _pool is None:
-        async with _pool_lock:
-            if _pool is None:
-                _pool = await asyncpg.create_pool(dsn=dsn, min_size=1, max_size=5, command_timeout=5, ssl=True)
-    return _pool
-
-
-async def close_auth_pool() -> None:
-    global _pool
-    if _pool is not None:
-        await _pool.close()
-        _pool = None
-
-
 AUTH_RUNTIME_DB_ROLE = "cirvanna_bff_auth_runtime"
 
 
@@ -100,6 +83,37 @@ def _auth_runtime_principal_verified(row: Any) -> bool:
         return row["current_user"] == AUTH_RUNTIME_DB_ROLE
     except (KeyError, TypeError):
         return False
+
+
+async def _verify_auth_runtime_connection(conn: asyncpg.Connection) -> None:
+    """Reject every acquired pool connection that is not the dedicated BFF LOGIN."""
+    current_user = await conn.fetchval("SELECT current_user")
+    if not _auth_runtime_principal_verified({"current_user": current_user}):
+        raise RuntimeError("Marketplace BFF database connection requires the dedicated runtime principal")
+
+
+async def _db() -> asyncpg.Pool:
+    global _pool
+    dsn = _required("AUTH_SESSION_DATABASE_URL")
+    if _pool is None:
+        async with _pool_lock:
+            if _pool is None:
+                _pool = await asyncpg.create_pool(
+                    dsn=dsn,
+                    min_size=1,
+                    max_size=5,
+                    command_timeout=5,
+                    ssl=True,
+                    setup=_verify_auth_runtime_connection,
+                )
+    return _pool
+
+
+async def close_auth_pool() -> None:
+    global _pool
+    if _pool is not None:
+        await _pool.close()
+        _pool = None
 
 
 def _hash(value: str) -> str:
