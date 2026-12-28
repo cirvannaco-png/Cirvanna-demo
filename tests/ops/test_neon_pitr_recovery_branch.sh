@@ -214,7 +214,6 @@ echo "PASS: asynchronous restore operation must finish successfully"
 echo "PASS: exact timestamp and valid LSN are verified after restore"
 echo "PASS: exactly one automatic backup branch is preserved without compute"
 echo "PASS: no extra target branch is created; branch count increases by exactly one"
- "$tmp/curl-called" || true)" == "0" ]]
 
 if run_base NEON_PITR_POLICY_APPROVED=true PITR_ACTUAL_PARENT=br-wrong >"$tmp/wrong-parent.log" 2>&1; then
   echo "Expected wrong-parent target to fail closed" >&2; exit 1
