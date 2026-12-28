@@ -62,6 +62,9 @@ jq -e '.branches | type == "array"' "$list_response" >/dev/null || fail "Neon br
 
 branch_count_before="$(jq '.branches | length' "$list_response")"
 (( branch_count_before < 10 )) || fail "Neon Free branch limit is full; restore would require an automatic backup branch."
+backup_prefix="${branch_name}_old_"
+existing_backup_count="$(jq -r --arg prefix "$backup_prefix" '[.branches[] | select(.name | startswith($prefix))] | length' "$list_response")"
+[[ "$existing_backup_count" == "0" ]] || fail "An automatic pre-restore backup already exists for this target; refusing to repeat PITR before operator reconciliation."
 source_exists="$(jq -r --arg id "$NEON_BRANCH_ID" '[.branches[] | select(.id == $id and (.parent_id == null or .parent_id == ""))] | length' "$list_response")"
 [[ "$source_exists" == "1" ]] || fail "Configured PITR source is missing or is not a root branch."
 target_matches="$(jq -r --arg id "$NEON_TARGET_BRANCH_ID" --arg name "$branch_name" --arg parent "$NEON_BRANCH_ID" '[.branches[] | select(.id == $id and .name == $name and .parent_id == $parent)] | length' "$list_response")"
