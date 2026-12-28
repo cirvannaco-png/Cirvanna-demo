@@ -8,13 +8,20 @@ on:
       - "scripts/ops/create_neon_pitr_recovery_branch.sh"
       - "tests/ops/test_neon_pitr_recovery_branch.sh"
       - "tests/architecture/test_rel10_neon_pitr_recovery.py"
+      - "docs/release/release-gates.json"
   pull_request:
     paths:
       - ".github/workflows/rel10-neon-pitr-recovery.yml"
       - "scripts/ops/create_neon_pitr_recovery_branch.sh"
       - "tests/ops/test_neon_pitr_recovery_branch.sh"
       - "tests/architecture/test_rel10_neon_pitr_recovery.py"
+      - "docs/release/release-gates.json"
   workflow_dispatch:
+    inputs:
+      restore_timestamp:
+        description: Exact UTC recovery target (YYYY-MM-DDTHH:MM:SSZ)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -39,7 +46,7 @@ jobs:
 
   staging-pitr:
     needs: test
-    if: github.event_name != 'pull_request'
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.NEON_REL10_PITR_POLICY_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -50,5 +57,9 @@ jobs:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           NEON_PROJECT_ID: twilight-leaf-50209271
           NEON_BRANCH_ID: br-empty-unit-bhpa7igy
+          NEON_TARGET_BRANCH_ID: br-raspy-butterfly-bh586ohg
+          NEON_TARGET_BRANCH_NAME: cirvanna-rel10-exact-pitr-check-2026-12-22-0338z
+          NEON_PITR_POLICY_APPROVED: ${{ vars.NEON_REL10_PITR_POLICY_APPROVED }}
+          REL10_PITR_TIMESTAMP: ${{ inputs.restore_timestamp }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: bash scripts/ops/create_neon_pitr_recovery_branch.sh
