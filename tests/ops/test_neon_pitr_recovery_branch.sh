@@ -30,9 +30,13 @@ printf '%s %s\n' "$method" "$url" >> "$CURL_MARKER"
 if [[ "$method" == "GET" && "$url" == */branches ]]; then
   extras=7
   if [[ "$PITR_MODE" == "branch-limit" ]]; then extras=8; fi
+  if [[ "$PITR_MODE" == "existing-backup" && ! -f "$PITR_RESTORE_PAYLOAD_FILE" ]]; then extras=6; fi
   if [[ -f "$PITR_RESTORE_PAYLOAD_FILE" && "$PITR_MODE" != "backup-missing" ]]; then
     jq -cn --arg target "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" --argjson extras "$extras" \
       '{branches:[{id:"br-main",name:"main"},{id:$target,name:$name,parent_id:"br-main"},{id:"br-backup",name:($name+"_old_2026-12-20T03:17:53Z"),parent_id:"br-main"}] + [range(0;$extras)|{id:("br-extra-"+tostring),name:("extra-"+tostring),parent_id:"br-main"}]}' > "$output"
+  elif [[ "$PITR_MODE" == "existing-backup" && ! -f "$PITR_RESTORE_PAYLOAD_FILE" ]]; then
+    jq -cn --arg target "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" --arg parent "$PITR_ACTUAL_PARENT" --argjson extras "$extras" \
+      '{branches:[{id:"br-main",name:"main"},{id:$target,name:$name,parent_id:$parent},{id:"br-backup-existing",name:($name+"_old_previous"),parent_id:"br-main"}] + [range(0;$extras)|{id:("br-extra-"+tostring),name:("extra-"+tostring),parent_id:"br-main"}]}' > "$output"
   else
     jq -cn --arg target "$PITR_TARGET_BRANCH_ID" --arg name "$PITR_TARGET_BRANCH_NAME" --argjson extras "$extras" \
       --arg parent "$PITR_ACTUAL_PARENT" \
@@ -144,6 +148,70 @@ jq -e --arg source "br-main" --arg timestamp "$target" \
 [[ "$(grep -c '^POST .*\/branches$' "$tmp/curl-called" || true)" == "0" ]]
 [[ "$(grep -c '^GET .*\/operations\/' "$tmp/curl-called")" == "1" ]]
 grep -q "branch_count_before=9 branch_count_after=10 compute_endpoint=none" "$tmp/restore.log"
+
+# An existing automatic backup means this target has already been restored; retries must stop before another overwrite.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=existing-backup >"$tmp/existing-backup.log" 2>&1; then
+  echo "Expected existing automatic backup to prevent a repeat restore" >&2; exit 1
+fi
+grep -q "automatic pre-restore backup already exists" "$tmp/existing-backup.log"
+[[ "$(grep -c '^POST .*\\/restore: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_ACTUAL_PARENT=br-wrong >"$tmp/wrong-parent.log" 2>&1; then
+  echo "Expected wrong-parent target to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=target-compute >"$tmp/target-compute.log" 2>&1; then
+  echo "Expected compute-attached target to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=branch-limit >"$tmp/branch-limit.log" 2>&1; then
+  echo "Expected full branch quota to fail closed" >&2; exit 1
+fi
+[[ "$(grep -c '^POST .*\/restore$' "$tmp/curl-called" || true)" == "0" ]]
+
+# Failed or skipped restore operations must not be treated as success.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=failed >"$tmp/operation-failed.log" 2>&1; then
+  echo "Expected failed Neon restore operation to fail closed" >&2; exit 1
+fi
+grep -q "terminal state: failed" "$tmp/operation-failed.log"
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_OPERATION_STATUS=skipped >"$tmp/operation-skipped.log" 2>&1; then
+  echo "Expected skipped Neon restore operation to fail closed" >&2; exit 1
+fi
+grep -q "terminal state: skipped" "$tmp/operation-skipped.log"
+
+# A mismatched timestamp or missing automatic backup must fail closed.
+stale="$(date -u -d '2 minutes ago' '+%Y-%m-%dT%H:%M:%SZ')"
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$stale" >"$tmp/mismatch.log" 2>&1; then
+  echo "Expected provider timestamp mismatch to fail closed" >&2; exit 1
+fi
+grep -q "does not exactly match the requested PITR timestamp" "$tmp/mismatch.log"
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true PITR_MODE=backup-missing >"$tmp/backup-missing.log" 2>&1; then
+  echo "Expected missing automatic backup branch to fail closed" >&2; exit 1
+fi
+grep -q "branch inventory changed unexpectedly" "$tmp/backup-missing.log"
+
+# The six-hour history window is enforced before provider traffic.
+: > "$tmp/curl-called"
+if run_base NEON_PITR_POLICY_APPROVED=true REL10_PITR_TIMESTAMP="$old" >"$tmp/old.log" 2>&1; then
+  echo "Expected stale PITR timestamp to fail closed" >&2; exit 1
+fi
+[[ ! -s "$tmp/curl-called" ]]
+
+echo "PASS: owner policy, credentials and exact UTC timestamp fail closed"
+echo "PASS: pre-existing no-compute target identity, parent and child state are verified"
+echo "PASS: compute-attached targets and full branch quota fail before restore"
+echo "PASS: documented Neon restore endpoint receives exact source and timestamp"
+echo "PASS: asynchronous restore operation must finish successfully"
+echo "PASS: exact timestamp and valid LSN are verified after restore"
+echo "PASS: exactly one automatic backup branch is preserved without compute"
+echo "PASS: no extra target branch is created; branch count increases by exactly one"
+ "$tmp/curl-called" || true)" == "0" ]]
 
 # A wrong parent, attached compute, or full branch quota fails before restore.
 : > "$tmp/curl-called"
