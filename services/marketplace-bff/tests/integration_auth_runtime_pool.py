@@ -48,10 +48,10 @@ def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch)
             # Pool convenience methods acquire/release internally. The setup
             # callback must run for each acquisition, not just pool creation.
             for _ in range(2):
-                assert await pool.fetchval("SELECT current_user") == "cirvanna_bff_auth_login"
                 role = await pool.fetchrow(
                     """
-                    SELECT r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
+                    SELECT current_user AS principal,
+                           r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
                            r.rolreplication, r.rolbypassrls, r.rolinherit,
                            (SELECT count(*) FROM pg_auth_members m WHERE m.member=r.oid) AS membership_count,
                            EXISTS (
@@ -65,6 +65,7 @@ def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch)
                     """
                 )
                 assert role is not None
+                assert role["principal"] == "cirvanna_bff_auth_login"
                 assert role["rolcanlogin"] is True
                 assert role["rolinherit"] is True
                 assert all(not role[name] for name in (
