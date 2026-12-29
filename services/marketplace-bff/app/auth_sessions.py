@@ -526,9 +526,9 @@ async def callback(request: Request) -> Response:
     # Otherwise a callback from a different browser could burn a valid state and
     # deny the legitimate user their login.
     provider_hint = await _pending_provider(state)
-    if provider_hint != "email" and not hmac.compare_digest(
-        request.cookies.get(OAUTH_STATE_COOKIE, ""), state
-    ):
+    # Bind email magic links as well as OAuth callbacks to the browser that
+    # initiated the flow; a forwarded email link must not plant another account.
+    if not hmac.compare_digest(request.cookies.get(OAUTH_STATE_COOKIE, ""), state):
         raise HTTPException(400, detail={"code": "AUTH_BROWSER_STATE_MISMATCH"})
     provider, verifier = await _consume_pending(state)
     if provider != provider_hint:
@@ -556,14 +556,13 @@ async def callback(request: Request) -> Response:
     session_id, max_age, _ = await _store_session(tokens)
     response = RedirectResponse(_post_login_redirect(), status_code=303)
     _cookie(response, session_id, max_age=max_age)
-    if provider != "email":
-        response.delete_cookie(
-            OAUTH_STATE_COOKIE,
-            path="/",
-            secure=True,
-            httponly=True,
-            samesite="lax",
-        )
+    response.delete_cookie(
+        OAUTH_STATE_COOKIE,
+        path="/",
+        secure=True,
+        httponly=True,
+        samesite="lax",
+    )
     response.headers["Cache-Control"] = "no-store"
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
@@ -652,7 +651,15 @@ async def email_otp_start(payload: EmailOtpIn) -> JSONResponse:
         )
     if response.status_code not in {200, 201}:
         raise HTTPException(502, detail={"code": "AUTH_EMAIL_OTP_UNAVAILABLE"})
-    return JSONResponse({"status": "verification_sent"}, headers={"Cache-Control": "no-store"})
+    result = JSONResponse(
+        {"status": "verification_sent"},
+        headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"},
+    )
+    result.set_cookie(
+        OAUTH_STATE_COOKIE, state, max_age=600, httponly=True, secure=True,
+        samesite="lax", path="/",
+    )
+    return result
 
 
 class AppleNativeSignInIn(BaseModel):

@@ -826,8 +826,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-29: no gate transitioned. REL-04 remains in_progress / IMPLEMENTED-UNVERIFIED. Added a real PostgreSQL asyncpg-pool integration slice and corrected the runtime principal to match the existing staging provisioning contract. Exact-head Marketplace BFF, Architecture, Privacy Governance and Appearance checks passed on 1ff687e; aggregate container image build remained in progress. No provider-issued browser E2E, staging LOGIN provisioning, or independent review is claimed.",
-    "observed_at": "2026-12-29T09:59:43Z",
+    "gate_movement": "2026-12-29: no gate transitioned. REL-04 remains in_progress / IMPLEMENTED-UNVERIFIED. Added real PostgreSQL asyncpg pool integration coverage, corrected the runtime LOGIN to match the existing staging provisioning script, and bound email magic-link callbacks to the initiating browser to prevent forwarded-link login CSRF. The current PR head has fresh exact-head CI running; no provider-issued browser E2E or staging provisioning is claimed.",
+    "observed_at": "2026-12-29T10:03:32Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -932,14 +932,16 @@
       "additions": 15603,
       "deletions": 47,
       "exact_head_ci": {
-        "marketplace_bff": "SUCCESS — 230 tests passed; 2 real-PostgreSQL pool integration tests passed; migration/RLS/grants/rollback/re-apply and Python compile passed",
-        "architecture": "SUCCESS",
-        "privacy_governance": "SUCCESS",
-        "appearance": "SUCCESS",
-        "container_image_builds": "IN_PROGRESS"
+        "marketplace_bff": "PASS on 1ff687e — 230 tests + 2 real-PostgreSQL pool integration tests; new email state-binding changes are pending fresh exact-head CI",
+        "architecture": "PASS on e9c0571",
+        "privacy_governance": "PASS on e9c0571",
+        "appearance": "PASS on e9c0571",
+        "container_image_builds": "IN_PROGRESS on e9c0571"
       },
       "independent_review": false,
-      "merge_decision": "HOLD — no independent security review, provider/browser E2E, or gate acceptance; PR also contains a 14,510-line historical inventory snapshot"
+      "merge_decision": "HOLD — no independent security review, provider/browser E2E, or gate acceptance; PR also contains a 14,510-line historical inventory snapshot",
+      "pre_change_code_head": "1ff687e7129e46f6858567533b83c24fefdff938",
+      "current_pr_head": "e9c0571673328903dce6e86812138b75e9b987e7"
     },
     "relevant_branch_dispositions": [
       {
@@ -1040,7 +1042,21 @@
       "live_payments": "NONE",
       "credential_disclosure": "NONE",
       "cost_incurred": 0
-    }
+    },
+    "security_review_findings": [
+      {
+        "finding": "Runtime LOGIN name did not match the existing staging provisioning script",
+        "severity": "high",
+        "status": "FIXED IN PR",
+        "fix": "Align auth pool guard, unit fixtures and disposable CI role chain to cirvanna_bff_auth_login; test exact app-group membership and least-privilege role attributes."
+      },
+      {
+        "finding": "Email magic-link callback exempted the initiating-browser state cookie",
+        "severity": "high",
+        "status": "FIXED IN PR — EXACT-HEAD CI PENDING",
+        "fix": "Set the same HttpOnly Secure SameSite=Lax state cookie on email/start; require it before consuming email callback state; clear it after success; add cross-browser, cookie issuance and cross-origin regression tests."
+      }
+    ]
   },
   "gate_status_counts": {
     "passed": 1,

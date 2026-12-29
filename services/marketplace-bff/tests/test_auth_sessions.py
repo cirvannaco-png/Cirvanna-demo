@@ -230,6 +230,7 @@ def test_email_magic_link_callback_validates_nested_redirect_and_sets_opaque_coo
     monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", FakeClient)
 
     with make_client() as client:
+        client.cookies.set(auth_sessions.OAUTH_STATE_COOKIE, "state-123")
         response = client.get(
             "/auth/callback",
             params={
@@ -245,6 +246,88 @@ def test_email_magic_link_callback_validates_nested_redirect_and_sets_opaque_coo
     cookie = response.headers["set-cookie"].lower()
     assert "__host-cirvanna_session=opaque-handle" in cookie
     assert "httponly" in cookie and "secure" in cookie
+    assert any(
+        "__host-cirvanna_oauth_state=" in item and "max-age=0" in item.lower()
+        for item in response.headers.get_list("set-cookie")
+    )
+
+
+def test_email_magic_link_callback_requires_initiating_browser_state_without_consuming_state(monkeypatch):
+    consumed = False
+
+    async def provider(state):
+        assert state == "state-123"
+        return "email"
+
+    async def consume(state):
+        nonlocal consumed
+        consumed = True
+        return "email", ""
+
+    monkeypatch.setattr(auth_sessions, "_pending_provider", provider)
+    monkeypatch.setattr(auth_sessions, "_consume_pending", consume)
+    with make_client() as client:
+        response = client.get(
+            "/auth/callback",
+            params={
+                "next": "https://bff.example.com/auth/callback?state=state-123",
+                "token_hash": "one-time-token-hash",
+                "type": "email",
+            },
+            follow_redirects=False,
+        )
+    assert response.status_code == 400
+    assert response.json()["detail"]["code"] == "AUTH_BROWSER_STATE_MISMATCH"
+    assert consumed is False
+
+
+def test_email_otp_start_sets_initiating_browser_state_cookie(monkeypatch):
+    calls = {}
+
+    async def create_pending(provider, verifier, state):
+        assert provider == "email"
+        assert verifier == ""
+        calls["state"] = state
+
+    class FakeResponse:
+        status_code = 200
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, url, **kwargs):
+            calls["url"] = url
+            calls["json"] = kwargs["json"]
+            return FakeResponse()
+
+    monkeypatch.setattr(auth_sessions, "_callback_url", lambda: "https://bff.example.com/auth/callback")
+    monkeypatch.setattr(auth_sessions, "_create_pending", create_pending)
+    monkeypatch.setattr(auth_sessions, "_supabase", lambda: ("https://project.supabase.co", "sb_publishable_test"))
+    monkeypatch.setattr(auth_sessions.httpx, "AsyncClient", FakeClient)
+
+    with make_client() as client:
+        response = client.post(
+            "/auth/email/start",
+            json={"email": "owner@example.com"},
+            headers={"Origin": "https://bff.example.com"},
+        )
+    assert response.status_code == 200
+    assert response.json() == {"status": "verification_sent"}
+    assert calls["json"] == {"email": "owner@example.com", "create_user": True}
+    redirect_to = parse_qs(urlsplit(calls["url"]).query)["redirect_to"][0]
+    assert f"state={calls['state']}" in redirect_to
+    cookie = "; ".join(response.headers.get_list("set-cookie")).lower()
+    assert "__host-cirvanna_oauth_state=" in cookie
+    assert "httponly" in cookie and "secure" in cookie and "samesite=lax" in cookie
+    assert "max-age=600" in cookie
+    assert response.headers["referrer-policy"] == "no-referrer"
 
 
 def test_oauth_callback_requires_initiating_browser_state_cookie_without_consuming_state(monkeypatch):

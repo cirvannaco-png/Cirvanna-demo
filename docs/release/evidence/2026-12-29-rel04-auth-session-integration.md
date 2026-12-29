@@ -18,6 +18,12 @@ The BFF runtime guard expected cirvanna_bff_auth_runtime, but the existing opera
 - The test harness disables TLS only for its isolated loopback PostgreSQL connection while asserting the production pool still requests ssl=True; the existing TLS regression coverage remains intact.
 - Updated the Marketplace BFF GitHub Actions workflow to execute this integration test after private-schema/RLS/grant/rollback/re-application checks.
 
+## Additional hostile-review finding: email magic-link login CSRF
+
+The email callback previously exempted the email provider from the initiating-browser state cookie. A recipient could therefore be sent a magic link for an attacker-controlled account and be logged into that account by clicking a forwarded link. The existing same-origin middleware already rejects cross-origin POSTs to /auth/*; the missing control was binding the callback itself to the browser that initiated email/start.
+
+The current PR changes set the same HttpOnly, Secure, SameSite=Lax state cookie on /auth/email/start, require an exact match before consuming any email callback state, and clear the cookie after successful session creation. This intentionally requires the email link to be opened in the browser that initiated the login; cross-device link completion must restart the flow in the destination browser. Regression tests cover cookie issuance, callback rejection without consuming state, successful same-browser completion and cross-origin email-start rejection. Fresh exact-head CI is pending for these changes.
+
 ## Evidence
 
 - Previous exact code head 653fea5583fe71df7154dfe6e0df18ea8a24589b: Marketplace BFF job passed with 230 tests, plus 2 real-PostgreSQL pool integration tests; private schema/RLS/grants/rollback/re-application and Python compile passed. Architecture, Privacy Governance and Appearance workflows passed. Container image build was still running at the last poll.
