@@ -25,6 +25,7 @@ def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch)
     assert runtime_dsn, "CI must provide the isolated runtime LOGIN DSN"
     monkeypatch.setenv("AUTH_SESSION_DATABASE_URL", runtime_dsn)
     _use_loopback_postgres_without_tls_for_this_contract_test(monkeypatch)
+    monkeypatch.setattr(auth_sessions, "_pool_lock", asyncio.Lock())
 
     setup_calls = 0
     verify = auth_sessions._verify_auth_runtime_connection
@@ -56,6 +57,7 @@ def test_runtime_principal_guard_rejects_privileged_login_on_real_pool_acquisiti
     assert rejected_dsn, "CI must provide the isolated non-runtime LOGIN DSN"
     monkeypatch.setenv("AUTH_SESSION_DATABASE_URL", rejected_dsn)
     _use_loopback_postgres_without_tls_for_this_contract_test(monkeypatch)
+    monkeypatch.setattr(auth_sessions, "_pool_lock", asyncio.Lock())
 
     async def exercise():
         await auth_sessions.close_auth_pool()
