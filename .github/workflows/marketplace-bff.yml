@@ -86,7 +86,7 @@ jobs:
           docker exec cirvanna-bff-auth-pg psql -v ON_ERROR_STOP=1 -U cirvanna -d cirvanna_auth -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='auth_private' AND c.relname='sessions' AND c.relrowsecurity) THEN RAISE EXCEPTION 'auth migration re-upgrade failed'; END IF; END \$\$;"
       - name: Provision isolated BFF runtime LOGIN for pool guard integration
         run: |
-          docker exec cirvanna-bff-auth-pg psql -v ON_ERROR_STOP=1 -U cirvanna -d cirvanna_auth -c "CREATE ROLE cirvanna_bff_auth_login LOGIN PASSWORD 'test-secret-auth'; GRANT cirvanna_bff_auth_app TO cirvanna_bff_auth_login;"
+          docker exec cirvanna-bff-auth-pg psql -v ON_ERROR_STOP=1 -U cirvanna -d cirvanna_auth -c "CREATE ROLE cirvanna_bff_auth_app NOLOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS; GRANT cirvanna_bff_auth TO cirvanna_bff_auth_app WITH ADMIN FALSE, INHERIT TRUE, SET TRUE; CREATE ROLE cirvanna_bff_auth_login LOGIN PASSWORD 'test-secret-auth'; GRANT cirvanna_bff_auth_app TO cirvanna_bff_auth_login WITH ADMIN FALSE, INHERIT TRUE, SET TRUE;"
       - name: Exercise actual asyncpg pool runtime-principal guard
         working-directory: services/marketplace-bff
         env:
