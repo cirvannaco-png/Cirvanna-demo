@@ -826,8 +826,8 @@
     },
     "blocked_count": 7,
     "passed_count": 1,
-    "gate_movement": "2026-12-26 REL-04 runtime-principal enforcement: PR #461 adds an asyncpg pool setup guard that verifies current_user on each acquisition; wrong runtime principals fail closed. Exact current PR head 83458525ad5b047a3542f53467712d980d5d846b. Architecture passed; Marketplace BFF, Container builds, Privacy Governance and Appearance checks were still running at ledger refresh. Local tests unavailable because github.com DNS resolution failed in the execution container. No independent review, provider-backed staging login, OAuth configuration or deployed browser E2E exists. No gate moved; REL-04 remains in_progress and verified_commit remains null. Fixed 23-gate denominator and accepted remaining-work baseline unchanged.",
-    "observed_at": "2026-12-26T09:52:00Z",
+    "gate_movement": "2026-12-29: no gate transitioned. REL-04 remains in_progress / IMPLEMENTED-UNVERIFIED. Added a real PostgreSQL asyncpg-pool integration slice and corrected the runtime principal to match the existing staging provisioning contract. Exact-head Marketplace BFF, Architecture, Privacy Governance and Appearance checks passed on 1ff687e; aggregate container image build remained in progress. No provider-issued browser E2E, staging LOGIN provisioning, or independent review is claimed.",
+    "observed_at": "2026-12-29T09:59:43Z",
     "pull_requests": [
       {
         "pr": 450,
@@ -901,7 +901,146 @@
         "compare": "38 ahead / 0 behind current main",
         "changed_paths": 11
       }
-    ]
+    ],
+    "inventory_refresh": {
+      "observed_at": "2026-12-29T09:59:43Z",
+      "remote_branches": 471,
+      "unique_branch_head_shas": 466,
+      "total_pull_requests": 441,
+      "open_pull_requests": 23,
+      "closed_pull_requests": 418,
+      "merged_pull_requests": 275,
+      "closed_unmerged_pull_requests": 143,
+      "total_issues": 38,
+      "open_issues": 35,
+      "closed_issues": 3,
+      "unique_commit_count": null,
+      "commit_graph_reconciliation": "INCOMPLETE",
+      "branch_heads_not_fully_reconciled": 466,
+      "no_branches_deleted": true,
+      "no_force_pushes": true,
+      "note": "All branch and all-state PR pages were fully paginated. Unique branch-head count is exact; the complete unique-commit graph and per-commit ancestry/content disposition across all branch heads were not completed. Do not infer a unique commit total."
+    },
+    "current_pr_461": {
+      "head_sha": "1ff687e7129e46f6858567533b83c24fefdff938",
+      "base_branch": "main",
+      "base_sha": "399ba6c32df7292fa30ed73b2e78dd2113eaa3d5",
+      "state": "open",
+      "commits_ahead": 49,
+      "commits_behind": 0,
+      "changed_files": 17,
+      "additions": 15603,
+      "deletions": 47,
+      "exact_head_ci": {
+        "marketplace_bff": "SUCCESS — 230 tests passed; 2 real-PostgreSQL pool integration tests passed; migration/RLS/grants/rollback/re-apply and Python compile passed",
+        "architecture": "SUCCESS",
+        "privacy_governance": "SUCCESS",
+        "appearance": "SUCCESS",
+        "container_image_builds": "IN_PROGRESS"
+      },
+      "independent_review": false,
+      "merge_decision": "HOLD — no independent security review, provider/browser E2E, or gate acceptance; PR also contains a 14,510-line historical inventory snapshot"
+    },
+    "relevant_branch_dispositions": [
+      {
+        "branch": "fix/rel04-verified-postgres-tls-2026-12-10",
+        "status": "ACTIVE_PR",
+        "pr": 461,
+        "ahead": 49,
+        "behind": 0,
+        "owner": "Midday REL-04 schedule",
+        "next_action": "Independent review and provider-backed staging E2E; keep open"
+      },
+      {
+        "branch": "release/rel04-auth-hardening-current-main-2026-12-08",
+        "status": "PRESERVED_UNRECONCILED",
+        "ahead": 3,
+        "behind": 23,
+        "associated_pr": 433,
+        "pr_state": "merged",
+        "next_action": "Retain; complete commit/content mapping against main and PR #461"
+      },
+      {
+        "branch": "fix/rel04-jwks-client-binding-2026-12-07",
+        "status": "PRESERVED_UNRECONCILED",
+        "ahead": 13,
+        "behind": 27,
+        "associated_pr": 425,
+        "pr_state": "open",
+        "next_action": "Retain; compare unique commits/content after REL-04 active PR review"
+      },
+      {
+        "branch": "fix/rel04-refresh-subject-mismatch-revoke-2026-12-08",
+        "status": "PRESERVED_UNRECONCILED",
+        "ahead": 3,
+        "behind": 13,
+        "associated_pr": 447,
+        "pr_state": "merged",
+        "next_action": "Retain; verify content/ancestry against merged PR #447"
+      },
+      {
+        "branch": "auth/browser-pkce-multi-provider-ios-2026-11-23",
+        "status": "PRESERVED_LEGACY",
+        "ahead": 81,
+        "behind": 435,
+        "next_action": "Retain; full commit/content mapping pending"
+      },
+      {
+        "branch": "auth/browser-pkce-server-sessions-2026-11-23",
+        "status": "PRESERVED_BEHIND_MAIN",
+        "ahead": 0,
+        "behind": 435,
+        "next_action": "Retain; no unique commits relative to main"
+      },
+      {
+        "branch": "auth/supabase-oidc-es256-compat-2026-11-23",
+        "status": "PRESERVED_OUT_OF_SCOPE",
+        "ahead": 3,
+        "behind": 435,
+        "next_action": "Retain; changed paths are commerce-service, not REL-04"
+      }
+    ],
+    "provider_observations_current": {
+      "supabase_org_plan": "free",
+      "cirvanna_staging_project_id": "opmfudcofezmatqqsfho",
+      "cirvanna_staging_status": "ACTIVE_HEALTHY",
+      "region": "Frankfurt",
+      "applied_migrations": 27,
+      "latest_migration": "20261211040518 asset_objects_rls",
+      "auth_private_tables": {
+        "pending_auth": {
+          "rls_enabled": true,
+          "rows": 0
+        },
+        "sessions": {
+          "rls_enabled": true,
+          "rows": 0
+        }
+      },
+      "auth_roles": {
+        "cirvanna_bff_auth": "NOLOGIN, non-superuser, BYPASSRLS=false",
+        "cirvanna_bff_auth_app": "NOLOGIN, non-superuser, BYPASSRLS=false",
+        "cirvanna_bff_auth_login": "ABSENT"
+      },
+      "oauth_provider_configuration": "NOT VERIFIED; connected Supabase management actions do not expose provider client-secret/callback configuration",
+      "render_workspace_services": 9,
+      "render_marketplace_bff_service": "ABSENT",
+      "render_catalog_staging": {
+        "plan": "free",
+        "auto_deploy": false,
+        "branch": "main"
+      },
+      "deployment": "NOT ATTEMPTED; no zero-charge production-suitable BFF target confirmed"
+    },
+    "provider_execution_current": {
+      "staging_database_mutation": "NONE",
+      "production_database_mutation": "NONE",
+      "production_deployment": "NONE",
+      "paid_provisioning": "NONE",
+      "live_payments": "NONE",
+      "credential_disclosure": "NONE",
+      "cost_incurred": 0
+    }
   },
   "gate_status_counts": {
     "passed": 1,
@@ -915,6 +1054,7 @@
     "2026-12-13 REL-04 execution refresh: read-only staging preflight and exact-head CI evidence recorded in docs/release/evidence/2026-12-13-rel04-session-refresh.md. No gate status moved; no provider credentials or LOGIN principal provisioned; independent review remains outstanding.",
     "2026-12-13 REL-04 refresh-token failure-path fix and daily matrix: evidence in docs/release/evidence/2026-12-13-rel04-session-refresh.md and docs/release/evidence/2026-12-13-daily-23-gate-matrix.md. Branch/PR inventory snapshot in docs/audits/branch-pr-disposition-snapshot-2026-12-13.json. REL-04 remains IMPLEMENTED-UNVERIFIED / in_progress; no gate passed.",
     "2026-12-15 REL-04 daily refresh: added current read-only staging role/migration and Render service preflight evidence plus the 2026-12-15 23-gate matrix. Exact code head e8ed7f720631e4be567754f98cb203671ca897a4 has 5/5 hosted workflow groups successful. No gate moved; fixed denominator and accepted remaining-work baseline unchanged; no provider/runtime credentials, role, service or deployment changed.",
-    "2026-12-26 REL-04 runtime-principal enforcement: PR #461 adds asyncpg setup callback verification of current_user on every connection acquisition and parameterized regression tests. Current head 83458525ad5b047a3542f53467712d980d5d846b; Architecture passed while four exact-head workflow groups remained in progress at refresh. New evidence: docs/release/evidence/2026-12-26-rel04-runtime-principal-enforcement.md and docs/release/evidence/2026-12-26-daily-23-gate-matrix.md. No gate moved; REL-04 remains in_progress, verified_commit null; no staging provider, database, deployment or secret mutation."
+    "2026-12-26 REL-04 runtime-principal enforcement: PR #461 adds asyncpg setup callback verification of current_user on every connection acquisition and parameterized regression tests. Current head 83458525ad5b047a3542f53467712d980d5d846b; Architecture passed while four exact-head workflow groups remained in progress at refresh. New evidence: docs/release/evidence/2026-12-26-rel04-runtime-principal-enforcement.md and docs/release/evidence/2026-12-26-daily-23-gate-matrix.md. No gate moved; REL-04 remains in_progress, verified_commit null; no staging provider, database, deployment or secret mutation.",
+    "2026-12-29 midday refresh: 471 branch refs, 466 distinct branch-head SHAs, 441 all-state PRs (23 open, 418 closed; 275 merged, 143 closed-unmerged), and 38 non-PR issues (35 open, 3 closed) were fully paginated. Unique-commit graph reconciliation remains incomplete; no branches were deleted or force-pushed. REL-04 PR #461 received the runtime-role/provisioning-name correction and real PostgreSQL pool integration coverage; exact-head BFF, Architecture, Privacy Governance and Appearance checks passed on 1ff687e while container image builds remained in progress. No gate moved and no staging/provider mutation occurred."
   ]
 }
