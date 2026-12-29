@@ -247,7 +247,7 @@ def test_email_magic_link_callback_validates_nested_redirect_and_sets_opaque_coo
     assert "__host-cirvanna_session=opaque-handle" in cookie
     assert "httponly" in cookie and "secure" in cookie
     assert any(
-        "__host-cirvanna_oauth_state=" in item and "max-age=0" in item.lower()
+        "__host-cirvanna_oauth_state=" in item.lower() and "max-age=0" in item.lower()
         for item in response.headers.get_list("set-cookie")
     )
 
@@ -264,6 +264,7 @@ def test_email_magic_link_callback_requires_initiating_browser_state_without_con
         consumed = True
         return "email", ""
 
+    monkeypatch.setattr(auth_sessions, "_callback_url", lambda: "https://bff.example.com/auth/callback")
     monkeypatch.setattr(auth_sessions, "_pending_provider", provider)
     monkeypatch.setattr(auth_sessions, "_consume_pending", consume)
     with make_client() as client:
