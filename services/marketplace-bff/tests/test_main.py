@@ -4781,6 +4781,17 @@ def test_wardrobe_try_on_rejects_ambiguous_multi_image_twin_source(client, monke
     assert len(fake.calls) == 2
 
 
+def test_email_otp_start_rejects_cross_origin_requests(client, monkeypatch):
+    monkeypatch.setenv("AUTH_CALLBACK_URL", "https://bff.example.com/auth/callback")
+    response = client.post(
+        "/auth/email/start",
+        json={"email": "attacker@example.com"},
+        headers={"Origin": "https://attacker.example"},
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "AUTH_CSRF_ORIGIN_REJECTED"
+
+
 def test_cookie_authenticated_writes_reject_cross_origin_requests(client, monkeypatch):
     monkeypatch.setenv("AUTH_CALLBACK_URL", "https://bff.example.com/auth/callback")
     response = client.post(
