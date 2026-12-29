@@ -44,7 +44,30 @@ def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch)
             # Pool convenience methods acquire/release internally. The setup
             # callback must run for each acquisition, not just pool creation.
             for _ in range(2):
-                assert await pool.fetchval("SELECT current_user") == "cirvanna_bff_auth_runtime"
+                assert await pool.fetchval("SELECT current_user") == "cirvanna_bff_auth_login"
+                role = await pool.fetchrow(
+                    """
+                    SELECT r.rolcanlogin, r.rolsuper, r.rolcreatedb, r.rolcreaterole,
+                           r.rolreplication, r.rolbypassrls, r.rolinherit,
+                           (SELECT count(*) FROM pg_auth_members m WHERE m.member=r.oid) AS membership_count,
+                           EXISTS (
+                               SELECT 1 FROM pg_auth_members m
+                               JOIN pg_roles g ON g.oid=m.roleid
+                               WHERE m.member=r.oid
+                                 AND g.rolname='cirvanna_bff_auth_app'
+                                 AND m.inherit_option AND m.set_option AND NOT m.admin_option
+                           ) AS expected_app_group
+                    FROM pg_roles r WHERE r.rolname=current_user
+                    """
+                )
+                assert role is not None
+                assert role["rolcanlogin"] is True
+                assert role["rolinherit"] is True
+                assert all(not role[name] for name in (
+                    "rolsuper", "rolcreatedb", "rolcreaterole", "rolreplication", "rolbypassrls"
+                ))
+                assert role["membership_count"] == 1
+                assert role["expected_app_group"] is True
             assert setup_calls == 2
         finally:
             await auth_sessions.close_auth_pool()

@@ -74,7 +74,7 @@ def _fernet() -> Fernet:
         raise HTTPException(503, detail={"code": "AUTH_SESSION_ENCRYPTION_KEY_INVALID"}) from exc
 
 
-AUTH_RUNTIME_DB_ROLE = "cirvanna_bff_auth_runtime"
+AUTH_RUNTIME_DB_ROLE = "cirvanna_bff_auth_login"
 
 
 def _auth_runtime_principal_verified(row: Any) -> bool:

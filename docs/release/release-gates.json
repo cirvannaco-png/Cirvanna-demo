@@ -67,7 +67,8 @@
         "docs/release/evidence/2026-12-17-rel04-auth-staging-preflight.md",
         "docs/release/evidence/2026-12-17-daily-23-gate-matrix.md",
         "docs/release/evidence/2026-12-26-rel04-runtime-principal-enforcement.md",
-        "docs/release/evidence/2026-12-26-daily-23-gate-matrix.md"
+        "docs/release/evidence/2026-12-26-daily-23-gate-matrix.md",
+        "docs/release/evidence/2026-12-29-rel04-auth-session-integration.md"
       ],
       "verified_commit": null
     },
