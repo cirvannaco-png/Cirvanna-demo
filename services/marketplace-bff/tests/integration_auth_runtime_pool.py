@@ -38,9 +38,13 @@ def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch)
     monkeypatch.setattr(auth_sessions, "_verify_auth_runtime_connection", counted_setup)
 
     async def exercise():
+        nonlocal setup_calls
         await auth_sessions.close_auth_pool()
         try:
             pool = await auth_sessions._db()
+            # create_pool may run setup while warming its minimum-size connections.
+            # Reset the counter so only the two explicit query acquisitions are counted.
+            setup_calls = 0
             # Pool convenience methods acquire/release internally. The setup
             # callback must run for each acquisition, not just pool creation.
             for _ in range(2):
