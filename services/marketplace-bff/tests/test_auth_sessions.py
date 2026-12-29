@@ -325,7 +325,7 @@ def test_email_magic_link_callback_rejects_external_next_url(monkeypatch):
 @pytest.mark.parametrize(
     ("principal", "expected"),
     [
-        ("cirvanna_bff_auth_runtime", True),
+        ("cirvanna_bff_auth_login", True),
         ("cirvanna_bff_auth_app", False),
         ("postgres", False),
         ("authenticator", False),
@@ -537,7 +537,7 @@ def test_auth_session_database_pool_uses_verified_tls(monkeypatch):
 @pytest.mark.parametrize(
     ("principal", "accepted"),
     [
-        ("cirvanna_bff_auth_runtime", True),
+        ("cirvanna_bff_auth_login", True),
         ("cirvanna_bff_auth_app", False),
         ("postgres", False),
         ("authenticator", False),
