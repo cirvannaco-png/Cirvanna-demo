@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+import asyncio
+import os
+
+import pytest
+
+from app import auth_sessions
+
+
+def _use_loopback_postgres_without_tls_for_this_contract_test(monkeypatch) -> None:
+    """Use the isolated CI database over loopback; production TLS is asserted separately."""
+    real_create_pool = auth_sessions.asyncpg.create_pool
+
+    async def create_pool(**kwargs):
+        assert kwargs.get("ssl") is True
+        kwargs["ssl"] = False
+        return await real_create_pool(**kwargs)
+
+    monkeypatch.setattr(auth_sessions.asyncpg, "create_pool", create_pool)
+
+
+def test_runtime_principal_guard_runs_on_each_real_pool_acquisition(monkeypatch):
+    runtime_dsn = os.getenv("AUTH_SESSION_DATABASE_URL")
+    assert runtime_dsn, "CI must provide the isolated runtime LOGIN DSN"
+    monkeypatch.setenv("AUTH_SESSION_DATABASE_URL", runtime_dsn)
+    _use_loopback_postgres_without_tls_for_this_contract_test(monkeypatch)
+
+    setup_calls = 0
+    verify = auth_sessions._verify_auth_runtime_connection
+
+    async def counted_setup(conn):
+        nonlocal setup_calls
+        setup_calls += 1
+        await verify(conn)
+
+    monkeypatch.setattr(auth_sessions, "_verify_auth_runtime_connection", counted_setup)
+
+    async def exercise():
+        await auth_sessions.close_auth_pool()
+        try:
+            pool = await auth_sessions._db()
+            # Pool convenience methods acquire/release internally. The setup
+            # callback must run for each acquisition, not just pool creation.
+            for _ in range(2):
+                assert await pool.fetchval("SELECT current_user") == "cirvanna_bff_auth_runtime"
+            assert setup_calls == 2
+        finally:
+            await auth_sessions.close_auth_pool()
+
+    asyncio.run(exercise())
+
+
+def test_runtime_principal_guard_rejects_privileged_login_on_real_pool_acquisition(monkeypatch):
+    rejected_dsn = os.getenv("AUTH_SESSION_TEST_REJECTED_DATABASE_URL")
+    assert rejected_dsn, "CI must provide the isolated non-runtime LOGIN DSN"
+    monkeypatch.setenv("AUTH_SESSION_DATABASE_URL", rejected_dsn)
+    _use_loopback_postgres_without_tls_for_this_contract_test(monkeypatch)
+
+    async def exercise():
+        await auth_sessions.close_auth_pool()
+        try:
+            pool = await auth_sessions._db()
+            with pytest.raises(RuntimeError, match="dedicated runtime principal"):
+                await pool.fetchval("SELECT current_user")
+        finally:
+            await auth_sessions.close_auth_pool()
+
+    asyncio.run(exercise())
